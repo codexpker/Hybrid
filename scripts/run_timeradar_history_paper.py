@@ -15,7 +15,8 @@ def f_dir(root,task,method):
     names={"native_F":"F_native_full_normal_block","history_F":"F_history_full_normal_block",
            "no_project_source_F":"F_history_official_initialization_full_normal_block",
            "normal_only_F":"F_history_full_normal_block_normal_only"}
-    return root/task/names[method]
+    name=names[method.removeprefix("revised_")]
+    return root/task/(name+"_decoder_rank" if method.startswith("revised_") else name)
 
 
 def jobs(out,contract,smd):
@@ -49,10 +50,23 @@ def jobs(out,contract,smd):
     return result
 
 
-def run(workspace,out):
+def revision_jobs(tasks):
+    arms=("revised_history_F","revised_no_project_source_F")
+    assert len(tasks)==12 and tasks[:2]==["PSM","SWAT"]
+    fits=[("fit",d,m) for d in tasks for m in arms]
+    scores=[]
+    for shard in range(15):
+        for d in tasks:
+            n={"PSM":3,"SWAT":15}.get(d,1)
+            if shard<n:
+                scores.extend(("score",d,m,"F",shard,n) for m in arms)
+    return fits+scores
+
+
+def run(workspace,out,revision=False):
     paper=json.loads((out/"paper_contract.json").read_text())
     smd=json.loads((workspace/"results/timeradar_history_smd28_v1/contract.json").read_text())
-    pending=jobs(out,paper,smd)
+    pending=revision_jobs(paper["tasks"]) if revision else jobs(out,paper,smd)
     def ready(job):
         if job[0]=="fit" or job[3]=="public":
             return True
@@ -107,5 +121,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("workspace",type=Path)
     p.add_argument("output",type=Path)
+    p.add_argument("--revision",action="store_true")
     a=p.parse_args()
-    run(a.workspace.resolve(),a.output.resolve())
+    run(a.workspace.resolve(),a.output.resolve(),a.revision)

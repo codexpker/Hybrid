@@ -1,0 +1,30 @@
+{
+  "training_seconds": 10928.640061601065,
+  "training_peak_bytes": 6950264320,
+  "scoring_seconds": 16694.684778932482,
+  "scoring_peak_bytes": 161627648,
+  "score_points": 1107884,
+  "queue_elapsed_seconds": 7078.811697006226,
+  "diagnostic_costs": {
+    "diagnostic_cost_PSM": {
+      "seconds": 39.502652360126376,
+      "peak_bytes": 4214199296,
+      "max_decomposition_error": 8.392333984375e-05
+    },
+    "diagnostic_cost_PSM_revised": {
+      "seconds": 11.484439129009843,
+      "peak_bytes": 4214199296,
+      "max_decomposition_error": 7.152557373046875e-07
+    },
+    "diagnostic_cost_SWAT": {
+      "seconds": 42.93561940593645,
+      "peak_bytes": 5146934272,
+      "max_decomposition_error": 0.00034332275390625
+    },
+    "diagnostic_cost_SWAT_revised": {
+      "seconds": 12.762440357357264,
+      "peak_bytes": 5146762240,
+      "max_decomposition_error": 1.1920928955078125e-06
+    }
+  }
+}

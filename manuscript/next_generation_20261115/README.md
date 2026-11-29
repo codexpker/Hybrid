@@ -1,6 +1,9 @@
 # TimeRadar history-context method manuscript
 
-The active manuscript is [History-Conditioned Time–Frequency Reconstruction for Multivariate Time-Series Anomaly Detection](draft.md). The [current PDF](history_context.pdf), [method definition](method_definition.md), [experiment report](../../docs/experiments/timeradar_history_paper/RESULTS.md) and [full-precision evidence and protocol](../../docs/experiments/timeradar_history_paper/PROTOCOL.md) cover the complete TimeRadar method and its public, Z/U/F and structure evaluations.
+The active manuscript is [History-Conditioned Time–Frequency Reconstruction for Multivariate Time-Series Anomaly Detection](draft.md). The [PDF snapshot of the original F experiment](history_context.pdf), [method definition](method_definition.md), [experiment report](../../docs/experiments/timeradar_history_paper/RESULTS.md) and [full-precision evidence and protocol](../../docs/experiments/timeradar_history_paper/PROTOCOL.md) cover the complete TimeRadar method and its public, Z/U/F and structure evaluations.
+
+
+The current Markdown incorporates the [fixed F gradient revision and results](../../docs/experiments/timeradar_history_f_revision/RESULTS.md). The PDF retains the earlier experiment snapshot.
 
 ## Archived LEFT empirical study
 

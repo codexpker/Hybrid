@@ -104,7 +104,34 @@ def prepare(w,out,contract="original"):
         print(d,positive[:2],normal[:2],len(pe),len(ne),flush=True)
 
 
-def fit(w,out,d,arm,initial="source",support_contract="original",*,source_root=None,ranking=True):
+def ranking_loss(positive,negative,scale,weights):
+    risk=F.softplus(1-torch.log1p(positive/scale)+torch.log1p(negative/scale))
+    weight=risk.new_tensor(weights)
+    return (risk*weight).sum()/weight.sum()
+
+
+def gradient_scope_check(m,decoder,pair):
+    """Check the actual accumulated copy gradient and the restricted rank update."""
+    before={n:p.grad.detach().clone() for n,p in m.named_parameters() if p.grad is not None}
+    expected=torch.autograd.grad(pair,decoder,retain_graph=True)
+    pair.backward(inputs=decoder)
+    for n,p in m.named_parameters():
+        if n in before and not n.startswith("native.decoder."):
+            torch.testing.assert_close(p.grad,before[n],atol=0,rtol=0)
+    decoder_names=[n for n,p in m.named_parameters() if p.requires_grad and n.startswith("native.decoder.")]
+    for name,p,delta in zip(decoder_names,decoder,expected):
+        torch.testing.assert_close(p.grad,before[name]+delta,atol=0,rtol=0)
+    def norm(grads):
+        return float(sum(g.detach().abs().double().square().sum().item() for g in grads)**0.5)
+    return dict(history_copy_norm=norm(v for n,v in before.items() if n.startswith("history.")),
+                interaction_copy_norm=norm(v for n,v in before.items()
+                    if n.startswith(("query.","cross.","output."))),
+                decoder_pair_norm=norm(expected),copy_gradient_preserved_bitwise=True,
+                history_pair_direct_norm=0.0,interaction_pair_direct_norm=0.0)
+
+
+def fit(w,out,d,arm,initial="source",support_contract="original",*,source_root=None,ranking=True,
+        rank_decoder_only=False,expected_scale=None):
     root=support_directory(out,d,support_contract)
     meta=json.loads((root/"support.json").read_text())
     assert meta["status"]=="ready"
@@ -116,6 +143,9 @@ def fit(w,out,d,arm,initial="source",support_contract="original",*,source_root=N
         dest=dest.with_name(dest.name+"_full_normal_block")
     if not ranking:
         dest=dest.with_name(dest.name+"_normal_only")
+    if rank_decoder_only:
+        assert arm=="history" and ranking
+        dest=dest.with_name(dest.name+"_decoder_rank")
     if (dest/"receipt.json").is_file():
         assert sha(dest/"selected.pt")==json.loads((dest/"receipt.json").read_text())["sha256"]
         return
@@ -131,6 +161,8 @@ def fit(w,out,d,arm,initial="source",support_contract="original",*,source_root=N
         v=[official(*window(e)[:2],**window(e)[2],bypass=True)[1].var(0,correction=1).mean(-1)[0,-1].item()
            for e in normal]
     scale=max(1e-8,float(np.median(v)))
+    if expected_scale is not None:
+        assert scale==expected_scale
     del official
     m=model(w,arm)
     source=(out/"source" if source_root is None else source_root)/arm/"selected.pt"
@@ -141,6 +173,7 @@ def fit(w,out,d,arm,initial="source",support_contract="original",*,source_root=N
     opt=optimizer(m)
     initial_hashes=state_hashes(m)
     trainable={name for name,p in m.named_parameters() if p.requires_grad}
+    decoder=tuple(p for p in m.native.decoder.parameters() if p.requires_grad)
     assert set(id(p) for group in opt.param_groups for p in group["params"])=={id(p) for n,p in m.named_parameters() if n in trainable}
     curve=[]
     if (dest/"resume.pt").is_file():
@@ -148,9 +181,11 @@ def fit(w,out,d,arm,initial="source",support_contract="original",*,source_root=N
         m.load_state_dict(resume["model"])
         opt.load_state_dict(resume["optimizer"])
         curve=resume["curve"]
-    def one(end):
+    def predict(end):
         h,x,footprint=window(end)
-        y=m(h,x,**footprint,bypass=arm!="history")[1]
+        return m(h,x,**footprint,bypass=arm!="history")[1],x
+    def one(end):
+        y,x=predict(end)
         return y.var(0,correction=1).mean(-1)[0,-1],(y-x[None]).square().mean()
     for step in range(len(curve),240):
         opt.zero_grad(set_to_none=True)
@@ -162,12 +197,27 @@ def fit(w,out,d,arm,initial="source",support_contract="original",*,source_root=N
             copy+=loss.detach().item()/32
         pair=None
         if ranking:
+            if rank_decoder_only and step==0:
+                a,_=predict(plan["positive"][step,0])
+                b,_=predict(plan["positive"][step,0])
+                torch.testing.assert_close(a,b,atol=0,rtol=0)
+                torch.testing.assert_close(a.var(0,correction=1).mean(-1)[0,-1],
+                                           b.var(0,correction=1).mean(-1)[0,-1],atol=0,rtol=0)
+                del a,b
             positive=torch.stack([one(e)[0] for e in plan["positive"][step]])
             negative=torch.stack([one(e)[0] for e in plan["negative"][step]])
-            risk=F.softplus(1-torch.log1p(positive/scale)+torch.log1p(negative/scale))
-            weight=risk.new_tensor(plan["weights"])
-            pair=(risk*weight).sum()/weight.sum()
-            pair.backward()
+            pair=ranking_loss(positive,negative,scale,plan["weights"])
+            if rank_decoder_only and step in (0,1):
+                check=gradient_scope_check(m,decoder,pair)
+                assert check["decoder_pair_norm"]>0
+                if step==1:
+                    assert check["history_copy_norm"]>0 and check["interaction_copy_norm"]>0
+                dump(dest/f"gradient_step_{step+1}.json",dict(step=step+1,
+                     identical_forward=True,optimizer_matches_copy_scope=True,**check))
+            elif rank_decoder_only:
+                pair.backward(inputs=decoder)
+            else:
+                pair.backward()
             assert torch.isfinite(pair)
         assert np.isfinite(copy)
         assert all(torch.isfinite(p.grad).all() for p in m.parameters() if p.grad is not None)
@@ -198,6 +248,7 @@ def fit(w,out,d,arm,initial="source",support_contract="original",*,source_root=N
          sha256=sha(dest/"selected.pt"),scale=scale,seconds=time.monotonic()-started,
          support_plan=meta["plan_sha256"],support_values=meta["inputs_sha256"],
          official_parent=WEIGHT_SHA,ranking=ranking,active_history=arm=="history",
+         rank_decoder_only=rank_decoder_only,
          trainable_parameters=sum(p.numel() for p in m.parameters() if p.requires_grad),
          peak_bytes=torch.cuda.max_memory_allocated(),GPU=torch.cuda.get_device_name(),
          copy_windows=240*32,positive_windows=(240*15 if ranking else 0),negative_windows=(240*15 if ranking else 0)))

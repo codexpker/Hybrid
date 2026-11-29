@@ -22,8 +22,11 @@ from .trajectory_experiment import ROLES,dump,target
 DEV=Path("results/timeradar_history_development_v1")
 SMD=Path("results/timeradar_history_smd28_v1")
 FROZEN=Path("results/timeradar_history_frozen_u_v1")
+PAPER=Path("results/timeradar_history_paper_v1")
 F_ARMS={"native_F":("native","source",True),"history_F":("history","source",True),
         "no_project_source_F":("history","official",True),"normal_only_F":("history","source",False)}
+REVISED_F={"revised_history_F":("history","source",True),
+           "revised_no_project_source_F":("history","official",True)}
 
 
 def read(path):
@@ -81,10 +84,12 @@ def prepare(w,out):
 
 
 def f_checkpoint(out,task,method):
-    arm,init,ranking=F_ARMS[method]
+    arm,init,ranking=(F_ARMS | REVISED_F)[method]
     name="F_"+arm+("_official_initialization" if init=="official" else "")+"_full_normal_block"
     if not ranking:
         name+="_normal_only"
+    if method in REVISED_F:
+        name+="_decoder_rank"
     return out/task/name/"selected.pt"
 
 
@@ -92,9 +97,18 @@ def fit_task(w,out,task,method):
     if method in ABLATIONS:
         fit(w,out,method)
         return
-    arm,init,ranking=F_ARMS[method]
+    arm,init,ranking=(F_ARMS | REVISED_F)[method]
     source=w/(DEV if task in ROLES else SMD)/"source"
-    fit_f(w,out,task,arm,init,"full-normal-block",source_root=source,ranking=ranking)
+    scale=None
+    if method in REVISED_F:
+        archived=f_checkpoint(w/PAPER,task,method.removeprefix("revised_"))
+        prior=read(archived.with_name("receipt.json"))
+        support=read(out/task/"F_support_full_normal_block"/"support.json")
+        assert sha(archived)==prior["sha256"]
+        assert prior["support_plan"]==support["plan_sha256"] and prior["support_values"]==support["inputs_sha256"]
+        scale=prior["scale"]
+    fit_f(w,out,task,arm,init,"full-normal-block",source_root=source,ranking=ranking,
+          rank_decoder_only=method in REVISED_F,expected_scale=scale)
 
 
 def scoring_input(w,task,panel):
@@ -120,7 +134,7 @@ def score_target(w,out,task,method,panel,part,parts):
     started=time.monotonic()
     torch.set_num_threads(1)
     if panel=="F":
-        arm=F_ARMS[method][0]
+        arm=(F_ARMS | REVISED_F)[method][0]
         path=f_checkpoint(out,task,method)
     elif method in ABLATIONS:
         arm=method

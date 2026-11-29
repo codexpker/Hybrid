@@ -4,7 +4,7 @@
 
 ## Abstract
 
-We study a multivariate anomaly detector that uses strictly preceding observations to condition TimeRadar's complex time–frequency reconstruction. Trainable historical patch representations preserve variable identity and three temporal scales. Cross-attention changes the per-copy representation before the native decoder, and the endpoint variance score remains unchanged. On public PSM, SWaT and SMD tests, history conditioning raises AP over matched source continuation by 0.0027, 0.0061 and 0.0024. Strong external methods retain substantial advantages on PSM and SMD. Decoder-only mixed replay with frozen, active history produces task-dependent results. With a fixed labeled event and normal support, history F trails matched native F by 0.0764 AP on PSM, 0.5781 on SWaT and 0.0919 on eligible SMD devices. Removing either cross-variable access or coarser scales improves SWaT AP slightly and reduces it on PSM. Relative-shift probes show little separation from clean inputs. The results establish modest gains from the complete history path in matched frozen comparisons and delimit the tested modes of adaptation.
+We use strictly preceding multivariate context to condition TimeRadar's complex per-copy time–frequency reconstruction. The trainable history path preserves variable identity and three temporal scales. The detector retains the native endpoint variance. On public PSM, SWaT and SMD tests, history conditioning raises AP over matched source continuation by 0.0027, 0.0061 and 0.0024. Strong external methods retain substantial advantages on PSM and SMD. Mixed replay with frozen active history produces task-dependent results. The original joint-gradient few-shot update enlarges the support ranking margin, alongside higher reconstruction error and disagreement on normal inputs. Restricting the direct pair gradient to the decoder raises SWaT AP from 0.2076 to 0.7759 and also improves PSM and SMD relative to the original history F. The revised F remains below the same-axis history Z on all three tasks. Against native F, it loses AP on PSM and SWaT and yields a small AP gain on SMD with lower secondary metrics. The structure and perturbation controls show limited evidence for the separate benefits of cross-variable access, coarser historical scales, or relative-shift discrimination.
 
 ## 1. Introduction
 
@@ -17,8 +17,6 @@ We evaluate three questions. Does history conditioning improve a complete public
 ## 2. Related work and attribution
 
 TimeRadar supplies the pretrained backbone, fractional time–frequency reconstruction, and native disagreement statistic (He et al., 2026). LEFT learns fusion over temporal, frequency and multiscale views (Wang et al., 2026), and provides a complete target-normal comparator. TimesFM 3.0 motivates historical patch and variable attention. DADA and TimeRCD provide independent frozen, synthetic-pretraining comparators (Shentu et al., 2025; Lan et al., 2026). CATCH models channel relationships with frequency patches (Wu et al., 2025). The experimental intervention here is joint learning of strict past context inside TimeRadar's complex per-copy representation before its native decoder. Cross-attention, residual injection and ordinary replay are inherited tools.
-
-The archived V1 predictor/fusion, frozen TimesFM conditioning, held-out reconstruction and confirmed-delay programs retain their own results. They do not become parts of this model. This model jointly learns the historical conditioner with the deployed reconstruction path, preserves external level information, uses one native score and has an independently trained no-history control. The [method definition](method_definition.md) and [fixed development contract](../../docs/experiments/timeradar_history_development/PROTOCOL.md) provide the direct implementation binding.
 
 ## 3. Problem and information permissions
 
@@ -97,6 +95,10 @@ L_F=L_{\mathrm{copy,normal}}+
 1-\log(1+V_i^+/a_F)+\log(1+V_i^-/a_F)\right).
 $$
 The normalized weights allocate mass by legal positive endpoint counts across three time strata. The shared scale \(a_F\) is the median official TimeRadar V on all legal normal support endpoints with floor \(10^{-8}\). Native F updates its decoder. History F jointly updates the history, interaction and decoder paths. History F without project source training restores the official native weights and original new-path initialization, preserving upstream pretraining. The normal-support-only control uses the same normal copy windows and omits the ranking loss and pair presentations. All F arms use fresh AdamW, 24 warmup steps and the terminal step 240. Deployment scores retain the native variance in its original units.
+
+
+The F development revision preserves both forward objectives and the parameter groups. Let \(H\) contain the history encoder and the history interaction layers and let \(D\) be the native decoder. AdamW receives \(g_H=\nabla_H L_{\rm copy}\) and \(g_D=\nabla_D L_{\rm copy}+\nabla_D L_{\rm pair}\). The pair loss evaluates the fully conditioned copies and accumulates gradients into decoder parameters only. The copy term still trains both paths. Changes in the decoder can alter subsequent copy gradients in the history path. Both starting states use the same restriction. The original full-gradient F is retained as the matched comparison. [Fixed revision protocol](../../docs/experiments/timeradar_history_f_revision/PROTOCOL.md)
+
 
 ## 5. Experiments
 
@@ -211,9 +213,21 @@ PSM and SWaT use one anomaly event of 191 and 940 labeled points, respectively. 
 | SMD | History F − Native F | -0.091930 | -0.134232 | -0.099956 | -0.112150 | 2/0/8 |
 | SMD | History F − History F without project source training | -0.035046 | -0.053311 | -0.046812 | -0.045974 | 3/0/7 |
 
-All three domains lose AP relative to native F. SWaT's positive project-source contrast occurs at low absolute AP, 0.207556 versus 0.189456. Removing the ranking term and its pair exposures yields considerably higher AP on PSM and SWaT under the same history initialization and normal plan. The ranking formulation and limited supports therefore give a poor complete F procedure in this setting. The result does not identify whether the loss geometry, the positive sample allocation, or the joint update dynamics accounts for the deterioration. [Paired values and full Z/U references](../../docs/experiments/timeradar_history_paper/TABLES.md) · [Support budget](../../docs/experiments/timeradar_history_paper/F_support_budget.csv)
+With the original joint-gradient F, all three domains lose AP relative to native F. SWaT's positive project-source contrast occurs at low absolute AP, 0.207556 versus 0.189456. Removing the ranking term and its pair exposures yields considerably higher AP on PSM and SWaT under the same history initialization and normal plan. The ranking formulation and limited supports therefore give a poor complete F procedure in this setting. The result does not identify whether the loss geometry, the positive sample allocation, or the joint update dynamics accounts for the deterioration. [Paired values and full Z/U references](../../docs/experiments/timeradar_history_paper/TABLES.md) · [Support budget](../../docs/experiments/timeradar_history_paper/F_support_budget.csv)
 
 ![SMD public and few-shot AP differences. The public pane contains all 28 devices. The few-shot panes contain the ten independently qualified devices.](figures/timeradar_history_smd_paired.svg)
+
+#### Fixed restriction of the direct ranking gradient
+
+| Domain | History Z | Native F | Original History F | Revised History F | Official-start revised History F |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| PSM | 0.494804 | 0.490911 | 0.414480 | 0.469868 | 0.479933 |
+| SWaT | 0.787593 | 0.785673 | 0.207556 | 0.775890 | 0.781017 |
+| SMD | 0.535378 | 0.482435 | 0.390505 | 0.485425 | 0.480007 |
+
+All rows are AP on the identical QUERY axis, with the ten eligible SMD machines used for every SMD value. The project-source revision improves all four metrics against original History F in each domain. On SMD the AP difference is +0.094920 (nine wins and one loss), with median +0.006389. Relative to Native F, AP changes by −0.021043, −0.009783, and +0.002990 on PSM, SWaT, and SMD. The latter coexists with lower ROC-AUC, VUS-PR and VUS-ROC. PSM and SWaT still favor labeled-normal-only continuation in AP. Compared with the same official-start revision, project source initialization changes AP by −0.010065, −0.005127, and +0.005418. These results establish recovery from the original degradation, with limited evidence for competitive few-shot or project-initialization gains. [Full four-metric tables and per-device evidence](../../docs/experiments/timeradar_history_f_revision/RESULTS.md)
+
+The original F reduced pair loss while raising normal SELECT copy error from 0.302475 to 0.549144 on PSM and from 0.193413 to 1.162360 on SWaT. Under the decoder-only pair gradient the corresponding medians are 0.279572 and 0.188851. Median injection RMS relative to the native latent grew even as error decreased. The fixed initial batch showed ranking gradients 4.4–10.0 times the copy norm across the three parameter groups and varied gradient cosines. Orientation and magnitude were measured before AdamW. The intervention restricts the direct rank update, with copy training still active in the history path. The observed recovery does not uniquely identify the original failure mechanism. [Reconstruction, variance and gradient diagnostics](../../docs/experiments/timeradar_history_f_revision/DIAGNOSTICS.md)
 
 ### 5.5 Structural ablations and relative-shift sensitivity
 
@@ -248,17 +262,19 @@ The fixed probe compares eligible relative shifts against their clean counterpar
 
 ### 5.6 Computational cost
 
-The 38 F-related fits and two structural fits use 4.46 and 0.19 A40 process-hours. New F, public SMD and structural scoring use 7.87, 4.02 and 3.95 process-hours. SMD public scoring reuses 858,164 exact frozen-source results and forwards 1,215,772 newly covered endpoints. Including external and controlled scoring, the new work uses 20.54 process-hours. Four-card queue wall time is 5.20 hours. The peak training allocation is 5.81 GiB. Process time includes measured runtime overhead and can include concurrent jobs on the same GPU. [Cost receipt](../../docs/experiments/timeradar_history_paper/cost.json)
+The 38 F-related fits and two structural fits use 4.46 and 0.19 A40 process-hours. New F, public SMD and structural scoring use 7.87, 4.02 and 3.95 process-hours. SMD public scoring reuses 858,164 exact frozen-source results and forwards 1,215,772 newly covered endpoints. Including external and controlled scoring, the new work uses 20.54 process-hours. Four-card queue wall time is 5.20 hours. The peak training allocation is 5.81 GiB. Process time includes measured runtime overhead and can include concurrent jobs on the same GPU. [Original-stage cost](../../docs/experiments/timeradar_history_paper/cost.json)
+
+The follow-up F revision uses 3.036 A40 process-hours for training and 4.637 for 1,107,884 score evaluations, with an additional 106.69 process-seconds for the diagnostics. Peak allocated training memory is 6.47 GiB. [F revision cost](../../docs/experiments/timeradar_history_f_revision/cost.json)
 
 ## 6. Discussion and limitations
 
 Directly conditioning the reconstruction on prior history produces small gains over independently trained native continuation. It leaves gaps to strong complete detectors, and the structural ablations indicate task-dependent benefits. A reduction of normal source copy MSE or a detectable response to history substitution is evidence of path participation. The public comparisons and qualified relative-shift probes provide separate evidence about detection. The source budget ended at the normal validation minimum, so longer source learning and additional training seeds remain unevaluated under this protocol.
 
-The U findings depend on task and update scope. Keeping history frozen recovers part of the joint-update PSM loss, alongside smaller dataset-dependent gains and VUS tradeoffs. The fixed supervised F objective can damage detector ranking, even when the identical normal-support initialization without ranking retains much higher AP. The 10-device SMD support qualification and the one-event budget define the few-shot population in this study. Historical CAL limitations, unequal external model information permissions and prior target development exposure constrain interpretation. These data do not establish weak-anomaly, explicit lag, contamination-robustness or generalized few-shot benefits.
+The U findings depend on task and update scope. Keeping history frozen recovers part of the joint-update PSM loss, alongside smaller dataset-dependent gains and VUS tradeoffs. The original supervised F update damages ranking when both objectives update the history path. Restricting the direct pair gradient repairs much of that deterioration and reduces normal SELECT error. The repaired F remains below the same-axis History Z AP across domains and shows no consistent advantage over Native F or official-start F. The 10-device SMD support qualification and the one-event budget define the few-shot population in this study. Historical CAL limitations, unequal external model information permissions and prior target development exposure constrain interpretation. These data do not establish weak-anomaly, explicit lag, contamination-robustness or generalized few-shot benefits.
 
 ## 7. Conclusion
 
-We integrate a trainable multivariable multiscale history path into the complex reconstruction of TimeRadar and retain its native endpoint detector. The matched frozen comparison yields small AP improvements on PSM, SWaT and SMD. Mixed unlabeled replay has task-dependent effects. The fixed few-shot protocol underperforms native F across all three domains. The structural and intervention tests delimit the evidence for the added history computations. The complete architecture and matched evaluations provide a concrete basis for investigating historical context in time–frequency detection.
+We integrate a trainable multivariable multiscale history path into the complex reconstruction of TimeRadar and retain its native endpoint detector. The matched frozen comparison yields small AP improvements on PSM, SWaT and SMD. Mixed unlabeled replay has task-dependent effects. The decoder-only pair gradient mitigates the original few-shot degradation. F remains below the frozen history counterpart in AP on all three domains, and its competitive gains are limited. The structural and intervention tests delimit the evidence for the added history computations. The complete architecture and matched evaluations provide a concrete basis for investigating historical context in time–frequency detection.
 
 ## References
 
