@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+import shutil
 import time
 
 import numpy as np
@@ -108,7 +109,9 @@ def validate(m,arm,records,plan):
     return np.mean(rows,axis=0).tolist()
 
 
-def fit(w,out,arm,domain=None,reference=None,*,smd_fold=False):
+def fit(w,out,arm,domain=None,reference=None,*,smd_fold=False,source_budget=240,source_parent=None):
+    if domain is not None and (source_budget!=240 or source_parent is not None):
+        raise ValueError("Source budget or state cannot be supplied to a target fit")
     frozen_history = arm == FROZEN_HISTORY
     if frozen_history and (domain is None or (reference is None and not smd_fold)):
         raise ValueError("Frozen-History U requires a target and the sealed A run")
@@ -154,7 +157,7 @@ def fit(w,out,arm,domain=None,reference=None,*,smd_fold=False):
             _,_,sc,scaler_binding=target_inputs(w,domain)
             x=sc.transform(target(w,domain,"U")).astype(np.float32)
         target_values=torch.as_tensor(x,device="cuda")
-    steps=2000 if domain else 240
+    steps=2000 if domain else source_budget
     warmup=200 if domain else 24
     curve=[]; select=[]; best=float("inf"); selected=0
     first_step=0
@@ -167,6 +170,26 @@ def fit(w,out,arm,domain=None,reference=None,*,smd_fold=False):
         if select:
             choice=min(select,key=lambda row:(row["copy"],row["step"]))
             best,selected=choice["copy"],choice["step"]
+    elif source_parent is not None:
+        state_path=source_parent/"state.pt"
+        binding=json.loads((source_parent/"binding.json").read_text())
+        assert sha(state_path)==binding["state_sha256"]
+        resumed=torch.load(state_path,map_location="cuda",weights_only=True)
+        assert resumed["step"]==240 and not opt.state
+        m.load_state_dict(resumed["model"])
+        opt.load_state_dict(resumed["optimizer"])
+        first_step=resumed["step"]
+        curve=resumed["curve"]
+        select=json.loads((source_parent/"select.json").read_text())
+        assert select[:-1]==resumed["select"] and select[-1]["step"]==first_step
+        choice=min(select,key=lambda row:(row["copy"],row["step"]))
+        best,selected=choice["copy"],choice["step"]
+        checkpoint=source_parent/"selected.pt"
+        assert selected==first_step and sha(checkpoint)==binding["selected_sha256"]
+        shutil.copyfile(checkpoint,dest/"selected.pt")
+        dump(dest/"continuation.json",dict(first_step=first_step,parent_state_sha256=sha(state_path),
+            optimizer_step_counts=sorted({int(x["step"].item()) for x in opt.state.values()}),
+            prior_select=choice,initial_extension_lr=opt.param_groups[0]["lr"]))
     if frozen_history:
         if not smd_fold:
             assert scaler_binding == a_part["normal_values_sha256"]
@@ -185,7 +208,7 @@ def fit(w,out,arm,domain=None,reference=None,*,smd_fold=False):
                 hooks.append(module.register_forward_hook(count_forward(name)))
     initial={k:v.clone() for k,v in m.native.state_dict().items() if not k.startswith("decoder.")}
     for step in range(first_step,steps+1):
-        if domain is None and step%40==0:
+        if domain is None and step%40==0 and (not select or select[-1]["step"]!=step):
             values=validate(m,arm,data["select"],plan["select"])
             select.append(dict(step=step,copy=values[0],E_full=values[1],V_full=values[2]))
             if values[0]<best:
@@ -260,6 +283,9 @@ def fit(w,out,arm,domain=None,reference=None,*,smd_fold=False):
     if domain:
         selected=steps
         save(dest/"selected.pt",dict(model=m.state_dict(),step=steps,arm=arm))
+    elif source_budget!=240:
+        save(dest/"terminal.pt",dict(model=m.state_dict(),optimizer=opt.state_dict(),
+                                     step=steps,curve=curve,select=select))
     assert all(torch.equal(initial[k],m.native.state_dict()[k]) for k in initial)
     if frozen_history:
         final_hashes = state_hashes(m)
@@ -282,6 +308,8 @@ def fit(w,out,arm,domain=None,reference=None,*,smd_fold=False):
     dump(dest/"receipt.json",dict(arm=arm,domain=domain,steps=steps,selected_step=selected,
          sha256=sha(dest/"selected.pt"),plan_sha256=sha(out/"plans.npz"),parent=WEIGHT_SHA,
          source_checkpoint_sha256=sha(p) if domain else None,
+         **(dict(extension_start_step=240 if source_parent is not None else 0,
+                 terminal_sha256=sha(dest/"terminal.pt")) if domain is None and source_budget!=240 else {}),
          seconds=time.monotonic()-started,peak_bytes=torch.cuda.max_memory_allocated(),
          input_exposures=32*steps,frozen_native_encoder=True,checkpoint_selection="source normal copy MSE; earliest minimum" if not domain else "fixed endpoint",
          GPU=torch.cuda.get_device_name()))

@@ -1,0 +1,35 @@
+{
+  "source_added_seconds": 10826.197907100897,
+  "source_added_updates": 10080,
+  "peak_train_bytes": 568989696,
+  "scoring_seconds": 45891.37665740028,
+  "scoring_points": 3528136,
+  "peak_scoring_bytes": 174415360,
+  "probes": {
+    "PSM": {
+      "seconds": 14.243368736002594,
+      "panel_definition_sha256": "27f1acf59611f67897807f33bdd6c1380e80754250cbdd54e439ac4ee6d0b794",
+      "core": [
+        1282,
+        1536
+      ],
+      "stride": 8,
+      "paired_ticks": 384,
+      "forwards": 1152,
+      "peak_bytes": 99272192
+    },
+    "SWAT": {
+      "seconds": 12.64698528824374,
+      "panel_definition_sha256": "27f1acf59611f67897807f33bdd6c1380e80754250cbdd54e439ac4ee6d0b794",
+      "core": [
+        1282,
+        1536
+      ],
+      "stride": 8,
+      "paired_ticks": 320,
+      "forwards": 960,
+      "peak_bytes": 115747328
+    }
+  },
+  "queue_elapsed_seconds": 14435.223487854004
+}

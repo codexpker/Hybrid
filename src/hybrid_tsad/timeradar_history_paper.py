@@ -130,10 +130,12 @@ def scoring_input(w,task,panel):
     return x,0,(611,len(x))
 
 
-def score_target(w,out,task,method,panel,part,parts):
+def score_target(w,out,task,method,panel,part,parts,*,checkpoint_path=None):
     started=time.monotonic()
     torch.set_num_threads(1)
-    if panel=="F":
+    if checkpoint_path is not None:
+        arm,path=method,checkpoint_path
+    elif panel=="F":
         arm=(F_ARMS | REVISED_F)[method][0]
         path=f_checkpoint(out,task,method)
     elif method in ABLATIONS:
@@ -161,7 +163,7 @@ def score_target(w,out,task,method,panel,part,parts):
     scores=np.empty(len(idx),dtype=np.float64)
     reuse=np.zeros(len(idx),dtype=bool)
     archive_sha=None
-    if panel=="public" and task not in ROLES and method in ("native","history"):
+    if checkpoint_path is None and panel=="public" and task not in ROLES and method in ("native","history"):
         spec=read(w/SMD/"contract.json")["entities"][task]
         query_lo,query_hi=spec["roles"]["QUERY"]
         score_lo,score_hi=spec["query_scored"]

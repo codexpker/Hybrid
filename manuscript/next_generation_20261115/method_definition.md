@@ -1,6 +1,6 @@
 # TimeRadar 主体的历史多变量多尺度上下文模型
 
-完整公开比较、同轴 Z/U/F 和两项结构消融均已完成。三域公开 AP 对匹配原生续训有小幅正项，混合重放结果依域变化。原 F 低于匹配原生 F；仅限制排序梯度至 decoder 后，三域 AP 较原 F 回升，仍低于同轴 History Z。结构贡献和特定时滞辨别尚未得到一致支持。当前 U 主配置固定为历史前向保留、历史权重冻结、仅训练原生 decoder。联合更新作为对照。保留原始架构、源训练预算与原生末点 V。[完整结果](../../docs/experiments/timeradar_history_paper/RESULTS.md)
+完整公开比较、同轴 Z/U/F 和两项结构消融均已完成。原 240 步下三域公开 AP 相对匹配原生续训均有小幅正项；固定扩至 1,920 步后，SMD 的增量扩大，PSM、SWaT 的 AP 差值转负。混合重放结果依域变化。原 F 低于匹配原生 F；仅限制排序梯度至 decoder 后，三域 AP 较原 F 回升，仍低于同轴 History Z。结构贡献和特定时滞辨别尚未得到一致支持。当前 U 主配置固定为历史前向保留、历史权重冻结、仅训练原生 decoder。联合更新作为对照。保留原始架构和原生末点 V，240 步源版本的 U/F 独立归档。[完整结果](../../docs/experiments/timeradar_history_paper/RESULTS.md)
 
 ## 唯一方法问题
 
@@ -82,6 +82,8 @@ U更新范围比较已完成第2轮固定实验。候选B保持源历史路径�
 完整 SMD28 检验已用独立 TEP FaultFree＋HAI 正常源折完成，源端各 240 步，冻结 Z 评分 56 个银行，三臂 U 各机器 2,000 步共 84 个端点。History Z 比 Native Z 的 AP 宏平均高 0.001393。固定历史 B 比同轴 History Z 高 0.017511，较联合 A、原生 C 分别低 0.003117、0.001707。保持架构和全部匹配对照。B 的适用范围按任务报告，当前没有跨域通用冻结规则的证据。F 离线资格为 SMD 10/28 台，独立于 U 从相应源选权端点开始。源预算扩展仅作为配对敏感性研究单列。[逐设备与完整宏平均](../../docs/experiments/timeradar_history_smd28/RESULTS.md)
 
 固定 F 修订对历史编码与交互参数 \(H\) 使用 \(\nabla_H L_{\rm copy}\)，对原生 decoder \(D\) 使用 \(\nabla_D L_{\rm copy}+\nabla_D L_{\rm pair}\)，然后执行一次原 AdamW 更新。排序前向保留完整历史条件化，参数列表只限制反传。正常重构的历史梯度正常累积，decoder 变化也可能影响下一步的历史 copy 梯度。源历史端点和官方初态历史路径均用该规则，从各自初态开始；支持计划、尺度、系数、240 步和末点 V 不变。该修订属于 F 开发对照，公开 Z/U 和结构证据保持原归属。[数学定义、检查与运行](../../docs/experiments/timeradar_history_f_revision/PROTOCOL.md)
+
+固定源预算实验对两折的既有六臂直接保留第 240 步权重、AdamW 状态及步号，并在原采样序列上续训至 1,920 步。正常 SOURCE SELECT 每 40 步选权；TEP＋HAI 完整历史臂实际选中 1,880 步，其余五臂选中 1,920 步。该版本评价公开和同轴切片 Z，原 240 步 U/F 不与此版本拼接。[源曲线与完整对照](../../docs/experiments/timeradar_history_source_budget/RESULTS.md)
 
 ## 三组实验与数据范围
 

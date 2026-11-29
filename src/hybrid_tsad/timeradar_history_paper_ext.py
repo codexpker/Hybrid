@@ -66,7 +66,7 @@ def scores(m, x, ends, bypass):
     return torch.stack(out).cpu().numpy()
 
 
-def controlled(w, out, domain):
+def controlled(w, out, domain, *, source_root=None):
     """Reuse sealed edit streams. Scores on lag probes are evidence of sensitivity."""
     root = w / "results/controlled_complementarity_20261121_v2"
     jobs = read(root / "JOBS.json")
@@ -83,7 +83,7 @@ def controlled(w, out, domain):
     _, _, current_scaler, _ = target_inputs(w, domain)
     compare = {}
     for arm in ("native", "history"):
-        path = w / DEV / "source" / arm / "selected.pt"
+        path = (w / DEV / "source" if source_root is None else source_root) / arm / "selected.pt"
         assert sha(path) == read(path.with_name("receipt.json"))["sha256"]
         net = model(w, arm).eval()
         net.load_state_dict(torch.load(path, map_location="cpu", weights_only=True)["model"])
