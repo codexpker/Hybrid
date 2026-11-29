@@ -1,6 +1,10 @@
-# Public benchmark supplement and evidence index
+# TimeRadar history-context method manuscript
 
-The active manuscript is [Source transfer and mixed-unlabeled adaptation with LEFT](draft.md). The [frozen evidence index](../../docs/experiments/left_evidence_freeze_20261128/README.md) defines the evaluated methods, claims and table identities. The [method index](method_definition.md) and `draft.tex` retain historical material. The current [typeset manuscript](manuscript.pdf), [reproducibility guide](REPRODUCIBILITY.md) and [fixed-exposure repeat evidence](../../docs/experiments/left_fixed_exposure_repeats_20261128/README.md) accompany the active draft. The supplementary panels below are separate archived evaluations with their own protocols.
+The active manuscript is [History-Conditioned Time–Frequency Reconstruction for Multivariate Time-Series Anomaly Detection](draft.md). The [current PDF](history_context.pdf), [method definition](method_definition.md), [experiment report](../../docs/experiments/timeradar_history_paper/RESULTS.md) and [full-precision evidence and protocol](../../docs/experiments/timeradar_history_paper/PROTOCOL.md) cover the complete TimeRadar method and its public, Z/U/F and structure evaluations.
+
+## Archived LEFT empirical study
+
+The [LEFT manuscript snapshot](draft_left_empirical_before_history_development.md), [legacy LaTeX source](draft.tex), [legacy 14-page PDF](manuscript.pdf), [LEFT reproducibility guide](REPRODUCIBILITY.md), [frozen evidence index](../../docs/experiments/left_evidence_freeze_20261128/README.md) and [fixed-exposure repeats](../../docs/experiments/left_fixed_exposure_repeats_20261128/README.md) document the earlier LEFT empirical study. The following panels retain their original evaluation protocols.
 
 ## C. Matched causal suffix, scores available at the current observation
 

@@ -1,0 +1,21 @@
+# Complete TimeRadar history-context comparisons
+
+The fixed matrix completed **36 formal F fits, two normal-support-only fits and two structural source fits**. All 318 scheduled score shards finished, alongside the SWaT DADA and TimeRCD additions and the controlled probe. The four metrics in the public, Z/U/F and ablation panels are available in the [formatted tables](TABLES.md).
+
+| AP comparison | PSM | SWaT | SMD |
+| --- | ---: | ---: | ---: |
+| Public History Z − matched Native Z | +0.002653 | +0.006124 | +0.002387 |
+| QUERY History Frozen U − Native U | +0.000997 | +0.007291 | −0.001707 |
+| QUERY History F − Native F | −0.076430 | −0.578117 | −0.091930 |
+| QUERY History F − History F without project source training | −0.085902 | +0.018100 | −0.035046 |
+| QUERY History F − normal-support-only continuation | −0.075285 | −0.579103 | NA |
+
+The public and Z/U SMD rows cover 28 machines. The F rows cover the ten predetermined eligible machines. All SMD means are entity-first. The main public difference has 16 SMD wins and 12 losses, with median +0.000701. Target-normal LEFT leads the candidate on all four PSM and SMD measures. SWaT has higher candidate AP than LEFT, while official TimeRadar and the level baseline have higher AP than the candidate. The shared-tick panel preserves native timing and training permissions. [Public values and axes](public_entity.csv) · [Public contrasts](public_difference_summary.csv) · [Archived complete SMD Z/U](../timeradar_history_smd28/RESULTS.md)
+
+The fixed F program underperforms the source-matched native F in all domains. On SWaT the history F AP is 0.207556, compared with 0.785673 for native F and 0.786659 for the same history initialization with normal-support continuation. The SWaT advantage over the official-start F has a low absolute operating range. The SMD history F loses to its own Z on all ten eligible machines and loses to native F on eight. F−U reflects different use conditions. The ranking ablation compares a complete objective and extra labeled pair exposures against the same normal copy plan, leaving the reason for the degradation unresolved. [F absolutes](F_summary.csv) · [Paired device values](F_entity_pairs.csv) · [Eligibility and annotation budgets](F_support_budget.csv)
+
+The own-variable and fine-only ablations select source step 240. Full history AP exceeds their values by 0.002740 and 0.000682 on PSM and trails by 0.001990 and 0.000774 on SWaT. The own-variable check gives zero change to that channel's reconstructions under other-history-channel perturbation and removes 16,640 learned parameters. Fine-only history retains parameter count and reduces tokens per variable from 28 to 16 for a 512-point history. The qualified edited-vs-clean AUC is about 0.50 on both domains with and without learned history. Delay-specific detection is unsupported by this panel. [Structural metrics](structure_summary.csv) · [Route check](structure_check.json) · [Controlled edits](controlled_summary.csv)
+
+The new successful work takes 20.54 summed A40 process-hours, including 4.46 for F fits, 0.19 for structural fits, 7.87 for F scoring, 4.02 for new SMD public banks and 3.95 for structural scoring. External and controlled scoring use the remainder. The four-card queue took 5.20 hours from plan completion. SMD public banking reused 858,164 exact Z scores and produced 1,215,772 new endpoints. The peak training allocation was 5.81 GiB. The archived ranking and operational work is separate. CATCH and PCA have compatible complete-test assets on PSM only, so their other entries remain NA. [Timing](cost.json) · [Checkpoint identities](training_manifest.csv) · [Bank and footprint hashes](score_shard_manifest.csv) · [External coverage](public_missing.csv)
+
+AP and ROC-AUC agree with an independent tie-aware calculation within 1e-12 across the new panels. VUS uses the fixed evaluator without an independent VUS implementation. The public and adaptation panels carry one project seed. Together they support small public ranking gains over matched continuation, task-dependent U outcomes and a substantial boundary on the tested F procedure. The closed historical branches remain archived. [SMD public metric check](public_smd_metric_review.json) · [F metric check](F_metric_review.json) · [Structural metric check](structure_metric_review.json)

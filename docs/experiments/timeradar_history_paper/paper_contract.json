@@ -1,0 +1,593 @@
+{
+  "tasks": [
+    "PSM",
+    "SWAT",
+    "machine-1-6",
+    "machine-1-7",
+    "machine-1-8",
+    "machine-2-4",
+    "machine-2-5",
+    "machine-3-1",
+    "machine-3-2",
+    "machine-3-4",
+    "machine-3-5",
+    "machine-3-9"
+  ],
+  "support": {
+    "PSM": {
+      "status": "ready",
+      "domain": "PSM",
+      "U_bounds": [
+        0,
+        17568
+      ],
+      "support_contract": "full-normal-block",
+      "abnormal_event": [
+        3248,
+        3439
+      ],
+      "normal_support": [
+        512,
+        1024
+      ],
+      "anomaly_label_points": 191,
+      "normal_label_points": 512,
+      "earliest_history": 0,
+      "latest_current_stop": 3439,
+      "numeric_footprint_intervals": [
+        [
+          0,
+          1024
+        ],
+        [
+          2736,
+          3439
+        ]
+      ],
+      "numeric_union_points": 1727,
+      "additional_unlabeled_history_points": 1024,
+      "history_labels_used": false,
+      "history_permission": "numeric U-FIT, may include unlabeled abnormal points",
+      "positive_endpoints": 92,
+      "normal_endpoints": 413,
+      "plan_sha256": "267e3da849a38c16e3831d078da6315d753b035963934dd63d14badf106db902",
+      "inputs_sha256": "2a55b52adb0f0ebdb90e278ed55f33f1deed4bbeac85ed169b73e39226f222e7",
+      "steps": 240,
+      "warmup": 24,
+      "copy_batch": 32,
+      "pair_batch": 15,
+      "pair_coefficient": 1,
+      "margin": 1,
+      "loss": "copy normal + weighted softplus(1-log1p(Vpos/aF)+log1p(Vneg/aF))",
+      "scale": "official native V median on all legal normal support ends, floor1e-8, shared between arms",
+      "initial": "selected source endpoint directly, never U",
+      "checkpoint": "fixed240, step0 diagnostic, no selection",
+      "teacher_and_sample_rng": 2025,
+      "source_replay": false
+    },
+    "SWAT": {
+      "status": "ready",
+      "domain": "SWAT",
+      "U_bounds": [
+        495000,
+        585000
+      ],
+      "support_contract": "full-normal-block",
+      "abnormal_event": [
+        496754,
+        497694
+      ],
+      "normal_support": [
+        495512,
+        496024
+      ],
+      "anomaly_label_points": 940,
+      "normal_label_points": 512,
+      "earliest_history": 495000,
+      "latest_current_stop": 497694,
+      "numeric_footprint_intervals": [
+        [
+          495000,
+          496024
+        ],
+        [
+          496242,
+          497694
+        ]
+      ],
+      "numeric_union_points": 2476,
+      "additional_unlabeled_history_points": 1024,
+      "history_labels_used": false,
+      "history_permission": "numeric U-FIT, may include unlabeled abnormal points",
+      "positive_endpoints": 841,
+      "normal_endpoints": 413,
+      "plan_sha256": "ca4c062847ff13d83923329405282b2023d2ef9d9840811d44ec383dbfdce065",
+      "inputs_sha256": "573091d16a97e39cb562f6c63b6e856d5300a1d7d33a72283dd45a523d914a0b",
+      "steps": 240,
+      "warmup": 24,
+      "copy_batch": 32,
+      "pair_batch": 15,
+      "pair_coefficient": 1,
+      "margin": 1,
+      "loss": "copy normal + weighted softplus(1-log1p(Vpos/aF)+log1p(Vneg/aF))",
+      "scale": "official native V median on all legal normal support ends, floor1e-8, shared between arms",
+      "initial": "selected source endpoint directly, never U",
+      "checkpoint": "fixed240, step0 diagnostic, no selection",
+      "teacher_and_sample_rng": 2025,
+      "source_replay": false
+    },
+    "machine-1-6": {
+      "entity": "machine-1-6",
+      "U_FIT": [
+        0,
+        7896
+      ],
+      "CAL": [
+        19494,
+        23688
+      ],
+      "QUERY": [
+        8440,
+        23689
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": true,
+      "abnormal_support": [
+        4647,
+        5045
+      ],
+      "normal_support": [
+        658,
+        1170
+      ],
+      "positive_label_points": 398,
+      "normal_label_points": 512,
+      "positive_endpoints": 299,
+      "normal_endpoints": 413,
+      "numeric_intervals": [
+        [
+          146,
+          1170
+        ],
+        [
+          4135,
+          5045
+        ]
+      ],
+      "extra_unlabeled_numeric_points": 1024,
+      "status": "ready",
+      "plan_sha256": "4283fb0445b6e0d30f8e1df0560d1753cbad384abd87a3435e5b068619505130",
+      "inputs_sha256": "857d8a634606f4fae1b3b66698c116343b39d8d0d6eb3724d47e4d72d5da9a73",
+      "anomaly_label_points": 398
+    },
+    "machine-1-7": {
+      "entity": "machine-1-7",
+      "U_FIT": [
+        0,
+        7899
+      ],
+      "CAL": [
+        19501,
+        23697
+      ],
+      "QUERY": [
+        8443,
+        23697
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": true,
+      "abnormal_support": [
+        2959,
+        4174
+      ],
+      "normal_support": [
+        858,
+        1370
+      ],
+      "positive_label_points": 1215,
+      "normal_label_points": 512,
+      "positive_endpoints": 1116,
+      "normal_endpoints": 413,
+      "numeric_intervals": [
+        [
+          346,
+          1370
+        ],
+        [
+          2447,
+          4174
+        ]
+      ],
+      "extra_unlabeled_numeric_points": 1024,
+      "status": "ready",
+      "plan_sha256": "ad8035777b000a3c5197f5daa80a78b8948e7e65db12aa9d66f540852ec4d21d",
+      "inputs_sha256": "d443ed8b22eea35e47ac8c8946639bebbfda38403933a079398673e2f42c5ab7",
+      "anomaly_label_points": 1215
+    },
+    "machine-1-8": {
+      "entity": "machine-1-8",
+      "U_FIT": [
+        0,
+        7899
+      ],
+      "CAL": [
+        19502,
+        23698
+      ],
+      "QUERY": [
+        8443,
+        23699
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": true,
+      "abnormal_support": [
+        710,
+        1081
+      ],
+      "normal_support": [
+        1081,
+        1593
+      ],
+      "positive_label_points": 371,
+      "normal_label_points": 512,
+      "positive_endpoints": 272,
+      "normal_endpoints": 413,
+      "numeric_intervals": [
+        [
+          198,
+          1593
+        ]
+      ],
+      "extra_unlabeled_numeric_points": 512,
+      "status": "ready",
+      "plan_sha256": "a50aea496429571c30d1572f14451505bf8bbd39ef9dbb92526183e0c0c93ff4",
+      "inputs_sha256": "ad2e6364ffb9b4e88be33d8d836de68103198afa6471bae731747334c9b99538",
+      "anomaly_label_points": 371
+    },
+    "machine-2-4": {
+      "entity": "machine-2-4",
+      "U_FIT": [
+        0,
+        7896
+      ],
+      "CAL": [
+        19495,
+        23689
+      ],
+      "QUERY": [
+        8440,
+        23689
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": true,
+      "abnormal_support": [
+        5099,
+        5380
+      ],
+      "normal_support": [
+        1016,
+        1528
+      ],
+      "positive_label_points": 281,
+      "normal_label_points": 512,
+      "positive_endpoints": 182,
+      "normal_endpoints": 413,
+      "numeric_intervals": [
+        [
+          504,
+          1528
+        ],
+        [
+          4587,
+          5380
+        ]
+      ],
+      "extra_unlabeled_numeric_points": 1024,
+      "status": "ready",
+      "plan_sha256": "21243a32862823113b4b695f5541878a677b1f4fee799ba56cacbfb7eda484ac",
+      "inputs_sha256": "de2eb1314d107cad8f02f814897626cc361f360afe819ff4f4a284bf449a56a9",
+      "anomaly_label_points": 281
+    },
+    "machine-2-5": {
+      "entity": "machine-2-5",
+      "U_FIT": [
+        0,
+        7896
+      ],
+      "CAL": [
+        19494,
+        23688
+      ],
+      "QUERY": [
+        8440,
+        23689
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": true,
+      "abnormal_support": [
+        5100,
+        5391
+      ],
+      "normal_support": [
+        512,
+        1024
+      ],
+      "positive_label_points": 291,
+      "normal_label_points": 512,
+      "positive_endpoints": 192,
+      "normal_endpoints": 413,
+      "numeric_intervals": [
+        [
+          0,
+          1024
+        ],
+        [
+          4588,
+          5391
+        ]
+      ],
+      "extra_unlabeled_numeric_points": 1024,
+      "status": "ready",
+      "plan_sha256": "f8218841370ce655397a716c88345c25174f03c965658a55a56bf6e09b106781",
+      "inputs_sha256": "356e7555e6f086b3a170e77c0aa3176e32b40dc29c68d6ea6c762f7b60faaa8b",
+      "anomaly_label_points": 291
+    },
+    "machine-3-1": {
+      "entity": "machine-3-1",
+      "U_FIT": [
+        0,
+        9566
+      ],
+      "CAL": [
+        23504,
+        28700
+      ],
+      "QUERY": [
+        10110,
+        28700
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": true,
+      "abnormal_support": [
+        5399,
+        5530
+      ],
+      "normal_support": [
+        512,
+        1024
+      ],
+      "positive_label_points": 131,
+      "normal_label_points": 512,
+      "positive_endpoints": 32,
+      "normal_endpoints": 413,
+      "numeric_intervals": [
+        [
+          0,
+          1024
+        ],
+        [
+          4887,
+          5530
+        ]
+      ],
+      "extra_unlabeled_numeric_points": 1024,
+      "status": "ready",
+      "plan_sha256": "ef299548a8921fa1fdcd52a2d7cbbfea38f18b215e759d1a7310c04305313b19",
+      "inputs_sha256": "ff84782112f4db57235f92c21916c7e13e62b07ff9795e739fe06756ca3b1d93",
+      "anomaly_label_points": 131
+    },
+    "machine-3-2": {
+      "entity": "machine-3-2",
+      "U_FIT": [
+        0,
+        7901
+      ],
+      "CAL": [
+        19505,
+        23702
+      ],
+      "QUERY": [
+        8445,
+        23703
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": true,
+      "abnormal_support": [
+        3080,
+        3917
+      ],
+      "normal_support": [
+        512,
+        1024
+      ],
+      "positive_label_points": 837,
+      "normal_label_points": 512,
+      "positive_endpoints": 738,
+      "normal_endpoints": 413,
+      "numeric_intervals": [
+        [
+          0,
+          1024
+        ],
+        [
+          2568,
+          3917
+        ]
+      ],
+      "extra_unlabeled_numeric_points": 1024,
+      "status": "ready",
+      "plan_sha256": "f4648100e4ff80c7aa616a6b74fd4a7a802c4679a675de782828a1ff3a5662f0",
+      "inputs_sha256": "59093251962f9ed49c869f1f7e0f4a5362a975ccd699c00db6c0e72364b49d47",
+      "anomaly_label_points": 837
+    },
+    "machine-3-4": {
+      "entity": "machine-3-4",
+      "U_FIT": [
+        0,
+        7895
+      ],
+      "CAL": [
+        19493,
+        23687
+      ],
+      "QUERY": [
+        8439,
+        23687
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": true,
+      "abnormal_support": [
+        2734,
+        3520
+      ],
+      "normal_support": [
+        512,
+        1024
+      ],
+      "positive_label_points": 786,
+      "normal_label_points": 512,
+      "positive_endpoints": 687,
+      "normal_endpoints": 413,
+      "numeric_intervals": [
+        [
+          0,
+          1024
+        ],
+        [
+          2222,
+          3520
+        ]
+      ],
+      "extra_unlabeled_numeric_points": 1024,
+      "status": "ready",
+      "plan_sha256": "4c1f31d619e7f894a2b2c988fd09ab76a4cb5dbb4d61c770ad8dc91dad4f158c",
+      "inputs_sha256": "986c3ad83766cb92a87286845712327d0c7dbe1d92ea5540d77b1b5488b734f9",
+      "anomaly_label_points": 786
+    },
+    "machine-3-5": {
+      "entity": "machine-3-5",
+      "U_FIT": [
+        0,
+        7897
+      ],
+      "CAL": [
+        19496,
+        23690
+      ],
+      "QUERY": [
+        8441,
+        23691
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": true,
+      "abnormal_support": [
+        1288,
+        1439
+      ],
+      "normal_support": [
+        512,
+        1024
+      ],
+      "positive_label_points": 151,
+      "normal_label_points": 512,
+      "positive_endpoints": 52,
+      "normal_endpoints": 413,
+      "numeric_intervals": [
+        [
+          0,
+          1439
+        ]
+      ],
+      "extra_unlabeled_numeric_points": 776,
+      "status": "ready",
+      "plan_sha256": "bf153ad41e28afc6f42309b08d06491c24415aeb4ccb2563fdb60d21b4aae621",
+      "inputs_sha256": "7f35a2e3178871db0a7edbaab31e56f0610512f1aca4ae0c44982b03e2bff4a8",
+      "anomaly_label_points": 151
+    },
+    "machine-3-9": {
+      "entity": "machine-3-9",
+      "U_FIT": [
+        0,
+        9571
+      ],
+      "CAL": [
+        23514,
+        28713
+      ],
+      "QUERY": [
+        10115,
+        28713
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": true,
+      "abnormal_support": [
+        5361,
+        5487
+      ],
+      "normal_support": [
+        512,
+        1024
+      ],
+      "positive_label_points": 126,
+      "normal_label_points": 512,
+      "positive_endpoints": 27,
+      "normal_endpoints": 413,
+      "numeric_intervals": [
+        [
+          0,
+          1024
+        ],
+        [
+          4849,
+          5487
+        ]
+      ],
+      "extra_unlabeled_numeric_points": 1024,
+      "status": "ready",
+      "plan_sha256": "e9038f65b5c19e90966458783d8e59bf53ab0d753daf6af083c95534fadbacd9",
+      "inputs_sha256": "180efceeec8b0c719e604d7b8d4df9d67798ad4ae0187f0cfa248e6994528cb7",
+      "anomaly_label_points": 126
+    }
+  },
+  "smd_eligibility_sha256": "283e35111f1abf3db0048869b28de34f2dfe99bd7e915d6a0637fd954a61b5ef",
+  "structure_plans_sha256": "732fbe17707a24e5716ca1e85a3bc4473c9287d37255ec1c92cc7b3ff12ff905",
+  "F_arms": {
+    "native_F": [
+      "native",
+      "source",
+      true
+    ],
+    "history_F": [
+      "history",
+      "source",
+      true
+    ],
+    "no_project_source_F": [
+      "history",
+      "official",
+      true
+    ],
+    "normal_only_F": [
+      "history",
+      "source",
+      false
+    ]
+  },
+  "source_steps": 240,
+  "F_steps": 240,
+  "official_parent": "528aea6e803f9e6b1ea5d07e64e44162309bdb016cc7721a8ac3753d942e6c7c",
+  "seed": 2025,
+  "formal_F_endpoints": 36,
+  "normal_support_controls": 2,
+  "structure_source_endpoints": 2
+}

@@ -49,9 +49,10 @@ def reconstruction_update(model, optimizer, windows):
 
 
 class PastContext(nn.Module):
-    def __init__(self, width=64):
+    def __init__(self, width=64, *, cross_variable=True, scales=(1, 2, 4)):
         super().__init__()
         self.width = width
+        self.scales = scales
         self.patch = nn.Linear(32, width)
         self.statistics = nn.Linear(2, width)
         self.temporal = nn.TransformerEncoder(
@@ -59,6 +60,9 @@ class PastContext(nn.Module):
                                        batch_first=True, norm_first=True),
             2, enable_nested_tensor=False)
         self.variable = nn.MultiheadAttention(width, 4, dropout=0, batch_first=True)
+        if not cross_variable:
+            # Match the initialization RNG of all remaining modules.
+            self.variable = None
         self.norm = nn.LayerNorm(width)
 
     def forward(self, history):
@@ -84,24 +88,27 @@ class PastContext(nn.Module):
         stats = torch.stack((mean, (variance + 1e-6).sqrt()), -1)[0]
         base = tokens + pos[None] + self.statistics(stats)
         memories, own = [], []
-        for scale in (1, 2, 4):
+        for scale in self.scales:
             x = base.reshape(base.shape[0], count // scale, scale, self.width).mean(2)
             causal = torch.ones(x.shape[1], x.shape[1], device=x.device, dtype=torch.bool).triu(1)
             x = self.temporal(x, mask=causal)
             # At each past patch endpoint, attend over variables of that patch.
             v = x.transpose(0, 1)
-            mixed, _ = self.variable(v, v, v, need_weights=False)
-            x = self.norm(v + mixed).transpose(0, 1)
+            if self.variable is not None:
+                mixed, _ = self.variable(v, v, v, need_weights=False)
+                v = v + mixed
+            x = self.norm(v).transpose(0, 1)
             memories.append(x)
             own.append(x[:, -1])
         return torch.cat(memories, 1), torch.stack(own).mean(0)
 
 
 class HistoryConditionedTimeRadar(nn.Module):
-    def __init__(self, native, width=64):
+    def __init__(self, native, width=64, *, cross_variable=True, scales=(1, 2, 4)):
         super().__init__()
         self.native = native
-        self.history = PastContext(width)
+        self.history = PastContext(width, cross_variable=cross_variable, scales=scales)
+        self.cross_variable = cross_variable
         self.query = nn.Linear(512, width)
         self.cross = nn.MultiheadAttention(width, 4, dropout=0, batch_first=True)
         self.output = nn.Linear(width, 512)
@@ -137,9 +144,15 @@ class HistoryConditionedTimeRadar(nn.Module):
             ri = torch.cat((representation.real, representation.imag), -1)
             query = self.query(ri).reshape(10, channels, 20, -1)
             query = query + own[None, :, None]
-            q = query.reshape(1, 10 * channels * 20, -1)
-            kv = memory.reshape(1, -1, memory.shape[-1])
-            context, _ = self.cross(q, kv, kv, need_weights=False)
+            if self.cross_variable:
+                q = query.reshape(1, 10 * channels * 20, -1)
+                kv = memory.reshape(1, -1, memory.shape[-1])
+                context, _ = self.cross(q, kv, kv, need_weights=False)
+            else:
+                # The attention batch axis isolates channels in both Q and K/V.
+                q = query.transpose(0, 1).reshape(channels, 10 * 20, -1)
+                context, _ = self.cross(q, memory, memory, need_weights=False)
+                context = context.reshape(channels, 10, 20, -1).transpose(0, 1)
             delta = self.output(context).reshape(10 * channels, 20, 512)
             real, imag = delta.chunk(2, -1)
             return representation + torch.complex(real, imag)

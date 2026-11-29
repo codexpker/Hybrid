@@ -16,6 +16,7 @@ from .left_multisource import target_inputs
 
 SEED = 2025
 FROZEN_HISTORY = "frozen_history"
+ABLATIONS = ("self_history", "fine_history")
 
 
 def save(path, value):
@@ -27,8 +28,11 @@ def save(path, value):
 
 def model(w, arm, device="cuda"):
     torch.manual_seed(SEED)
-    m = HistoryConditionedTimeRadar(load_native(w, device)).to(device).eval()
-    if arm != "history":
+    m = HistoryConditionedTimeRadar(
+        load_native(w, device), cross_variable=arm!="self_history",
+        scales=(1,) if arm=="fine_history" else (1,2,4)
+    ).to(device).eval()
+    if arm not in ("history", *ABLATIONS):
         for n, p in m.named_parameters():
             p.requires_grad_(n.startswith("native.decoder."))
     return m

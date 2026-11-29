@@ -10,7 +10,7 @@ from torch.nn import functional as F
 
 from .timeradar_history_experiment import model, save
 from .timeradar_history_context import record_window
-from .native_v_conditioning import sha
+from .native_v_conditioning import sha, state_hashes, WEIGHT_SHA
 from .native_v_replay import optimizer
 from .trajectory_experiment import ROLES, target, dump
 from .trajectory_evaluation import labels
@@ -104,11 +104,22 @@ def prepare(w,out,contract="original"):
         print(d,positive[:2],normal[:2],len(pe),len(ne),flush=True)
 
 
-def fit(w,out,d,arm,initial="source",support_contract="original"):
+def fit(w,out,d,arm,initial="source",support_contract="original",*,source_root=None,ranking=True):
     root=support_directory(out,d,support_contract)
     meta=json.loads((root/"support.json").read_text())
     assert meta["status"]=="ready"
     assert sha(root/"inputs.npz")==meta["inputs_sha256"] and sha(root/"plan.npz")==meta["plan_sha256"]
+    started=time.monotonic()
+    torch.set_num_threads(1)
+    dest=out/d/("F_"+arm+("_official_initialization" if initial=="official" else ""))
+    if support_contract!="original":
+        dest=dest.with_name(dest.name+"_full_normal_block")
+    if not ranking:
+        dest=dest.with_name(dest.name+"_normal_only")
+    if (dest/"receipt.json").is_file():
+        assert sha(dest/"selected.pt")==json.loads((dest/"receipt.json").read_text())["sha256"]
+        return
+    dest.mkdir(parents=True,exist_ok=True)
     with np.load(root/"inputs.npz") as z:
         ends=z["ends"];data=z["footprints"];normal=z["normal_ends"]
     with np.load(root/"plan.npz") as z: plan={k:z[k] for k in z.files}
@@ -122,22 +133,26 @@ def fit(w,out,d,arm,initial="source",support_contract="original"):
     scale=max(1e-8,float(np.median(v)))
     del official
     m=model(w,arm)
-    source=out/"source"/arm/"selected.pt"
+    source=(out/"source" if source_root is None else source_root)/arm/"selected.pt"
     if initial=="source":
         parent=json.loads(source.with_name("receipt.json").read_text())
         assert sha(source)==parent["sha256"]
         m.load_state_dict(torch.load(source,map_location="cpu",weights_only=True)["model"])
     opt=optimizer(m)
-    dest=out/d/("F_"+arm+("_official_initialization" if initial=="official" else ""))
-    if support_contract!="original":
-        dest=dest.with_name(dest.name+"_full_normal_block")
-    dest.mkdir(exist_ok=False)
-    started=time.monotonic();curve=[]
+    initial_hashes=state_hashes(m)
+    trainable={name for name,p in m.named_parameters() if p.requires_grad}
+    assert set(id(p) for group in opt.param_groups for p in group["params"])=={id(p) for n,p in m.named_parameters() if n in trainable}
+    curve=[]
+    if (dest/"resume.pt").is_file():
+        resume=torch.load(dest/"resume.pt",map_location="cuda",weights_only=True)
+        m.load_state_dict(resume["model"])
+        opt.load_state_dict(resume["optimizer"])
+        curve=resume["curve"]
     def one(end):
         h,x,footprint=window(end)
         y=m(h,x,**footprint,bypass=arm!="history")[1]
         return y.var(0,correction=1).mean(-1)[0,-1],(y-x[None]).square().mean()
-    for step in range(240):
+    for step in range(len(curve),240):
         opt.zero_grad(set_to_none=True)
         for group in opt.param_groups:group["lr"]=1e-4*min(1,(step+1)/24)
         copy=0.
@@ -145,21 +160,47 @@ def fit(w,out,d,arm,initial="source",support_contract="original"):
             _,loss=one(end)
             (loss/32).backward()
             copy+=loss.detach().item()/32
-        positive=torch.stack([one(e)[0] for e in plan["positive"][step]])
-        negative=torch.stack([one(e)[0] for e in plan["negative"][step]])
-        risk=F.softplus(1-torch.log1p(positive/scale)+torch.log1p(negative/scale))
-        weight=risk.new_tensor(plan["weights"])
-        pair=(risk*weight).sum()/weight.sum()
-        pair.backward()
+        pair=None
+        if ranking:
+            positive=torch.stack([one(e)[0] for e in plan["positive"][step]])
+            negative=torch.stack([one(e)[0] for e in plan["negative"][step]])
+            risk=F.softplus(1-torch.log1p(positive/scale)+torch.log1p(negative/scale))
+            weight=risk.new_tensor(plan["weights"])
+            pair=(risk*weight).sum()/weight.sum()
+            pair.backward()
+            assert torch.isfinite(pair)
+        assert np.isfinite(copy)
         assert all(torch.isfinite(p.grad).all() for p in m.parameters() if p.grad is not None)
+        if step==0:
+            finite_grad=[n for n,p in m.named_parameters() if p.grad is not None]
+            assert set(finite_grad)==trainable
+            assert all(not mod.training for mod in m.modules())
         opt.step()
-        curve.append(dict(step=step+1,copy=copy,pair=pair.item()))
+        curve.append(dict(step=step+1,copy=copy,pair=pair.item() if pair is not None else None))
+        if step==0 or (step+1)%40==0:
+            print(d,arm,initial,ranking,curve[-1],flush=True)
+        if step==0:
+            current_hashes=state_hashes(m)
+            assert any(current_hashes[n]!=initial_hashes[n] for n in trainable if n.startswith("native.decoder."))
+            assert all(current_hashes[n]==initial_hashes[n] for n in initial_hashes if n not in trainable)
+            dump(dest/"first_update.json",dict(loss=curve[-1],finite_gradient=True,
+                trainable=list(sorted(trainable)),source_initialization=initial,ranking=ranking,active_history=arm=="history"))
+        if (step+1)%40==0:
+            save(dest/"resume.pt",dict(model=m.state_dict(),optimizer=opt.state_dict(),curve=curve))
+    final_hashes=state_hashes(m)
+    assert all(final_hashes[n]==initial_hashes[n] for n in initial_hashes if n not in trainable)
+    if arm=="history":
+        assert any(final_hashes[n]!=initial_hashes[n] for n in trainable if not n.startswith("native."))
     save(dest/"selected.pt",dict(model=m.state_dict(),step=240,arm=arm))
     dump(dest/"receipt.json",dict(steps=240,initial=initial,
          source=sha(source) if initial=="source" else None,
          full_official_and_initial_history_state=initial=="official",
          sha256=sha(dest/"selected.pt"),scale=scale,seconds=time.monotonic()-started,
-         support_plan=meta["plan_sha256"],support_values=meta["inputs_sha256"]))
+         support_plan=meta["plan_sha256"],support_values=meta["inputs_sha256"],
+         official_parent=WEIGHT_SHA,ranking=ranking,active_history=arm=="history",
+         trainable_parameters=sum(p.numel() for p in m.parameters() if p.requires_grad),
+         peak_bytes=torch.cuda.max_memory_allocated(),GPU=torch.cuda.get_device_name(),
+         copy_windows=240*32,positive_windows=(240*15 if ranking else 0),negative_windows=(240*15 if ranking else 0)))
     dump(dest/"curve.json",curve)
 
 
