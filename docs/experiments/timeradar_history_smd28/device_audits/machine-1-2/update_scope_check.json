@@ -1,0 +1,32 @@
+{
+  "trained_names": [
+    "native.decoder.ib1",
+    "native.decoder.ib2",
+    "native.decoder.ib3",
+    "native.decoder.rb1",
+    "native.decoder.rb2",
+    "native.decoder.rb3",
+    "native.decoder.w1",
+    "native.decoder.w2",
+    "native.decoder.w3"
+  ],
+  "trainable_parameters": 793610,
+  "optimizer_decoder_only": true,
+  "fresh_adamw": true,
+  "frozen_gradients_absent": true,
+  "post_first_update_frozen_hashes_equal": true,
+  "decoder_changed": true,
+  "history_forward_calls": {
+    "past_context": 32,
+    "query": 32,
+    "cross": 32,
+    "output": 32
+  },
+  "copy_loss": 0.7941688466817141,
+  "archived_A_copy_loss": 0.7941688513383269,
+  "native_eval": true,
+  "target_normal_prefix_sha256": "75e9a8d1daed16efd94ec328fdf4bf0f56e7113d4844290eede2177f4c3becff",
+  "plan_sha256": "8723876f1249df333e522de2d29b97ff9f11f3472969d806500ae830d0d6c220",
+  "mask_seed": 84551,
+  "sampling_seed": 2025
+}

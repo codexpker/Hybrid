@@ -12,6 +12,8 @@
 
 第二轮U更新范围实验完成。固定源历史路径、只更新decoder的B在PSM相对联合A的AP增量为0.034547，SWaT为0.003346并伴随VUS下降。B在两域的AP仍低于同轴Z。保留B作为后续完整验证的U候选。F资格修订后，两域各有413个合法的重叠正常末点，正式F待后续安排。[四指标、复核与成本](experiments/timeradar_history_frozen_u/RESULTS.md)
 
+第三轮完整 SMD28 已完成，TEP＋HAI 源折排除所有 SMD。B 相对同轴 History Z 的宏 AP 增加 0.017511，相对联合 A 和原生 C 分别减少 0.003117、0.001707。继续以同一 TimeRadar 历史上下文模型开展匹配比较，保留 B 作为有任务边界的候选。SMD F 仅 10/28 台符合固定标签支持要求，正式 F 尚未运行。[SMD28 逐设备与宏平均](experiments/timeradar_history_smd28/RESULTS.md)
+
 五块双循环更新接受门暂停作为主方法执行，无已启动实验需续接，不默认加入作业队列。保留原数学定义及CPU归约检查。TimeRadar、TimesFM和LEFT各自归属及历史负结果保持独立，当前原型的作用检查不计为检测增量。
 
 ## 已归档的公开 TSAD 验证

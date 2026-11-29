@@ -1,0 +1,771 @@
+{
+  "domains": [
+    {
+      "entity": "machine-1-1",
+      "U_FIT": [
+        0,
+        9493
+      ],
+      "CAL": [
+        23327,
+        28479
+      ],
+      "QUERY": [
+        10037,
+        28479
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": false,
+      "eligible_complete_positive_event": false,
+      "eligible_normal_block": true
+    },
+    {
+      "entity": "machine-1-2",
+      "U_FIT": [
+        0,
+        7898
+      ],
+      "CAL": [
+        19499,
+        23694
+      ],
+      "QUERY": [
+        8442,
+        23694
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": false,
+      "eligible_complete_positive_event": false,
+      "eligible_normal_block": true
+    },
+    {
+      "entity": "machine-1-3",
+      "U_FIT": [
+        0,
+        7901
+      ],
+      "CAL": [
+        19505,
+        23702
+      ],
+      "QUERY": [
+        8445,
+        23703
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": false,
+      "eligible_complete_positive_event": false,
+      "eligible_normal_block": true
+    },
+    {
+      "entity": "machine-1-4",
+      "U_FIT": [
+        0,
+        7902
+      ],
+      "CAL": [
+        19508,
+        23706
+      ],
+      "QUERY": [
+        8446,
+        23707
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": false,
+      "eligible_complete_positive_event": false,
+      "eligible_normal_block": true
+    },
+    {
+      "entity": "machine-1-5",
+      "U_FIT": [
+        0,
+        7902
+      ],
+      "CAL": [
+        19508,
+        23705
+      ],
+      "QUERY": [
+        8446,
+        23706
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": false,
+      "eligible_complete_positive_event": false,
+      "eligible_normal_block": true
+    },
+    {
+      "entity": "machine-1-6",
+      "U_FIT": [
+        0,
+        7896
+      ],
+      "CAL": [
+        19494,
+        23688
+      ],
+      "QUERY": [
+        8440,
+        23689
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": true,
+      "abnormal_support": [
+        4647,
+        5045
+      ],
+      "normal_support": [
+        658,
+        1170
+      ],
+      "positive_label_points": 398,
+      "normal_label_points": 512,
+      "positive_endpoints": 299,
+      "normal_endpoints": 413,
+      "numeric_intervals": [
+        [
+          146,
+          1170
+        ],
+        [
+          4135,
+          5045
+        ]
+      ],
+      "extra_unlabeled_numeric_points": 1024
+    },
+    {
+      "entity": "machine-1-7",
+      "U_FIT": [
+        0,
+        7899
+      ],
+      "CAL": [
+        19501,
+        23697
+      ],
+      "QUERY": [
+        8443,
+        23697
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": true,
+      "abnormal_support": [
+        2959,
+        4174
+      ],
+      "normal_support": [
+        858,
+        1370
+      ],
+      "positive_label_points": 1215,
+      "normal_label_points": 512,
+      "positive_endpoints": 1116,
+      "normal_endpoints": 413,
+      "numeric_intervals": [
+        [
+          346,
+          1370
+        ],
+        [
+          2447,
+          4174
+        ]
+      ],
+      "extra_unlabeled_numeric_points": 1024
+    },
+    {
+      "entity": "machine-1-8",
+      "U_FIT": [
+        0,
+        7899
+      ],
+      "CAL": [
+        19502,
+        23698
+      ],
+      "QUERY": [
+        8443,
+        23699
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": true,
+      "abnormal_support": [
+        710,
+        1081
+      ],
+      "normal_support": [
+        1081,
+        1593
+      ],
+      "positive_label_points": 371,
+      "normal_label_points": 512,
+      "positive_endpoints": 272,
+      "normal_endpoints": 413,
+      "numeric_intervals": [
+        [
+          198,
+          1593
+        ]
+      ],
+      "extra_unlabeled_numeric_points": 512
+    },
+    {
+      "entity": "machine-2-1",
+      "U_FIT": [
+        0,
+        7898
+      ],
+      "CAL": [
+        19498,
+        23693
+      ],
+      "QUERY": [
+        8442,
+        23694
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": false,
+      "eligible_complete_positive_event": false,
+      "eligible_normal_block": true
+    },
+    {
+      "entity": "machine-2-2",
+      "U_FIT": [
+        0,
+        7900
+      ],
+      "CAL": [
+        19503,
+        23699
+      ],
+      "QUERY": [
+        8444,
+        23700
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": false,
+      "eligible_complete_positive_event": false,
+      "eligible_normal_block": true
+    },
+    {
+      "entity": "machine-2-3",
+      "U_FIT": [
+        0,
+        7896
+      ],
+      "CAL": [
+        19494,
+        23688
+      ],
+      "QUERY": [
+        8440,
+        23689
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": false,
+      "eligible_complete_positive_event": false,
+      "eligible_normal_block": true
+    },
+    {
+      "entity": "machine-2-4",
+      "U_FIT": [
+        0,
+        7896
+      ],
+      "CAL": [
+        19495,
+        23689
+      ],
+      "QUERY": [
+        8440,
+        23689
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": true,
+      "abnormal_support": [
+        5099,
+        5380
+      ],
+      "normal_support": [
+        1016,
+        1528
+      ],
+      "positive_label_points": 281,
+      "normal_label_points": 512,
+      "positive_endpoints": 182,
+      "normal_endpoints": 413,
+      "numeric_intervals": [
+        [
+          504,
+          1528
+        ],
+        [
+          4587,
+          5380
+        ]
+      ],
+      "extra_unlabeled_numeric_points": 1024
+    },
+    {
+      "entity": "machine-2-5",
+      "U_FIT": [
+        0,
+        7896
+      ],
+      "CAL": [
+        19494,
+        23688
+      ],
+      "QUERY": [
+        8440,
+        23689
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": true,
+      "abnormal_support": [
+        5100,
+        5391
+      ],
+      "normal_support": [
+        512,
+        1024
+      ],
+      "positive_label_points": 291,
+      "normal_label_points": 512,
+      "positive_endpoints": 192,
+      "normal_endpoints": 413,
+      "numeric_intervals": [
+        [
+          0,
+          1024
+        ],
+        [
+          4588,
+          5391
+        ]
+      ],
+      "extra_unlabeled_numeric_points": 1024
+    },
+    {
+      "entity": "machine-2-6",
+      "U_FIT": [
+        0,
+        9581
+      ],
+      "CAL": [
+        23538,
+        28743
+      ],
+      "QUERY": [
+        10125,
+        28743
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": false,
+      "eligible_complete_positive_event": false,
+      "eligible_normal_block": true
+    },
+    {
+      "entity": "machine-2-7",
+      "U_FIT": [
+        0,
+        7898
+      ],
+      "CAL": [
+        19500,
+        23696
+      ],
+      "QUERY": [
+        8442,
+        23696
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": false,
+      "eligible_complete_positive_event": false,
+      "eligible_normal_block": true
+    },
+    {
+      "entity": "machine-2-8",
+      "U_FIT": [
+        0,
+        7901
+      ],
+      "CAL": [
+        19505,
+        23702
+      ],
+      "QUERY": [
+        8445,
+        23703
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": false,
+      "eligible_complete_positive_event": false,
+      "eligible_normal_block": true
+    },
+    {
+      "entity": "machine-2-9",
+      "U_FIT": [
+        0,
+        9574
+      ],
+      "CAL": [
+        23521,
+        28722
+      ],
+      "QUERY": [
+        10118,
+        28722
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": false,
+      "eligible_complete_positive_event": false,
+      "eligible_normal_block": true
+    },
+    {
+      "entity": "machine-3-1",
+      "U_FIT": [
+        0,
+        9566
+      ],
+      "CAL": [
+        23504,
+        28700
+      ],
+      "QUERY": [
+        10110,
+        28700
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": true,
+      "abnormal_support": [
+        5399,
+        5530
+      ],
+      "normal_support": [
+        512,
+        1024
+      ],
+      "positive_label_points": 131,
+      "normal_label_points": 512,
+      "positive_endpoints": 32,
+      "normal_endpoints": 413,
+      "numeric_intervals": [
+        [
+          0,
+          1024
+        ],
+        [
+          4887,
+          5530
+        ]
+      ],
+      "extra_unlabeled_numeric_points": 1024
+    },
+    {
+      "entity": "machine-3-10",
+      "U_FIT": [
+        0,
+        7897
+      ],
+      "CAL": [
+        19497,
+        23692
+      ],
+      "QUERY": [
+        8441,
+        23693
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": false,
+      "eligible_complete_positive_event": false,
+      "eligible_normal_block": true
+    },
+    {
+      "entity": "machine-3-11",
+      "U_FIT": [
+        0,
+        9565
+      ],
+      "CAL": [
+        23500,
+        28695
+      ],
+      "QUERY": [
+        10109,
+        28696
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": false,
+      "eligible_complete_positive_event": false,
+      "eligible_normal_block": true
+    },
+    {
+      "entity": "machine-3-2",
+      "U_FIT": [
+        0,
+        7901
+      ],
+      "CAL": [
+        19505,
+        23702
+      ],
+      "QUERY": [
+        8445,
+        23703
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": true,
+      "abnormal_support": [
+        3080,
+        3917
+      ],
+      "normal_support": [
+        512,
+        1024
+      ],
+      "positive_label_points": 837,
+      "normal_label_points": 512,
+      "positive_endpoints": 738,
+      "normal_endpoints": 413,
+      "numeric_intervals": [
+        [
+          0,
+          1024
+        ],
+        [
+          2568,
+          3917
+        ]
+      ],
+      "extra_unlabeled_numeric_points": 1024
+    },
+    {
+      "entity": "machine-3-3",
+      "U_FIT": [
+        0,
+        7901
+      ],
+      "CAL": [
+        19506,
+        23703
+      ],
+      "QUERY": [
+        8445,
+        23703
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": false,
+      "eligible_complete_positive_event": false,
+      "eligible_normal_block": true
+    },
+    {
+      "entity": "machine-3-4",
+      "U_FIT": [
+        0,
+        7895
+      ],
+      "CAL": [
+        19493,
+        23687
+      ],
+      "QUERY": [
+        8439,
+        23687
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": true,
+      "abnormal_support": [
+        2734,
+        3520
+      ],
+      "normal_support": [
+        512,
+        1024
+      ],
+      "positive_label_points": 786,
+      "normal_label_points": 512,
+      "positive_endpoints": 687,
+      "normal_endpoints": 413,
+      "numeric_intervals": [
+        [
+          0,
+          1024
+        ],
+        [
+          2222,
+          3520
+        ]
+      ],
+      "extra_unlabeled_numeric_points": 1024
+    },
+    {
+      "entity": "machine-3-5",
+      "U_FIT": [
+        0,
+        7897
+      ],
+      "CAL": [
+        19496,
+        23690
+      ],
+      "QUERY": [
+        8441,
+        23691
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": true,
+      "abnormal_support": [
+        1288,
+        1439
+      ],
+      "normal_support": [
+        512,
+        1024
+      ],
+      "positive_label_points": 151,
+      "normal_label_points": 512,
+      "positive_endpoints": 52,
+      "normal_endpoints": 413,
+      "numeric_intervals": [
+        [
+          0,
+          1439
+        ]
+      ],
+      "extra_unlabeled_numeric_points": 776
+    },
+    {
+      "entity": "machine-3-6",
+      "U_FIT": [
+        0,
+        9575
+      ],
+      "CAL": [
+        23524,
+        28726
+      ],
+      "QUERY": [
+        10119,
+        28726
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": false,
+      "eligible_complete_positive_event": false,
+      "eligible_normal_block": true
+    },
+    {
+      "entity": "machine-3-7",
+      "U_FIT": [
+        0,
+        9568
+      ],
+      "CAL": [
+        23508,
+        28705
+      ],
+      "QUERY": [
+        10112,
+        28705
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": false,
+      "eligible_complete_positive_event": false,
+      "eligible_normal_block": true
+    },
+    {
+      "entity": "machine-3-8",
+      "U_FIT": [
+        0,
+        9568
+      ],
+      "CAL": [
+        23506,
+        28703
+      ],
+      "QUERY": [
+        10112,
+        28704
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": false,
+      "eligible_complete_positive_event": false,
+      "eligible_normal_block": true
+    },
+    {
+      "entity": "machine-3-9",
+      "U_FIT": [
+        0,
+        9571
+      ],
+      "CAL": [
+        23514,
+        28713
+      ],
+      "QUERY": [
+        10115,
+        28713
+      ],
+      "CAL_record": "train",
+      "label_source": "public U-FIT qualifier",
+      "eligible": true,
+      "abnormal_support": [
+        5361,
+        5487
+      ],
+      "normal_support": [
+        512,
+        1024
+      ],
+      "positive_label_points": 126,
+      "normal_label_points": 512,
+      "positive_endpoints": 27,
+      "normal_endpoints": 413,
+      "numeric_intervals": [
+        [
+          0,
+          1024
+        ],
+        [
+          4849,
+          5487
+        ]
+      ],
+      "extra_unlabeled_numeric_points": 1024
+    }
+  ],
+  "normal_annotation_points_if_eligible": 512,
+  "anomaly_budget": "one complete event with three nonempty strata",
+  "supports_read_U_FIT_only": true,
+  "condition": "offline qualification only",
+  "F_fits": 0
+}

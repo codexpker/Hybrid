@@ -1,0 +1,16 @@
+{
+  "verified_selected_checkpoints": 86,
+  "verified_score_banks": 140,
+  "verified_paired_rows": 168,
+  "verified_macro_rows": 44,
+  "F_training_runs": 0,
+  "all_28_B_parameter_audits": true,
+  "numerical_rank_verification": "all 140 AP/ROC rows with independent rank implementation",
+  "max_absolute_AP_ROC_independent_error": 4.440892098500626e-16,
+  "asset_backup_sha256": "b091150116b2abc86a2d3615f0ede208ec2b70dcda7ef76a4b56ede36d48c188",
+  "persistent_server_run": "results/timeradar_history_smd28_v1",
+  "checkout_relative_author_backup": "results/timeradar_history_smd28_v1/timeradar_history_smd28_selected_assets_20261129.tar",
+  "contract_to_completed_run_wall_s": 51567,
+  "wall_span_definition": "first persisted plan-seal timestamp to finalized aggregate",
+  "original_failed_attempt": "machine-1-6 B first-step absolute tolerance guard, repeated from the same initial state"
+}
