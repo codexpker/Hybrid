@@ -1,6 +1,6 @@
 # Hybrid TSAD 独立研究工程
 
-第二篇以完整 TimeRadar 为主体研发公开多变量 TSAD 方法，新增可训练的因果历史、多变量、多尺度上下文路径，以多源预训练及目标 Z/U/F 组织。**基线与实验基础较充分；主方法仍待检测验证。** [当前完整原型、架构和矩阵](manuscript/next_generation_20261115/method_definition.md) · [代码](src/hybrid_tsad/timeradar_history_context.py) · [研究范围](docs/research_scope.md)。LEFT 实证稿保留为[基线与探索实验报告](manuscript/next_generation_20261115/draft.md)。以下为历史进度。
+第二篇以完整 TimeRadar 为主体研发公开多变量 TSAD 方法，新增可训练的因果历史、多变量、多尺度上下文路径，以多源预训练及目标 Z/U/F 组织。当前活跃版本在历史条件化时频表示上学习跨变量偏离，Z、U 和 F 共用评分公式。[活跃正文](manuscript/next_generation_20261115/draft.md)。 [当前完整原型、架构和矩阵](manuscript/next_generation_20261115/method_definition.md) · [代码](src/hybrid_tsad/timeradar_history_context.py) · [研究范围](docs/research_scope.md)。LEFT 实证稿保留为[基线与探索实验报告](manuscript/next_generation_20261115/draft_left_empirical_before_history_development.md)。以下为历史进度。
 
 
 ## 2026-11-22 原生 LEFT 局部跨通道评分保持，源端前检完成

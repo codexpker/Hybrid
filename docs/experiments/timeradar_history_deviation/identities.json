@@ -1,0 +1,45 @@
+{
+  "official_weights": "528aea6e803f9e6b1ea5d07e64e44162309bdb016cc7721a8ac3753d942e6c7c",
+  "project_seed": 2025,
+  "source_plan": "732fbe17707a24e5716ca1e85a3bc4473c9287d37255ec1c92cc7b3ff12ff905",
+  "input_contract": "ccc18788e83a9c3c6acbed47a0a9b5af93edde1116966c16af8bff20e61286ff",
+  "copy_only_checkpoint": "9c80a133e0867440d6d8c9dad63b3351bbc6ddc1e25affd6eb5fcca436f52fc7",
+  "support": [
+    {
+      "domain": "PSM",
+      "abnormal_event": [
+        3248,
+        3439
+      ],
+      "normal_support": [
+        512,
+        1024
+      ],
+      "anomaly_label_points": 191,
+      "normal_label_points": 512,
+      "additional_unlabeled_history_points": 1024,
+      "positive_endpoints": 92,
+      "normal_endpoints": 413,
+      "plan_sha256": "267e3da849a38c16e3831d078da6315d753b035963934dd63d14badf106db902",
+      "inputs_sha256": "2a55b52adb0f0ebdb90e278ed55f33f1deed4bbeac85ed169b73e39226f222e7"
+    },
+    {
+      "domain": "SWAT",
+      "abnormal_event": [
+        496754,
+        497694
+      ],
+      "normal_support": [
+        495512,
+        496024
+      ],
+      "anomaly_label_points": 940,
+      "normal_label_points": 512,
+      "additional_unlabeled_history_points": 1024,
+      "positive_endpoints": 841,
+      "normal_endpoints": 413,
+      "plan_sha256": "ca4c062847ff13d83923329405282b2023d2ef9d9840811d44ec383dbfdce065",
+      "inputs_sha256": "573091d16a97e39cb562f6c63b6e856d5300a1d7d33a72283dd45a523d914a0b"
+    }
+  ]
+}

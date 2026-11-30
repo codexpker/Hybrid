@@ -1,310 +1,136 @@
-# History-Conditioned Time–Frequency Reconstruction for Multivariate Time-Series Anomaly Detection
-
-*Research draft*
+# Learning Cross-Variable Deviation in History-Conditioned TimeRadar for Multivariate Anomaly Detection
 
 ## Abstract
 
-We use strictly preceding multivariate context to condition TimeRadar's complex per-copy time–frequency reconstruction. The trainable history path preserves variable identity and three temporal scales. The detector retains the native endpoint variance. With the original 240-step source configurations, public history-minus-native AP differences are +0.0027, +0.0061 and +0.0024 on PSM, SWaT and SMD. At the longer budget, the same TEP + HAI checkpoints yield public AP differences of −0.0142, −0.1063 and +0.0155 across these targets. On isolated QUERY these differences are +0.0090, −0.0988 and −0.0004. Strong external methods retain substantial advantages on PSM and SMD. Mixed replay with frozen active history produces task-dependent results. The original joint-gradient few-shot update enlarges the support ranking margin, alongside higher reconstruction error and disagreement on normal inputs. Restricting the direct pair gradient to the decoder raises SWaT AP from 0.2076 to 0.7759 and also improves PSM and SMD relative to the original history F. The revised F remains below the same-axis history Z on all three tasks. Against native F, it loses AP on PSM and SWaT and yields a small AP gain on SMD with lower secondary metrics. The structure and perturbation controls show limited evidence for the separate benefits of cross-variable access, coarser historical scales, or relative-shift discrimination.
+A detector can reconstruct a multivariate sequence accurately while assigning similar scores to a coordinated process change and a disruption of relative timing. We study whether a reconstruction model can learn to distinguish these changes using normal source records and controlled edits. We condition the complex encoder of pretrained TimeRadar on a trainable representation of strictly past multivariate observations. We train the interaction on pairs of complementary timing edits for which the two classes contain exactly the same individual channel trajectories. At inference the detector measures a change in cross-channel products in this learned space together with native reconstruction disagreement. Frozen deployment, adaptation on unlabeled mixtures and adaptation with one labeled event share this detector. Their differences lie in which data can update the coordinate weights. On the common public grid, observed history changed AP relative to the capacity-matched constant-history detector by −0.0111 on PSM and +0.0177 on SWaT. Holding observed history and the readout fixed, adding the source representation objective changed AP by −0.0063 and +0.0005, respectively. Relative and common shifts produced almost indistinguishable score distributions in held-out source windows. Supervised adjustment improved PSM relative to normal support alone and reduced SWaT AP. The results separate a task-specific benefit of observed history from the unresolved value of the proposed representation supervision.
 
 ## 1. Introduction
 
-An abnormal observation may be unusual relative to a preceding process state even when it resembles observations seen elsewhere. Conversely, a change in operating level can be normal given its history. A current-window detector can represent local structure while having no explicit input for longer preceding dynamics. This motivates testing historical context inside a complete detector rather than attaching an unrelated predictive residual to its output.
+Suppose that several sensors move together when a process changes operating state. Shifting part of the response slightly later can leave each sensor's individual range plausible while altering its relationship to the others. A detector that responds to the edit boundary or the magnitude of a disturbance could appear sensitive to the delay even if it has learned little about these relationships. We pair common and relative changes so that individual channel edits and their pooled energy balance exactly within each training quartet.
 
-TimeRadar provides the detector in this study: its official order network, fractional transform, complex representation, complementary masks, decoder and inverse transform remain intact. Our additional path takes strictly earlier observations from the same record and role. It preserves variable-specific temporal patches and source-standardized level and spread, constructs multiscale historical memories and conditions each reconstruction copy's complex representation. It does not load TimesFM weights. TimesFM motivates historical patch and variable modeling, and LEFT motivates multiscale representation; those inherited ideas are not separate originality claims.
-
-We evaluate three questions. Does history conditioning improve a complete public detector beyond matched TimeRadar continuation? What happens when the same method is used frozen, updated on mixed unlabeled data, or updated with a small independently labeled support set? Do access to other variables and coarser temporal scales contribute to detection? A separate editing test probes relative-shift sensitivity. The public targets have earlier project development exposure, and the evidence here is developmental.
+The method joins two roles for history. The current complex representation queries a multiscale memory of the preceding record before reconstruction. The same query and memory read define coordinates in which a discrepancy between present and past cross-variable products can be measured. This construction raises three empirical questions. Does the full score compete with a matched current-input detector and with established detectors? Do unlabeled target observations or a small labeled support set improve its ordering of anomalies? Does supervision on the constructed changes help distinguish them on held-out examples? We examine each question on its own information and evaluation axis.
 
 ## 2. Related work and attribution
 
-TimeRadar supplies the pretrained backbone, fractional time–frequency reconstruction, and native disagreement statistic (He et al., 2026). LEFT learns fusion over temporal, frequency and multiscale views (Wang et al., 2026), and provides a complete target-normal comparator. TimesFM 3.0 motivates historical patch and variable attention. DADA and TimeRCD provide independent frozen, synthetic-pretraining comparators (Shentu et al., 2025; Lan et al., 2026). CATCH models channel relationships with frequency patches (Wu et al., 2025). The experimental intervention here is joint learning of strict past context inside TimeRadar's complex per-copy representation before its native decoder. Cross-attention, residual injection and ordinary replay are inherited tools.
+TimeRadar supplies the pretrained order network, fractional transform, encoder, complementary copies and decoder used in our experiments. Its contextual deviation learning motivates the use of local departures in a rotated representation. In the pinned implementation the deviation statistic used to update the margin is detached, and the exponential moving average is updated outside autograd. Our quartet loss differentiates through the historical and current representations; it is a project objective. [TimeRadar](https://doi.org/10.1145/3770855.3818062) · [Pinned training code](https://github.com/mala-lab/TimeRadar/blob/4e06d0ad2bbe4c7e349c5a230fa5787d186e1eb2/exp/exp_anomaly_detection_timeradar.py#L79-L119)
 
-## 3. Problem and information permissions
+TimesFM motivates encoding temporal patches while retaining variable identity. LEFT motivates interactions across resolutions and supplies a complete external detector for comparison. Our historical encoder, pooling, cross-attention and adaptation code are trained within this project. The full implementation calls the official TimeRadar backbone; its execution requires neither TimesFM weights nor a LEFT encoder. Frequency-patching methods such as CATCH and pretrained detectors such as DADA and TimeRCD provide additional comparisons where their outputs cover the same timestamps. Their training data and lookahead remain properties of the individual methods. [Component definitions and prior work](method_definition.md)
 
-For a current window starting at s, let X contain the 100 observations [s,s+100) and H contain [s-h,s), with h=256 for a TEP run and 512 for longer records. Both tensors preserve the same ordered variables and belong to one original continuous record and role. A scored endpoint t=s+99 has access only to observations at or before t. The current window is processed in full, and its sole published point score is the last point. No current-window value enters the history encoder.
+## 3. Model and learning problem
 
-Project source training uses normal TEP FaultFree Training and SMD for the PSM and SWaT targets. The SMD target fold uses normal TEP and HAI 21.03 and excludes every SMD record from project source learning and selection. Official upstream pretraining has its own provenance. Source normalization uses only SOURCE FIT. PSM and SWaT use their archived target normal FIT and SELECT statistics. Each SMD scaler uses the first 60% of a separate normal training sequence. Z freezes parameters with these target statistics available.
+For each score time, take the current 100 points and the preceding 512 observations from the same record and role. The short source simulations supply 256 history points. Scale inputs with the established FIT statistics. The project history encoder embeds 32-point patches, includes past level and dispersion, and processes pooled sequences at resolutions of one, two and four patches. Causal attention within a variable precedes variable attention at each historical position. Let \(h_c\) be the average over scales of the final historical token of variable \(c\).
 
-During U fitting, the optimizer sees numeric U-FIT and source replay only. F separately exposes support labels to construct its current-window tasks. Histories remain in the same permitted record and role. CAL and QUERY are excluded from fitting and checkpoint selection. Isolated QUERY evaluation requires that every numeric dependency of a score stay within QUERY.
+For copy \(m\), variable \(c\) and rotated patch \(p\), project the concatenated real and imaginary parts of the official representation and add \(h_c\) to obtain the query \(q_{mcp}\). Cross-attention against the multiscale memory returns \(r_{mcp}\). A learned complex projection of this read is added to the official representation before decoding. Define \(z_{mcp}=8\,\mathrm{normalize}(q_{mcp}+r_{mcp})\) and \(u_c=8\,\mathrm{normalize}(h_c)\), with normalization along the 64 feature coordinates. For \(C\ge2\) variables, the discrepancy at coordinate \(k\) is
 
-## 4. Complete method
+\[
+d_{mk}=\frac{\sum_{p=1}^{20}\sum_{a\ne b}
+ (z_{mapk}z_{mbpk}-u_{ak}u_{bk})^2}{20C(C-1)} .
+\]
 
-### 4.1 Causal multiscale history
+The two products compare cross-sectional relationships in the same learned coordinate. Summing over distinct pairs admits an exact linear-in-\(C\) reduction for this statistic. Pooling across rotated patches yields a current-window measurement available at its final observation; it does not locate the change within the window. The products are symmetric in the two variables.
 
-Each variable's history is divided into nonoverlapping 32-point patches and embedded in dimension 64. Fixed chronological position encoding and an affine projection of cumulative historical mean and standard deviation are added. The cumulative statistics stop at their patch endpoint. There is no window RevIN that removes historical level.
+**Source training.** Each source batch contains 16 normal TEP and 16 normal SMD windows. Two windows, one per domain, also provide auxiliary supervision. Within each window we construct a smooth interior shift of 64 points in either direction, using a displacement of 2, 4 or 6 observations. Two edits shift all variables together. Two others use opposite signs for a fixed random partition and then reverse those signs. Let \(\Delta\) be the difference between the mean relative-edit and common-edit values of \(\mathrm{mean}_{m,k}d_{mk}\). Add the quartet-average \(0.1\,\mathrm{softplus}((0.1-\Delta)/0.1)\) to the original ten-copy reconstruction MSE. The copy term trains the history path, its complex injection and the decoder. The quartet term differentiates through the query and history read. All inherited encoder weights remain frozen. The earliest minimum of normal reconstruction MSE on SOURCE SELECT determines the checkpoint across steps 0, 40, …, 240. No real source anomaly labels are required.
 
-For scales r in {1,2,4}, average each r adjacent base patches and apply a shared two-layer, four-head causal temporal encoder. At each historical patch endpoint, a shared variable-attention block mixes the variable tokens. Concatenating the three scale memories yields Z with variable, scale and historical-time coordinates. Let u_c be variable c's mean final token across scales. Variable attention describes statistical interaction; it does not identify physical causation or an explicit time delay.
+**Detection and target use.** Let \(a,b\) be the source-FIT medians of native endpoint sample variance \(V\) and window-average deviation, respectively, each floored at \(10^{-6}\). Average \(d/b\) within each complementary half of the ten copies to obtain vectors \(t_1,t_2\), and set \(t=(t_1+t_2)/2\). The deployed score is
 
-### 4.2 Complex reconstruction conditioning
+\[
+S_\beta=\tfrac12[\log(1+V/a)+w^\top t],\qquad
+w_k=\tfrac{0.5}{64}+0.5\,\mathrm{softmax}(\beta)_k .
+\]
 
-Let F_mcp be the native complex encoder output for copy m, variable c and native patch p. Its native feature width is 256. The new path computes
+Frozen use (Z) sets \(\beta=0\). Unlabeled (U) and few-shot (F) use independently fit the 64 logits from that source endpoint. All feature-generating parameters and calibration scales remain fixed. Let \(C_\beta=\sum_k w_k\,\mathrm{SmoothL1}(t_{1k}-t_{2k},0)\) and \(A_\beta=(S_\beta-S_0)^2\). U minimizes mean target \(C_\beta\) plus mean normal source \(A_\beta\), using all 2,000 archived replay batches. Complement agreement supplies a self-supervised signal on mixed target inputs. F minimizes normal support \(C_\beta+A_\beta\) plus the existing time-stratified weighted pair loss \(\mathrm{softplus}(1-S_\mathrm{positive}+S_\mathrm{normal})\) for 240 steps. The agreement objective may also downweight coordinates sensitive to rare anomalies. [Exact objectives, initialization, operations and budgets](../../docs/experiments/timeradar_history_deviation/PROTOCOL.md)
 
-$$
-Q_{mcp}=W_Q[\operatorname{Re}F_{mcp};\operatorname{Im}F_{mcp}]+u_c,
-\qquad A=\operatorname{MHA}(Q,\operatorname{vec}Z,\operatorname{vec}Z),
-$$
-$$
-[\delta_R;\delta_I]=W_OA+b_O,\qquad F'_{mcp}=F_{mcp}+\delta_R+\mathrm{i}\delta_I.
-$$
+## 4. Experimental design
 
-The output projection starts at zero. The original complex decoder, inverse transform and absolute-value output produce ten reconstructed current windows. All native nondecoder parameters remain frozen in this first development version. The new history/interaction parameters and original decoder are trainable. Registered parameters total 1,804,811; the added path has 168,768 parameters and the candidate trains 962,378 parameters. The native control trains its original decoder only. Capacity and actual cost are reported rather than assumed equal.
+We use PSM and SWaT with all 25 and 31 project variables, respectively, and one development seed. Both have historical development exposure. The source-trained weights and source calibration are shared across the targets. One capacity-matched control receives a constant zero history with the same shape. It learns its own source and target endpoints with the same budgets and new score. The history architecture trained with copy loss alone supplies the objective ablation; we recompute the new representation and score from its compatible archived weights. Previous detectors scored solely with \(V\) provide descriptive references. The earlier public SMD and qualified F results belong to that earlier model version. [Archived version and evidence](https://github.com/codexpker/Hybrid/blob/a46e078bd35bf38ed9bec67761a0513f6259ec3c/manuscript/next_generation_20261115/draft.md)
 
-![Complete history-conditioned TimeRadar](figures/timeradar_history_context.svg)
+We use average precision (AP) as the primary ordering measure, alongside ROC-AUC, VUS-PR and VUS-ROC. Each new endpoint is evaluated at the existing legal points for its role. Public comparison with external detectors uses PSM [611, 87744) and SWaT [495611, 944856). Differences between Z, U and F use the isolated QUERY portions [23115, 87744) and [608634, 944856), respectively. Causal project scores are available at the indexed endpoint. Full-window LEFT and CATCH scores can use later values in their window. The external methods have their own target training and scaling permissions. The target QUERY labels enter the final evaluator after the weights and banks are sealed. Historical public development exposure still limits generalization claims.
 
-### 4.3 Learning and deployment statistic
+F uses one eligible labeled event per task and a 512-point labeled normal block, with additional unlabeled past needed to build each exact numerical footprint. Normal-support continuation uses the same block and optimizer without the event ranking term. Official-start F inherits the original pretrained backbone and initial project history module, then receives source numerical calibration and the same target support. This isolates the effect of learned project source parameters under F. An F–U contrast also changes the target information and update objectives. The historical CAL permissions do not certify a normal false-positive budget.
 
-For ten copies, project learning uses
+## 5. Results
 
-$$
-\mathcal L_{\mathrm{copy}}=\frac{1}{10\cdot100\cdot C}
-\sum_{m,j,c}(\widehat X^{(m)}_{j,c}-X_{j,c})^2.
-$$
+### 5.1 Public method comparison
 
-Writing E_full for squared error of the copy mean and V_full for sample variance with correction=1 gives L_copy=E_full+0.9 V_full. This identity explains why a reduced normal copy loss must be decomposed: it can change mean reconstruction and disagreement differently. It supplies no anomaly-retention or transfer guarantee.
-
-The unique deployment score remains
-
-$$
-s(s+99)=\frac1C\sum_c\frac1{9}\sum_{m=1}^{10}
-(\widehat X^{(m)}_{99,c}-\overline{\widehat X}_{99,c})^2.
-$$
-
-No forecast error, relation score, bypass-selected output or weighted score fusion is added. Each native forward uses B=1, ten fixed complementary masks, norm=0, eval mode, isolated RNG and the original inverse transform. At inference the actual trained historical path remains active.
-
-```text
-Construct one legal record-and-role history/current footprint.
-Encode the past once, retaining variable and scale coordinates.
-Run the official current encoder with its fixed ten-copy mask plan.
-Condition each complex copy representation using the shared historical memory.
-Run the original decoder and inverse transform.
-Training: accumulate copy MSE over the logical batch, then one AdamW update.
-Detection: publish only sample variance averaged over variables at position 99.
-```
-
-#
-
-### 4.4 Two-stage use
-
-The shared source stage presents 16 TEP and 16 SMD windows per update for 240 updates. Fresh AdamW uses learning rate 1e-4, betas (0.9,0.95), eps 1e-8, native decay groups and 24 warmup steps. Source normal SELECT is the same 32-window panel, evaluated at 0/40/80/120/160/200/240. The earliest minimum copy MSE selects the checkpoint. Both target tasks share source endpoints because their complete source tensors, variable mapping, scalers and plans coincide and the model is not tied to one channel count.
-
-The SMD fold substitutes HAI for SMD in the source mixture at the same budget. Z uses the selected source checkpoint with frozen parameters. U restores that checkpoint and takes 2,000 ordinary replay updates, with 16 mixed target windows and eight normal windows from each source per logical batch. The primary U condition keeps the historical forward active and freezes its weights, updating the native decoder. Joint U also updates history and interaction parameters. Both match the replay plan, fresh AdamW, 200 warmup steps and fixed terminal checkpoint.
-
-F independently starts at the source checkpoint. One labeled anomaly event and a 512-point labeled normal block provide current windows fully within their label intervals. The preceding 512 numeric observations stay in U-FIT. Training uses 32 normal copy windows and 15 labeled anomaly/normal pairs per step:
-$$
-L_F=L_{\mathrm{copy,normal}}+
-\sum_{i=1}^{15}w_i\operatorname{softplus}\!\left(
-1-\log(1+V_i^+/a_F)+\log(1+V_i^-/a_F)\right).
-$$
-The normalized weights allocate mass by legal positive endpoint counts across three time strata. The shared scale \(a_F\) is the median official TimeRadar V on all legal normal support endpoints with floor \(10^{-8}\). Native F updates its decoder. History F jointly updates the history, interaction and decoder paths. History F without project source training restores the official native weights and original new-path initialization, preserving upstream pretraining. The normal-support-only control uses the same normal copy windows and omits the ranking loss and pair presentations. All F arms use fresh AdamW, 24 warmup steps and the terminal step 240. Deployment scores retain the native variance in its original units.
-
-
-The F development revision preserves both forward objectives and the parameter groups. Let \(H\) contain the history encoder and the history interaction layers and let \(D\) be the native decoder. AdamW receives \(g_H=\nabla_H L_{\rm copy}\) and \(g_D=\nabla_D L_{\rm copy}+\nabla_D L_{\rm pair}\). The pair loss evaluates the fully conditioned copies and accumulates gradients into decoder parameters only. The copy term still trains both paths. Changes in the decoder can alter subsequent copy gradients in the history path. Both starting states use the same restriction. The original full-gradient F is retained as the matched comparison. [Fixed revision protocol](../../docs/experiments/timeradar_history_f_revision/PROTOCOL.md)
-
-
-## 5. Experiments
-
-### 5.1 Evaluation setting
-
-AP is the primary ranking metric. We also report ROC-AUC, VUS-PR and VUS-ROC with the fixed VUS implementation (Paparrizos et al., 2022). AP and ROC-AUC were checked with a second tie-aware computation. All project models use seed 2025. The initial matched source continuations share the official parent, window plan, footprint eligibility, 240 steps and normal SELECT rule. The 1,920-step sensitivity comparison preserves their first 240 updates and AdamW states, validates every 40 steps on the same normal SELECT panel, and scores only its source-selected checkpoints. SMD metrics are aggregated over devices after evaluation within each device. Device variability is distinct from training variation.
-
-The public TimeRadar axes start after 611 history/current warmup ticks. PSM uses [611, 87744) and SWaT [495611, 944856), retaining their prior right edges. SMD uses each complete test record and trims incomplete external-score tails for the shared-tick table. Public Z and mixed QUERY panels are separate. The shared score tick does not equalize score availability, training permissions or normalization. TimeRadar scores are available upon the final observation of the current window. LEFT and CATCH use offline W192, DADA offline W100, and TimeRCD offline W5000 with the actual end tick of its last partial window. PSM and SWaT use the archived 25- and 31-variable input mappings. No new thresholds or calibration claims are introduced. [Full axes and permissions](../../docs/experiments/timeradar_history_paper/public_entity.csv)
-
-### 5.2 Complete public detector comparison
-
-| Method | PSM AP | PSM ROC-AUC | SWaT AP | SWaT ROC-AUC | SMD AP | SMD ROC-AUC |
-| --- | --- | --- | --- | --- | --- | --- |
-| History-conditioned TimeRadar | 0.495524 | 0.719034 | 0.728971 | 0.838661 | 0.450046 | 0.820403 |
-| Matched native TimeRadar continuation | 0.492870 | 0.717044 | 0.722847 | 0.834580 | 0.447659 | 0.815794 |
-| Official TimeRadar | 0.494071 | 0.714661 | 0.734178 | 0.839639 | 0.445019 | 0.811898 |
-| DADA | 0.396643 | 0.604112 | 0.507774 | 0.799337 | 0.415220 | 0.850334 |
-| TimeRCD (FIT-only statistics) | 0.303209 | 0.476468 | 0.217393 | 0.676516 | 0.474035 | 0.859204 |
-| LEFT (target-normal training) | 0.577412 | 0.775419 | 0.543882 | 0.820670 | 0.499277 | 0.877592 |
-| CATCH | 0.437276 ± 0.008436 | 0.646114 ± 0.006077 | NA | NA | NA | NA |
-| PCA residual | 0.534686 | 0.792039 | NA | NA | NA | NA |
-| Level deviation | 0.439256 | 0.653728 | 0.744804 | 0.831599 | 0.422062 | 0.789872 |
-
-| Method | PSM VUS-PR | PSM VUS-ROC | SWaT VUS-PR | SWaT VUS-ROC | SMD VUS-PR | SMD VUS-ROC |
-| --- | --- | --- | --- | --- | --- | --- |
-| History-conditioned TimeRadar | 0.468786 | 0.658618 | 0.469702 | 0.672024 | 0.471322 | 0.873564 |
-| Matched native TimeRadar continuation | 0.469319 | 0.661607 | 0.461426 | 0.664574 | 0.468022 | 0.869933 |
-| Official TimeRadar | 0.462378 | 0.654056 | 0.475467 | 0.671378 | 0.467439 | 0.868794 |
-| DADA | 0.440513 | 0.651205 | 0.434901 | 0.764781 | 0.475637 | 0.898659 |
-| TimeRCD (FIT-only statistics) | 0.349912 | 0.532348 | 0.208880 | 0.640861 | 0.516894 | 0.909403 |
-| LEFT (target-normal training) | 0.574606 | 0.784912 | 0.534722 | 0.809097 | 0.542618 | 0.917325 |
-| CATCH | 0.527617 ± 0.008656 | 0.695567 ± 0.006674 | NA | NA | NA | NA |
-| PCA residual | 0.529244 | 0.765728 | NA | NA | NA | NA |
-| Level deviation | 0.448187 | 0.655545 | 0.464239 | 0.643780 | 0.420655 | 0.854446 |
-
-The official, native and history TimeRadar rows use the same project score contract. DADA and TimeRCD are pinned official weights. DADA uses full normal target statistics and TimeRCD uses only FIT statistics. LEFT uses normal target FIT and SELECT, while CATCH and PCA fit target-normal statistics only on FIT. Level deviation has no learned detection parameters. CATCH shows mean and sample SD across three archived seeds. SWaT and SMD have no compatible complete-test CATCH or PCA bank.
-
-History improves over matched native continuation in public AP on all three domains. For SMD the mean paired AP gain is 0.002387 and the median is 0.000701, with 16 wins and 12 losses. Target-normal LEFT leads on all four PSM and SMD metrics. Official TimeRadar and the level score lead the history model's AP on SWaT. The full legal causal panel and raw shared-tick values accompany the paper. [Complete public tables](../../docs/experiments/timeradar_history_paper/TABLES.md)
-
-#### Matched extension of the source budget
-
-All six tracks resume from their matched step-240 model and optimizer states. Training performs 1,680 additional updates with constant learning rate. The expanded sampling plan retains the archived prefix exactly. The same normal SELECT rule selects step 1,880 for TEP + HAI full history and step 1,920 for the other five tracks. The long-budget endpoints are evaluated in Z.
-
-| Public common-axis AP | Native 240 | History 240 | Native 1,920 budget | History 1,920 budget | Change in history-minus-native |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| PSM | 0.492870 | 0.495524 | 0.495110 | 0.483260 | -0.014503 |
-| SWaT | 0.722847 | 0.728971 | 0.715870 | 0.714761 | -0.007233 |
-| SMD | 0.447659 | 0.450046 | 0.448063 | 0.463532 | +0.013082 |
-
-The longer budget strengthens the matched history advantage on SMD. Across its 28 machines, absolute history AP rises by 0.013486 while native AP increases by 0.000404. The selected full history model leads matched native on the four macro metrics and on 20 devices in AP, with median paired AP difference +0.006579. LEFT and TimeRCD retain higher SMD AP. On PSM and SWaT the earlier AP advantages reverse. PSM's full-history VUS metrics rise despite lower AP and ROC-AUC. SWaT's longer native and full-history models both lose AP, with the larger drop under full history. These comparisons preserve the archived public axes and external methods. [Four complete metrics, ablations and paired devices](../../docs/experiments/timeradar_history_source_budget/TABLES.md)
-
-![Normal source validation curves for Copy MSE, mean reconstruction error and sample variance. The dashed line marks the original budget and dots denote each selected checkpoint.](figures/timeradar_history_source_budget_curves.svg)
-
-Every trajectory reaches lower normal source Copy MSE than at step 240. The two full-history source values move from 0.919520 to 0.836942 and from 0.575587 to 0.550843 on the TEP + SMD and TEP + HAI folds, respectively. Better normal reconstruction accompanies detection improvements on SMD and worse AP on PSM and SWaT. An isolated Z panel uses the same public score banks after exact input-footprint compatibility is checked. The U and F experiments below retain their 240-step source checkpoints. [Source validation and isolated-Z evidence](../../docs/experiments/timeradar_history_source_budget/RESULTS.md)
-
-At the longer budget, the same SMD weights yield History − Native AP of +0.015469 on the external common grid and −0.000365 on isolated QUERY. The corresponding VUS-PR difference changes from +0.012024 to −0.005395. The complete causal grid additionally supports a nested range diagnostic. Among its 691,312 endpoints, 439,946 fall in QUERY. The remaining range contains 6,998 positive points, with positive support on 21 machines. The large public difference on `machine-3-4` reflects a native drop as well as a small full-history gain. The longer-budget Full History model improves its own public AP on 20 of 28 machines. The public and QUERY panels retain all 28 machines, and AP on the nested ranges is non-additive. [SMD range analysis and per-machine results](../../docs/experiments/timeradar_history_source_config/RESULTS.md)
-
-#### Fixed source configurations across targets
-
-We evaluated the four existing TEP + HAI Native and Full History checkpoints on PSM and SWaT, in addition to their archived SMD results. The checkpoints are shared across the three targets within each budget. Normal source validation selected step 1,880 for long-budget Full History and step 1,920 for Native. The target inputs, standardization, masks, endpoint readout and axes stay fixed. This comparison uses the existing development targets. [Source and evaluation identities](../../docs/experiments/timeradar_history_source_config/PROTOCOL.md)
-
-Changing the short-budget source configuration reverses the small positive public AP increments on PSM and SWaT. Under the long budget, the PSM increment is negative on the public grid under both configurations, while isolated QUERY favors history by +0.008966 with TEP + HAI and favors native by 0.006277 with TEP + SMD. SWaT's long-budget TEP + HAI history AP falls to 0.619865 versus 0.726213 for Native on the public grid, and to 0.686694 versus 0.785474 on isolated QUERY. With identical TEP + HAI weights, the three targets show different responses on both panels. The comparison changes the complete source recipe and cannot isolate a specific HAI attribute. [Four-metric public and QUERY tables](../../docs/experiments/timeradar_history_source_config/TABLES.md)
-
-### 5.3 Mixed unlabeled replay
-
-**PSM**
-
-| Method | AP | ROC-AUC | VUS-PR | VUS-ROC |
-| --- | --- | --- | --- | --- |
-| Native Z | 0.491406 | 0.709107 | 0.457245 | 0.635653 |
-| History Z | 0.494804 | 0.711088 | 0.456147 | 0.633278 |
-| Native U | 0.478992 | 0.704771 | 0.470963 | 0.661983 |
-| History joint U | 0.445443 | 0.693170 | 0.450203 | 0.671977 |
-| History frozen U | 0.479989 | 0.706731 | 0.476365 | 0.672431 |
-
-**SWaT**
-
-| Method | AP | ROC-AUC | VUS-PR | VUS-ROC |
-| --- | --- | --- | --- | --- |
-| Native Z | 0.784892 | 0.851313 | 0.555679 | 0.696760 |
-| History Z | 0.787593 | 0.855493 | 0.563266 | 0.702569 |
-| Native U | 0.752374 | 0.846517 | 0.621046 | 0.797047 |
-| History joint U | 0.756319 | 0.849155 | 0.627997 | 0.794651 |
-| History frozen U | 0.759666 | 0.849667 | 0.612149 | 0.772340 |
-
-**SMD, all 28 machines on isolated QUERY**
-
-| Method | AP | ROC-AUC | VUS-PR | VUS-ROC |
-| --- | --- | --- | --- | --- |
-| Native Z | 0.508680 | 0.823137 | 0.522723 | 0.876205 |
-| History Z | 0.510073 | 0.824876 | 0.524997 | 0.877945 |
-| Native U | 0.529291 | 0.852211 | 0.564969 | 0.904697 |
-| History joint U | 0.530701 | 0.853777 | 0.570570 | 0.905646 |
-| History frozen U | 0.527584 | 0.850863 | 0.560903 | 0.902626 |
-
-On the PSM and SWaT QUERY axes [23115, 87744) and [608634, 944856), freezing history raises AP over joint U by 0.034547 and 0.003346. It still reduces AP relative to the same history Z by 0.014815 and 0.027927. On SMD, freezing raises AP by 0.017511 over history Z, while lowering AP by 0.003117 relative to joint U and 0.001707 relative to native U. In the SMD macro results it also trails both U controls on ROC and the two VUS measures. A and B match windows, optimizer settings and evaluation within each task. The trainable scope distinguishes them. Independent public and QUERY axes are never subtracted. [PSM and SWaT paired updates](../../docs/experiments/timeradar_history_frozen_u/RESULTS.md) · [SMD paired updates](../../docs/experiments/timeradar_history_smd28/RESULTS.md)
-
-### 5.4 Few-shot use and the project source stage
-
-**PSM**
-
-| Method | AP | ROC-AUC | VUS-PR | VUS-ROC |
-| --- | --- | --- | --- | --- |
-| Native F | 0.490911 | 0.709871 | 0.445992 | 0.657114 |
-| History F | 0.414480 | 0.699875 | 0.405909 | 0.596017 |
-| History F without project source training | 0.500383 | 0.706939 | 0.432083 | 0.594296 |
-| History normal support only | 0.489766 | 0.705545 | 0.464848 | 0.653762 |
-
-**SWaT**
-
-| Method | AP | ROC-AUC | VUS-PR | VUS-ROC |
-| --- | --- | --- | --- | --- |
-| Native F | 0.785673 | 0.864714 | 0.570619 | 0.729388 |
-| History F | 0.207556 | 0.682016 | 0.212370 | 0.612702 |
-| History F without project source training | 0.189456 | 0.631232 | 0.193316 | 0.532711 |
-| History normal support only | 0.786659 | 0.856745 | 0.573390 | 0.711603 |
-
-**SMD**
-
-| Method | AP | ROC-AUC | VUS-PR | VUS-ROC |
-| --- | --- | --- | --- | --- |
-| Native F | 0.482435 | 0.810085 | 0.442484 | 0.822987 |
-| History F | 0.390505 | 0.675853 | 0.342528 | 0.710838 |
-| History F without project source training | 0.425551 | 0.729163 | 0.389340 | 0.756812 |
-
-PSM and SWaT use one anomaly event of 191 and 940 labeled points, respectively. The ten eligible SMD devices use ten complete events of 126–1,215 labeled points each, 4,587 total. Each task uses exactly 512 labeled normal points and yields 413 overlapping normal endpoints. Additional numeric history is tabulated separately. The other 18 SMD devices have insufficient legal support and are excluded from F only. Z and U are recomputed over the same machines and QUERY axes in the ten-device companion table. Relative to frozen-history U, F changes AP by −0.065509, −0.552109 and −0.188680 on PSM, SWaT and the eligible SMD tasks. These contrasts compare complete use conditions with different objectives and permissions.
-
-| Dataset | Comparison | AP | ROC-AUC | VUS-PR | VUS-ROC | AP W/T/L |
-| --- | --- | --- | --- | --- | --- | --- |
-| PSM | History F − Native F | -0.076430 | -0.009996 | -0.040082 | -0.061097 | 0/0/1 |
-| PSM | History F − History F without project source training | -0.085902 | -0.007065 | -0.026174 | +0.001721 | 0/0/1 |
-| PSM | History F − History normal support only | -0.075285 | -0.005671 | -0.058938 | -0.057745 | 0/0/1 |
-| SWaT | History F − Native F | -0.578117 | -0.182698 | -0.358248 | -0.116686 | 0/0/1 |
-| SWaT | History F − History F without project source training | +0.018100 | +0.050784 | +0.019054 | +0.079991 | 1/0/0 |
-| SWaT | History F − History normal support only | -0.579103 | -0.174729 | -0.361020 | -0.098901 | 0/0/1 |
-| SMD | History F − Native F | -0.091930 | -0.134232 | -0.099956 | -0.112150 | 2/0/8 |
-| SMD | History F − History F without project source training | -0.035046 | -0.053311 | -0.046812 | -0.045974 | 3/0/7 |
-
-With the original joint-gradient F, all three domains lose AP relative to native F. SWaT's positive project-source contrast occurs at low absolute AP, 0.207556 versus 0.189456. Removing the ranking term and its pair exposures yields considerably higher AP on PSM and SWaT under the same history initialization and normal plan. The ranking formulation and limited supports therefore give a poor complete F procedure in this setting. The result does not identify whether the loss geometry, the positive sample allocation, or the joint update dynamics accounts for the deterioration. [Paired values and full Z/U references](../../docs/experiments/timeradar_history_paper/TABLES.md) · [Support budget](../../docs/experiments/timeradar_history_paper/F_support_budget.csv)
-
-![SMD public and few-shot AP differences. The public pane contains all 28 devices. The few-shot panes contain the ten independently qualified devices.](figures/timeradar_history_smd_paired.svg)
-
-#### Fixed restriction of the direct ranking gradient
-
-| Domain | History Z | Native F | Original History F | Revised History F | Official-start revised History F |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| PSM | 0.494804 | 0.490911 | 0.414480 | 0.469868 | 0.479933 |
-| SWaT | 0.787593 | 0.785673 | 0.207556 | 0.775890 | 0.781017 |
-| SMD | 0.535378 | 0.482435 | 0.390505 | 0.485425 | 0.480007 |
-
-All rows are AP on the identical QUERY axis, with the ten eligible SMD machines used for every SMD value. The project-source revision improves all four metrics against original History F in each domain. On SMD the AP difference is +0.094920 (nine wins and one loss), with median +0.006389. Relative to Native F, AP changes by −0.021043, −0.009783, and +0.002990 on PSM, SWaT, and SMD. The latter coexists with lower ROC-AUC, VUS-PR and VUS-ROC. PSM and SWaT still favor labeled-normal-only continuation in AP. Compared with the same official-start revision, project source initialization changes AP by −0.010065, −0.005127, and +0.005418. These results establish recovery from the original degradation, with limited evidence for competitive few-shot or project-initialization gains. [Full four-metric tables and per-device evidence](../../docs/experiments/timeradar_history_f_revision/RESULTS.md)
-
-The original F reduced pair loss while raising normal SELECT copy error from 0.302475 to 0.549144 on PSM and from 0.193413 to 1.162360 on SWaT. Under the decoder-only pair gradient the corresponding medians are 0.279572 and 0.188851. Median injection RMS relative to the native latent grew even as error decreased. The fixed initial batch showed ranking gradients 4.4–10.0 times the copy norm across the three parameter groups and varied gradient cosines. Orientation and magnitude were measured before AdamW. The intervention restricts the direct rank update, with copy training still active in the history path. The observed recovery does not uniquely identify the original failure mechanism. [Reconstruction, variance and gradient diagnostics](../../docs/experiments/timeradar_history_f_revision/DIAGNOSTICS.md)
-
-### 5.5 Structural ablations and relative-shift sensitivity
-
-**PSM**
-
-| Method | AP | ROC-AUC | VUS-PR | VUS-ROC |
-| --- | --- | --- | --- | --- |
-| History-conditioned TimeRadar | 0.495524 | 0.719034 | 0.468786 | 0.658618 |
-| Matched native TimeRadar continuation | 0.492870 | 0.717044 | 0.469319 | 0.661607 |
-| Own-variable historical context | 0.492784 | 0.718351 | 0.466855 | 0.657471 |
-| Fine-scale historical context | 0.494841 | 0.718722 | 0.468776 | 0.658535 |
-
-**SWaT**
-
-| Method | AP | ROC-AUC | VUS-PR | VUS-ROC |
-| --- | --- | --- | --- | --- |
-| History-conditioned TimeRadar | 0.728971 | 0.838661 | 0.469702 | 0.672024 |
-| Matched native TimeRadar continuation | 0.722847 | 0.834580 | 0.461426 | 0.664574 |
-| Own-variable historical context | 0.730962 | 0.840043 | 0.473239 | 0.673322 |
-| Fine-scale historical context | 0.729745 | 0.839058 | 0.470405 | 0.673156 |
-
-Full history has small positive AP differences against both ablations on PSM and small negative differences on SWaT. The own-variable arm removes 16,640 parameters and produces identical chosen-channel output when only other channels' history changes. The fine-scale arm keeps the same registered weights and reduces each variable's historical memory from 28 to 16 tokens for a 512-point history. Both controls use the same source windows and selection rule. The public evidence does not establish a consistent advantage of either added structural component. [Paired ablations](../../docs/experiments/timeradar_history_paper/structure_difference_summary.csv) · [Parameter and route checks](../../docs/experiments/timeradar_history_paper/structure_check.json)
-
-| Dataset | Method | Paired ticks | Shift vs clean AUC | Amplitude vs clean AUC | Shift vs amplitude AUC |
+| Detector | Use | PSM AP | PSM ROC-AUC | SWaT AP | SWaT ROC-AUC |
 | --- | --- | --- | --- | --- | --- |
-| PSM | Matched native TimeRadar continuation | 192 | 0.499864 | 0.505832 | 0.494656 |
-| PSM | History-conditioned TimeRadar | 192 | 0.500136 | 0.506782 | 0.493869 |
-| SWaT | Matched native TimeRadar continuation | 160 | 0.500605 | 0.519180 | 0.482305 |
-| SWaT | History-conditioned TimeRadar | 160 | 0.501445 | 0.508281 | 0.492539 |
+| Full model | Z | 0.454884 | 0.717942 | 0.738883 | 0.843418 |
+| Matched TimeRadar, constant history | Z | 0.465988 | 0.715904 | 0.721198 | 0.833369 |
+| Full structure, copy-only training | Z | 0.461209 | 0.718325 | 0.738428 | 0.843314 |
+| Official TimeRadar V | archive | 0.494071 | 0.714661 | 0.734178 | 0.839639 |
+| Archived native continuation, native V | archive | 0.492870 | 0.717044 | 0.722847 | 0.834580 |
+| Archived history, native V | archive | 0.495524 | 0.719034 | 0.728971 | 0.838661 |
+| LEFT | archive | 0.577412 | 0.775419 | 0.543882 | 0.820670 |
+| CATCH | archive | 0.437276 | 0.646114 | NA | NA |
+| PCA | archive | 0.534686 | 0.792039 | NA | NA |
+| DADA | archive | 0.396643 | 0.604112 | 0.507774 | 0.799337 |
+| TimeRCD | archive | 0.303209 | 0.476468 | 0.217393 | 0.676516 |
+| Level deviation | archive | 0.439256 | 0.653728 | 0.744804 | 0.831599 |
 
-The fixed probe compares eligible relative shifts against their clean counterpart and the energy-matched amplitude edit. Relative shift is the simulated positive condition. The reported AUCs summarize overlapping, paired ticks from six PSM and five SWaT block/edit pairs. Shift versus clean stays near 0.50 for both checkpoints. The probe supports a sensitivity comparison, with limited evidence of shift-specific separation. [Probe measurements](../../docs/experiments/timeradar_history_paper/controlled_summary.csv)
+| Detector | Use | PSM VUS-PR | PSM VUS-ROC | SWaT VUS-PR | SWaT VUS-ROC |
+| --- | --- | --- | --- | --- | --- |
+| Full model | Z | 0.452028 | 0.661059 | 0.484196 | 0.688350 |
+| Matched TimeRadar, constant history | Z | 0.457956 | 0.664754 | 0.461070 | 0.664755 |
+| Full structure, copy-only training | Z | 0.455337 | 0.661593 | 0.481668 | 0.687345 |
+| Official TimeRadar V | archive | 0.462378 | 0.654056 | 0.475467 | 0.671378 |
+| Archived native continuation, native V | archive | 0.469319 | 0.661607 | 0.461426 | 0.664574 |
+| Archived history, native V | archive | 0.468786 | 0.658618 | 0.469702 | 0.672024 |
+| LEFT | archive | 0.574606 | 0.784912 | 0.534722 | 0.809097 |
+| CATCH | archive | 0.527617 | 0.695567 | NA | NA |
+| PCA | archive | 0.529244 | 0.765728 | NA | NA |
+| DADA | archive | 0.440513 | 0.651205 | 0.434901 | 0.764781 |
+| TimeRCD | archive | 0.349912 | 0.532348 | 0.208880 | 0.640861 |
+| Level deviation | archive | 0.448187 | 0.655545 | 0.464239 | 0.643780 |
 
-Under the longer source budget, full history falls below both structural variants in AP on PSM and SWaT. The SMD improvement uses the full history path with only the matched native control available, leaving the separate variable and scale contributions unresolved. The unchanged fixed probe yields full-history shift-versus-clean AUC 0.500461 on PSM and 0.499961 on SWaT. [Long-budget structural and probe results](../../docs/experiments/timeradar_history_source_budget/TABLES.md)
+On PSM, the historical input improves ROC-AUC slightly relative to constant history, alongside losses in AP and both VUS measures. PSM AP also falls below the official detector, complete LEFT and PCA. On SWaT, the historical input improves all four measures relative to constant history. SWaT AP exceeds official TimeRadar by 0.0047 and falls below level deviation by 0.0059. LEFT has lower SWaT AP but higher VUS-PR and VUS-ROC. The gaps depend on which feature of the ranking is evaluated. PSM CATCH averages its three archived seeds. LEFT and CATCH are target-normal-trained offline methods; DADA and TimeRCD use pretrained offline windows and distinct target-scaling protocols. Missing common-axis rows are marked NA. [Absolute results and per-row permissions](../../docs/experiments/timeradar_history_deviation/metrics.csv)
 
-### 5.6 Computational cost
+### 5.2 Frozen, unlabeled and few-shot deployment
 
-The 38 F-related fits and two structural fits use 4.46 and 0.19 A40 process-hours. New F, public SMD and structural scoring use 7.87, 4.02 and 3.95 process-hours. SMD public scoring reuses 858,164 exact frozen-source results and forwards 1,215,772 newly covered endpoints. Including external and controlled scoring, the new work uses 20.54 process-hours. Four-card queue wall time is 5.20 hours. The peak training allocation is 5.81 GiB. Process time includes measured runtime overhead and can include concurrent jobs on the same GPU. [Original-stage cost](../../docs/experiments/timeradar_history_paper/cost.json)
+| Detector | Use | PSM AP | PSM ROC-AUC | SWaT AP | SWaT ROC-AUC |
+| --- | --- | --- | --- | --- | --- |
+| Full model | Z | 0.429132 | 0.708229 | 0.795679 | 0.860100 |
+| Full model | U | 0.431287 | 0.708288 | 0.795578 | 0.860032 |
+| Full model | F | 0.481993 | 0.717593 | 0.789627 | 0.851662 |
+| Full model | Normal support continuation | 0.441577 | 0.710152 | 0.795795 | 0.860244 |
+| Matched TimeRadar, constant history | Z | 0.450093 | 0.703217 | 0.784657 | 0.850724 |
+| Matched TimeRadar, constant history | U | 0.454409 | 0.704526 | 0.784468 | 0.850880 |
+| Matched TimeRadar, constant history | F | 0.493405 | 0.709734 | 0.784899 | 0.849335 |
+| Full structure, copy-only training | Z | 0.437392 | 0.708944 | 0.795132 | 0.859784 |
+| Official start, initial history | F | 0.443327 | 0.697501 | 0.798107 | 0.850913 |
 
-The follow-up F revision uses 3.036 A40 process-hours for training and 4.637 for 1,107,884 score evaluations, with an additional 106.69 process-seconds for the diagnostics. Peak allocated training memory is 6.47 GiB. [F revision cost](../../docs/experiments/timeradar_history_f_revision/cost.json)
+| Detector | Use | PSM VUS-PR | PSM VUS-ROC | SWaT VUS-PR | SWaT VUS-ROC |
+| --- | --- | --- | --- | --- | --- |
+| Full model | Z | 0.429092 | 0.633462 | 0.577987 | 0.715078 |
+| Full model | U | 0.429945 | 0.633320 | 0.577253 | 0.714856 |
+| Full model | F | 0.451409 | 0.642085 | 0.566477 | 0.704144 |
+| Full model | Normal support continuation | 0.435280 | 0.634257 | 0.578165 | 0.715937 |
+| Matched TimeRadar, constant history | Z | 0.436570 | 0.635180 | 0.556484 | 0.697209 |
+| Matched TimeRadar, constant history | U | 0.438982 | 0.635831 | 0.556311 | 0.697359 |
+| Matched TimeRadar, constant history | F | 0.456560 | 0.635434 | 0.547622 | 0.691032 |
+| Full structure, copy-only training | Z | 0.433455 | 0.634618 | 0.574458 | 0.712904 |
+| Official start, initial history | F | 0.434849 | 0.619963 | 0.605722 | 0.738753 |
 
-The fixed source-budget extension adds 3.007 A40 process-hours for training and 12.748 for public scoring of 3,528,136 endpoints. The same fixed probe costs 26.9 process-seconds. The four-card queue completes in 4.01 hours. [Long-budget cost](../../docs/experiments/timeradar_history_source_budget/cost.json)
+Full-model U changes AP from Z by +0.002155 on PSM and −0.000100 on SWaT. The corresponding coordinate-weight distances from the uniform initialization are 0.0484 and 0.0531. The small ranking changes occur despite the full update budget. In F, adding the support event to normal-support continuation changes AP by +0.040415 on PSM and −0.006168 on SWaT. Using trained project parameters in place of the official-start history model changes F AP by +0.038666 on PSM and −0.008480 on SWaT. Across the two domains the effect of the learned source initialization has opposite signs under otherwise matched F. [Full precision and paired differences](../../docs/experiments/timeradar_history_deviation/TABLES.md#matched-differences)
 
-The fixed source-configuration comparison adds 7.398 A40 process-hours for 2,145,512 endpoints and 88.2 seconds of CPU aggregation. It reuses the same banks for isolated QUERY. [Score-only comparison cost](../../docs/experiments/timeradar_history_source_config/cost.json)
+### 5.3 Representation supervision and synthetic edit specificity
+
+On the public axis the difference in AP between the full and copy-only representation at the same new scoring rule is −0.006325 (PSM) and +0.000455 (SWaT). Both newly trained source arms reach their lowest normal validation MSE at step 240. For the full model normal validation MSE falls from 1.001370 to 0.919716. Its raw representation prefers the split edit in only 4 of the 32 held-out quartets at the selected step. Under the final calibrated detector, 18 of 32 paired means favor the split edit, but the mean advantage is negative and the pooled discrimination is near chance.
+
+| Model | Split vs clean AUC | Common vs clean AUC | Split vs common AUC | Paired score difference | Split wins / windows |
+| --- | --- | --- | --- | --- | --- |
+| Full model | 0.483398 | 0.482910 | 0.498291 | -0.000034 | 18/32 |
+| Matched TimeRadar, constant history | 0.490723 | 0.489746 | 0.499756 | -0.000038 | 19/32 |
+| Full structure, copy-only training | 0.481445 | 0.480469 | 0.499756 | -0.000041 | 15/32 |
+
+The three AUC comparisons test different claims. Neither reliable detection against clean inputs nor reliable preference for relative over common changes was observed. The 32 windows constitute one fixed normal-source panel; the two directions per window reuse the same background. These data leave relative-timing specificity and weak-change detection unestablished. Source fitting used 0.208 A40-hours and frozen feature extraction used 8.900 A40-hours. Two million target score positions were evaluated. Total GPU allocation including startup and idle lanes is bounded by 9.449 A40-hours. [Probe data](../../docs/experiments/timeradar_history_deviation/probe.csv) · [Measurement boundaries](../../docs/experiments/timeradar_history_deviation/cost.json)
 
 ## 6. Discussion and limitations
 
-The effect of conditioning reconstruction on history varies with the target, source configuration, training budget and evaluation range. It leaves gaps to strong complete detectors, and the structural ablations indicate task-dependent benefits. A reduction of normal source copy MSE or a detectable response to history substitution is evidence of path participation. The public comparisons and qualified relative-shift probes provide separate evidence about detection. Under the fixed budget extension, normal validation error falls consistently and the matched history advantage strengthens on the SMD public grid. SMD's isolated QUERY shows a slightly negative AP difference and a lower VUS-PR than Native. Holding the TEP + HAI weights fixed across targets reveals a particularly large SWaT AP loss on both axes. The longer-budget evidence uses one training seed and frozen Z. Its implications for U and F remain untested.
-
-The U findings depend on task and update scope. Keeping history frozen recovers part of the joint-update PSM loss, alongside smaller dataset-dependent gains and VUS tradeoffs. The original supervised F update damages ranking when both objectives update the history path. Restricting the direct pair gradient repairs much of that deterioration and reduces normal SELECT error. The repaired F remains below the same-axis History Z AP across domains and shows no consistent advantage over Native F or official-start F. The 10-device SMD support qualification and the one-event budget define the few-shot population in this study. Historical CAL limitations, unequal external model information permissions and prior target development exposure constrain interpretation. These data do not establish weak-anomaly, explicit lag, contamination-robustness or generalized few-shot benefits.
+A scheduled update, a nonzero gradient and a change in the decoder establish that a computation took place. Its detection value depends on what it ranks above what on the target. Comparing real and constant history tests the value of past observations while controlling the parameter allocation. Comparing copy-only and joint source training at the same new readout tests the learned representation under two training objectives. Neither contrast alone identifies which particular variable interaction or scale is responsible. The balanced synthetic edits test relative timing at a fixed perturbation family; they cannot establish physical causality or sensitivity to unlabelled real fault types.
 
 ## 7. Conclusion
 
-We integrate a trainable multivariable multiscale history path into the complex reconstruction of TimeRadar and retain its native endpoint detector. The matched frozen comparisons find conditional AP gains, including on the SMD public grid at the longer budget and on PSM isolated QUERY with the same long-budget TEP + HAI weights. SWaT loses AP on both axes with these checkpoints. Mixed unlabeled replay has task-dependent effects. The decoder-only pair gradient mitigates the original few-shot degradation. F remains below the frozen history counterpart in AP on all three domains, and its competitive gains are limited. The structural and intervention tests delimit the evidence for the added history computations. The matched results leave cross-target detection gains and the independent contributions of variable and scale modeling on SMD unresolved.
+The same history-conditioned TimeRadar parameters support frozen detection, unlabeled consistency adaptation and one-event supervised adjustment of the score metric. Observed history improved public and isolated frozen AP on SWaT and reduced it on PSM. The added representation objective contributed little on SWaT and lowered PSM AP relative to the copy-only representation at the new readout. The controlled test did not establish preferential detection of relative shifts. PSM benefited from its labeled event relative to its own frozen model, while the constant-history F comparator retained higher PSM AP. The evidence supports task-dependent effects of historical input and target supervision. Establishing a cross-target advantage of the learning objective and confirming the claimed temporal mechanism remain open.
 
 ## References
 

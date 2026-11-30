@@ -1,0 +1,19 @@
+{
+  "base_git": "a46e078bd35bf38ed9bec67761a0513f6259ec3c",
+  "python": "3.12.13",
+  "torch": "2.12.0+cu130",
+  "cuda": "13.0",
+  "numpy": "2.4.6",
+  "sklearn": "1.7.2",
+  "gpu": "NVIDIA A40",
+  "code": {
+    "run_timeradar_history_deviation.py": "d4998cebd08b2e1365567312c5586b946911ff657264dc8085147409b7f936d2",
+    "check_history_deviation_edits.py": "a9f0c8905ad2b520faf7c34712417fa9315603c6388f1274952cc708d697a821",
+    "timeradar_history_context.py": "32e6f2a1e5f6b253bd48584715bbfceddafdd281644b13596f251b124137b2e4",
+    "timeradar_history_deviation.py": "b8a0a58bd7803e5cd3500a45883ee3ef61c7b8cedc57135d78cafef323c630e5",
+    "timeradar_history_deviation_eval.py": "05ab0169036f24f147420fe1c50c5f0297789959abe3c3406ca7d5867d55ec96",
+    "timeradar_history_experiment.py": "1e72a650ebcd82708154813c27cc52f73c63f78a73f73f773477babb08f7e591",
+    "left_smd_reliability_eval.py": "0ba69a54ec89a55f24df6a4934bb8c79fe079f7935e96a60bbb7e06b8a5b31ef"
+  },
+  "note": "Hashes are executed bytes. The published forward additionally rejects C<2. Import cleanup and EOF normalization have no effect on these multivariate runs."
+}

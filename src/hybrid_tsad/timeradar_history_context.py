@@ -123,7 +123,8 @@ class HistoryConditionedTimeRadar(nn.Module):
         self.native.eval()
         return self
 
-    def forward(self, history, current, *, history_start, current_start, bypass=False):
+    def forward(self, history, current, *, history_start, current_start, bypass=False,
+                deviation=False):
         if current.ndim != 3 or current.shape[:2] != (1, 100):
             raise ValueError("Native W100 and B1 are required")
         if history.shape[2] != current.shape[2] or history_start + history.shape[1] != current_start:
@@ -134,8 +135,11 @@ class HistoryConditionedTimeRadar(nn.Module):
         if bypass:
             with fixed_native_rng(current.device):
                 return self.native(current, norm=0, mask_mode="c", copies=10)
-        memory, own = self.history(history)
         channels = current.shape[2]
+        if deviation and channels < 2:
+            raise ValueError("Cross-variable deviation requires at least two variables")
+        memory, own = self.history(history)
+        deviations = []
 
         def condition(module, args, representation):
             expected = (10 * channels, 20, 256)
@@ -153,6 +157,14 @@ class HistoryConditionedTimeRadar(nn.Module):
                 q = query.transpose(0, 1).reshape(channels, 10 * 20, -1)
                 context, _ = self.cross(q, memory, memory, need_weights=False)
                 context = context.reshape(channels, 10, 20, -1).transpose(0, 1)
+            if deviation:
+                read = context.reshape(10, channels, 20, -1)
+                z = nn.functional.normalize(query + read, dim=-1) * math.sqrt(own.shape[-1])
+                u = nn.functional.normalize(own, dim=-1)[None, :, None] * math.sqrt(own.shape[-1])
+                def off_diagonal(product):
+                    return product.sum(1).square() - product.square().sum(1)
+                gram_error = off_diagonal(z.square()) + off_diagonal(u.square()) - 2*off_diagonal(z*u)
+                deviations.append(gram_error.clamp_min(0).mean(1) / (channels*(channels-1)))
             delta = self.output(context).reshape(10 * channels, 20, 512)
             real, imag = delta.chunk(2, -1)
             return representation + torch.complex(real, imag)
@@ -160,7 +172,8 @@ class HistoryConditionedTimeRadar(nn.Module):
         handle = self.native.encoder.register_forward_hook(condition)
         try:
             with fixed_native_rng(current.device):
-                return self.native(current, norm=0, mask_mode="c", copies=10)
+                result = self.native(current, norm=0, mask_mode="c", copies=10)
+                return (*result, deviations[0]) if deviation else result
         finally:
             handle.remove()
 

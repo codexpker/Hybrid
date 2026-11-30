@@ -1,9 +1,8 @@
 # TimeRadar history-context method manuscript
 
-The active manuscript is [History-Conditioned Time–Frequency Reconstruction for Multivariate Time-Series Anomaly Detection](draft.md). The [PDF snapshot of the original F experiment](history_context.pdf), [method definition](method_definition.md), [experiment report](../../docs/experiments/timeradar_history_paper/RESULTS.md) and [full-precision evidence and protocol](../../docs/experiments/timeradar_history_paper/PROTOCOL.md) cover the complete TimeRadar method and its public, Z/U/F and structure evaluations.
+The [active English manuscript](draft.md) and [mathematical definition](method_definition.md) describe the same integrated detector. The implementation uses the official TimeRadar backbone. The trainable historical patches, cross-variable attention and multiscale interactions are project modules. A single [milestone schedule](../../docs/research_scope.md) tracks the paper and experiments through December 12.
 
-
-The current Markdown incorporates the [fixed F gradient revision](../../docs/experiments/timeradar_history_f_revision/RESULTS.md), the [fixed 1,920-step source-budget comparison](../../docs/experiments/timeradar_history_source_budget/RESULTS.md) and the [fixed source-configuration comparison](../../docs/experiments/timeradar_history_source_config/RESULTS.md). The PDF retains the earlier experiment snapshot.
+The [two-domain results](../../docs/experiments/timeradar_history_deviation/RESULTS.md) and [four-metric comparisons](../../docs/experiments/timeradar_history_deviation/TABLES.md) report the first integrated development package. The [locked development protocol](../../docs/experiments/timeradar_history_deviation/PROTOCOL.md) fixes the source supervision, target permissions, scoring and comparisons. The [previous native-V manuscript](https://github.com/codexpker/Hybrid/blob/a46e078bd35bf38ed9bec67761a0513f6259ec3c/manuscript/next_generation_20261115/draft.md) and [earlier F experiment PDF](history_context.pdf) document earlier versions. The active revision is maintained in Markdown.
 
 ## Archived LEFT empirical study
 
