@@ -63,14 +63,14 @@ def select_panel(m, arm, records, draws):
                 proxy_wins=sum(v > 0 for v in contrast), windows=len(draws))
 
 
-def fit(w, out, arm):
-    assert arm in ("full", "null")
+def fit(w, out, arm, *, plan_root=DEV, source_records=pools):
+    assert arm in ("full", "null", "self_history", "fine_history")
     dest = out/"source"/arm
     dest.mkdir(parents=True, exist_ok=True)
-    data = pools(w)
-    with np.load(w/DEV/"plans.npz") as plans:
+    data = source_records(w)
+    with np.load(w/plan_root/"plans.npz") as plans:
         draws, selected_draws = plans["source"], plans["select"]
-    m = model(w, "history")
+    m = model(w, arm if arm in ("self_history", "fine_history") else "history")
     opt = optimizer(m)
     start = time.monotonic()
     best = np.inf
@@ -131,14 +131,16 @@ def fit(w, out, arm):
     dump(dest/"receipt.json", dict(arm=arm, steps=240,
          selected_step=min(selected,key=lambda r:(r["copy"],r["step"]))["step"],
          sha256=sha(dest/"selected.pt"), seconds=time.monotonic()-start,
-         peak_bytes=torch.cuda.max_memory_allocated(), plan=sha(w/DEV/"plans.npz")))
+         peak_bytes=torch.cuda.max_memory_allocated(), plan=sha(w/plan_root/"plans.npz"),
+         source_plan_root=str(plan_root), parameters=sum(p.numel() for p in m.parameters()),
+         trainable=sum(p.numel() for p in m.parameters() if p.requires_grad)))
 
 
-def restore(w, out, arm):
-    m = model(w, "history")
+def restore(w, out, arm, *, plan_root=DEV):
+    m = model(w, arm if arm in ("self_history", "fine_history") else "history")
     if arm == "initial":
         return m, "official-plus-seed2025-initial-context"
-    root = w/DEV/"source/history" if arm == "copy" else out/"source"/arm
+    root = w/plan_root/"source/history" if arm == "copy" else out/"source"/arm
     path = root/"selected.pt"
     digest = sha(path)
     assert digest == read(root/"receipt.json")["sha256"]
