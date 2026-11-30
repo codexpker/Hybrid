@@ -1,0 +1,119 @@
+{
+  "base_commit": "e9e01d1a566c8c5a73c1fbc1cf52950be5cd6074",
+  "new_score_source_fold": "tep_hai",
+  "checkpoints": [
+    {
+      "source_fold": "tep_smd",
+      "source_budget": 240,
+      "arm": "native",
+      "source_selected_step": 240,
+      "checkpoint_sha256": "37e89c19cda85c468192ce0af31660d2d6b873bfffe228ae3d7175c8f8dfb90d",
+      "source_plan_sha256": "732fbe17707a24e5716ca1e85a3bc4473c9287d37255ec1c92cc7b3ff12ff905",
+      "checkpoint_path": "results/timeradar_history_development_v1/source/native/selected.pt",
+      "checkpoint_receipt_sha256": "836ecf520117be40ff3dbc22342e57be314b5bf81d41c2571b2e6642dbb5b76a"
+    },
+    {
+      "source_fold": "tep_smd",
+      "source_budget": 240,
+      "arm": "history",
+      "source_selected_step": 240,
+      "checkpoint_sha256": "9c80a133e0867440d6d8c9dad63b3351bbc6ddc1e25affd6eb5fcca436f52fc7",
+      "source_plan_sha256": "732fbe17707a24e5716ca1e85a3bc4473c9287d37255ec1c92cc7b3ff12ff905",
+      "checkpoint_path": "results/timeradar_history_development_v1/source/history/selected.pt",
+      "checkpoint_receipt_sha256": "b0eec1fea5907bf4499696804368a322757e7c938664d451bc8a69ac59f11b0a"
+    },
+    {
+      "source_fold": "tep_smd",
+      "source_budget": 1920,
+      "arm": "native",
+      "source_selected_step": 1920,
+      "checkpoint_sha256": "7a943d0c2ae6acb85954ffb538b9c8a4efd1493d6a8f2677fc5fe3017dd51548",
+      "source_plan_sha256": "8dbb96a4ec4187cb9793751443c660a4b9f20c02b63303d90bf0b0e63c7afb9d",
+      "checkpoint_path": "results/timeradar_history_source_budget_v1/tep_smd/source/native/selected.pt",
+      "checkpoint_receipt_sha256": "850b25d21089f5280dc418cf49d7fb751af3305db84da2765b41d39127187f72"
+    },
+    {
+      "source_fold": "tep_smd",
+      "source_budget": 1920,
+      "arm": "history",
+      "source_selected_step": 1920,
+      "checkpoint_sha256": "ec6b47d12c2d8a7ed875c5c5b88ecda1eeecb97ff957537f3823e65ff07bba7d",
+      "source_plan_sha256": "8dbb96a4ec4187cb9793751443c660a4b9f20c02b63303d90bf0b0e63c7afb9d",
+      "checkpoint_path": "results/timeradar_history_source_budget_v1/tep_smd/source/history/selected.pt",
+      "checkpoint_receipt_sha256": "90a9d265c11d2dc56650b6c3a224cd2397d04d1db8a95c8794381f40cfa95aa6"
+    },
+    {
+      "source_fold": "tep_hai",
+      "source_budget": 240,
+      "arm": "native",
+      "source_selected_step": 240,
+      "checkpoint_sha256": "03e5d7edd9e1ee2e880f5f2f689180ff2db27eba38720b55d5410fc75ede9437",
+      "source_plan_sha256": "8723876f1249df333e522de2d29b97ff9f11f3472969d806500ae830d0d6c220",
+      "checkpoint_path": "results/timeradar_history_smd28_v1/source/native/selected.pt",
+      "checkpoint_receipt_sha256": "05a8ae48491c2367085fbad352765c3f6624ae4ad3a9b1365520399cad6b1685"
+    },
+    {
+      "source_fold": "tep_hai",
+      "source_budget": 240,
+      "arm": "history",
+      "source_selected_step": 240,
+      "checkpoint_sha256": "106faf3288d1cc33e416ed4bbe87232568f74a38c33e54a0a39ac1640b4acec5",
+      "source_plan_sha256": "8723876f1249df333e522de2d29b97ff9f11f3472969d806500ae830d0d6c220",
+      "checkpoint_path": "results/timeradar_history_smd28_v1/source/history/selected.pt",
+      "checkpoint_receipt_sha256": "a3f7cd14582f0326b517fd05e53ba3e6fa9b00387e4d8f38b9172bc550b0b346"
+    },
+    {
+      "source_fold": "tep_hai",
+      "source_budget": 1920,
+      "arm": "native",
+      "source_selected_step": 1920,
+      "checkpoint_sha256": "cd0b7f83105a3817b45504ea4daad9aa60dae7401a98f8d1b335d2c5741d6079",
+      "source_plan_sha256": "89d5692e5a6c76a9304d4010bacbe7f752a35e1afaaf3765bc161c12acd389d6",
+      "checkpoint_path": "results/timeradar_history_source_budget_v1/tep_hai/source/native/selected.pt",
+      "checkpoint_receipt_sha256": "f983fc090c7d0d23314f809cee7adabbbaf859106ef6f041a96c12b1c81de8fb"
+    },
+    {
+      "source_fold": "tep_hai",
+      "source_budget": 1920,
+      "arm": "history",
+      "source_selected_step": 1880,
+      "checkpoint_sha256": "7d77e7369dc17e2be472964fcd108fccd18dc018c75b51d7cbbbe34113e87f17",
+      "source_plan_sha256": "89d5692e5a6c76a9304d4010bacbe7f752a35e1afaaf3765bc161c12acd389d6",
+      "checkpoint_path": "results/timeradar_history_source_budget_v1/tep_hai/source/history/selected.pt",
+      "checkpoint_receipt_sha256": "b656126dd3e23487324a78f543273d29382de5a079a5b9384de3b4a31413ff32"
+    }
+  ],
+  "targets": {
+    "PSM": {
+      "parts": 4,
+      "public_axis": [
+        611,
+        87744
+      ],
+      "query_axis": [
+        23115,
+        87744
+      ],
+      "public_origin": 0,
+      "query_origin": 22504,
+      "public_input_sha256": "4a15abe7667e7ac4edfbde8a0752b7d7e7a4a4f1bf99aefaecbe6f589d48823f",
+      "query_input_sha256": "69eccc9b2e7c565ab3c3b6996dc403332ddfe399fe245306470bc1232593fa95"
+    },
+    "SWAT": {
+      "parts": 24,
+      "public_axis": [
+        495611,
+        944856
+      ],
+      "query_axis": [
+        608634,
+        944856
+      ],
+      "public_origin": 495000,
+      "query_origin": 608023,
+      "public_input_sha256": "d6c928482bf1f08817a4b96c6ff3eee9e2cec5534ed9bd259133b92520771947",
+      "query_input_sha256": "6e3e2bfdd61d829320f8c2c9aad3df095112f4177d29a739fe4ba37e1398b3b9"
+    }
+  },
+  "archived_entity_sha256": "9de8268bfeb277e5d7d8eb8fa008fe5d4910a0ce4dbc3175a56c42b6d0c01950"
+}

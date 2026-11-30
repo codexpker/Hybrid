@@ -28,9 +28,6 @@ def schedule(out, workspace):
 
 def run(workspace,out):
     pending=schedule(out,workspace)
-    devices=list(range(4))
-    active={}
-    failed=[]
 
     def trained(fold,arm):
         return (out/fold/"source"/arm/"receipt.json").is_file()
@@ -43,7 +40,7 @@ def run(workspace,out):
             return all(trained(fold,a) for a in ("native","history"))
         return trained(fold,arm)
 
-    def launch(device,job):
+    def command_for(job):
         action,fold,arm,task,part,parts=job
         command=[sys.executable,"-u","-m",MODULE,action,str(workspace),str(out),"--fold",fold]
         if arm is not None:
@@ -52,11 +49,23 @@ def run(workspace,out):
             command.extend(["--task",task])
         if parts is not None:
             command.extend(["--part",str(part),"--parts",str(parts)])
+        return command
+
+    run_jobs(workspace,out,pending,ready,command_for)
+
+
+def run_jobs(workspace,out,pending,ready,command_for):
+    devices=list(range(4))
+    active={}
+    failed=[]
+    (out/"logs").mkdir(parents=True,exist_ok=True)
+
+    def launch(device,job):
         env={**os.environ,"CUDA_VISIBLE_DEVICES":str(device),"OMP_NUM_THREADS":"1",
              "MKL_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1"}
         name="_".join(str(v) for v in job if v is not None)
         with (out/"logs"/f"{name}.log").open("ab") as log:
-            subprocess.run(command,cwd=workspace,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
+            subprocess.run(command_for(job),cwd=workspace,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         while pending or active:

@@ -130,7 +130,8 @@ def scoring_input(w,task,panel):
     return x,0,(611,len(x))
 
 
-def score_target(w,out,task,method,panel,part,parts,*,checkpoint_path=None):
+def score_target(w,out,task,method,panel,part,parts,*,checkpoint_path=None,identity=None,
+                 expected_input_sha256=None):
     started=time.monotonic()
     torch.set_num_threads(1)
     if checkpoint_path is not None:
@@ -156,9 +157,14 @@ def score_target(w,out,task,method,panel,part,parts,*,checkpoint_path=None):
     if receipt.is_file():
         cached=read(receipt)
         assert cached["checkpoint_sha256"]==checkpoint and cached["score_sha256"]==sha(bank)
+        assert all(cached.get(k)==v for k,v in (identity or {}).items())
+        if expected_input_sha256 is not None:
+            assert cached["numeric_input_sha256"]==expected_input_sha256
         return
     x,origin,(lo,hi)=scoring_input(w,task,panel)
     fingerprint=array_hash(x)
+    if expected_input_sha256 is not None:
+        assert fingerprint==expected_input_sha256
     idx=np.arange(lo+(hi-lo)*part//parts,lo+(hi-lo)*(part+1)//parts)
     scores=np.empty(len(idx),dtype=np.float64)
     reuse=np.zeros(len(idx),dtype=bool)
@@ -192,7 +198,8 @@ def score_target(w,out,task,method,panel,part,parts,*,checkpoint_path=None):
     dump(receipt,dict(part=part,parts=parts,points=len(idx),start=int(idx[0]),stop=int(idx[-1])+1,
         checkpoint_sha256=checkpoint,score_sha256=sha(bank),numeric_input_sha256=fingerprint,
         forwarded_points=int((~reuse).sum()),reused_points=int(reuse.sum()),archived_Z_sha256=archive_sha,
-        seconds=time.monotonic()-started,peak_bytes=torch.cuda.max_memory_allocated(),labels_read=False))
+        seconds=time.monotonic()-started,peak_bytes=torch.cuda.max_memory_allocated(),labels_read=False,
+        **(identity or {})))
     print("SCORED",panel,task,method,part,flush=True)
 
 
