@@ -70,8 +70,12 @@ def extract(w, out, fold, arm, task, part, parts):
     meta=read(out/"binding.json")
     if task in ("scale","replay"):
         with np.load(w/planroot/"plans.npz") as plan:
-            keys=(plan["source"][:2].reshape(-1,3) if task=="scale" else
-                  np.unique(plan["replay"].reshape(-1,3),axis=0))
+            calibration=np.unique(plan["source"][:2].reshape(-1,3),axis=0)
+            keys=calibration
+            if task=="replay":
+                used={tuple(row) for row in calibration}
+                keys=np.asarray([row for row in np.unique(plan["replay"].reshape(-1,3),axis=0)
+                                 if tuple(row) not in used])
         data=(source_pools(w) if smd else pools(w))["fit"]
         def window(key):
             return get_source(data,key,"cuda")
