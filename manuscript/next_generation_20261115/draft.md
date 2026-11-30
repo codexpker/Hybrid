@@ -2,13 +2,13 @@
 
 ## Abstract
 
-A detector can reconstruct a multivariate sequence accurately while assigning similar scores to a coordinated process change and a disruption of relative timing. We study whether a reconstruction model can learn to distinguish these changes using normal source records and controlled edits. We condition the complex encoder of pretrained TimeRadar on a trainable representation of strictly past multivariate observations. We train the interaction on pairs of complementary timing edits for which the two classes contain exactly the same individual channel trajectories. At inference the detector measures a change in cross-channel products in this learned space together with native reconstruction disagreement. Frozen deployment, adaptation on unlabeled mixtures and adaptation with one labeled event share this detector. Their differences lie in which data can update the coordinate weights. On the common public grid, observed history changed AP relative to the capacity-matched constant-history detector by −0.0111 on PSM and +0.0177 on SWaT. Holding observed history and the readout fixed, adding the source representation objective changed AP by −0.0063 and +0.0005, respectively. Relative and common shifts produced almost indistinguishable score distributions in held-out source windows. Supervised adjustment improved PSM relative to normal support alone and reduced SWaT AP. The results separate a task-specific benefit of observed history from the unresolved value of the proposed representation supervision.
+A detector can reconstruct a multivariate sequence accurately while assigning similar scores to a coordinated process change and a disruption of relative timing. We study whether a reconstruction model can learn to distinguish these changes using normal source records and controlled edits. We condition the complex encoder of pretrained TimeRadar on a trainable representation of strictly past multivariate observations. We train the interaction on pairs of complementary timing edits for which the two classes contain exactly the same individual channel trajectories. At inference the detector measures a change in cross-channel products in this learned space together with native reconstruction disagreement. Frozen deployment, adaptation on unlabeled mixtures and adaptation with one labeled event share this detector. Their differences lie in which data can update the coordinate weights. On the common public grid, observed history changed AP relative to the capacity-matched constant-history detector by −0.0111 on PSM and +0.0177 on SWaT. Holding observed history and the readout fixed, adding the source representation objective changed AP by −0.0063 and +0.0005, respectively. Relative and common shifts produced almost indistinguishable score distributions in held-out source windows. On the SMD public grid the full detector also fell below constant history (AP difference -0.0011). On the isolated SMD grid it exceeded constant history by 0.0074, while unlabeled adaptation changed its own AP by -0.0004. Supervised adjustment improved PSM relative to normal support alone and reduced AP on SWaT and the ten support-qualified SMD machines. The results separate a task-specific benefit of observed history from the unresolved value of the proposed representation supervision.
 
 ## 1. Introduction
 
 Suppose that several sensors move together when a process changes operating state. Shifting part of the response slightly later can leave each sensor's individual range plausible while altering its relationship to the others. A detector that responds to the edit boundary or the magnitude of a disturbance could appear sensitive to the delay even if it has learned little about these relationships. We pair common and relative changes so that individual channel edits and their pooled energy balance exactly within each training quartet.
 
-The method joins two roles for history. The current complex representation queries a multiscale memory of the preceding record before reconstruction. The same query and memory read define coordinates in which a discrepancy between present and past cross-variable products can be measured. This construction raises three empirical questions. Does the full score compete with a matched current-input detector and with established detectors? Do unlabeled target observations or a small labeled support set improve its ordering of anomalies? Does supervision on the constructed changes help distinguish them on held-out examples? We examine each question on its own information and evaluation axis.
+The method joins two roles for history. The current complex representation queries a multiscale memory of the preceding record before reconstruction. The same query and memory read define coordinates in which a discrepancy between present and past cross-variable products can be measured. This construction raises three empirical questions. Does the full score compete with a matched current-input detector and with established detectors? Do unlabeled target observations or a small labeled support set improve its ordering of anomalies? Does supervision on the constructed changes help distinguish them on held-out examples? We examine each question on its own information and evaluation axis. The architecture and score were fixed on the two development domains before the full SMD comparison and structural experiments.
 
 ## 2. Related work and attribution
 
@@ -29,7 +29,7 @@ d_{mk}=\frac{\sum_{p=1}^{20}\sum_{a\ne b}
 
 The two products compare cross-sectional relationships in the same learned coordinate. Summing over distinct pairs admits an exact linear-in-\(C\) reduction for this statistic. Pooling across rotated patches yields a current-window measurement available at its final observation; it does not locate the change within the window. The products are symmetric in the two variables.
 
-**Source training.** Each source batch contains 16 normal TEP and 16 normal SMD windows. Two windows, one per domain, also provide auxiliary supervision. Within each window we construct a smooth interior shift of 64 points in either direction, using a displacement of 2, 4 or 6 observations. Two edits shift all variables together. Two others use opposite signs for a fixed random partition and then reverse those signs. Let \(\Delta\) be the difference between the mean relative-edit and common-edit values of \(\mathrm{mean}_{m,k}d_{mk}\). Add the quartet-average \(0.1\,\mathrm{softplus}((0.1-\Delta)/0.1)\) to the original ten-copy reconstruction MSE. The copy term trains the history path, its complex injection and the decoder. The quartet term differentiates through the query and history read. All inherited encoder weights remain frozen. The earliest minimum of normal reconstruction MSE on SOURCE SELECT determines the checkpoint across steps 0, 40, …, 240. No real source anomaly labels are required.
+**Source training.** For the PSM and SWaT fold each source batch contains 16 normal TEP and 16 normal SMD windows. For the SMD fold the second half comes from HAI; source selection, score calibration and replay also use the TEP/HAI fold. Two windows, one per domain, also provide auxiliary supervision. Within each window we construct a smooth interior shift of 64 points in either direction, using a displacement of 2, 4 or 6 observations. Two edits shift all variables together. Two others use opposite signs for a fixed random partition and then reverse those signs. Let \(\Delta\) be the difference between the mean relative-edit and common-edit values of \(\mathrm{mean}_{m,k}d_{mk}\). Add the quartet-average \(0.1\,\mathrm{softplus}((0.1-\Delta)/0.1)\) to the original ten-copy reconstruction MSE. The copy term trains the history path, its complex injection and the decoder. The quartet term differentiates through the query and history read. All inherited encoder weights remain frozen. The earliest minimum of normal reconstruction MSE on SOURCE SELECT determines the checkpoint across steps 0, 40, …, 240. No real source anomaly labels are required.
 
 **Detection and target use.** Let \(a,b\) be the source-FIT medians of native endpoint sample variance \(V\) and window-average deviation, respectively, each floored at \(10^{-6}\). Average \(d/b\) within each complementary half of the ten copies to obtain vectors \(t_1,t_2\), and set \(t=(t_1+t_2)/2\). The deployed score is
 
@@ -42,75 +42,93 @@ Frozen use (Z) sets \(\beta=0\). Unlabeled (U) and few-shot (F) use independentl
 
 ## 4. Experimental design
 
-We use PSM and SWaT with all 25 and 31 project variables, respectively, and one development seed. Both have historical development exposure. The source-trained weights and source calibration are shared across the targets. One capacity-matched control receives a constant zero history with the same shape. It learns its own source and target endpoints with the same budgets and new score. The history architecture trained with copy loss alone supplies the objective ablation; we recompute the new representation and score from its compatible archived weights. Previous detectors scored solely with \(V\) provide descriptive references. The earlier public SMD and qualified F results belong to that earlier model version. [Archived version and evidence](https://github.com/codexpker/Hybrid/blob/a46e078bd35bf38ed9bec67761a0513f6259ec3c/manuscript/next_generation_20261115/draft.md)
+We use PSM, SWaT and all 28 SMD machines with 25, 31 and 38 variables, respectively, and one project seed. All three targets have historical project development exposure. PSM and SWaT share source-trained weights and calibration. SMD has its own domain-excluding TEP/HAI source fold, shared by all machines. The target domain determines the fold by design; no target results select the source weights. One capacity-matched control receives a constant zero history with the same shape. It learns its own source and target endpoints with the same budgets and new score. The history architecture trained with copy loss alone supplies the objective ablation; we recompute the new representation and score from its compatible archived weights. Previous detectors scored solely with \(V\) provide descriptive references. The archived V-only SMD rows identify the previous detector; the present version recomputes its score from newly extracted features for all 28 machines. [Archived version and evidence](https://github.com/codexpker/Hybrid/blob/a46e078bd35bf38ed9bec67761a0513f6259ec3c/manuscript/next_generation_20261115/draft.md)
 
 We use average precision (AP) as the primary ordering measure, alongside ROC-AUC, VUS-PR and VUS-ROC. Each new endpoint is evaluated at the existing legal points for its role. Public comparison with external detectors uses PSM [611, 87744) and SWaT [495611, 944856). Differences between Z, U and F use the isolated QUERY portions [23115, 87744) and [608634, 944856), respectively. Causal project scores are available at the indexed endpoint. Full-window LEFT and CATCH scores can use later values in their window. The external methods have their own target training and scaling permissions. The target QUERY labels enter the final evaluator after the weights and banks are sealed. Historical public development exposure still limits generalization claims.
 
-F uses one eligible labeled event per task and a 512-point labeled normal block, with additional unlabeled past needed to build each exact numerical footprint. Normal-support continuation uses the same block and optimizer without the event ranking term. Official-start F inherits the original pretrained backbone and initial project history module, then receives source numerical calibration and the same target support. This isolates the effect of learned project source parameters under F. An F–U contrast also changes the target information and update objectives. The historical CAL permissions do not certify a normal false-positive budget.
+F uses one eligible labeled event per task and a 512-point labeled normal block, with additional unlabeled past needed to build each exact numerical footprint. Normal-support continuation uses the same block and optimizer without the event ranking term. Official-start F inherits the original pretrained backbone and initial project history module, then receives source numerical calibration and the same target support. This isolates the effect of learned project source parameters under F. An F–U contrast also changes the target information and update objectives. For SMD we compute each metric per machine and average with equal weights; all comparisons involving F use only the ten qualified machines on their isolated QUERY. The remaining 18 have insufficient support. Each public comparison uses the archived per-machine external intersection. All U updates and F events reuse their exact archived time indices. The historical CAL permissions do not certify a normal false-positive budget.
 
 ## 5. Results
 
 ### 5.1 Public method comparison
 
-| Detector | Use | PSM AP | PSM ROC-AUC | SWaT AP | SWaT ROC-AUC |
-| --- | --- | --- | --- | --- | --- |
-| Full model | Z | 0.454884 | 0.717942 | 0.738883 | 0.843418 |
-| Matched TimeRadar, constant history | Z | 0.465988 | 0.715904 | 0.721198 | 0.833369 |
-| Full structure, copy-only training | Z | 0.461209 | 0.718325 | 0.738428 | 0.843314 |
-| Official TimeRadar V | archive | 0.494071 | 0.714661 | 0.734178 | 0.839639 |
-| Archived native continuation, native V | archive | 0.492870 | 0.717044 | 0.722847 | 0.834580 |
-| Archived history, native V | archive | 0.495524 | 0.719034 | 0.728971 | 0.838661 |
-| LEFT | archive | 0.577412 | 0.775419 | 0.543882 | 0.820670 |
-| CATCH | archive | 0.437276 | 0.646114 | NA | NA |
-| PCA | archive | 0.534686 | 0.792039 | NA | NA |
-| DADA | archive | 0.396643 | 0.604112 | 0.507774 | 0.799337 |
-| TimeRCD | archive | 0.303209 | 0.476468 | 0.217393 | 0.676516 |
-| Level deviation | archive | 0.439256 | 0.653728 | 0.744804 | 0.831599 |
+| Method | PSM AP | PSM ROC-AUC | SWaT AP | SWaT ROC-AUC | SMD AP | SMD ROC-AUC |
+| --- | --- | --- | --- | --- | --- | --- |
+| Complete history model · Z | 0.454884 | 0.717942 | 0.738883 | 0.843418 | 0.448377 | 0.815656 |
+| Constant history, capacity matched · Z | 0.465988 | 0.715904 | 0.721198 | 0.833369 | 0.449473 | 0.818270 |
+| Copy-only source, same score · Z | 0.461209 | 0.718325 | 0.738428 | 0.843314 | 0.450046 | 0.815657 |
+| Official TimeRadar V | 0.494071 | 0.714661 | 0.734178 | 0.839639 | 0.445019 | 0.811898 |
+| Archived native continuation V | 0.492870 | 0.717044 | 0.722847 | 0.834580 | 0.447659 | 0.815794 |
+| Archived history V | 0.495524 | 0.719034 | 0.728971 | 0.838661 | 0.450046 | 0.820403 |
+| LEFT | 0.577412 | 0.775419 | 0.543882 | 0.820670 | 0.499277 | 0.877592 |
+| CATCH | 0.437276 | 0.646114 | NA | NA | NA | NA |
+| PCA | 0.534686 | 0.792039 | NA | NA | NA | NA |
+| DADA | 0.396643 | 0.604112 | 0.507774 | 0.799337 | 0.415220 | 0.850334 |
+| TimeRCD | 0.303209 | 0.476468 | 0.217393 | 0.676516 | 0.474035 | 0.859204 |
+| Level deviation | 0.439256 | 0.653728 | 0.744804 | 0.831599 | 0.422062 | 0.789872 |
 
-| Detector | Use | PSM VUS-PR | PSM VUS-ROC | SWaT VUS-PR | SWaT VUS-ROC |
-| --- | --- | --- | --- | --- | --- |
-| Full model | Z | 0.452028 | 0.661059 | 0.484196 | 0.688350 |
-| Matched TimeRadar, constant history | Z | 0.457956 | 0.664754 | 0.461070 | 0.664755 |
-| Full structure, copy-only training | Z | 0.455337 | 0.661593 | 0.481668 | 0.687345 |
-| Official TimeRadar V | archive | 0.462378 | 0.654056 | 0.475467 | 0.671378 |
-| Archived native continuation, native V | archive | 0.469319 | 0.661607 | 0.461426 | 0.664574 |
-| Archived history, native V | archive | 0.468786 | 0.658618 | 0.469702 | 0.672024 |
-| LEFT | archive | 0.574606 | 0.784912 | 0.534722 | 0.809097 |
-| CATCH | archive | 0.527617 | 0.695567 | NA | NA |
-| PCA | archive | 0.529244 | 0.765728 | NA | NA |
-| DADA | archive | 0.440513 | 0.651205 | 0.434901 | 0.764781 |
-| TimeRCD | archive | 0.349912 | 0.532348 | 0.208880 | 0.640861 |
-| Level deviation | archive | 0.448187 | 0.655545 | 0.464239 | 0.643780 |
+| Method | PSM VUS-PR | PSM VUS-ROC | SWaT VUS-PR | SWaT VUS-ROC | SMD VUS-PR | SMD VUS-ROC |
+| --- | --- | --- | --- | --- | --- | --- |
+| Complete history model · Z | 0.452028 | 0.661059 | 0.484196 | 0.688350 | 0.464112 | 0.867981 |
+| Constant history, capacity matched · Z | 0.457956 | 0.664754 | 0.461070 | 0.664755 | 0.470014 | 0.872330 |
+| Copy-only source, same score · Z | 0.455337 | 0.661593 | 0.481668 | 0.687345 | 0.466988 | 0.868006 |
+| Official TimeRadar V | 0.462378 | 0.654056 | 0.475467 | 0.671378 | 0.467439 | 0.868794 |
+| Archived native continuation V | 0.469319 | 0.661607 | 0.461426 | 0.664574 | 0.468022 | 0.869933 |
+| Archived history V | 0.468786 | 0.658618 | 0.469702 | 0.672024 | 0.471322 | 0.873564 |
+| LEFT | 0.574606 | 0.784912 | 0.534722 | 0.809097 | 0.542618 | 0.917325 |
+| CATCH | 0.527617 | 0.695567 | NA | NA | NA | NA |
+| PCA | 0.529244 | 0.765728 | NA | NA | NA | NA |
+| DADA | 0.440513 | 0.651205 | 0.434901 | 0.764781 | 0.475637 | 0.898659 |
+| TimeRCD | 0.349912 | 0.532348 | 0.208880 | 0.640861 | 0.516894 | 0.909403 |
+| Level deviation | 0.448187 | 0.655545 | 0.464239 | 0.643780 | 0.420655 | 0.854446 |
 
 On PSM, the historical input improves ROC-AUC slightly relative to constant history, alongside losses in AP and both VUS measures. PSM AP also falls below the official detector, complete LEFT and PCA. On SWaT, the historical input improves all four measures relative to constant history. SWaT AP exceeds official TimeRadar by 0.0047 and falls below level deviation by 0.0059. LEFT has lower SWaT AP but higher VUS-PR and VUS-ROC. The gaps depend on which feature of the ranking is evaluated. PSM CATCH averages its three archived seeds. LEFT and CATCH are target-normal-trained offline methods; DADA and TimeRCD use pretrained offline windows and distinct target-scaling protocols. Missing common-axis rows are marked NA. [Absolute results and per-row permissions](../../docs/experiments/timeradar_history_deviation/metrics.csv)
 
+Across all SMD machines, public AP was 0.448377, compared with 0.449473 for constant history, 0.445019 for official TimeRadar and 0.499277 for LEFT. The full detector exceeded constant history on 12 machines and fell below it on 16. Its isolated QUERY Z instead exceeded the comparator by 0.007377 in macro AP. The two panels have different anomaly populations. [Formal tables and per-device results](../../docs/experiments/timeradar_history_formal/TABLES.md)
+
 ### 5.2 Frozen, unlabeled and few-shot deployment
 
-| Detector | Use | PSM AP | PSM ROC-AUC | SWaT AP | SWaT ROC-AUC |
-| --- | --- | --- | --- | --- | --- |
-| Full model | Z | 0.429132 | 0.708229 | 0.795679 | 0.860100 |
-| Full model | U | 0.431287 | 0.708288 | 0.795578 | 0.860032 |
-| Full model | F | 0.481993 | 0.717593 | 0.789627 | 0.851662 |
-| Full model | Normal support continuation | 0.441577 | 0.710152 | 0.795795 | 0.860244 |
-| Matched TimeRadar, constant history | Z | 0.450093 | 0.703217 | 0.784657 | 0.850724 |
-| Matched TimeRadar, constant history | U | 0.454409 | 0.704526 | 0.784468 | 0.850880 |
-| Matched TimeRadar, constant history | F | 0.493405 | 0.709734 | 0.784899 | 0.849335 |
-| Full structure, copy-only training | Z | 0.437392 | 0.708944 | 0.795132 | 0.859784 |
-| Official start, initial history | F | 0.443327 | 0.697501 | 0.798107 | 0.850913 |
+| Method | PSM AP | PSM ROC-AUC | SWaT AP | SWaT ROC-AUC | SMD AP | SMD ROC-AUC |
+| --- | --- | --- | --- | --- | --- | --- |
+| Complete history model · Z | 0.429132 | 0.708229 | 0.795679 | 0.860100 | 0.520578 | 0.836061 |
+| Complete history model · U | 0.431287 | 0.708288 | 0.795578 | 0.860032 | 0.520129 | 0.836005 |
+| Constant history, capacity matched · Z | 0.450093 | 0.703217 | 0.784657 | 0.850724 | 0.513202 | 0.831713 |
+| Constant history, capacity matched · U | 0.454409 | 0.704526 | 0.784468 | 0.850880 | 0.511556 | 0.828990 |
 
-| Detector | Use | PSM VUS-PR | PSM VUS-ROC | SWaT VUS-PR | SWaT VUS-ROC |
-| --- | --- | --- | --- | --- | --- |
-| Full model | Z | 0.429092 | 0.633462 | 0.577987 | 0.715078 |
-| Full model | U | 0.429945 | 0.633320 | 0.577253 | 0.714856 |
-| Full model | F | 0.451409 | 0.642085 | 0.566477 | 0.704144 |
-| Full model | Normal support continuation | 0.435280 | 0.634257 | 0.578165 | 0.715937 |
-| Matched TimeRadar, constant history | Z | 0.436570 | 0.635180 | 0.556484 | 0.697209 |
-| Matched TimeRadar, constant history | U | 0.438982 | 0.635831 | 0.556311 | 0.697359 |
-| Matched TimeRadar, constant history | F | 0.456560 | 0.635434 | 0.547622 | 0.691032 |
-| Full structure, copy-only training | Z | 0.433455 | 0.634618 | 0.574458 | 0.712904 |
-| Official start, initial history | F | 0.434849 | 0.619963 | 0.605722 | 0.738753 |
+| Method | PSM VUS-PR | PSM VUS-ROC | SWaT VUS-PR | SWaT VUS-ROC | SMD VUS-PR | SMD VUS-ROC |
+| --- | --- | --- | --- | --- | --- | --- |
+| Complete history model · Z | 0.429092 | 0.633462 | 0.577987 | 0.715078 | 0.538037 | 0.879354 |
+| Complete history model · U | 0.429945 | 0.633320 | 0.577253 | 0.714856 | 0.538943 | 0.880254 |
+| Constant history, capacity matched · Z | 0.436570 | 0.635180 | 0.556484 | 0.697209 | 0.530162 | 0.882035 |
+| Constant history, capacity matched · U | 0.438982 | 0.635831 | 0.556311 | 0.697359 | 0.527767 | 0.880892 |
+
+**One-event support population.** All SMD rows in the following table use the same ten machines and QUERY endpoints.
+
+| Method | PSM AP | PSM ROC-AUC | SWaT AP | SWaT ROC-AUC | SMD AP | SMD ROC-AUC |
+| --- | --- | --- | --- | --- | --- | --- |
+| Complete history model · Z | 0.429132 | 0.708229 | 0.795679 | 0.860100 | 0.553983 | 0.831043 |
+| Complete history model · U | 0.431287 | 0.708288 | 0.795578 | 0.860032 | 0.557926 | 0.832907 |
+| Complete history model · F | 0.481993 | 0.717593 | 0.789627 | 0.851662 | 0.491325 | 0.806202 |
+| Constant history, capacity matched · Z | 0.450093 | 0.703217 | 0.784657 | 0.850724 | 0.544613 | 0.822225 |
+| Constant history, capacity matched · U | 0.454409 | 0.704526 | 0.784468 | 0.850880 | 0.539433 | 0.814210 |
+| Constant history, capacity matched · F | 0.493405 | 0.709734 | 0.784899 | 0.849335 | 0.554320 | 0.832603 |
+| Complete history model · Normal support only | 0.441577 | 0.710152 | 0.795795 | 0.860244 | 0.552730 | 0.831439 |
+| Official-start history, no project source fit · F | 0.443327 | 0.697501 | 0.798107 | 0.850913 | 0.500636 | 0.814565 |
+
+| Method | PSM VUS-PR | PSM VUS-ROC | SWaT VUS-PR | SWaT VUS-ROC | SMD VUS-PR | SMD VUS-ROC |
+| --- | --- | --- | --- | --- | --- | --- |
+| Complete history model · Z | 0.429092 | 0.633462 | 0.577987 | 0.715078 | 0.521280 | 0.850664 |
+| Complete history model · U | 0.429945 | 0.633320 | 0.577253 | 0.714856 | 0.528909 | 0.854072 |
+| Complete history model · F | 0.451409 | 0.642085 | 0.566477 | 0.704144 | 0.456882 | 0.830287 |
+| Constant history, capacity matched · Z | 0.436570 | 0.635180 | 0.556484 | 0.697209 | 0.505150 | 0.854372 |
+| Constant history, capacity matched · U | 0.438982 | 0.635831 | 0.556311 | 0.697359 | 0.498250 | 0.851458 |
+| Constant history, capacity matched · F | 0.456560 | 0.635434 | 0.547622 | 0.691032 | 0.521638 | 0.857056 |
+| Complete history model · Normal support only | 0.435280 | 0.634257 | 0.578165 | 0.715937 | 0.521376 | 0.852046 |
+| Official-start history, no project source fit · F | 0.434849 | 0.619963 | 0.605722 | 0.738753 | 0.453568 | 0.817767 |
 
 Full-model U changes AP from Z by +0.002155 on PSM and −0.000100 on SWaT. The corresponding coordinate-weight distances from the uniform initialization are 0.0484 and 0.0531. The small ranking changes occur despite the full update budget. In F, adding the support event to normal-support continuation changes AP by +0.040415 on PSM and −0.006168 on SWaT. Using trained project parameters in place of the official-start history model changes F AP by +0.038666 on PSM and −0.008480 on SWaT. Across the two domains the effect of the learned source initialization has opposite signs under otherwise matched F. [Full precision and paired differences](../../docs/experiments/timeradar_history_deviation/TABLES.md#matched-differences)
+
+On all 28 machines, full-model U changed AP by -0.000450 relative to its own Z, with 12 gains and 16 losses. Among the 10 qualified machines F changed AP by -0.062658 from the matching Z and by -0.061405 from normal-support continuation. Project source training changed SMD F AP by -0.009311 relative to official-start F; five differences were positive and five negative. Ten labeled events supplied 4,587 abnormal observations, alongside ten normal blocks of 512 observations. [Qualified comparisons](../../docs/experiments/timeradar_history_formal/paired_summary.csv)
 
 ### 5.3 Representation supervision and synthetic edit specificity
 
@@ -124,13 +142,19 @@ On the public axis the difference in AP between the full and copy-only represent
 
 The three AUC comparisons test different claims. Neither reliable detection against clean inputs nor reliable preference for relative over common changes was observed. The 32 windows constitute one fixed normal-source panel; the two directions per window reuse the same background. These data leave relative-timing specificity and weak-change detection unestablished. Source fitting used 0.208 A40-hours and frozen feature extraction used 8.900 A40-hours. Two million target score positions were evaluated. Total GPU allocation including startup and idle lanes is bounded by 9.449 A40-hours. [Probe data](../../docs/experiments/timeradar_history_deviation/probe.csv) · [Measurement boundaries](../../docs/experiments/timeradar_history_deviation/cost.json)
 
+**Historical structure and deployed components.** Removing historical variable mixing and isolating history K/V per variable lowered public AP by 0.017122 on PSM and 0.010074 on SWaT. The score still pooled cross-variable products. The fine-scale-only model marginally exceeded the full model on SWaT and gained 0.008651 AP on PSM. These results distinguish the observed benefit of cross-variable historical access on the two development datasets from the limited evidence for using all three scales. At the same scoring rule, representation supervision changed SMD public AP by -0.001669 relative to copy-only source learning. With identical full-model weights the V-only public AP was 0.495243/0.729117/0.449862 on PSM/SWaT/SMD, while the relation term alone yielded 0.231138/0.126687/0.099944. The official combined score remained fixed throughout. [Structure, score components and all four metrics](../../docs/experiments/timeradar_history_formal/TABLES.md)
+
+**Weak perturbations.** We rescored all archived H1 pulses and their equal-energy smooth controls on four normal backgrounds in each development domain. Each mean was taken over the same original event ticks. For both the full and constant-history model all 16 PSM pairs favored the pulse and all 16 SWaT pairs favored the smooth control. Full-model AUC for pulse against clean was 0.5625 on PSM and 0.5234 on SWaT. Against the smooth comparator it was 0.5586 and 0.4297. The paired responses therefore gave no consistent weak-change advantage attributable to observed history. [Weak-edit results](../../docs/experiments/timeradar_history_formal/weak_summary.csv)
+
+The formal package added four 240-step source fits, 56 full-budget unlabeled endpoints and 40 qualified supervised or normal-support endpoints. Source training, feature extraction and the weak probe took 14.733 A40-hours in measured work. An upper bound charging all four lanes during the queue plus the probe was 15.089 A40-hours. Source model fitting and feature calibration excluded SMD entirely on its target fold. [Computational costs](../../docs/experiments/timeradar_history_formal/cost.json)
+
 ## 6. Discussion and limitations
 
 A scheduled update, a nonzero gradient and a change in the decoder establish that a computation took place. Its detection value depends on what it ranks above what on the target. Comparing real and constant history tests the value of past observations while controlling the parameter allocation. Comparing copy-only and joint source training at the same new readout tests the learned representation under two training objectives. Neither contrast alone identifies which particular variable interaction or scale is responsible. The balanced synthetic edits test relative timing at a fixed perturbation family; they cannot establish physical causality or sensitivity to unlabelled real fault types.
 
 ## 7. Conclusion
 
-The same history-conditioned TimeRadar parameters support frozen detection, unlabeled consistency adaptation and one-event supervised adjustment of the score metric. Observed history improved public and isolated frozen AP on SWaT and reduced it on PSM. The added representation objective contributed little on SWaT and lowered PSM AP relative to the copy-only representation at the new readout. The controlled test did not establish preferential detection of relative shifts. PSM benefited from its labeled event relative to its own frozen model, while the constant-history F comparator retained higher PSM AP. The evidence supports task-dependent effects of historical input and target supervision. Establishing a cross-target advantage of the learning objective and confirming the claimed temporal mechanism remain open.
+The same history-conditioned TimeRadar parameters support frozen detection, unlabeled consistency adaptation and one-event supervised adjustment of the score metric. Observed history improved public and isolated frozen AP on SWaT and reduced it on PSM. The added representation objective contributed little on SWaT and lowered PSM AP relative to the copy-only representation at the new readout. The controlled test did not establish preferential detection of relative shifts. PSM benefited from its labeled event relative to its own frozen model, while the constant-history F comparator retained higher PSM AP. The evidence supports task-dependent effects of historical input and target supervision. Across the three public datasets the new representation objective did not reliably improve detection over the same-score copy-only control. SMD confirms the distinction between public and isolated results and shows a substantially lower F AP than frozen deployment on its support-qualified population. Cross-variable historical access has evidence on the two structural controls' development domains; the necessity of multiple scales and specificity to relative timing or weak changes remain unestablished.
 
 ## References
 

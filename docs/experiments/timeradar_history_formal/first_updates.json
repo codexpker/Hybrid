@@ -1,0 +1,62 @@
+[
+  {
+    "fold": "tep_hai",
+    "arm": "full",
+    "pair_grads_query_patch_cross_decoder": [
+      0.00040571438148617744,
+      2.5184212063322775e-05,
+      5.989034252706915e-05,
+      null
+    ],
+    "decoder_changed": true,
+    "native_forward_equal": true,
+    "balanced_energy": true,
+    "copy": 0.6217373502440751,
+    "pair": 0.13132861256599426
+  },
+  {
+    "fold": "tep_hai",
+    "arm": "null",
+    "pair_grads_query_patch_cross_decoder": [
+      0.00045539846178144217,
+      0.0,
+      6.682666571578011e-05,
+      null
+    ],
+    "decoder_changed": true,
+    "native_forward_equal": true,
+    "balanced_energy": true,
+    "copy": 0.6217373502440751,
+    "pair": 0.13132664561271667
+  },
+  {
+    "fold": "tep_smd",
+    "arm": "fine_history",
+    "pair_grads_query_patch_cross_decoder": [
+      0.0003509137313812971,
+      2.896312071243301e-05,
+      4.934090975439176e-05,
+      null
+    ],
+    "decoder_changed": true,
+    "native_forward_equal": true,
+    "balanced_energy": true,
+    "copy": 0.5890973105560988,
+    "pair": 0.13136112689971924
+  },
+  {
+    "fold": "tep_smd",
+    "arm": "self_history",
+    "pair_grads_query_patch_cross_decoder": [
+      0.0004193098866380751,
+      3.420409484533593e-05,
+      5.873966438230127e-05,
+      null
+    ],
+    "decoder_changed": true,
+    "native_forward_equal": true,
+    "balanced_energy": true,
+    "copy": 0.5890973105560988,
+    "pair": 0.1313568726181984
+  }
+]

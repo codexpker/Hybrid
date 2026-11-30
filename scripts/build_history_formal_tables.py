@@ -20,13 +20,15 @@ def label(arm,stage):
 
 
 def build(root):
-    rows=pd.read_csv(root/"entity.csv")
+    rows=pd.read_csv(root/"entity.csv",keep_default_na=False)
+    rows[METRICS]=rows[METRICS].apply(pd.to_numeric,errors="raise")
     rows["domain"]=rows.entity.map(lambda n: n if n=="PSM" else "SWaT" if n=="SWAT" else "SMD")
     eligible=set(pd.read_csv(root/"eligibility.csv").query("eligible").entity)
     assert len(eligible)==10
     keys=["domain","entity","arm","stage","panel"]
     # Reduce any repeated external training seeds inside entity before pooling devices.
     data=rows.groupby(keys,as_index=False)[METRICS].mean()
+    assert len(data.query("domain=='SMD' and arm=='null' and stage=='Z' and panel=='public'"))==28
     populations={"all":data, "qualified":data[(data.domain!="SMD")|data.entity.isin(eligible)]}
     tables=[]
     summaries=[]
@@ -34,7 +36,7 @@ def build(root):
         selected=populations[pop].query("panel==@panel")
         tables.extend(["## "+heading,""])
         for i in (0,2):
-            header=["Method"]+[f"{d} {m}" for d in DOMAINS for m in METRICS[i:i+2]]
+            header=["Method"]+[f"{d} {m.replace('_','-')}" for d in DOMAINS for m in METRICS[i:i+2]]
             body=[]
             for arm,stage in methods:
                 line=[label(arm,stage)]
@@ -62,7 +64,7 @@ def build(root):
     for panel in ("public","query"):
         render("3b. Same-weight score components, "+panel,panel,"all",[("full",s) for s in ("Z","V_only","relation_only")])
     pd.DataFrame(summaries).to_csv(root/"macro.csv",index=False)
-    (root/"TABLES.md").write_bytes(("\n".join(tables)+"\n").encode())
+    (root/"TABLES.md").write_bytes(("\n".join(tables).rstrip()+"\n").encode())
     pairs=[]
     def compare(panel,pop,a,b):
         subset=populations[pop].query("panel==@panel")
