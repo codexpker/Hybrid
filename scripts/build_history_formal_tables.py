@@ -19,7 +19,9 @@ def label(arm,stage):
     return name if stage=="archive" else f"{name} · {NAMES.get(stage,stage)}"
 
 
-def build(root):
+def build(root, output=None):
+    output = root if output is None else output
+    output.mkdir(parents=True, exist_ok=True)
     rows=pd.read_csv(root/"entity.csv",keep_default_na=False)
     rows[METRICS]=rows[METRICS].apply(pd.to_numeric,errors="raise")
     rows["domain"]=rows.entity.map(lambda n: n if n=="PSM" else "SWaT" if n=="SWAT" else "SMD")
@@ -63,8 +65,8 @@ def build(root):
     render("3a. Structure and source objective","public","all",[(a,"Z") for a in ("full","null","copy","self_history","fine_history")])
     for panel in ("public","query"):
         render("3b. Same-weight score components, "+panel,panel,"all",[("full",s) for s in ("Z","V_only","relation_only")])
-    pd.DataFrame(summaries).to_csv(root/"macro.csv",index=False)
-    (root/"TABLES.md").write_bytes(("\n".join(tables).rstrip()+"\n").encode())
+    pd.DataFrame(summaries).to_csv(output/"macro.csv",index=False)
+    (output/"TABLES.md").write_bytes(("\n".join(tables).rstrip()+"\n").encode())
     pairs=[]
     def compare(panel,pop,a,b):
         subset=populations[pop].query("panel==@panel")
@@ -90,7 +92,7 @@ def build(root):
         for stage in ("V_only","relation_only"):
             compare(panel,"all",("full","Z"),("full",stage))
     diff=pd.DataFrame(pairs)
-    diff.to_csv(root/"paired_entity.csv",index=False)
+    diff.to_csv(output/"paired_entity.csv",index=False)
     records=[]
     group=["domain","panel","population","comparison"]
     for k,v in diff.groupby(group):
@@ -99,7 +101,7 @@ def build(root):
             records.append({**dict(zip(group,k)),"metric":m,"mean":x.mean(),"median":x.median(),"sample_sd":x.std(),
                             "wins":int((x>0).sum()),"ties":int((x==0).sum()),"losses":int((x<0).sum()),
                             "valid":len(x),"entities":len(v)})
-    pd.DataFrame(records).to_csv(root/"paired_summary.csv",index=False)
+    pd.DataFrame(records).to_csv(output/"paired_summary.csv",index=False)
 
 
 if __name__=="__main__":

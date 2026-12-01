@@ -1,8 +1,18 @@
-# TimeRadar history-context method manuscript
+# History-conditioned TimeRadar • advisor review
 
-The [active English manuscript](draft.md) and [mathematical definition](method_definition.md) describe the same integrated detector. The implementation uses the official TimeRadar backbone. The trainable historical patches, cross-variable attention and multiscale interactions are project modules. A single [milestone schedule](../../docs/research_scope.md) tracks the paper and experiments through December 12.
+[Current review PDF](history_context_review.pdf) is the reading copy for the complete TimeRadar method and frozen three-group evaluation. The [English source](draft.md), [one-page advisor note](advisor_note.pdf), and [mathematical definition](method_definition.md) use the same version. The [advisor note source](ADVISOR_NOTE.md) records the questions and scope of the evidence.
 
-The [formal three-group evaluation](../../docs/experiments/timeradar_history_formal/RESULTS.md) includes the 28-machine SMD fold, qualified few-shot subset, structural controls and weak-change check. The [two-domain results](../../docs/experiments/timeradar_history_deviation/RESULTS.md) and [four-metric comparisons](../../docs/experiments/timeradar_history_deviation/TABLES.md) report the first integrated development package. The [locked development protocol](../../docs/experiments/timeradar_history_deviation/PROTOCOL.md) fixes the source supervision, target permissions, scoring and comparisons. The [previous native-V manuscript](https://github.com/codexpker/Hybrid/blob/a46e078bd35bf38ed9bec67761a0513f6259ec3c/manuscript/next_generation_20261115/draft.md) and [earlier F experiment PDF](history_context.pdf) document earlier versions. The active revision is maintained in Markdown.
+[Formal tables](../../docs/experiments/timeradar_history_formal/TABLES.md) · [Paired evidence](../../docs/experiments/timeradar_history_formal/paired_summary.csv) · [Reproduction and asset access](../../docs/experiments/timeradar_history_formal/REPRODUCTION.md) · [Active schedule](../../docs/research_scope.md)
+
+The provided build entry reconstructs the manuscript tables, architecture, result figures and both PDFs from the repository source and frozen CSVs.
+
+```bash
+python scripts/build_history_review.py --output /path/to/empty-review-directory --pdf
+```
+
+## Archived V-only TimeRadar
+
+The [earlier native-V model PDF](history_context.pdf) and its [pinned source](https://github.com/codexpker/Hybrid/blob/a46e078bd35bf38ed9bec67761a0513f6259ec3c/manuscript/next_generation_20261115/draft.md) document the earlier one-score method and F experiment.
 
 ## Archived LEFT empirical study
 
