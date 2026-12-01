@@ -76,11 +76,12 @@ def generate(width, seed):
     smooth[:,0]=env*np.linalg.norm(self_delta)/np.linalg.norm(env)
     weak=np.zeros_like(x)
     weak[:,0]=.10*env
-    for a,b in ((relative,control),(self_delta,smooth)):
+    weak_common=np.broadcast_to(.10*env[:,None]/np.sqrt(width),x.shape)
+    for a,b in ((relative,control),(self_delta,smooth),(weak,weak_common)):
         np.testing.assert_allclose((a*a).sum(),(b*b).sum())
     variants={"clean":x,"common_shift":x+common,"cross_shift":x+relative,
         "energy_common":x+control,"self_alternation":x+self_delta,
-        "energy_smooth":x+smooth,"weak_pulse":x+weak}
+        "energy_smooth":x+smooth,"weak_pulse":x+weak,"weak_common":x+weak_common}
     for v in variants.values():
         np.testing.assert_array_equal(v[:-24],x[:-24])
     return variants
@@ -124,7 +125,8 @@ def run(w,out):
             s={a:np.asarray([r["score"] for r in rows if r["width"]==width and r["model"]==key and r["variant"]==a])
                for a in {r["variant"] for r in rows}}
             for a,b in [(v,"clean") for v in sorted(s) if v!="clean"]+[
-                        ("cross_shift","energy_common"),("self_alternation","energy_smooth")]:
+                        ("cross_shift","energy_common"),("self_alternation","energy_smooth"),
+                        ("weak_pulse","weak_common")]:
                 diff=s[a]-s[b]
                 auc=roc_auc_score(np.r_[np.ones(32),np.zeros(32)],np.r_[s[a],s[b]])
                 summaries.append(dict(width=width,model=key,positive=a,reference=b,n=32,

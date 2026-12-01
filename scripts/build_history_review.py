@@ -14,7 +14,7 @@ from history_review_figures import architecture, results
 
 ROOT = Path(__file__).resolve().parents[1]
 FORMAL = ROOT / "docs/experiments/timeradar_history_formal"
-DRAFT = ROOT / "manuscript/next_generation_20261115/draft.md"
+DRAFT = ROOT / "manuscript/next_generation_20261115/draft_geometry_frozen.md"
 TABLES = {
     "public": ("1. Public detection", "2a. Frozen and mixed target use", [
         "Table 2. Absolute AP and ROC-AUC on public common grids. SMD averages all 28 machines.",
@@ -90,7 +90,7 @@ def pdf(markdown, output, source):
     tex_source.write_text(body, encoding="utf-8")
     env=os.environ.copy()
     env["SOURCE_DATE_EPOCH"]="1796083200"
-    with_header=source.name=="draft.md"
+    with_header=source==DRAFT
     args=["pandoc",tex_source.name,"-f","markdown+tex_math_single_backslash+link_attributes",
           "--pdf-engine=tectonic","-V","geometry:margin=0.78in","-V","fontsize=11pt",
           "-o",output.name]

@@ -14,6 +14,7 @@ from .timeradar_history_paper import FROZEN, read
 from .timeradar_history_evaluation import bounds
 from .timeradar_history_paper_metrics import truth
 from .timeradar_history_smd import METRICS
+from .timeradar_history_smd import array_hash
 from .trajectory_experiment import ROLES, dump
 from .trajectory_evaluation import load_author_metric, save_rows
 from .unified_lag import score
@@ -21,6 +22,15 @@ from .unified_lag import score
 
 def adapt(out, mode, z, plan, reference, replay=None, replay_index=None):
     start=time.monotonic()
+    binding={"mode":mode,"features":array_hash(z.numpy()),"reference":array_hash(reference.numpy()),
+             "plan":{k:array_hash(np.asarray(v)) for k,v in plan.items()}}
+    if replay is not None:
+        binding.update(replay=array_hash(replay.numpy()),replay_index=array_hash(replay_index))
+    if (out/"receipt.json").is_file():
+        old=read(out/"receipt.json")
+        assert old["inputs"]==binding and old["sha256"]==sha(out/"tolerance.npz")
+        with np.load(out/"tolerance.npz") as cache:
+            return torch.from_numpy(cache["b"])
     theta=torch.zeros(6,requires_grad=True)
     opt=torch.optim.AdamW([theta],lr=.01,betas=(.9,.95),weight_decay=0)
     steps=2000 if mode=="U" else 240
@@ -49,7 +59,7 @@ def adapt(out, mode, z, plan, reference, replay=None, replay_index=None):
     out.mkdir(parents=True,exist_ok=True)
     np.savez(out/"tolerance.npz",theta=theta.detach().numpy(),b=b.numpy(),source_median=reference.numpy())
     dump(out/"receipt.json",dict(steps=steps,mode=mode,seconds=time.monotonic()-start,
-          delta_l2=float(b.norm()),sha256=sha(out/"tolerance.npz"),curve=curve))
+          delta_l2=float(b.norm()),sha256=sha(out/"tolerance.npz"),curve=curve,inputs=binding))
     return b
 
 
@@ -72,7 +82,7 @@ def read_native(w,out,d,mode):
     return ix,np.concatenate(vals)
 
 
-def run(w,out):
+def run(w,out,only=None):
     tic=time.monotonic()
     scales=torch.tensor(read(out/"source/unified/scale.json")["scale"])
     with np.load(out/"plans.npz") as p:
@@ -86,6 +96,8 @@ def run(w,out):
         banks.append(dict(domain=d,arm=arm,mode=mode,panel=panel,start=int(ix[0]),stop=int(ix[-1])+1,
                           points=len(ix),path=str(bank.relative_to(out)),sha256=sha(bank)))
     for arm in ("unified","initial"):
+        if only and arm!=only[0]:
+            continue
         _,base=load(out,arm,"scale")
         mu=torch.quantile(torch.log1p(base/scales)[:,1:],.5,dim=0)
         if arm=="unified":
@@ -93,6 +105,8 @@ def run(w,out):
             replay=torch.log1p(r/scales)
             ri=position(rk,plans["replay"])
         for d in ("PSM","SWAT"):
+            if only and d!=only[1]:
+                continue
             keys,feat=load(out,arm,d)
             z=torch.log1p(feat/scales)
             q=np.arange(*bounds(d,"U"))
@@ -100,7 +114,9 @@ def run(w,out):
             support=w/FROZEN/d/"F_support_full_normal_block"
             origin=ROLES[d]["U"][0]
             with np.load(support/"plan.npz") as p:
-                f={k:position(keys,p[k]+origin) for k in ("copy","positive","negative")}
+                training_ends=np.unique(np.concatenate([p[k].ravel()+origin for k in ("copy","positive","negative")]))
+                fz=z[position(keys,training_ends)]
+                f={k:position(training_ends,p[k]+origin) for k in ("copy","positive","negative")}
                 f["weights"]=torch.as_tensor(p["weights"],dtype=z.dtype)
             if arm=="unified":
                 np.testing.assert_array_equal(keys,np.arange(*bounds(d,"Z")))
@@ -108,12 +124,22 @@ def run(w,out):
                 zv=score(z,zero)
                 emit(d,arm,"Z","public",keys,zv)
                 emit(d,arm,"Z","query",q,zv[qi])
-                ui=position(keys,plans[d]+99+origin)
-                b=adapt(out/"adapt"/d/arm/"U","U",z,{"copy":ui},mu,replay,ri)
+                target_ends=np.unique(plans[d]+99+origin)
+                assert target_ends.min()-611>=origin and target_ends.max()<ROLES[d]["U"][1]
+                uz=z[position(keys,target_ends)]
+                ui=position(target_ends,plans[d]+99+origin)
+                b=adapt(out/"adapt"/d/arm/"U","U",uz,{"copy":ui},mu,replay,ri)
                 emit(d,arm,"U","query",q,score(z[qi],b))
             for mode in (("F","normal") if arm=="unified" else ("F",)):
-                b=adapt(out/"adapt"/d/arm/mode,mode,z,f,mu)
+                if mode=="normal":
+                    only_normal=np.unique(f["copy"])
+                    plan={"copy":position(only_normal,f["copy"])}
+                    b=adapt(out/"adapt"/d/arm/mode,mode,fz[only_normal],plan,mu)
+                else:
+                    b=adapt(out/"adapt"/d/arm/mode,mode,fz,f,mu)
                 emit(d,arm,mode,"query",q,score(z[qi],b))
+    if only:
+        return
     for d in ("PSM","SWAT"):
         for mode in ("Z","U","F"):
             ix,val=read_native(w,out,d,mode)
@@ -152,4 +178,4 @@ def run(w,out):
 if __name__=="__main__":
     import sys
     torch.set_num_threads(1)
-    run(*(Path(a).resolve() for a in sys.argv[1:]))
+    run(*(Path(a).resolve() for a in sys.argv[1:3]),only=sys.argv[3:] or None)

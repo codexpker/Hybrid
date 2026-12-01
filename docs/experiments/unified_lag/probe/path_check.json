@@ -1,0 +1,65 @@
+{
+  "legal_records": true,
+  "fixed_rng": true,
+  "sequential_window_independence": true,
+  "rtol": 2e-05,
+  "atol": 2e-06,
+  "checks": [
+    {
+      "channels": 52,
+      "draw": [
+        0,
+        2,
+        359
+      ],
+      "norms": {
+        "history.patch.weight": 0.034972093999385834,
+        "filter_slope.weight": 0.04722468927502632,
+        "order_offset.weight": 49.831905364990234,
+        "native.decoder.w1": 0.44977569580078125
+      }
+    },
+    {
+      "channels": 79,
+      "draw": [
+        1,
+        0,
+        142120
+      ],
+      "norms": {
+        "history.patch.weight": 0.10418832302093506,
+        "filter_slope.weight": 0.030404070392251015,
+        "order_offset.weight": 1.1200125217437744,
+        "native.decoder.w1": 0.36423707008361816
+      }
+    },
+    {
+      "channels": 52,
+      "draw": [
+        0,
+        2,
+        327
+      ],
+      "norms": {
+        "history.patch.weight": 0.040357302874326706,
+        "filter_slope.weight": 0.06305166333913803,
+        "order_offset.weight": 55.074058532714844,
+        "native.decoder.w1": 0.4699757695198059
+      }
+    },
+    {
+      "channels": 79,
+      "draw": [
+        1,
+        0,
+        118870
+      ],
+      "norms": {
+        "history.patch.weight": 0.07179968804121017,
+        "filter_slope.weight": 0.04535328596830368,
+        "order_offset.weight": 6.748198509216309,
+        "native.decoder.w1": 0.27771010994911194
+      }
+    }
+  ]
+}

@@ -1,6 +1,10 @@
-# History-conditioned TimeRadar • advisor review
+# History-conditioned TimeRadar
 
-[Current review PDF](history_context_review.pdf) is the reading copy for the complete TimeRadar method and frozen three-group evaluation. The [English source](draft.md), [one-page advisor note](advisor_note.pdf), and [mathematical definition](method_definition.md) use the same version. The [advisor note source](ADVISOR_NOTE.md) records the questions and scope of the evidence.
+The [active development manuscript](draft.md) describes one TEP plus HAI source model with history-conditioned rotation, local lag relationships and target tolerance learning. PSM and SWaT development is complete. [Method definition](method_definition.md) · [Current results](../../docs/experiments/unified_lag/TABLES.md) · [Run entry and assets](../../docs/experiments/unified_lag/REPRODUCTION.md)
+
+## Archived three-domain geometry model
+
+The [review PDF](history_context_review.pdf), [frozen English source](draft_geometry_frozen.md) and [advisor note](advisor_note.pdf) correspond to the earlier whole-window geometry model at commit 803bdb3. The [advisor note source](ADVISOR_NOTE.md) records that version's questions and evidence.
 
 [Formal tables](../../docs/experiments/timeradar_history_formal/TABLES.md) · [Paired evidence](../../docs/experiments/timeradar_history_formal/paired_summary.csv) · [Reproduction and asset access](../../docs/experiments/timeradar_history_formal/REPRODUCTION.md) · [Active schedule](../../docs/research_scope.md)
 

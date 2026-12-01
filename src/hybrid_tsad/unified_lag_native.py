@@ -1,6 +1,5 @@
 """Bind the held-out source checkpoint and the two archived target adaptation plans."""
 import argparse
-import os
 from pathlib import Path
 
 import numpy as np
@@ -67,9 +66,13 @@ def main():
         fit_support(w,out,a.domain,"native","source","full-normal-block")
     else:
         key="native" if a.mode=="U" else "F_native_full_normal_block"
-        score_target(w,out/"native_readout"/a.mode,a.domain,"native","F",a.part,a.parts,
-                     checkpoint_path=out/a.domain/key/"selected.pt",
-                     identity=dict(source_fold="tep_hai",target_mode=a.mode))
+        if all((out/a.domain/k/"receipt.json").is_file() for k in ("native","F_native_full_normal_block")):
+            from .unified_lag_native_readout import score_pair
+            score_pair(w,out,a.domain,a.part,a.parts)
+        else:
+            score_target(w,out/"native_readout"/a.mode,a.domain,"native","F",a.part,a.parts,
+                         checkpoint_path=out/a.domain/key/"selected.pt",
+                         identity=dict(source_fold="tep_hai",target_mode=a.mode))
 
 
 if __name__=="__main__":

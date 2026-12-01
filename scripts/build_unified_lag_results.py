@@ -59,9 +59,48 @@ def build(folder, archived):
     (folder/"TABLES.md").write_text("\n".join(md)+"\n",encoding="utf-8")
 
 
+def draw(folder):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    pairs=read(folder/"paired.csv")
+    loc=read(folder/"probe/localization.csv")
+    fig,(left,right)=plt.subplots(1,2,figsize=(9.5,3.5),layout="constrained")
+    for domain,offset,color in (("PSM",-.14,"#2475A2"),("SWAT",.14,"#B65730")):
+        values=[]
+        for mode,panel in (("Z","public"),("U","query"),("F","query")):
+            r,=[r for r in pairs if r["domain"]==domain and r["panel"]==panel
+                and r["left"]=="unified_"+mode and r["right"]=="native_"+mode]
+            values.append(float(r["AP"])*100)
+        left.bar([i+offset for i in range(3)],values,width=.26,color=color,
+                 label="SWaT" if domain=="SWAT" else domain)
+    left.axhline(0,color="#454545",lw=.8)
+    left.set(xticks=range(3),xticklabels=["Public Z","QUERY U","QUERY F"],
+             ylabel="AP difference (percentage points)",title="Unified model minus matched native")
+    left.legend(frameon=False)
+    for width,marker,color in (("25","o","#2475A2"),("31","x","#B65730")):
+        auc=[]
+        for coordinate in ("known_generator_pairs","cross4","score"):
+            r,=[r for r in loc if r["width"]==width and r["coordinate"]==coordinate and r["control"]=="energy_common"]
+            auc.append(float(r["auc"]))
+        right.plot(range(3),auc,marker=marker,color=color,label=width+" variables",lw=1.1)
+    right.axhline(.5,ls="--",color="#656565",lw=.8)
+    right.set(xticks=range(3),xticklabels=["Known pairs","Pooled lag 4","Final score"],
+              ylim=(0,1.06),ylabel="ROC-AUC",title="Relative versus matched common shift")
+    right.legend(frameon=False)
+    for ax in (left,right):
+        ax.spines[["top","right"]].set_visible(False)
+    fig.savefig(folder/"development.png",dpi=180)
+    plt.close(fig)
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder",type=Path)
     p.add_argument("--archive",type=Path,default=Path("docs/experiments/timeradar_history_formal/entity.csv"))
+    p.add_argument("--figure",action="store_true")
     a=p.parse_args()
     build(a.folder,a.archive)
+    if a.figure:
+        draw(a.folder)

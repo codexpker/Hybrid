@@ -1,0 +1,15 @@
+{
+  "candidate_source_seconds": 533.7774510057643,
+  "native_source_reused_historical_seconds": 189.15284413984045,
+  "native_UF_new_training_seconds": 3215.079041153658,
+  "candidate_UF_cpu_seconds": 7.233506839722395,
+  "feature_windows": 957785,
+  "feature_job_process_seconds": 16475.63952446496,
+  "native_score_job_process_seconds": 5887.023636581842,
+  "probe_job_process_seconds": 29.377215845976025,
+  "gpu_stage_accounted_hours": 7.2613602414033895,
+  "failed_job_seconds": 0,
+  "accounting": "Queue process durations include loader/startup/writes. Attached fits use learner receipt durations; initial Python startup before those timers is unmeasured. CPU tolerance-fit receipts include any fits run during feature extraction. Final evaluator time includes only fits still needed at its start, plus bank sealing and metrics.",
+  "peak_allocated_bytes": 3915146240,
+  "evaluator_cpu_stage_elapsed_seconds": 350.34005935210735
+}
