@@ -17,7 +17,8 @@ from .unified_lag_source import source_data
 
 
 def restore(w,out,arm):
-    net=make_model(w)
+    revised=read(out/"binding.json").get("cross_selection")=="past_strength_stability"
+    net=make_model(w,history_edges=revised)
     if arm=="initial":
         return net,"official-initial-seed2025"
     receipt=read(out/"source/unified/receipt.json")

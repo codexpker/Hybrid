@@ -32,7 +32,8 @@ def run(w,out):
     groups=source_data(w)
     with np.load(out/"plans.npz") as p:
         plan,select=p["source"],p["select"]
-    m=make_model(w)
+    revised=read(out/"binding.json").get("cross_selection")=="past_strength_stability"
+    m=make_model(w,history_edges=revised)
     opt=optimizer(m)
     tic=time.monotonic()
     def forward(window):
@@ -50,7 +51,9 @@ def run(w,out):
             torch.testing.assert_close((views[0]-x).square()+(views[1]-x).square(),
                                        (views[2]-x).square()+(views[3]-x).square())
         scores=torch.stack([score(torch.log1p(m(h,v,**meta)[1]/scale),0.*scale[1:]) for v in views])
-        return F.softplus(1+scores[:2]-scores[2:]).mean()
+        gap=scores[2:]-scores[:2]
+        risk=F.softplus(1-gap) if revised else F.softplus(1+scores[:2]-scores[2:])
+        return risk.mean(),gap.detach().mean()
     curve=[]
     valid=[]
     best=float("inf")
@@ -61,9 +64,10 @@ def run(w,out):
                 for j,r in enumerate(select):
                     win=get_source(groups["select"],r,"cuda")
                     y,feat,order=forward(win)
-                    rows.append([float((y-win[1]).square().mean()),float(pair(win,79000+j)),float(order)])
-                copy,risk,order=np.mean(rows,axis=0).tolist()
-            valid.append(dict(step=step,copy=copy,proxy_risk=risk,order=order))
+                    risk,gap=pair(win,79000+j)
+                    rows.append([float((y-win[1]).square().mean()),float(risk),float(order),float(gap)])
+                copy,risk,order,gap=np.mean(rows,axis=0).tolist()
+            valid.append(dict(step=step,copy=copy,proxy_risk=risk,order=order,relative_minus_common=gap))
             if copy<best:
                 best=copy
                 save(dest/"selected.pt",dict(model=m.state_dict(),step=step,arm="unified"))
@@ -73,7 +77,7 @@ def run(w,out):
         opt.zero_grad(set_to_none=True)
         for group in opt.param_groups:
             group["lr"]=1e-4*min(1,(step+1)/24)
-        clean=risk=0.
+        clean=risk=gap_mean=0.
         for j,r in enumerate(plan[step]):
             win=get_source(groups["fit"],r,"cuda")
             y,raw,order=forward(win)
@@ -81,7 +85,7 @@ def run(w,out):
             (error/32).backward()
             clean+=float(error.detach())/32
             if j<2:
-                p=pair(win,2025000+2*step+j,step==0)
+                p,gap=pair(win,2025000+2*step+j,step==0)
                 if step==j==0:
                     params=[m.filter_slope.weight,m.order_offset.weight,m.history.patch.weight,
                             m.native.decoder.w1]
@@ -92,9 +96,10 @@ def run(w,out):
                     dump(dest/"pair_gradient.json",checks)
                 (.1*p/2).backward()
                 risk+=float(p.detach())/2
+                gap_mean+=float(gap)/2
         assert all(torch.isfinite(p.grad).all() for p in m.parameters() if p.grad is not None)
         opt.step()
-        curve.append(dict(step=step+1,copy=clean,proxy_risk=risk))
+        curve.append(dict(step=step+1,copy=clean,proxy_risk=risk,relative_minus_common=gap_mean))
         if step==0 or (step+1)%40==0:
             dump(dest/"curve.json",curve)
             dump(dest/"select.json",valid)

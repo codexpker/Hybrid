@@ -12,7 +12,7 @@ from .native_v_conditioning import load_native
 LAGS = (1, 4, 8)
 
 
-def lag_features(history, current, slope):
+def lag_features(history, current, slope, *, history_edges=False):
     """Three self and three ordered cross discrepancies; last 16 samples, per lag."""
     # For current sample zero the predecessor is real past; all scored crops
     # start after the left edge, including in the oldest reference block.
@@ -35,15 +35,23 @@ def lag_features(history, current, slope):
     for lag in LAGS:
         matrix = now.transpose(1, 2) @ vectors(index-lag)
         error = (matrix[-1] - matrix[:-1].mean(0)).square()
-        for values in (error.diagonal(), error[different]):
+        for cross, values in enumerate((error.diagonal(), error[different])):
             count = math.ceil(.1*values.numel())
-            result.append((values.topk(count).values.mean()+1e-8).sqrt())
+            if cross and history_edges:
+                past = matrix[:-1]
+                quality = past.mean(0).abs() - past.std(0, correction=0)
+                indices = quality[different].topk(count).indices
+                kept = values[indices]
+            else:
+                kept = values.topk(count).values
+            result.append((kept.mean()+1e-8).sqrt())
     return torch.stack(result)
 
 
 class UnifiedTimeRadar(HistoryConditionedTimeRadar):
-    def __init__(self, native):
+    def __init__(self, native, *, history_edges=False):
         super().__init__(native)
+        self.history_edges = history_edges
         self.order_offset = nn.Linear(self.history.width, 1)
         self.filter_slope = nn.Linear(self.history.width, 1)
         for module in (self.order_offset, self.filter_slope):
@@ -71,14 +79,14 @@ class UnifiedTimeRadar(HistoryConditionedTimeRadar):
             hr.remove()
             hp.remove()
         slope = .25*self.filter_slope(context["own"]).squeeze(-1).tanh()
-        residual = lag_features(history,current,slope)
+        residual = lag_features(history,current,slope,history_edges=self.history_edges)
         v = copies.var(0, correction=1).mean(-1)[0,-1:]
         return copies, torch.cat((v,residual)), context["order"].reshape(())
 
 
-def make_model(w, device="cuda"):
+def make_model(w, device="cuda", *, history_edges=False):
     torch.manual_seed(2025)
-    return UnifiedTimeRadar(load_native(w,device)).to(device).eval()
+    return UnifiedTimeRadar(load_native(w,device),history_edges=history_edges).to(device).eval()
 
 
 def score(z, b):

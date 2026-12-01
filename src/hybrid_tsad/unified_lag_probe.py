@@ -44,7 +44,7 @@ def check_paths(w,out,net,scale):
          sequential_window_independence=True,rtol=2e-5,atol=2e-6,checks=checks))
 
 
-def generate(width, seed):
+def generate(width, seed, delay=4):
     rng=np.random.default_rng(seed)
     drivers=rng.normal(size=(740,width//2))
     for t in range(1,len(drivers)):
@@ -52,18 +52,18 @@ def generate(width, seed):
     x=np.zeros((740,width))
     n=width//2
     x[:,:n]=drivers
-    x[4:,n:2*n]=drivers[:-4]
-    x[:4,n:2*n]=drivers[:4]
+    x[delay:,n:2*n]=drivers[:-delay]
+    x[:delay,n:2*n]=drivers[:delay]
     x[:,n:2*n]+=.04*rng.normal(size=(740,n))
     if width%2:
         x[:,-1]=drivers.mean(1)
     x=x[-612:].copy()
-    expected=x[:-4,0]
-    observed=x[4:,n]
+    expected=x[:-delay,0]
+    observed=x[delay:,n]
     assert np.sqrt(np.mean((expected-observed)**2))<.06
     env=np.zeros(612)
     env[-24:]=np.sin(np.linspace(0,np.pi,24))**2
-    lag=x[np.maximum(0,np.arange(612)-4)]-x
+    lag=x[np.maximum(0,np.arange(612)-delay)]-x
     common=env[:,None]*lag
     relative=np.zeros_like(x)
     relative[:,n:2*n]=common[:,n:2*n]
