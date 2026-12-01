@@ -109,7 +109,8 @@ def validate(m,arm,records,plan):
     return np.mean(rows,axis=0).tolist()
 
 
-def fit(w,out,arm,domain=None,reference=None,*,smd_fold=False,source_budget=240,source_parent=None):
+def fit(w,out,arm,domain=None,reference=None,*,smd_fold=False,source_budget=240,source_parent=None,
+        replay_pool=None):
     if domain is not None and (source_budget!=240 or source_parent is not None):
         raise ValueError("Source budget or state cannot be supplied to a target fit")
     frozen_history = arm == FROZEN_HISTORY
@@ -147,7 +148,7 @@ def fit(w,out,arm,domain=None,reference=None,*,smd_fold=False,source_budget=240,
         from .timeradar_history_smd import load_fold, smd_values
         data, contract = load_fold(w,out)
     else:
-        data=pools(w)
+        data=(replay_pool or pools)(w)
     with np.load(out/"plans.npz") as z: plan={k:z[k] for k in z.files}
     target_values=None
     if domain:
