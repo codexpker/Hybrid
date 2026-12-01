@@ -7,9 +7,12 @@ For each sample lag $\ell\in\{1,4,8\}$, let $K_1,\ldots,K_4$ be four historical 
 $$
 r_\ell=\sqrt{10^{-8}+k^{-1}\sum_{(c,d)\in I_\ell}(K_{\mathrm{current},cd}-M_{cd})^2}.
 $$
- Self-lag keeps the original current-error ranking. The discrete selection receives no straight-through gradient. The selected correlations, historical reference and learned filter remain differentiable. The deployable code receives numerical windows only; generating-pair identities are confined to the simulation evaluator.
+
+Self-lag keeps the original current-error ranking. The discrete selection receives no straight-through gradient. The selected correlations, historical reference and learned filter remain differentiable. The deployable code receives numerical windows only; generating-pair identities are confined to the simulation evaluator.
 
 The seven coordinate scales are recomputed from the same 64 initial normal source windows. The official-start calibration, 240-step TEP＋HAI source plan, source SELECT rule, score, support, target scaling and six-parameter adaptation contract follow the [original definition](../unified_lag/CONTRACT.md). One revised source is fitted. For the fixed-weight diagnostic the original selected checkpoint is read using the new rule and new common calibration. Compare old → replaced → refitted on the same records. The second contrast covers parameter learning and source checkpoint selection under that rule. Normal support, official-start F and native controls retain their original identities.
+
+[Development findings](RESULTS.md) · [Complete four-metric comparisons](TABLES.md) · [Measured costs](cost.json)
 
 ## Measurements
 

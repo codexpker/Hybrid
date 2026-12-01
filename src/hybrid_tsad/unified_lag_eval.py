@@ -1,4 +1,5 @@
 """Fit target tolerances from sealed features, then evaluate the frozen banks."""
+import csv
 import time
 from pathlib import Path
 
@@ -151,10 +152,28 @@ def run(w,out,only=None):
     metric=load_author_metric(w/AUTHOR)
     rows=[]
     ys={d:truth(w,d) for d in ("PSM","SWAT")}
+    native_archive=None
+    if read(out/"binding.json").get("cross_selection")=="past_strength_stability":
+        native_archive=(out/"native_readout").resolve().parent
+        previous=read(native_archive/"binding.json")
+        current=read(out/"binding.json")
+        assert all(current[k]==previous[k] for k in previous)
+        with (native_archive/"metrics.csv").open() as f:
+            old_native={(r["domain"],r["mode"],r["panel"]):r for r in csv.DictReader(f) if r["arm"]=="native"}
     for b in banks:
         with np.load(out/b["path"]) as z:
             y=ys[b["domain"]][z["index"]]
-            m,err=ranked(y,z["score"],metric)
+            if b["arm"]=="native" and native_archive is not None:
+                prior=old_native[b["domain"],b["mode"],b["panel"]]
+                archived_path=native_archive/prior["path"]
+                assert sha(archived_path)==prior["sha256"] and int(prior["positives"])==int(y.sum())
+                with np.load(archived_path) as archived:
+                    for k in ("index","available","current_start","history_start","score"):
+                        np.testing.assert_array_equal(z[k],archived[k])
+                m={k:float(prior[k]) for k in METRICS}
+                err=float(prior["max_AP_ROC_error"])
+            else:
+                m,err=ranked(y,z["score"],metric)
         rows.append(dict(**b,positives=int(y.sum()),max_AP_ROC_error=err,**m))
     save_rows(out/"metrics.csv",rows)
     by={(r["domain"],r["arm"],r["mode"],r["panel"]):r for r in rows}

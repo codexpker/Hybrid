@@ -1,6 +1,4 @@
 """Paired mechanism readouts on archived draws and a prespecified disjoint bank."""
-import csv
-import math
 from pathlib import Path
 
 import numpy as np

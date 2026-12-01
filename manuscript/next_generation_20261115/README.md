@@ -1,6 +1,8 @@
 # History-conditioned TimeRadar
 
-The [active development manuscript](draft.md) describes one TEP plus HAI source model with history-conditioned rotation, local lag relationships and target tolerance learning. PSM and SWaT development is complete. [Method definition](method_definition.md) · [Current results](../../docs/experiments/unified_lag/TABLES.md) · [Run entry and assets](../../docs/experiments/unified_lag/REPRODUCTION.md)
+The [active development manuscript](draft.md) describes one TEP plus HAI source model with history-conditioned rotation and directed lag relationships selected from past blocks. The readout is fixed across both targets. [Current mathematical definition](method_definition.md) · [Paired results for this revision](../../docs/experiments/unified_lag_history_edges/TABLES.md) · [Reproduction entry](../../docs/experiments/unified_lag_history_edges/README.md)
+
+The [current-error top-decile development package](../../docs/experiments/unified_lag/RESULTS.md) retains the preceding weights, source selection, model comparisons and controlled evidence.
 
 ## Archived three-domain geometry model
 
