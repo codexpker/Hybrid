@@ -15,7 +15,7 @@ from .unified_lag import LAGS, lag_features
 from .unified_lag_features import restore, target_windows, extract
 
 
-def history_slopes(net,h):
+def history_features(net,h, *, memory=False):
     enc=net.history
     y=h.transpose(1,2)
     batch,channels,length=y.shape
@@ -29,6 +29,7 @@ def history_slopes(net,h):
     mean=y.cumsum(-1)[...,ends]/(ends+1)
     var=(y.square().cumsum(-1)[...,ends]/(ends+1)-mean.square()).clamp_min(0)
     base=enc.patch(patches)+pos+enc.statistics(torch.stack((mean,(var+1e-6).sqrt()),-1))
+    memories=[]
     own=[]
     for scale in enc.scales:
         k=count//scale
@@ -37,8 +38,14 @@ def history_slopes(net,h):
         a=enc.temporal(a,mask=mask).reshape(batch,channels,k,enc.width)
         v=a.transpose(1,2).reshape(batch*k,channels,enc.width)
         a=enc.norm(v+enc.variable(v,v,v,need_weights=False)[0])
-        own.append(a.reshape(batch,k,channels,enc.width)[:,-1])
-    return .25*net.filter_slope(torch.stack(own).mean(0)).squeeze(-1).tanh()
+        tokens=a.reshape(batch,k,channels,enc.width)
+        own.append(tokens[:,-1])
+        if memory:
+            memories.append(tokens.transpose(1,2))
+    return (torch.cat(memories,2).flatten(1,2) if memory else None), torch.stack(own).mean(0)
+
+def history_slopes(net,h):
+    return .25*net.filter_slope(history_features(net,h)[1]).squeeze(-1).tanh()
 
 
 def cross_features(samples,slopes):

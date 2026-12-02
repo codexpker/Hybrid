@@ -1,0 +1,31 @@
+{
+  "previous_A40_hours": 16.42555237445594,
+  "remaining_A40_hours": 7.574447625544059,
+  "limit_A40_hours": 24,
+  "resource": "four A40, process seconds summed including startup and failed numerical pilots",
+  "public_full_points": {
+    "PSM": 87133,
+    "SWAT": 449245,
+    "SMD28": 691312
+  },
+  "official_initial_F_query_points": {
+    "PSM": 64629,
+    "SWAT": 336222,
+    "SMD10": 153091
+  },
+  "additional_unique_initial_support_windows": 9418,
+  "full_training_points_reused_inside_public": 257328,
+  "source_replay_unique": {
+    "full": 18669,
+    "initial": 3329
+  },
+  "warm_throughput_windows_second": {
+    "PSM_full": 130.40156,
+    "SWAT_full": 83.73244,
+    "SMD_machine_1_1_full": 91.91446,
+    "SWAT_initial": 131.83795
+  },
+  "estimate": "Approximately 5.3 A40 process-hours including source preparation and overhead, based on representative windows. Admission cap uses time accounting, not the estimate.",
+  "overlap": "Adaptation uses only role-eligible Gram matrices. Independently sealed adapters score the suffix. All public endpoints are scored once per necessary backbone; cached training keys directly supply compatible public outputs.",
+  "CPU_validation": "Explicit time-domain residual energies and endpoint gradients vs Gram implementation differed by at most 2.67e-15 and 2.85e-14 on a fixed CPU matrix test."
+}
