@@ -1,0 +1,92 @@
+[
+  {
+    "seed": 2025,
+    "domain": "TEP",
+    "order_mean": 0.8341374397277832,
+    "order_sd": 0.0046746013686060905,
+    "eigen_ratio_median": 7.778265476226807,
+    "mean_abs_order_grad_precision": 0.00941169261932373,
+    "max_abs_exact_nll_error": 3.382986744071559e-07,
+    "finite_difference": {
+      "U": 7.699250959003479e-12,
+      "KL": 6.250904655002998e-11,
+      "normal_support": 5.29291055428871e-11,
+      "rank": 1.3187628766786474e-10
+    }
+  },
+  {
+    "seed": 2025,
+    "domain": "HAI",
+    "order_mean": 0.8462939262390137,
+    "order_sd": 0.003498128382489085,
+    "eigen_ratio_median": 13.160680770874023,
+    "mean_abs_order_grad_precision": 0.03134332597255707,
+    "max_abs_exact_nll_error": 3.86005482644336e-06,
+    "finite_difference": {
+      "U": 1.3834616785501908e-10,
+      "KL": 6.579041478271819e-11,
+      "normal_support": 4.036815326458054e-11,
+      "rank": 5.695124372095961e-10
+    }
+  },
+  {
+    "seed": 2026,
+    "domain": "TEP",
+    "order_mean": 0.8200016021728516,
+    "order_sd": 0.004677470773458481,
+    "eigen_ratio_median": 10.111933708190918,
+    "mean_abs_order_grad_precision": 0.00952837709337473,
+    "max_abs_exact_nll_error": 7.770536245566007e-07,
+    "finite_difference": {
+      "U": 4.781022799882351e-12,
+      "KL": 6.251427153713962e-11,
+      "normal_support": 5.726272234163332e-11,
+      "rank": 1.5080114934562516e-10
+    }
+  },
+  {
+    "seed": 2026,
+    "domain": "HAI",
+    "order_mean": 0.7942287921905518,
+    "order_sd": 0.004083240870386362,
+    "eigen_ratio_median": 8.15868854522705,
+    "mean_abs_order_grad_precision": 0.01030774787068367,
+    "max_abs_exact_nll_error": 8.086094987813652e-06,
+    "finite_difference": {
+      "U": 2.7185725892664436e-10,
+      "KL": 6.596599655406266e-11,
+      "normal_support": 4.860378766124995e-11,
+      "rank": 4.476419235288631e-10
+    }
+  },
+  {
+    "seed": 2027,
+    "domain": "TEP",
+    "order_mean": 0.8180575370788574,
+    "order_sd": 0.005949573591351509,
+    "eigen_ratio_median": 9.268024444580078,
+    "mean_abs_order_grad_precision": 0.012810900807380676,
+    "max_abs_exact_nll_error": 2.8898901627272267e-07,
+    "finite_difference": {
+      "U": 6.008971098481197e-12,
+      "KL": 6.250540363073043e-11,
+      "normal_support": 6.17367407196312e-11,
+      "rank": 1.4330714392940536e-10
+    }
+  },
+  {
+    "seed": 2027,
+    "domain": "HAI",
+    "order_mean": 0.8513292670249939,
+    "order_sd": 0.003943204414099455,
+    "eigen_ratio_median": 9.179935455322266,
+    "mean_abs_order_grad_precision": 0.037264902144670486,
+    "max_abs_exact_nll_error": 8.393432773257103e-06,
+    "finite_difference": {
+      "U": 4.048077428819852e-10,
+      "KL": 6.607639435607382e-11,
+      "normal_support": 4.9567239202019664e-11,
+      "rank": 8.194902534341963e-10
+    }
+  }
+]

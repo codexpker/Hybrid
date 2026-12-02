@@ -1,6 +1,10 @@
-# History-conditioned TimeRadar
+# Native multivariate conditional density in fractional coordinates
 
-The [active method manuscript](draft.md) studies local conditional normality with a shared TimeRadar representation. Its three target-update coefficients, source model and score are fixed across PSM, SWaT and SMD. Public, mixed and one-event comparisons have been completed. [Method and permissions](method_definition.md) · [Three-domain results and limitations](../../docs/experiments/normal_agreement_target/README.md)
+[Active research text](draft.md) · [Mathematical definition](../../docs/experiments/native_fraction/METHOD.md) · [Three groups of experiments](../../docs/experiments/native_fraction/TABLES.md). The PDFs listed below describe archived research versions.
+
+## Archived history-conditioned TimeRadar
+
+The [archived method manuscript](draft_normal_agreement_frozen.md) studies local conditional normality with a shared TimeRadar representation. Its three target-update coefficients, source model and score are fixed across PSM, SWaT and SMD. Public, mixed and one-event comparisons have been completed. [Method and permissions](method_normal_agreement_frozen.md) · [Three-domain results and limitations](../../docs/experiments/normal_agreement_target/README.md)
 
 The preceding [bounded local correction study](../../docs/experiments/local_evidence/TABLES.md) retains its own model identity. The [strict propagation prototype](../../docs/experiments/normal_agreement/TABLES.md) provides the source mapping and original controlled records used in the integrated version.
 
