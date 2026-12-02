@@ -2,6 +2,8 @@
 
 The [active manuscript](draft.md) studies a shared, bounded local correction to the endpoint variance of history-conditioned TimeRadar. The frozen representation and local head are common to PSM, SWaT and SMD. [Method and target permissions](method_definition.md) · [Training, scoring and evidence](../../docs/experiments/local_evidence/README.md).
 
+A subsequent [normal-relation mechanism prototype](../../docs/experiments/normal_agreement/README.md) uses normal source records and controlled simulations. Its measured effect on one level perturbation and the temporal-only ceiling on the delay task are reported separately from the public three-domain results above.
+
 The [past-selected fixed relation readout](../../docs/experiments/unified_lag_history_edges/RESULTS.md) retains its earlier two-domain findings.
 
 The [current-error top-decile development package](../../docs/experiments/unified_lag/RESULTS.md) retains the preceding weights, source selection, model comparisons and controlled evidence.
