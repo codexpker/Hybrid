@@ -1,0 +1,28 @@
+{
+  "visibility": {
+    "history_multivariate": {
+      "max_mass_error": 1.1920928955078125e-07,
+      "abstained": 0
+    },
+    "history_singleton": {
+      "max_mass_error": 0.0,
+      "abstained": 256
+    },
+    "endpoint_multivariate": {
+      "max_mass_error": 1.1920928955078125e-07,
+      "abstained": 0
+    },
+    "endpoint_singleton": {
+      "max_mass_error": 0.0,
+      "abstained": 256
+    }
+  },
+  "zero_mean": 0.0,
+  "zero_shape": 0.0,
+  "normal_calibration_max_change": 0.0,
+  "system_max_change": 0.0,
+  "hidden_max_change": 0,
+  "precision_loss_to_shared": 0,
+  "precision_loss_to_precision": 1.3635118715465069,
+  "mean_loss_to_shared": 4.055602762823625
+}

@@ -1,6 +1,6 @@
-# Receiver-conditional normal dynamics in adaptive fractional coordinates
+# Receiver-conditional deviations from a normal reference
 
-[Active manuscript](draft.md) · [Method and observation rights](../../docs/experiments/receiver_conditional/METHOD.md) · [Results and figure](../../docs/experiments/receiver_conditional/RESULTS.md) · [Publication tables](../../docs/experiments/receiver_conditional/TABLES.md). The [prior normal-reference results](../../docs/experiments/native_normal_reference/RESULTS.md) and the PDFs below belong to archived versions.
+[Active manuscript](draft.md) · [Anchored conditionals](../../docs/experiments/anchored_receiver/METHOD.md) · [Current results](../../docs/experiments/anchored_receiver/RESULTS.md) · [Publication tables](../../docs/experiments/anchored_receiver/TABLES.md). The [previous receiver model](../../docs/experiments/receiver_conditional/RESULTS.md) retains its controlled delay evidence. The PDFs below describe archived methods.
 
 ## Archived history-conditioned TimeRadar
 

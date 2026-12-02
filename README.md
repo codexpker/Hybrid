@@ -1,6 +1,6 @@
 # Hybrid TSAD 独立研究工程
 
-当前模型在端点隐藏接收变量最后八点，学习给定历史与同期其他变量的正常条件分布。独立模拟中，额外延迟与正常传播的系统 AUC 达到 .857；三个公开域的平均 AP 均低于同权限的正常区间最近值对照。旧版的正常水平约束和外推诊断保留。[方法与实测](docs/experiments/receiver_conditional/RESULTS.md) · [完整四指标表](docs/experiments/receiver_conditional/TABLES.md) · [活跃研究稿](manuscript/next_generation_20261115/draft.md) · [日程](docs/research_scope.md)
+当前接收变量条件模型从正常区间最近值及其残差精度出发，学习均值、精度及可见滞后贡献。三种子 SMD 公共 AP 从上一版的 .119 升至 .153，仍低于简单对照的 .173；上一版的系统延迟 AUC .857 保留为归档证据，本版为 .529。[完整方法](docs/experiments/anchored_receiver/METHOD.md) · [三组四指标表](docs/experiments/anchored_receiver/TABLES.md) · [研究稿](manuscript/next_generation_20261115/draft.md)
 
 ## 2026-11-22 原生 LEFT 局部跨通道评分保持，源端前检完成
 

@@ -54,7 +54,7 @@ class FractionalDensity(nn.Module):
             for v in (phase.cos(), phase.sin())
         )
 
-    def distribution(self, hist, order_override=None):
+    def encoded(self, hist, order_override=None):
         # B,C,64; centering uses observed history only.
         m = hist.mean(-1, keepdim=True)
         s = (hist.var(-1, correction=0, keepdim=True) + 0.01).sqrt()
@@ -104,7 +104,11 @@ class FractionalDensity(nn.Module):
         if self.arm == "self":
             logits = logits.masked_fill(~eye, -torch.inf)
         ctx = logits.flatten(2).softmax(-1) @ val.flatten(1, 2)
-        loc, spec = self.decode(torch.cat((enc[:, :, 0], ctx), -1)).chunk(2, -1)
+        return torch.cat((enc[:, :, 0], ctx), -1), s, re, im, order
+
+    def distribution(self, hist, order_override=None):
+        encoded, s, re, im, order = self.encoded(hist, order_override)
+        loc, spec = self.decode(encoded).chunk(2, -1)
         mean = hist[:, :, -1:] + s * loc
         if self.arm == "isotropic":
             spec = spec.mean(-1, keepdim=True).expand_as(spec)
@@ -122,7 +126,7 @@ class FractionalDensity(nn.Module):
             if self.split_precision:
                 log_geo = torch.linalg.slogdet(precision).logabsdet / 8
                 signal = torch.log(s.square() / (risk + 1e-8 * s.square()))
-                offset = self.tau_offset(torch.cat((enc[:, :, 0], ctx), -1))
+                offset = self.tau_offset(encoded)
                 log_tau = (
                     log_geo
                     + (

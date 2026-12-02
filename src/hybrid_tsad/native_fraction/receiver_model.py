@@ -35,6 +35,27 @@ class ReceiverModel(FractionalDensity):
     def parts(self, x):
         h = x[:, :64].transpose(1, 2)
         base, s, p, order = super().distribution(h)
+        values, desc, ids, _ = self.candidates(x, h, base, s)
+        d = torch.stack(desc, -2)
+        # Smooth shared attention over past-estimated candidate alignments.
+        alpha = self.edge(d).squeeze(-1).softmax(-1)
+        direction = (torch.stack(values, -2) * alpha[..., None]).sum(-2)
+        level = s[..., 0].log()
+        summary = torch.cat(
+            [
+                h.mean(-1, True).asinh(),
+                level[..., None],
+                (alpha[..., None] * d).sum(-2),
+            ],
+            -1,
+        )
+        phi = self.context(summary)
+        prec = p * (8 * (self.noise(phi) / 8).tanh()).exp()[..., None]
+        bounds = self.bounds[torch.bucketize(level.contiguous(), self.cuts)]
+        limits = (bounds - base.mean(-1, True)) / s
+        return base, s, prec, order, phi, direction, limits, alpha, torch.cat(ids, -1)
+
+    def candidates(self, x, h, base, s):
         b, c, _ = h.shape
         y = h[..., 16:48]
         yc = y - y.mean(-1, True)
@@ -42,6 +63,7 @@ class ReceiverModel(FractionalDensity):
         values = []
         desc = []
         ids = []
+        available = []
         for lag in LAGS:
             a = h[..., 16 - lag : 48 - lag]
             ac = a - a.mean(-1, True)
@@ -102,24 +124,8 @@ class ReceiverModel(FractionalDensity):
                 )
             )
             ids.append(ix)
-        d = torch.stack(desc, -2)
-        # Smooth shared attention over past-estimated candidate alignments.
-        alpha = self.edge(d).squeeze(-1).softmax(-1)
-        direction = (torch.stack(values, -2) * alpha[..., None]).sum(-2)
-        level = s[..., 0].log()
-        summary = torch.cat(
-            [
-                h.mean(-1, True).asinh(),
-                level[..., None],
-                (alpha[..., None] * d).sum(-2),
-            ],
-            -1,
-        )
-        phi = self.context(summary)
-        prec = p * (8 * (self.noise(phi) / 8).tanh()).exp()[..., None]
-        bounds = self.bounds[torch.bucketize(level.contiguous(), self.cuts)]
-        limits = (bounds - base.mean(-1, True)) / s
-        return base, s, prec, order, phi, direction, limits, alpha, torch.cat(ids, -1)
+            available.append(visible & unique)
+        return values, desc, ids, available
 
     def conditional(self, x):
         base, s, p, order, phi, d, limits, a, ids = self.parts(x)
