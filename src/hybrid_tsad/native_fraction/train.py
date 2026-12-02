@@ -102,6 +102,8 @@ def fit(
     root=ROOT,
     variant=None,
     options=None,
+    model_factory=FractionalDensity,
+    initialize_reference=None,
 ):
     identity = variant or arm
     out = root / "models" / domain / f"{identity}_{seed}_{init}"
@@ -110,12 +112,14 @@ def fit(
     out.mkdir(parents=True, exist_ok=True)
     tic = time.monotonic()
     torch.manual_seed(seed)
-    model = FractionalDensity(arm, **(options or {})).cuda()
+    model = model_factory(arm, **(options or {})).cuda()
     parent = None
     if init == "source":
         f = root / "models/source" / f"{identity}_{seed}_fresh" / "selected.pt"
         parent = digest(f)
         model.load_state_dict(torch.load(f, weights_only=True))
+    if initialize_reference is not None:
+        initialize_reference(model, groups["fit"])
     opt = torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=0.0001)
     valid = list(batches(groups["select"], np.random.default_rng(88201), 64))
     if variant and domain == "SMD":

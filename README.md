@@ -1,6 +1,6 @@
 # Hybrid TSAD 独立研究工程
 
-第二篇研究原生多变量时频模型。当前版本学习条件精度的尺度与形状，在原时间轴上读取历史验证过的滞后关系，并按正常源参考衡量局部偏离。三种子公共检测、N/Z/U/F 与必要消融已完成；SWaT 有局部增益，PSM 和 SMD 的公共检测下降。[当前方法](docs/experiments/native_fraction_revision/METHOD.md) · [实测判断与图](docs/experiments/native_fraction_revision/RESULTS.md) · [活跃研究稿](manuscript/next_generation_20261115/draft.md) · [唯一日程](docs/research_scope.md)
+当前方法以正常历史激励和杠杆值约束关系预测，以正常源工况区间约束预测块均值，使用单向创新证据检测。三种子源迁移在 PSM 和 SWaT 改善；SMD 仍弱，时滞与混合适配的稳定收益尚未建立。[方法与实测](docs/experiments/native_normal_reference/RESULTS.md) · [完整四指标表](docs/experiments/native_normal_reference/TABLES.md) · [活跃研究稿](manuscript/next_generation_20261115/draft.md) · [日程](docs/research_scope.md)
 
 ## 2026-11-22 原生 LEFT 局部跨通道评分保持，源端前检完成
 

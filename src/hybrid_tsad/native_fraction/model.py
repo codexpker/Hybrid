@@ -116,7 +116,7 @@ class FractionalDensity(nn.Module):
         if self.split_precision or self.aligned_mean:
             from .revision_relation import relation
 
-            aligned, gate, risk, _ = relation(hist)
+            aligned, gate, risk, _ = getattr(self, "estimate_relation", relation)(hist)
             if self.aligned_mean:
                 mean = (1 - gate) * mean + gate * aligned
             if self.split_precision:
@@ -131,6 +131,8 @@ class FractionalDensity(nn.Module):
                     ).squeeze(-1)
                 ).clamp(-10, 10)
                 precision = precision * (log_tau - log_geo).exp()[:, :, None, None]
+        if hasattr(self, "normal_mean"):
+            mean = self.normal_mean(hist, mean)
         return mean, s, precision, order
 
     def forward(self, window, order_override=None):
