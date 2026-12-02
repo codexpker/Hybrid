@@ -1,0 +1,18 @@
+{
+  "task": "machine-1-1",
+  "state": "full",
+  "parent": "0ce284d7d0db9d9ad73f10c6243f04c9419e92ba58aee78b8bc97b3ae5c6ed50",
+  "batch": 12,
+  "points": 512,
+  "rate": 91.91446051079012,
+  "cold_rate": 75.48312202341128,
+  "seconds": 8.486576227936894,
+  "peak_bytes": 1568301056,
+  "max_abs_errors": [
+    3.1948089578293093e-06,
+    0.00010714734861494435,
+    0.0,
+    4.3291450069204984e-07
+  ],
+  "checks": "mean, variance, historical innovation, joint score"
+}

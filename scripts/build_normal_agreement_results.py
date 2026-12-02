@@ -61,7 +61,7 @@ def build(folder):
     table = [
         "# Conditional normality on public multivariate time series",
         "",
-        "Values are in raw metric units. Each SMD machine receives equal weight. SMD10 uses the ten eligible machines on their original isolated QUERY. All models share one project development seed.",
+        "Values are in raw metric units. Each SMD machine receives equal weight. SMD10 uses the ten eligible machines on their original isolated QUERY. The project detector uses one development seed. CATCH cells give mean and sample SD across its three archived runs. Whole-window external scores retain their later availability.",
         "",
     ]
 
@@ -204,7 +204,14 @@ def build(folder):
 
         for p in (("public", "query") if label == "mechanism" else (label,)):
 
-            table += [f"## {label.title()} / {p}", ""]
+            table += [
+                {
+                    "public": "## Public detector comparison",
+                    "query": "## Target modes on isolated QUERY",
+                    "mechanism": f"## Readout controls on {p}",
+                }[label],
+                "",
+            ]
 
             groups = [c for c, ds in cohorts if c != "SMD10" or p == "query"]
 
@@ -264,7 +271,9 @@ def build(folder):
 
     write(folder / "entity_pairs.csv", per)
 
-    (folder / "TABLES.md").write_text("\n".join(table) + "\n", encoding="utf-8")
+    (folder / "TABLES.md").write_text(
+        "\n".join(table).rstrip() + "\n", encoding="utf-8", newline="\n"
+    )
 
 
 if __name__ == "__main__":

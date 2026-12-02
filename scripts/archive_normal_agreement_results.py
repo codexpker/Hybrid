@@ -1,6 +1,7 @@
 """Publish compact numeric evidence from the completed study. Private banks stay local."""
 
 import argparse
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -34,11 +35,9 @@ def archive(w, out):
     banks = []
     variances = []
     support = []
-    identity = {}
     for d, state in sorted(valid):
         folder = source / "targets" / d / state
         t = read(folder / "train.json")
-        identity[d, state] = t["input"]
         expected = ["U"] if state == "full" else ["F"]
         if state == "full" and t["support"]:
             expected += ["normal", "F"]
@@ -60,9 +59,9 @@ def archive(w, out):
                     initial_beta2=rr["source"][2],
                     first_loss=rr["curve"][0][1],
                     last_loss=rr["curve"][-1][1],
-                    endpoint_sha256=__import__("hashlib")
-                    .sha256((folder / (m + ".json")).read_bytes())
-                    .hexdigest(),
+                    endpoint_sha256=hashlib.sha256(
+                        (folder / (m + ".json")).read_bytes()
+                    ).hexdigest(),
                     plan=t["u_plan"],
                     source_mapping=rr["condition"],
                     replay=rr["replay"],
@@ -132,7 +131,7 @@ def archive(w, out):
     write(out / "banks.csv", banks)
     write(out / "plans.csv", support)
     write(out / "variance_check.csv", variances)
-    for name in ("raw_probe.csv", "raw_probe_points.csv"):
+    for name in ("raw_probe.csv", "raw_probe_points.csv", "support_diagnostics.csv"):
         shutil.copyfile(source / name, out / name)
     for state in ("full", "initial"):
         for name in ("condition", "identity"):

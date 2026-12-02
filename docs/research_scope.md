@@ -5,8 +5,8 @@
 | 计划节点 | 本版交付 | 实际进度 |
 |---|---|---|
 | 12 月 1 日 | 共享源模型与严格历史选边 | 两版双域开发已完成。原报告和分数分别归档于[原版](experiments/unified_lag/RESULTS.md)和[历史选边版](experiments/unified_lag_history_edges/RESULTS.md)。 |
-| 12 月 2–3 日 | 将局部条件正常性接入共享 TimeRadar，验证 PSM 和 SWaT | 12 月 2 日完成模拟语义核验、共享观测控制、三参数适配接入及真实窗口 B1 对照。双域按冻结规则运行。[条件模型合同](experiments/normal_agreement_target/CONTRACT.md) |
-| 12 月 4–8 日 | 同一条件模型的公开检测、隔离 Z/U/F 与必要消融 | 沿用完整 SMD 28 台与 F 合格 10 台；同一正式评分贯穿三组。 |
+| 12 月 2–3 日 | 将局部条件正常性接入共享 TimeRadar，验证 PSM 和 SWaT | 12 月 2 日已完成共享观测控制、B1 核对及双域公共和隔离 Z/U/F。SWaT 单事件监督改善 QUERY 排序，PSM 出现下降。[条件模型合同](experiments/normal_agreement_target/CONTRACT.md) |
+| 12 月 4–8 日 | 同一条件模型的公开检测、隔离 Z/U/F 与必要消融 | 12 月 2 日提前完成。SMD 全部 28 台公共和隔离 Z/U、合格 10 台 F 与两个支持对照均已归约；三域公共 AP 均低于同权重 V。[四指标与配对结果](experiments/normal_agreement_target/TABLES.md) |
 | 12 月 9–10 日 | 根据真实证据整理方法正文与表图 | 保持原节点。 |
 | 12 月 11 日 | 导师审阅 | 保留原节点。 |
 | 12 月 12 日 | 阶段收口 | 根据公开排序、适配与机制证据说明成熟度。 |

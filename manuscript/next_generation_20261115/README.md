@@ -1,8 +1,8 @@
 # History-conditioned TimeRadar
 
-The [active manuscript](draft.md) studies a shared, bounded local correction to the endpoint variance of history-conditioned TimeRadar. The frozen representation and local head are common to PSM, SWaT and SMD. [Method and target permissions](method_definition.md) · [Training, scoring and evidence](../../docs/experiments/local_evidence/README.md).
+The [active method manuscript](draft.md) studies local conditional normality with a shared TimeRadar representation. Its three target-update coefficients, source model and score are fixed across PSM, SWaT and SMD. Public, mixed and one-event comparisons have been completed. [Method and permissions](method_definition.md) · [Three-domain results and limitations](../../docs/experiments/normal_agreement_target/README.md)
 
-A subsequent [normal-relation mechanism prototype](../../docs/experiments/normal_agreement/README.md) uses normal source records and controlled simulations. Its measured effect on one level perturbation and the temporal-only ceiling on the delay task are reported separately from the public three-domain results above.
+The preceding [bounded local correction study](../../docs/experiments/local_evidence/TABLES.md) retains its own model identity. The [strict propagation prototype](../../docs/experiments/normal_agreement/TABLES.md) provides the source mapping and original controlled records used in the integrated version.
 
 The [past-selected fixed relation readout](../../docs/experiments/unified_lag_history_edges/RESULTS.md) retains its earlier two-domain findings.
 

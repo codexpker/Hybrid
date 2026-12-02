@@ -1,0 +1,18 @@
+{
+  "task": "PSM",
+  "state": "full",
+  "parent": "0ce284d7d0db9d9ad73f10c6243f04c9419e92ba58aee78b8bc97b3ae5c6ed50",
+  "batch": 12,
+  "points": 512,
+  "rate": 130.40156141085464,
+  "cold_rate": 98.42240505218713,
+  "seconds": 7.668946276884526,
+  "peak_bytes": 1049923584,
+  "max_abs_errors": [
+    1.0085105895951685e-05,
+    7.517474358786913e-06,
+    0.0,
+    7.44925990048273e-06
+  ],
+  "checks": "mean, variance, historical innovation, joint score"
+}

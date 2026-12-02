@@ -1,0 +1,18 @@
+{
+  "task": "SWAT",
+  "state": "full",
+  "parent": "0ce284d7d0db9d9ad73f10c6243f04c9419e92ba58aee78b8bc97b3ae5c6ed50",
+  "batch": 12,
+  "points": 512,
+  "rate": 83.73243605360045,
+  "cold_rate": 69.5438859094127,
+  "seconds": 15.895107741001993,
+  "peak_bytes": 1343931904,
+  "max_abs_errors": [
+    4.827976227694819e-07,
+    2.059560376466152e-06,
+    0.0,
+    1.910537541505164e-07
+  ],
+  "checks": "mean, variance, historical innovation, joint score"
+}

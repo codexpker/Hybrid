@@ -1,0 +1,18 @@
+{
+  "task": "SWAT",
+  "state": "initial",
+  "parent": "official-initial-seed2025",
+  "batch": 12,
+  "points": 512,
+  "rate": 131.8379514635617,
+  "cold_rate": 100.74502371566655,
+  "seconds": 13.653730202000588,
+  "peak_bytes": 1147220480,
+  "max_abs_errors": [
+    6.794929507947245e-07,
+    3.2022161233768998e-06,
+    0.0,
+    3.17608618516374e-07
+  ],
+  "checks": "mean, variance, historical innovation, joint score"
+}
