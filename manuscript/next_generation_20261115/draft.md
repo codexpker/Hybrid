@@ -1,5 +1,11 @@
 # Learning a multivariate predictive density in adaptive fractional coordinates for anomaly detection
 
+## Current precision and evidence revision
+
+The revised detector estimates a scale-separated real Gaussian precision and uses a verified, lead-aligned history read for its conditional mean. Receiver evidence measures departures on either side of the normal source innovation distribution. In a low-noise generating system the mean learns the follower relationship, yet normal-source uncertainty transfer and spatial aggregation can suppress its delay evidence. Across three seeds public AP improves on SWaT and falls on PSM and SMD relative to the original predictive density. Mixed calibration likewise shows a benefit restricted to SWaT. [Complete model](../../docs/experiments/native_fraction_revision/METHOD.md) · [Public, adaptation and factorial comparisons](../../docs/experiments/native_fraction_revision/TABLES.md) · [Normal learning, diagnosis and limitations](../../docs/experiments/native_fraction_revision/RESULTS.md)
+
+## Original model evidence
+
 ## Research question
 
 A small change in a normally stable direction can matter more than a much larger change in a direction where normal dynamics already vary. A second difficulty arises when the background operating state changes slowly: an unusual state may still be easy to predict from its most recent history. We investigate when a detector trained for conditional normal prediction can distinguish these cases and transfer across tasks. Source learning uses normal TEP and HAI records. A single shared network accepts the original channel count of each target.

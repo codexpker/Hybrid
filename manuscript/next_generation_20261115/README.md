@@ -1,5 +1,7 @@
 # Native multivariate conditional density in fractional coordinates
 
+The current [precision and normal-evidence revision](../../docs/experiments/native_fraction_revision/METHOD.md) has a [complete three-seed comparison and diagnostic figure](../../docs/experiments/native_fraction_revision/RESULTS.md). The original model and archived reports follow.
+
 [Active research text](draft.md) · [Mathematical definition](../../docs/experiments/native_fraction/METHOD.md) · [Three groups of experiments](../../docs/experiments/native_fraction/TABLES.md). The PDFs listed below describe archived research versions.
 
 ## Archived history-conditioned TimeRadar

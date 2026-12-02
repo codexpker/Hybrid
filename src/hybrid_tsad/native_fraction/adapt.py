@@ -37,7 +37,7 @@ def terms(x, theta, mode):
     return loss.mean(), grad.reshape(-1, 4).mean(0)
 
 
-def update(feats, plans, ref, mode):
+def update(feats, plans, ref, mode, rank_fn=None):
     theta = np.zeros(4)
     first = np.zeros(4)
     second = np.zeros(4)
@@ -52,8 +52,11 @@ def update(feats, plans, ref, mode):
             loss += v / len(ref)
             grad += d / len(ref)
         if mode == "F":
-            a, ga = terms(feats[plans["positive"][i]], theta, "rank")
-            b, gb = terms(feats[plans["negative"][i]], theta, "rank")
+            scorer = (
+                rank_fn if rank_fn is not None else lambda x, t: terms(x, t, "rank")
+            )
+            a, ga = scorer(feats[plans["positive"][i]], theta)
+            b, gb = scorer(feats[plans["negative"][i]], theta)
             w = plans["weights"] / plans["weights"].sum()
             margin = 1 + b - a
             loss += w @ np.logaddexp(0, margin)

@@ -92,21 +92,35 @@ def verify(model, example):
     )
 
 
-def fit(groups, arm, seed, domain="source", init="fresh"):
-    out = ROOT / "models" / domain / f"{arm}_{seed}_{init}"
+def fit(
+    groups,
+    arm,
+    seed,
+    domain="source",
+    init="fresh",
+    *,
+    root=ROOT,
+    variant=None,
+    options=None,
+):
+    identity = variant or arm
+    out = root / "models" / domain / f"{identity}_{seed}_{init}"
     if (out / "receipt.json").is_file():
         return
     out.mkdir(parents=True, exist_ok=True)
     tic = time.monotonic()
     torch.manual_seed(seed)
-    model = FractionalDensity(arm).cuda()
+    model = FractionalDensity(arm, **(options or {})).cuda()
     parent = None
     if init == "source":
-        f = ROOT / "models/source" / f"{arm}_{seed}_fresh" / "selected.pt"
+        f = root / "models/source" / f"{identity}_{seed}_fresh" / "selected.pt"
         parent = digest(f)
         model.load_state_dict(torch.load(f, weights_only=True))
     opt = torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=0.0001)
     valid = list(batches(groups["select"], np.random.default_rng(88201), 64))
+    if variant and domain == "SMD":
+        gen = np.random.default_rng(88201)
+        valid = [next(batches([[record]], gen, 8)) for record in groups["select"][0]]
     checks = verify(model, valid[0])
     rng = np.random.default_rng(seed)
     fingerprint = hashlib.sha256()
@@ -133,12 +147,16 @@ def fit(groups, arm, seed, domain="source", init="fresh"):
             (nll(model(batch)[0]).mean() / len(groups["fit"])).backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 3, error_if_nonfinite=True)
         opt.step()
+    if variant:
+        torch.save(model.state_dict(), out / "final.pt")
     torch.cuda.synchronize()
     write(
         out / "receipt.json",
         dict(
             domain=domain,
             arm=arm,
+            variant=identity,
+            options=options or {},
             seed=seed,
             init=init,
             parent=parent,

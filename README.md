@@ -1,6 +1,6 @@
 # Hybrid TSAD 独立研究工程
 
-第二篇研究严格历史条件下的多变量自适应时频检测。当前原生模型从 TEP＋HAI 正常记录学习八点预测密度，已完成 PSM、SWaT、完整 SMD 的三种子坐标比较及 Z/N/U/F。已有 TimeRadar、LEFT 和条件正常性版本按原身份归档。[方法与研究稿](manuscript/next_generation_20261115/draft.md) · [三组结果](docs/experiments/native_fraction/TABLES.md) · [唯一日程](docs/research_scope.md)
+第二篇研究原生多变量时频模型。当前版本学习条件精度的尺度与形状，在原时间轴上读取历史验证过的滞后关系，并按正常源参考衡量局部偏离。三种子公共检测、N/Z/U/F 与必要消融已完成；SWaT 有局部增益，PSM 和 SMD 的公共检测下降。[当前方法](docs/experiments/native_fraction_revision/METHOD.md) · [实测判断与图](docs/experiments/native_fraction_revision/RESULTS.md) · [活跃研究稿](manuscript/next_generation_20261115/draft.md) · [唯一日程](docs/research_scope.md)
 
 ## 2026-11-22 原生 LEFT 局部跨通道评分保持，源端前检完成
 

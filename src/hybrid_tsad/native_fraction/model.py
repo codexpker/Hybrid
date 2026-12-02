@@ -11,7 +11,9 @@ class FractionalDensity(nn.Module):
     horizon = 8
     history = 64
 
-    def __init__(self, arm="adaptive", width=24):
+    def __init__(
+        self, arm="adaptive", width=24, split_precision=False, aligned_mean=False
+    ):
         super().__init__()
         if arm not in (
             "adaptive",
@@ -23,6 +25,8 @@ class FractionalDensity(nn.Module):
             "self",
         ):
             raise ValueError(arm)
+        self.split_precision = split_precision
+        self.aligned_mean = aligned_mean
         self.arm = arm
         self.register_buffer(
             "basis", _get_dfrft_evecs(8, approx_order=2, device="cpu").real.float()
@@ -36,6 +40,12 @@ class FractionalDensity(nn.Module):
         self.decode = nn.Sequential(
             nn.Linear(2 * width, width), nn.GELU(), nn.Linear(width, 16)
         )
+
+        if split_precision:
+            self.noise_slope = nn.Parameter(torch.zeros(()))
+            self.tau_offset = nn.Linear(2 * width, 1)
+            nn.init.zeros_(self.tau_offset.weight)
+            nn.init.zeros_(self.tau_offset.bias)
 
     def transform(self, order):
         phase = -math.pi / 2 * order.reshape(-1, 1) * self.modes
@@ -103,6 +113,24 @@ class FractionalDensity(nn.Module):
         precision = sum(
             torch.einsum("bki,bck,bkj->bcij", mat, weights, mat) for mat in (re, im)
         )
+        if self.split_precision or self.aligned_mean:
+            from .revision_relation import relation
+
+            aligned, gate, risk, _ = relation(hist)
+            if self.aligned_mean:
+                mean = (1 - gate) * mean + gate * aligned
+            if self.split_precision:
+                log_geo = torch.linalg.slogdet(precision).logabsdet / 8
+                signal = torch.log(s.square() / (risk + 1e-8 * s.square()))
+                offset = self.tau_offset(torch.cat((enc[:, :, 0], ctx), -1))
+                log_tau = (
+                    log_geo
+                    + (
+                        self.noise_slope * gate.square() * signal.clamp(-10, 10)
+                        + offset
+                    ).squeeze(-1)
+                ).clamp(-10, 10)
+                precision = precision * (log_tau - log_geo).exp()[:, :, None, None]
         return mean, s, precision, order
 
     def forward(self, window, order_override=None):
