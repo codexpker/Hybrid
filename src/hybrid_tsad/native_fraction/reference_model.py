@@ -19,7 +19,7 @@ ARMS = {
 }
 
 
-def affine(h):
+def affine(h, require_range=True):
     x, y = h[..., :32], h[..., 8:40]
     xc, yc = x - x.mean(-1, True), y - y.mean(-1, True)
     var = xc.square().mean(-1)
@@ -52,7 +52,9 @@ def affine(h):
     support = (
         (xs[..., -8:] >= raw.amin(-1, True)) & (xs[..., -8:] <= raw.amax(-1, True))
     ).all(-1, True)
-    gate = (1 - uncertainty / (base + 1e-8)).clamp(0, 1) * support * unique
+    gate = (1 - uncertainty / (base + 1e-8)).clamp(0, 1) * unique
+    if require_range:
+        gate = gate * support
     return (
         pred[..., -8:],
         gate,

@@ -1,6 +1,6 @@
-# Native multivariate conditional density in fractional coordinates
+# Receiver-conditional normal dynamics in adaptive fractional coordinates
 
-[Active manuscript](draft.md) · [Conditional normal reference](../../docs/experiments/native_normal_reference/METHOD.md) · [Current results and figure](../../docs/experiments/native_normal_reference/RESULTS.md) · [Publication tables](../../docs/experiments/native_normal_reference/TABLES.md). The prior precision revision and PDFs remain archived; the PDF files below describe earlier methods.
+[Active manuscript](draft.md) · [Method and observation rights](../../docs/experiments/receiver_conditional/METHOD.md) · [Results and figure](../../docs/experiments/receiver_conditional/RESULTS.md) · [Publication tables](../../docs/experiments/receiver_conditional/TABLES.md). The [prior normal-reference results](../../docs/experiments/native_normal_reference/RESULTS.md) and the PDFs below belong to archived versions.
 
 ## Archived history-conditioned TimeRadar
 

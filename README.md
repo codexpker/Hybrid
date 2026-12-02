@@ -1,6 +1,6 @@
 # Hybrid TSAD 独立研究工程
 
-当前方法以正常历史激励和杠杆值约束关系预测，以正常源工况区间约束预测块均值，使用单向创新证据检测。三种子源迁移在 PSM 和 SWaT 改善；SMD 仍弱，时滞与混合适配的稳定收益尚未建立。[方法与实测](docs/experiments/native_normal_reference/RESULTS.md) · [完整四指标表](docs/experiments/native_normal_reference/TABLES.md) · [活跃研究稿](manuscript/next_generation_20261115/draft.md) · [日程](docs/research_scope.md)
+当前模型在端点隐藏接收变量最后八点，学习给定历史与同期其他变量的正常条件分布。独立模拟中，额外延迟与正常传播的系统 AUC 达到 .857；三个公开域的平均 AP 均低于同权限的正常区间最近值对照。旧版的正常水平约束和外推诊断保留。[方法与实测](docs/experiments/receiver_conditional/RESULTS.md) · [完整四指标表](docs/experiments/receiver_conditional/TABLES.md) · [活跃研究稿](manuscript/next_generation_20261115/draft.md) · [日程](docs/research_scope.md)
 
 ## 2026-11-22 原生 LEFT 局部跨通道评分保持，源端前检完成
 

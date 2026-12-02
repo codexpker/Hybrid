@@ -1,0 +1,60 @@
+[
+  {
+    "variant": "history",
+    "receiver": 0,
+    "max_change": 0.0,
+    "before": 0.8939751982688904,
+    "after": 99.61695861816406
+  },
+  {
+    "variant": "history",
+    "receiver": 3,
+    "max_change": 0.0,
+    "before": 0.7360722422599792,
+    "after": 99.96393585205078
+  },
+  {
+    "variant": "history",
+    "receiver": 51,
+    "max_change": 0.0,
+    "before": 0.8055212497711182,
+    "after": 99.77780151367188
+  },
+  {
+    "variant": "history",
+    "input_gradient_own": 0.0,
+    "input_gradient_peers": 0.0,
+    "min_precision_eigenvalue": 0.05788397043943405,
+    "cached_Q_max_error": 1.0023930755664878e-05,
+    "max_decoder_gradient_error": 1.160536373945309e-08
+  },
+  {
+    "variant": "endpoint",
+    "receiver": 0,
+    "max_change": 0.0,
+    "before": 0.06689320504665375,
+    "after": 100.0272216796875
+  },
+  {
+    "variant": "endpoint",
+    "receiver": 3,
+    "max_change": 0.0,
+    "before": 0.7258918881416321,
+    "after": 99.78172302246094
+  },
+  {
+    "variant": "endpoint",
+    "receiver": 51,
+    "max_change": 0.0,
+    "before": 0.04871059209108353,
+    "after": 99.99818420410156
+  },
+  {
+    "variant": "endpoint",
+    "input_gradient_own": 0.0,
+    "input_gradient_peers": 3.290935516357422,
+    "min_precision_eigenvalue": 0.03615811467170715,
+    "cached_Q_max_error": 0.00022082348073126923,
+    "max_decoder_gradient_error": 4.921899794647715e-07
+  }
+]
