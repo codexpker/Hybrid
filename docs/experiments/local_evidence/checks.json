@@ -1,0 +1,91 @@
+{
+  "plan": "first four SOURCE SELECT windows",
+  "checks": [
+    {
+      "key": [
+        0,
+        2,
+        359
+      ],
+      "width": 52,
+      "tokens": 1006,
+      "base": 0.7768739461898804,
+      "zero_delta": 0.0,
+      "selected_delta": -0.05505339428782463,
+      "past_edges_and_gate_equal": true,
+      "encoder_gradient_norms": {
+        "encoder.0.weight": 0.27449333667755127,
+        "encoder.0.bias": 0.2708071172237396,
+        "encoder.2.weight": 0.15577249228954315,
+        "encoder.2.bias": 0.14421817660331726,
+        "output.weight": 0.36895501613616943,
+        "output.bias": 0.5632028579711914
+      }
+    },
+    {
+      "key": [
+        1,
+        0,
+        142120
+      ],
+      "width": 79,
+      "tokens": 2167,
+      "base": 0.5348195433616638,
+      "zero_delta": 0.0,
+      "selected_delta": 0.010362525470554829,
+      "past_edges_and_gate_equal": true,
+      "encoder_gradient_norms": {
+        "encoder.0.weight": 0.20954394340515137,
+        "encoder.0.bias": 0.2240334302186966,
+        "encoder.2.weight": 0.13476918637752533,
+        "encoder.2.bias": 0.1258596032857895,
+        "output.weight": 0.2663750946521759,
+        "output.bias": 0.5683450102806091
+      }
+    },
+    {
+      "key": [
+        0,
+        2,
+        327
+      ],
+      "width": 52,
+      "tokens": 1006,
+      "base": 0.8396289944648743,
+      "zero_delta": 0.0,
+      "selected_delta": -0.036434516310691833,
+      "past_edges_and_gate_equal": true,
+      "encoder_gradient_norms": {
+        "encoder.0.weight": 0.2605205178260803,
+        "encoder.0.bias": 0.2602098882198334,
+        "encoder.2.weight": 0.15067413449287415,
+        "encoder.2.bias": 0.14121796190738678,
+        "output.weight": 0.3403366208076477,
+        "output.bias": 0.566199004650116
+      }
+    },
+    {
+      "key": [
+        1,
+        0,
+        118870
+      ],
+      "width": 79,
+      "tokens": 2167,
+      "base": 0.26780906319618225,
+      "zero_delta": 0.0,
+      "selected_delta": 0.00213800510391593,
+      "past_edges_and_gate_equal": true,
+      "encoder_gradient_norms": {
+        "encoder.0.weight": 0.21970461308956146,
+        "encoder.0.bias": 0.23857270181179047,
+        "encoder.2.weight": 0.14062032103538513,
+        "encoder.2.bias": 0.13241282105445862,
+        "output.weight": 0.2793568968772888,
+        "output.bias": 0.5685258507728577
+      }
+    }
+  ],
+  "frozen_parameters": 1804941,
+  "seconds": 2.6996166589669883
+}

@@ -1,0 +1,31 @@
+task,dataset,eligible,reason,anomaly_events,anomaly_label_points,normal_label_points,positive_endpoints,normal_endpoints,extra_unlabeled_numeric_points,support_plan_sha256,support_input_sha256
+PSM,PSM,True,,1,191,512,92,413,1024,267e3da849a38c16e3831d078da6315d753b035963934dd63d14badf106db902,2a55b52adb0f0ebdb90e278ed55f33f1deed4bbeac85ed169b73e39226f222e7
+SWAT,SWAT,True,,1,940,512,841,413,1024,ca4c062847ff13d83923329405282b2023d2ef9d9840811d44ec383dbfdce065,573091d16a97e39cb562f6c63b6e856d5300a1d7d33a72283dd45a523d914a0b
+machine-1-1,SMD,False,"Incomplete legal event, 512-point normal block or both",,,,,,,,
+machine-1-2,SMD,False,"Incomplete legal event, 512-point normal block or both",,,,,,,,
+machine-1-3,SMD,False,"Incomplete legal event, 512-point normal block or both",,,,,,,,
+machine-1-4,SMD,False,"Incomplete legal event, 512-point normal block or both",,,,,,,,
+machine-1-5,SMD,False,"Incomplete legal event, 512-point normal block or both",,,,,,,,
+machine-1-6,SMD,True,,1,398,512,299,413,1024,4283fb0445b6e0d30f8e1df0560d1753cbad384abd87a3435e5b068619505130,857d8a634606f4fae1b3b66698c116343b39d8d0d6eb3724d47e4d72d5da9a73
+machine-1-7,SMD,True,,1,1215,512,1116,413,1024,ad8035777b000a3c5197f5daa80a78b8948e7e65db12aa9d66f540852ec4d21d,d443ed8b22eea35e47ac8c8946639bebbfda38403933a079398673e2f42c5ab7
+machine-1-8,SMD,True,,1,371,512,272,413,512,a50aea496429571c30d1572f14451505bf8bbd39ef9dbb92526183e0c0c93ff4,ad2e6364ffb9b4e88be33d8d836de68103198afa6471bae731747334c9b99538
+machine-2-1,SMD,False,"Incomplete legal event, 512-point normal block or both",,,,,,,,
+machine-2-2,SMD,False,"Incomplete legal event, 512-point normal block or both",,,,,,,,
+machine-2-3,SMD,False,"Incomplete legal event, 512-point normal block or both",,,,,,,,
+machine-2-4,SMD,True,,1,281,512,182,413,1024,21243a32862823113b4b695f5541878a677b1f4fee799ba56cacbfb7eda484ac,de2eb1314d107cad8f02f814897626cc361f360afe819ff4f4a284bf449a56a9
+machine-2-5,SMD,True,,1,291,512,192,413,1024,f8218841370ce655397a716c88345c25174f03c965658a55a56bf6e09b106781,356e7555e6f086b3a170e77c0aa3176e32b40dc29c68d6ea6c762f7b60faaa8b
+machine-2-6,SMD,False,"Incomplete legal event, 512-point normal block or both",,,,,,,,
+machine-2-7,SMD,False,"Incomplete legal event, 512-point normal block or both",,,,,,,,
+machine-2-8,SMD,False,"Incomplete legal event, 512-point normal block or both",,,,,,,,
+machine-2-9,SMD,False,"Incomplete legal event, 512-point normal block or both",,,,,,,,
+machine-3-1,SMD,True,,1,131,512,32,413,1024,ef299548a8921fa1fdcd52a2d7cbbfea38f18b215e759d1a7310c04305313b19,ff84782112f4db57235f92c21916c7e13e62b07ff9795e739fe06756ca3b1d93
+machine-3-10,SMD,False,"Incomplete legal event, 512-point normal block or both",,,,,,,,
+machine-3-11,SMD,False,"Incomplete legal event, 512-point normal block or both",,,,,,,,
+machine-3-2,SMD,True,,1,837,512,738,413,1024,f4648100e4ff80c7aa616a6b74fd4a7a802c4679a675de782828a1ff3a5662f0,59093251962f9ed49c869f1f7e0f4a5362a975ccd699c00db6c0e72364b49d47
+machine-3-3,SMD,False,"Incomplete legal event, 512-point normal block or both",,,,,,,,
+machine-3-4,SMD,True,,1,786,512,687,413,1024,4c1f31d619e7f894a2b2c988fd09ab76a4cb5dbb4d61c770ad8dc91dad4f158c,986c3ad83766cb92a87286845712327d0c7dbe1d92ea5540d77b1b5488b734f9
+machine-3-5,SMD,True,,1,151,512,52,413,776,bf153ad41e28afc6f42309b08d06491c24415aeb4ccb2563fdb60d21b4aae621,7f35a2e3178871db0a7edbaab31e56f0610512f1aca4ae0c44982b03e2bff4a8
+machine-3-6,SMD,False,"Incomplete legal event, 512-point normal block or both",,,,,,,,
+machine-3-7,SMD,False,"Incomplete legal event, 512-point normal block or both",,,,,,,,
+machine-3-8,SMD,False,"Incomplete legal event, 512-point normal block or both",,,,,,,,
+machine-3-9,SMD,True,,1,126,512,27,413,1024,e9038f65b5c19e90966458783d8e59bf53ab0d753daf6af083c95534fadbacd9,180efceeec8b0c719e604d7b8d4df9d67798ad4ae0187f0cfa248e6994528cb7

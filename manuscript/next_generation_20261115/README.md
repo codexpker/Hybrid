@@ -1,6 +1,8 @@
 # History-conditioned TimeRadar
 
-The [active development manuscript](draft.md) describes one TEP plus HAI source model with history-conditioned rotation and directed lag relationships selected from past blocks. The readout is fixed across both targets. [Current mathematical definition](method_definition.md) · [Paired results for this revision](../../docs/experiments/unified_lag_history_edges/TABLES.md) · [Reproduction entry](../../docs/experiments/unified_lag_history_edges/README.md)
+The [active manuscript](draft.md) studies a shared, bounded local correction to the endpoint variance of history-conditioned TimeRadar. The frozen representation and local head are common to PSM, SWaT and SMD. [Method and target permissions](method_definition.md) · [Training, scoring and evidence](../../docs/experiments/local_evidence/README.md).
+
+The [past-selected fixed relation readout](../../docs/experiments/unified_lag_history_edges/RESULTS.md) retains its earlier two-domain findings.
 
 The [current-error top-decile development package](../../docs/experiments/unified_lag/RESULTS.md) retains the preceding weights, source selection, model comparisons and controlled evidence.
 

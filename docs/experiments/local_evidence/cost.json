@@ -1,0 +1,25 @@
+{
+  "prior_A40_hours": 10.2095189709,
+  "early_process_seconds": {
+    "source": 118.36395692825317,
+    "probe": 19.578852891921997,
+    "check": 5.7388269901275635,
+    "pilot": 7.316576957702637,
+    "v_first": 111.37247037887573,
+    "reference_full": 15.366385459899902,
+    "target_PSM_full": 43.48931670188904,
+    "target_SWAT_full": 184.03702783584595,
+    "reference_initial": 6.935585975646973,
+    "target_PSM_initial": 26.71871304512024,
+    "target_SWAT_initial": 118.67755031585693
+  },
+  "queue_process_seconds": 21654.574989320245,
+  "failed_queue_seconds": 0,
+  "new_A40_process_hours": 6.197825070222607,
+  "cumulative_hours": 16.407344041122606,
+  "cpu_metric_worker_seconds": 986.297383915633,
+  "peak_allocated_bytes": 682454016,
+  "budget_hours": 24,
+  "hardware": "A40",
+  "timing": "early periods include interpreter startup to receipt; queue includes startup, joins and worker polling"
+}
