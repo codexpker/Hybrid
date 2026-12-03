@@ -1,0 +1,99 @@
+"""Sealed score/label comparison and input, support and state-update receipts."""
+
+import json
+import sys
+import time
+from concurrent.futures import ProcessPoolExecutor
+import numpy as np
+import pandas as pd
+from .operating_state import OUT
+from .revision_metrics import measure
+from .train import digest, write
+
+
+def main(follow):
+    tic = time.monotonic()
+    with ProcessPoolExecutor(10) as pool:
+        while True:
+            paths = sorted((OUT / "banks").glob("*/*/receipt.json"))
+            if not follow and len(paths) != 396:
+                raise RuntimeError(f"Expected 396 receipts; found {len(paths)}")
+            ready = [
+                p
+                for p in paths
+                if time.time() - p.stat().st_mtime > 1
+                and not p.with_name("metrics.csv").exists()
+            ]
+            if ready:
+                list(pool.map(measure, ready))
+            if len(paths) == 396 and all(
+                p.with_name("metrics.csv").exists() for p in paths
+            ):
+                break
+            time.sleep(3)
+    rows = []
+    jobs = []
+    updates = []
+    normal = []
+    for p in paths:
+        j = json.loads(p.read_text())
+        assert digest(p.with_name("scores.npz")) == j["bank"]
+        df = pd.read_csv(p.with_name("metrics.csv"))
+        assert (df.bank == j["bank"]).all()
+        df["init"] = j["init"]
+        rows.append(df)
+        key = {k: j[k] for k in ["task", "seed", "variant", "init"]}
+        jobs.append(
+            key
+            | {
+                k: j[k]
+                for k in [
+                    "parent",
+                    "bank",
+                    "seconds",
+                    "scale",
+                    "prepare_and_update_seconds",
+                ]
+            }
+            | {"plan": j["input"]["plan"], "input": j["input"]["numeric"]}
+        )
+        for name, w in j["weights"].items():
+            updates.append(
+                key
+                | dict(
+                    mode=name,
+                    steps=j["steps"][name],
+                    state_delta=np.linalg.norm(w[:20]),
+                    response_delta=np.linalg.norm(w[20:]),
+                )
+            )
+        for name, diag in j["normal"].items():
+            normal.append(key | {"mode": name} | diag)
+    df = pd.concat(rows, ignore_index=True)
+    assert not df.duplicated(["task", "seed", "name", "panel", "variant", "init"]).any()
+    df.to_csv(OUT / "entity.csv", index=False)
+    pd.DataFrame(jobs).to_csv(OUT / "banks.csv", index=False)
+    pd.DataFrame(updates).to_csv(OUT / "updates.csv", index=False)
+    pd.DataFrame(normal).to_csv(OUT / "normal.csv", index=False)
+    sources = [
+        json.loads(p.read_text())
+        for p in sorted((OUT / "models").glob("*/receipt.json"))
+    ]
+    write(OUT / "sources.json", sources)
+    checks = [
+        json.loads(p.read_text()) for p in sorted((OUT / "checks").glob("*_0.json"))
+    ]
+    write(OUT / "checks.json", checks)
+    write(
+        OUT / "cost.json",
+        dict(
+            source_seconds=sum(s["seconds"] for s in sources),
+            summed_target_job_seconds=sum(j["seconds"] for j in jobs),
+            metrics_wait_and_compute_seconds=time.monotonic() - tic,
+            max_rank_check=float(df.check.max()),
+        ),
+    )
+
+
+if __name__ == "__main__":
+    main("--follow" in sys.argv)

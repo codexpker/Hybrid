@@ -5,8 +5,8 @@
 | 节点 | 当前研究任务 | 实际进度 |
 |---|---|---|
 | 12 月 2–3 日 | 端点接收变量条件检测、正常源学习及开发验证 | 12 月 2 日完成。固定正常水平约束与杠杆保护，验证接收变量真值隔离、正常条件均值和不确定性。[定义](experiments/receiver_conditional/METHOD.md) |
-| 12 月 4–8 日 | 公开比较、同模型 Z/U/F 与两阶段、机制消融 | 12 月 3 日完成事前固定的时间方向＋去投影特征条件尺度版本。三个父种子均完成公共与隔离 QUERY、两种 U 和单事件/正常支持/初始化 F 对照。SMD 全域 28 台，F 及同轴对照 10 台。[正式三组表](experiments/receiver_metric_shape/TABLES.md) |
-| 12 月 9–10 日 | 区分均值、度量和目标适配作用并组织正文 | 已将同权干预、匹配四角、正常尾部、延迟与弱变化证据接入同版研究稿。正常工况区分和混合学习仍有缺口。[结果与局限](experiments/receiver_metric_shape/RESULTS.md) |
+| 12 月 4–8 日 | 公开比较、同模型 Z/U/F 与两阶段、机制消融 | 12 月 3 日完成连续共享工况版本的三种子源训练、28 台 SMD 的公开与混合评价、合格十台 F 和同轴对照，以及正常工况、延迟和弱变化检查。[正式三组表](experiments/receiver_operating_state/TABLES.md) |
+| 12 月 9–10 日 | 组织方法正文与成立范围 | 研究稿已接入连续工况和接收变量滞后响应。匹配水平参考在 PSM、SMD 获益；持续工况辨别、系统延迟和有效混合适配仍有缺口。[结果](experiments/receiver_operating_state/RESULTS.md) · [前版结果](experiments/receiver_metric_shape/RESULTS.md) |
 | 12 月 11 日 | 导师审阅 | 原定节点保留。 |
 | 12 月 12 日 | 阶段总结 | 按实测贡献判断方法成熟度。 |
 

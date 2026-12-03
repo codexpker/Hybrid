@@ -1,6 +1,6 @@
 # Hybrid TSAD 独立研究工程
 
-当前版本固定旧 receiver 父模型，以冻结时间方向和正常源条件残差尺度进行检测，U/F 独立更新 32 个均值系数。固定版本部分恢复系统延迟辨别；公开 AP 和适配收益随目标变化。[方法定义](docs/experiments/receiver_metric_shape/METHOD.md) · [三组结果](docs/experiments/receiver_metric_shape/RESULTS.md) · [四指标表](docs/experiments/receiver_metric_shape/TABLES.md) · [活跃研究稿](manuscript/next_generation_20261115/draft.md)
+当前模型从严格历史学习一个共享工况，按接收变量预测正常水平与滞后响应。公共 AP 相对区间参照有所提高，混合更新改善正常水平拟合，但在 PSM 和 SMD 降低 QUERY AP。[方法定义](docs/experiments/receiver_operating_state/METHOD.md) · [三组结果](docs/experiments/receiver_operating_state/RESULTS.md) · [四指标表](docs/experiments/receiver_operating_state/TABLES.md) · [活跃研究稿](manuscript/next_generation_20261115/draft.md) · [前版方向与尺度研究](docs/experiments/receiver_metric_shape/RESULTS.md)
 
 ## 2026-11-22 原生 LEFT 局部跨通道评分保持，源端前检完成
 

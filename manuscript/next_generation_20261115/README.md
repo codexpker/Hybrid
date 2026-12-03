@@ -1,6 +1,6 @@
-# Receiver innovations, temporal shape and condition-specific scale
+# Learning a shared operating state for conditional multivariate anomaly detection
 
-[Active manuscript](draft.md) · [Current method](../../docs/experiments/receiver_metric_shape/METHOD.md) · [Three groups of results](../../docs/experiments/receiver_metric_shape/RESULTS.md) · [Full tables](../../docs/experiments/receiver_metric_shape/TABLES.md). The [scalar-scale study](../../docs/experiments/relation_residual_scale/RESULTS.md) and [anchored controls](../../docs/experiments/anchored_receiver/RESULTS.md) keep their original readouts. The PDFs below are archived.
+[Active manuscript](draft.md) · [Current method](../../docs/experiments/receiver_operating_state/METHOD.md) · [Three groups of results](../../docs/experiments/receiver_operating_state/RESULTS.md) · [Full tables](../../docs/experiments/receiver_operating_state/TABLES.md). The [preceding directional receiver report](../../docs/experiments/receiver_metric_shape/RESULTS.md) and PDFs below retain their archived status.
 
 ## Archived history-conditioned TimeRadar
 
