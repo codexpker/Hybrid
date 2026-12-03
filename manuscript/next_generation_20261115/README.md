@@ -1,6 +1,6 @@
-# Learning a shared operating state for conditional multivariate anomaly detection
+# Normal peer responses constrain operating-state adaptation in multivariate anomaly detection
 
-[Active manuscript](draft.md) · [Current method](../../docs/experiments/receiver_operating_state/METHOD.md) · [Three groups of results](../../docs/experiments/receiver_operating_state/RESULTS.md) · [Full tables](../../docs/experiments/receiver_operating_state/TABLES.md). The [preceding directional receiver report](../../docs/experiments/receiver_metric_shape/RESULTS.md) and PDFs below retain their archived status.
+[Active manuscript](draft.md) · [Current method](../../docs/experiments/receiver_response/METHOD.md) · [Results](../../docs/experiments/receiver_response/RESULTS.md) · [Full tables](../../docs/experiments/receiver_response/TABLES.md). The [preceding operating-state detector](../../docs/experiments/receiver_operating_state/RESULTS.md), [directional receiver](../../docs/experiments/receiver_metric_shape/RESULTS.md) and PDFs below retain their archived status.
 
 ## Archived history-conditioned TimeRadar
 

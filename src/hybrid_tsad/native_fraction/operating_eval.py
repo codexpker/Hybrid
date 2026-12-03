@@ -5,7 +5,7 @@ import sys
 import time
 import numpy as np
 import torch
-from .operating_state import OUT, SEEDS, ARMS, parent
+from .operating_state import SEEDS, ARMS, parent, output_root
 from .operating_adapt import (
     source_energy,
     extract,
@@ -29,11 +29,11 @@ def normal_diagnostic(m, x, scale, weights):
     for mode, w in {"Z": z, **weights}.items():
         q, lv, alpha, g = evaluate(f, w, True)
         centered_response = (v * alpha[..., None]).sum(-2) * g[..., None]
-        err = lv - y.mean(-1)
+        err = lv + centered_response.mean(-1) - y.mean(-1)
         rows[mode] = dict(
             windows=len(x),
             receivers=y.shape[1],
-            predicted_level=float(lv.mean()),
+            predicted_level=float((lv + centered_response.mean(-1)).mean()),
             mean_observation=float(y.mean()),
             level_mae=float(err.abs().mean()),
             level_coverage=float((err.abs() <= 1.96 * mean_sd).float().mean()),
@@ -51,7 +51,7 @@ def run(inp, arm, seed, init, normal_windows):
     ident = json.loads((inp / "identity.json").read_text())
     if init == "random" and not ident["eligible"]:
         return
-    path = OUT / "banks" / inp.name / f"{arm}_{seed}_{init}"
+    path = output_root(arm) / "banks" / inp.name / f"{arm}_{seed}_{init}"
     receipt = path / "receipt.json"
     m, sha = parent(arm, seed, init)
     if receipt.exists():
@@ -74,7 +74,7 @@ def run(inp, arm, seed, init, normal_windows):
 
     weights = {}
     steps = {}
-    if arm == "adaptive":
+    if arm in ("adaptive", "response_adaptive"):
         assert ident["plan"] == digest(inp / "plan.npz")
         plan = dict(np.load(inp / "plan.npz"))
         modes = (
@@ -93,7 +93,7 @@ def run(inp, arm, seed, init, normal_windows):
         for k in keys:
             plan[k] = np.searchsorted(ends, plan[k])
         for mode in modes:
-            weights[mode] = train(f, plan, seed, init, mode, scale)
+            weights[mode] = train(f, plan, seed, init, mode, scale, arm)
             steps[mode] = len(
                 plan[
                     "u"
@@ -108,7 +108,7 @@ def run(inp, arm, seed, init, normal_windows):
         qp
         if init == "random"
         else (min(pp[0], qp[0]), max(pp[1], qp[1]))
-        if arm == "adaptive"
+        if arm in ("adaptive", "response_adaptive")
         else pp
     )
     scores = {}
@@ -121,12 +121,17 @@ def run(inp, arm, seed, init, normal_windows):
     with torch.no_grad():
         for a in range(lo, hi, 256):
             b = min(a + 256, hi)
-            f = extract(m, windows(np.arange(a, b)))
+            x_batch = windows(np.arange(a, b))
+            if arm == "response_adaptive" and init == "source":
+                f, no_dc = extract(m, x_batch, with_dc=True)
+                add("without_dc_public", score(no_dc, scale), a, b, pp)
+            else:
+                f = extract(m, x_batch)
             if init == "source":
                 q = source_energy(f)
                 zz = score(q, scale)
                 add("Z_public", zz, a, b, pp)
-                if arm == "adaptive":
+                if arm in ("adaptive", "response_adaptive"):
                     add("Z_query", zz, a, b, qp)
                     # Same source weights; remove only the centered peer contribution in deployment.
                     q_off = source_energy(f, without_peer=True)
@@ -185,17 +190,19 @@ def main(shard, total, seeds=SEEDS, arms=ARMS):
     tasks = sorted((ROOT / "inputs").iterdir())
     for seed in seeds:
         for arm in arms:
-            while not (OUT / "models" / f"{arm}_{seed}" / "receipt.json").exists():
+            while not (
+                output_root(arm) / "models" / f"{arm}_{seed}" / "receipt.json"
+            ).exists():
                 time.sleep(2)
-            if arm == "adaptive":
+            if arm in ("adaptive", "response_adaptive"):
                 for init in ("source", "random"):
                     write(
-                        OUT / "checks" / f"{seed}_{init}_{shard}.json",
-                        check(seed, init),
+                        output_root(arm) / "checks" / f"{seed}_{init}_{shard}.json",
+                        check(seed, init, arm),
                     )
             for inp in tasks[shard::total]:
                 run(inp, arm, seed, "source", normals_by_task)
-                if arm == "adaptive":
+                if arm in ("adaptive", "response_adaptive"):
                     run(inp, arm, seed, "random", normals_by_task)
 
 

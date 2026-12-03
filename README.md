@@ -1,6 +1,6 @@
 # Hybrid TSAD 独立研究工程
 
-当前模型从严格历史学习一个共享工况，按接收变量预测正常水平与滞后响应。公共 AP 相对区间参照有所提高，混合更新改善正常水平拟合，但在 PSM 和 SMD 降低 QUERY AP。[方法定义](docs/experiments/receiver_operating_state/METHOD.md) · [三组结果](docs/experiments/receiver_operating_state/RESULTS.md) · [四指标表](docs/experiments/receiver_operating_state/TABLES.md) · [活跃研究稿](manuscript/next_generation_20261115/draft.md) · [前版方向与尺度研究](docs/experiments/receiver_metric_shape/RESULTS.md)
+当前模型在推断工况前排除接收变量，用同一来源的发送与接收参照预测完整 peer 响应。持续平台违规的证据部分保留；合法平台仍易得高分，原系统延迟能力未恢复。[方法](docs/experiments/receiver_response/METHOD.md) · [三组结果](docs/experiments/receiver_response/RESULTS.md) · [四指标表](docs/experiments/receiver_response/TABLES.md) · [研究稿](manuscript/next_generation_20261115/draft.md) · [前版完整结果](docs/experiments/receiver_operating_state/RESULTS.md)
 
 ## 2026-11-22 原生 LEFT 局部跨通道评分保持，源端前检完成
 

@@ -11,11 +11,11 @@ from .revision_metrics import measure
 from .train import digest, write
 
 
-def main(follow):
+def main(follow, out=OUT):
     tic = time.monotonic()
     with ProcessPoolExecutor(10) as pool:
         while True:
-            paths = sorted((OUT / "banks").glob("*/*/receipt.json"))
+            paths = sorted((out / "banks").glob("*/*/receipt.json"))
             if not follow and len(paths) != 396:
                 raise RuntimeError(f"Expected 396 receipts; found {len(paths)}")
             ready = [
@@ -71,21 +71,21 @@ def main(follow):
             normal.append(key | {"mode": name} | diag)
     df = pd.concat(rows, ignore_index=True)
     assert not df.duplicated(["task", "seed", "name", "panel", "variant", "init"]).any()
-    df.to_csv(OUT / "entity.csv", index=False)
-    pd.DataFrame(jobs).to_csv(OUT / "banks.csv", index=False)
-    pd.DataFrame(updates).to_csv(OUT / "updates.csv", index=False)
-    pd.DataFrame(normal).to_csv(OUT / "normal.csv", index=False)
+    df.to_csv(out / "entity.csv", index=False)
+    pd.DataFrame(jobs).to_csv(out / "banks.csv", index=False)
+    pd.DataFrame(updates).to_csv(out / "updates.csv", index=False)
+    pd.DataFrame(normal).to_csv(out / "normal.csv", index=False)
     sources = [
         json.loads(p.read_text())
-        for p in sorted((OUT / "models").glob("*/receipt.json"))
+        for p in sorted((out / "models").glob("*/receipt.json"))
     ]
-    write(OUT / "sources.json", sources)
+    write(out / "sources.json", sources)
     checks = [
-        json.loads(p.read_text()) for p in sorted((OUT / "checks").glob("*_0.json"))
+        json.loads(p.read_text()) for p in sorted((out / "checks").glob("*_0.json"))
     ]
-    write(OUT / "checks.json", checks)
+    write(out / "checks.json", checks)
     write(
-        OUT / "cost.json",
+        out / "cost.json",
         dict(
             source_seconds=sum(s["seconds"] for s in sources),
             summed_target_job_seconds=sum(j["seconds"] for j in jobs),

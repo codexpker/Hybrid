@@ -98,17 +98,35 @@ class OperatingState(ReceiverModel):
         return ((q - torch.linalg.slogdet(p).logabsdet) / 16).mean()
 
 
+RESPONSE_OUT = Path("results/receiver_response")
+RESPONSE_ARMS = (
+    "response_adaptive",
+    "response_time",
+    "response_fourier",
+    "response_rolling",
+)
+
+
+def output_root(arm):
+    return RESPONSE_OUT if arm in RESPONSE_ARMS else OUT
+
+
 def fresh(arm, seed):
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(seed)
-        m = OperatingState(arm).cuda()
+        if arm in RESPONSE_ARMS:
+            from .response_state import ResponseState
+
+            m = ResponseState(arm).cuda()
+        else:
+            m = OperatingState(arm).cuda()
     initialize(m, groups("source")["fit"])
     return m
 
 
 @lru_cache(16)
 def parent(arm, seed, init="source"):
-    path = OUT / "models" / f"{arm}_{seed}"
+    path = output_root(arm) / "models" / f"{arm}_{seed}"
     m = fresh(arm, seed)
     if init == "random":
         sha = hashlib.sha256(
@@ -124,7 +142,7 @@ def parent(arm, seed, init="source"):
 
 
 def fit(arm, seed):
-    path = OUT / "models" / f"{arm}_{seed}"
+    path = output_root(arm) / "models" / f"{arm}_{seed}"
     path.mkdir(parents=True, exist_ok=True)
     if (path / "receipt.json").exists():
         return
@@ -148,6 +166,27 @@ def fit(arm, seed):
             float((out[i][:, 1] - other[i][:, 1]).abs().max()) for i in (0, 1, 4)
         )
         assert isolation == 0 and torch.equal(out[2], other[2])
+    if arm in RESPONSE_ARMS:
+        shifted = x.clone()
+        shifted[:, :64, 1] += 2.0
+        with torch.no_grad():
+            f = m.components(x)[0]
+            s = m.components(shifted)[0]
+            # Exact diagonal exclusion precedes all inter-variable averaging.
+            torch.testing.assert_close(f[0][:, 1], s[0][:, 1], rtol=0, atol=0)
+            if arm != "response_rolling":
+                torch.testing.assert_close(f[2][:, 1], s[2][:, 1], rtol=1e-4, atol=1e-4)
+        inp = x.clone().requires_grad_()
+        pred = m.distribution_block(inp)[0].mean(-1)
+        peer_level_gradient = max(
+            float(
+                torch.autograd.grad(pred[:, j].sum(), inp, retain_graph=True)[0][:, 64:]
+                .abs()
+                .max()
+            )
+            for j in range(min(8, pred.shape[1]))
+        )
+        assert peer_level_gradient > 0
     m(x).backward()
     grads = {
         key: sum(float(p.grad.norm()) for p in mod.parameters() if p.grad is not None)
@@ -162,7 +201,10 @@ def fit(arm, seed):
     assert (
         grads["scene"] > 0
         and grads["lag_loadings"] > 0
-        and (arm not in ("adaptive", "interval") or grads["coordinate_order"] > 0)
+        and (
+            arm not in ("adaptive", "interval", "response_adaptive", "response_rolling")
+            or grads["coordinate_order"] > 0
+        )
     )
     assert arm == "interval" or grads["level"] > 0
     fingerprint = hashlib.sha256()

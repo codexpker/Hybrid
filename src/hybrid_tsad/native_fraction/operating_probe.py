@@ -54,7 +54,10 @@ def observe(m, scale, w, rc):
     c = m.coefficients(f)
     resp = (v * c[..., 1:, None]).sum(-2)
     y = w[:, 64:].transpose(1, 2)
-    for key, mu in [("deployed", d + c[..., :1] + resp), ("peer_off", d + c[..., :1])]:
+    readings = [("deployed", d + c[..., :1] + resp), ("peer_off", d + c[..., :1])]
+    if hasattr(m, "rolling"):
+        readings.append(("without_dc", d + c[..., :1] + resp - resp.mean(-1, True)))
+    for key, mu in readings:
         r = y - mu
         q = (r[..., None, :] @ p @ r[..., None])[..., 0, 0].clamp_min(0)
         ix = torch.arange(len(w), device=w.device)
@@ -73,14 +76,14 @@ def observe(m, scale, w, rc):
         )
 
 
-def run():
+def run(arms=("adaptive", "interval", "time", "fourier"), out=OUT):
     tic = time.monotonic()
     rows = []
     traces = []
     levels, level_id = regime(721031, 96)
     for seed in SEEDS:
-        for arm in ("adaptive", "interval", "time", "fourier"):
-            while not (OUT / "models" / f"{arm}_{seed}" / "receipt.json").exists():
+        for arm in arms:
+            while not (out / "models" / f"{arm}_{seed}" / "receipt.json").exists():
                 time.sleep(2)
             m, _ = parent(arm, seed)
             unit = calibration(arm, seed, "source")
@@ -138,7 +141,11 @@ def run():
                         ("propagated", "clean"),
                     ]
                 ):
-                    for read in ("deployed", "peer_off"):
+                    for read in (
+                        ["deployed", "peer_off", "without_dc"]
+                        if hasattr(m, "rolling")
+                        else ["deployed", "peer_off"]
+                    ):
                         for j, col in enumerate(("local", "system")):
                             a = preds[pos, read][:, j]
                             b = preds[neg, read][:, j]
@@ -159,12 +166,12 @@ def run():
                                     paired_difference=float((a - b).mean()),
                                 )
                             )
-    pd.DataFrame(rows).to_csv(OUT / "probe.csv", index=False)
+    pd.DataFrame(rows).to_csv(out / "probe.csv", index=False)
     pd.concat(traces, ignore_index=True).to_csv(
-        OUT / "probe_records.csv.gz", index=False
+        out / "probe_records.csv.gz", index=False
     )
     write(
-        OUT / "probe_cost.json",
+        out / "probe_cost.json",
         dict(elapsed_including_source_wait=time.monotonic() - tic),
     )
 

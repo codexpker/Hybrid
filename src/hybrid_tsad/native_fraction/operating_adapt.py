@@ -31,7 +31,7 @@ def theta(w):
 
 
 @torch.no_grad()
-def extract(m, x):
+def extract(m, x, *, with_dc=False):
     features, dyn, v, p, order = m.components(x)
     scene, role, lv, load, bias, mask, gain = features
     coeff = m.coefficients(features)
@@ -43,9 +43,9 @@ def extract(m, x):
     q0 = (r[..., None, :] @ p @ r[..., None])[..., 0]
     cross = (r[..., None, :] @ pd).squeeze(-2)
     gram = design @ pd
-    return torch.cat(
+    cache = torch.cat(
         (
-            scene[:, None].expand(-1, y.shape[1], -1),
+            scene[:, None].expand(-1, y.shape[1], -1) if scene.ndim == 2 else scene,
             role,
             lv,
             load.flatten(-2),
@@ -59,6 +59,13 @@ def extract(m, x):
         ),
         -1,
     ).contiguous()
+    if with_dc:
+        dc = (coeff[..., 1:] * v.mean(-1)).sum(-1)
+        no_dc = (
+            q0[..., 0] + 2 * dc * cross[..., 0] + dc.square() * gram[..., 0, 0]
+        ).clamp_min(0)
+        return cache, no_dc
+    return cache
 
 
 def evaluate(cache, w, details=False):
@@ -107,8 +114,8 @@ def calibration(arm, seed, init):
 
 @lru_cache(6)
 @torch.no_grad()
-def replay(seed, init):
-    m, _ = parent("adaptive", seed, init)
+def replay(seed, init, arm="adaptive"):
+    m, _ = parent(arm, seed, init)
     rng = np.random.default_rng(88013)
     banks = [[], []]
     for _ in range(8):
@@ -117,8 +124,8 @@ def replay(seed, init):
     return [torch.cat(v) for v in banks]
 
 
-def check(seed, init):
-    m, sha = parent("adaptive", seed, init)
+def check(seed, init, arm="adaptive"):
+    m, sha = parent(arm, seed, init)
     x = next(batches(groups("source")["select"], np.random.default_rng(8021), 8))
     f = extract(m, x).double()
     with torch.no_grad():
@@ -145,7 +152,7 @@ def check(seed, init):
     return dict(parent=sha, errors=err)
 
 
-def train(feat, plans, seed, init, mode, scale):
+def train(feat, plans, seed, init, mode, scale, arm="adaptive"):
     """Capture one exact Adam update; indices and schedule values change every replay."""
     is_u = mode in ("U", "replay", "ordinary32", "fixed_state")
     sequence = plans["u" if is_u else "copy"]
@@ -154,7 +161,7 @@ def train(feat, plans, seed, init, mode, scale):
     if mode == "ordinary32":
         sequence = np.concatenate((sequence, np.roll(sequence, -1, axis=0)), 1)
     rng = np.random.default_rng(90127)
-    banks = replay(seed, init)
+    banks = replay(seed, init, arm)
     sets = [torch.as_tensor(sequence, device="cuda")]
     if mode != "ordinary32":
         ix = np.stack(

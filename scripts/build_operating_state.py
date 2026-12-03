@@ -10,7 +10,20 @@ from build_anchored_receiver import render
 D = Path(__file__).resolve().parents[1] / "docs/experiments/receiver_operating_state"
 
 
-def build():
+def build(destination=D, *, response=False):
+    D = destination
+    full = "response_adaptive" if response else "adaptive"
+    controls = (
+        [
+            "response_rolling",
+            "response_time",
+            "response_fourier",
+            "without_dc",
+            "no_peer_response",
+        ]
+        if response
+        else ["time", "fourier", "interval", "no_peer_response"]
+    )
     df = pd.read_csv(D / "entity.csv")
     elig = set(df[df.name == "F"].task)
     eligibility = D.parent / "timeradar_history_smd28/F_support_eligibility.json"
@@ -33,7 +46,19 @@ def build():
     )
     old["method"] = "old_directional"
     old["domain"] = np.where(old.task.str.startswith("machine-"), "SMD", old.task)
-    joint = pd.concat([df, old], ignore_index=True)
+    previous = []
+    if response:
+        earlier = (
+            pd.read_csv(D.parent / "receiver_operating_state/entity.csv")
+            .query("panel=='public' and name=='Z' and variant=='adaptive'")
+            .copy()
+        )
+        earlier["method"] = "previous_state"
+        earlier["domain"] = np.where(
+            earlier.task.str.startswith("machine-"), "SMD", earlier.task
+        )
+        previous.append(earlier)
+    joint = pd.concat([df, old, *previous], ignore_index=True)
     assert (
         joint.groupby(["panel", "task"])[["start", "stop", "positives"]]
         .nunique()
@@ -58,14 +83,9 @@ def build():
         macros.append(avg.assign(panel=panel, cohort=cohort))
         contrasts = (
             [
-                ("adaptive", k)
-                for k in [
-                    "old_directional",
-                    "time",
-                    "fourier",
-                    "interval",
-                    "no_peer_response",
-                ]
+                (full, k)
+                for k in ["old_directional", *controls]
+                + (["previous_state"] if response else [])
             ]
             if panel == "public"
             else [("U", k) for k in ["Z", "replay", "ordinary32", "fixed_state"]]
@@ -106,7 +126,9 @@ def build():
     prev = pd.read_csv(D.parent / "relation_residual_scale/seed_macro.csv")
     public = pd.concat([mac[mac.panel == "public"], prev, ext])
     md = [
-        "# Operating-state receiver comparison",
+        "# Peer-constrained operating-state receiver"
+        if response
+        else "# Operating-state receiver comparison",
         "",
         "Raw units. Mean ± sample SD across three network seeds, after equal within-seed aggregation across all 28 SMD machines or the same ten F-eligible machines. PSM and SWaT each contribute one record per seed. Fixed or single archived assets have no seed SD. Unavailable coverage is NA. All receiver scores are released at the block endpoint.",
         "",
@@ -161,6 +183,17 @@ def build():
                 "Constrained persistence",
                 "Normal source reference / target scaler",
             ),
+            *(
+                [
+                    (
+                        "previous_state",
+                        "Prior operating state",
+                        "Normal sources / target scaler",
+                    )
+                ]
+                if response
+                else []
+            ),
             ("endpoint_network", "Original receiver", "Normal sources / target scaler"),
             (
                 "old_directional",
@@ -168,8 +201,8 @@ def build():
                 "Normal sources / target scaler",
             ),
             (
-                "adaptive",
-                "Continuous operating state",
+                full,
+                "Peer-constrained state" if response else "Continuous operating state",
                 "Normal sources / target scaler",
             ),
         ],
@@ -190,8 +223,22 @@ def build():
         "3. Matched detection ablations",
         public,
         [
-            (k, k, "Public")
-            for k in ["adaptive", "interval", "time", "fourier", "no_peer_response"]
+            (
+                k,
+                k,
+                (
+                    "Same weights"
+                    if k in ("without_dc", "no_peer_response")
+                    else "Matched source training"
+                )
+                if response
+                else "Public",
+            )
+            for k in (
+                [full, *controls]
+                if response
+                else ["adaptive", "interval", "time", "fourier", "no_peer_response"]
+            )
         ],
     )
     for (panel, cohort), g in delta.groupby(["panel", "cohort"]):
@@ -216,7 +263,7 @@ def build():
         .reset_index()
     )
     summary.to_csv(D / "controlled_summary.csv", index=False)
-    for bank, g in cells[(cells.arm == "adaptive")].groupby("bank"):
+    for bank, g in cells[(cells.arm == full)].groupby("bank"):
         frame = g.pivot_table(
             index=["end", "contrast", "readout"],
             columns="unit",
