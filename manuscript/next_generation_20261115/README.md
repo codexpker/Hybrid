@@ -1,6 +1,6 @@
-# Protected normal trajectories for multivariate response anomaly detection
+# Normal trajectory likelihood for multivariate response anomaly detection
 
-[Active manuscript](draft.md) · [Attribution](../../docs/experiments/trajectory_recovery/ATTRIBUTION.md) · [Model](../../docs/experiments/trajectory_recovery/METHOD.md) · [Absolute comparisons](../../docs/experiments/trajectory_recovery/TABLES.md) · [Reproduction](../../docs/experiments/trajectory_recovery/REPRODUCTION.md). Both the [preceding joint model](draft_joint_trajectory.md) and the [source-constrained receiver](draft_receiver_response_gap.md) retain their archived results.
+[Active manuscript](draft.md) · [Normal evidence and target learning](../../docs/experiments/normal_evidence/METHOD.md) · [Absolute and paired comparisons](../../docs/experiments/normal_evidence/TABLES.md) · [Reproduction](../../docs/experiments/normal_evidence/REPRODUCTION.md). Archived manuscripts cover the [protected local ratio](draft_protected_local_ratio.md), [preceding joint model](draft_joint_trajectory.md) and [source-constrained receiver](draft_receiver_response_gap.md).
 
 ## Archived history-conditioned TimeRadar
 

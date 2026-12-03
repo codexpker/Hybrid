@@ -1,0 +1,209 @@
+\begin{tabular}{llllrrllll}
+\toprule
+model & rights & availability & domain & entities & seeds & AP & ROC\_AUC & VUS\_PR & VUS\_ROC \\
+\midrule
+CATCH & Target normal FIT and SELECT; FIT-only scaler & Offline W192; score available at window end & PSM & 1 & 3 & 0.4373 ± 0.0084 & 0.6461 ± 0.0061 & 0.5276 ± 0.0087 & 0.6956 ± 0.0067 \\
+DADA & Official checkpoint, target full normal training scaler only & Offline W100; score available at window end & PSM & 1 & 1 & 0.3966 & 0.6041 & 0.4405 & 0.6512 \\
+LEFT & Target-normal FIT and SELECT with full normal-prefix scaler & Offline W192; score available at window end & PSM & 1 & 1 & 0.5774 & 0.7754 & 0.5746 & 0.7849 \\
+Level deviation & No learned parameters; uses TimeRadar's target-normal scaler & Per timestamp & PSM & 1 & 1 & 0.4393 & 0.6537 & 0.4482 & 0.6555 \\
+PCA & Target normal FIT-only scaler and PCA & Per timestamp & PSM & 1 & 1 & 0.5347 & 0.7920 & 0.5292 & 0.7657 \\
+TimeRCD & Official checkpoint, target FIT-only scaler & Offline W5000; score available at actual window end & PSM & 1 & 1 & 0.3032 & 0.4765 & 0.3499 & 0.5323 \\
+archived\_local\_ratio\_Z & Normal TEP + HAI / existing target scaler & Eight-point block end & PSM & 1 & 3 & 0.4179 ± 0.0074 & 0.6754 ± 0.0152 & 0.4499 ± 0.0046 & 0.6957 ± 0.0143 \\
+official & Official pretrained TimeRadar, target normal scaler only & Causal at TimeRadar W100 endpoint & PSM & 1 & 1 & 0.4941 & 0.7147 & 0.4624 & 0.6541 \\
+persistence & Normal source reference / target scaler & Last observation of eight-point block & PSM & 1 & 1 & 0.3917 & 0.6132 & 0.3705 & 0.5963 \\
+protected\_joint\_NLL\_Z & Normal TEP + HAI / existing target scaler & Eight-point block end & PSM & 1 & 3 & 0.4604 ± 0.0141 & 0.6570 ± 0.0056 & 0.4959 ± 0.0106 & 0.6861 ± 0.0036 \\
+receiver\_reference & Normal TEP + HAI / existing target scaler & Eight-point block end & PSM & 1 & 3 & 0.4326 ± 0.0121 & 0.6405 ± 0.0046 & 0.4599 ± 0.0103 & 0.6682 ± 0.0035 \\
+CATCH & Target normal FIT and SELECT; FIT-only scaler & Offline W192; score available at window end & SMD & 28 & 0 & nan & nan & nan & nan \\
+DADA & Official checkpoint, target full normal training scaler only & Offline W100; score available at window end & SMD & 28 & 1 & 0.4152 & 0.8503 & 0.4756 & 0.8987 \\
+LEFT & Target-normal FIT and SELECT with full normal-prefix scaler & Offline W192; score available at window end & SMD & 28 & 1 & 0.4993 & 0.8776 & 0.5426 & 0.9173 \\
+Level deviation & No learned parameters; uses TimeRadar's target-normal scaler & Per timestamp & SMD & 28 & 1 & 0.4221 & 0.7899 & 0.4207 & 0.8544 \\
+PCA & Target normal FIT-only scaler and PCA & Per timestamp & SMD & 28 & 0 & nan & nan & nan & nan \\
+TimeRCD & Official checkpoint, target FIT-only scaler & Offline W5000; score available at actual window end & SMD & 28 & 1 & 0.4740 & 0.8592 & 0.5169 & 0.9094 \\
+archived\_local\_ratio\_Z & Normal TEP + HAI / existing target scaler & Eight-point block end & SMD & 28 & 3 & 0.1822 ± 0.0104 & 0.7050 ± 0.0178 & 0.2248 ± 0.0109 & 0.7911 ± 0.0159 \\
+official & Official pretrained TimeRadar, target normal scaler only & Causal at TimeRadar W100 endpoint & SMD & 28 & 1 & 0.4450 & 0.8119 & 0.4674 & 0.8688 \\
+persistence & Normal source reference / target scaler & Last observation of eight-point block & SMD & 28 & 1 & 0.1732 & 0.7696 & 0.2142 & 0.8187 \\
+protected\_joint\_NLL\_Z & Normal TEP + HAI / existing target scaler & Eight-point block end & SMD & 28 & 3 & 0.2514 ± 0.0157 & 0.7986 ± 0.0083 & 0.3016 ± 0.0173 & 0.8570 ± 0.0082 \\
+receiver\_reference & Normal TEP + HAI / existing target scaler & Eight-point block end & SMD & 28 & 3 & 0.2886 ± 0.0197 & 0.7675 ± 0.0123 & 0.3035 ± 0.0202 & 0.8377 ± 0.0103 \\
+CATCH & Target normal FIT and SELECT; FIT-only scaler & Offline W192; score available at window end & SWAT & 1 & 0 & nan & nan & nan & nan \\
+DADA & Official checkpoint, target full normal training scaler only & Offline W100; score available at window end & SWAT & 1 & 1 & 0.5078 & 0.7993 & 0.4349 & 0.7648 \\
+LEFT & Target-normal FIT and SELECT with full normal-prefix scaler & Offline W192; score available at window end & SWAT & 1 & 1 & 0.5439 & 0.8207 & 0.5347 & 0.8091 \\
+Level deviation & No learned parameters; uses TimeRadar's target-normal scaler & Per timestamp & SWAT & 1 & 1 & 0.7448 & 0.8316 & 0.4642 & 0.6438 \\
+PCA & Target normal FIT-only scaler and PCA & Per timestamp & SWAT & 1 & 0 & nan & nan & nan & nan \\
+TimeRCD & Official checkpoint, target FIT-only scaler & Offline W5000; score available at actual window end & SWAT & 1 & 1 & 0.2174 & 0.6765 & 0.2089 & 0.6409 \\
+archived\_local\_ratio\_Z & Normal TEP + HAI / existing target scaler & Eight-point block end & SWAT & 1 & 3 & 0.1581 ± 0.0002 & 0.6275 ± 0.0043 & 0.1666 ± 0.0017 & 0.5705 ± 0.0060 \\
+official & Official pretrained TimeRadar, target normal scaler only & Causal at TimeRadar W100 endpoint & SWAT & 1 & 1 & 0.7342 & 0.8396 & 0.4755 & 0.6714 \\
+persistence & Normal source reference / target scaler & Last observation of eight-point block & SWAT & 1 & 1 & 0.7308 & 0.8280 & 0.6062 & 0.7639 \\
+protected\_joint\_NLL\_Z & Normal TEP + HAI / existing target scaler & Eight-point block end & SWAT & 1 & 3 & 0.6911 ± 0.0014 & 0.8095 ± 0.0006 & 0.5483 ± 0.0090 & 0.7027 ± 0.0028 \\
+receiver\_reference & Normal TEP + HAI / existing target scaler & Eight-point block end & SWAT & 1 & 3 & 0.7362 ± 0.0011 & 0.8332 ± 0.0010 & 0.6291 ± 0.0021 & 0.7640 ± 0.0014 \\
+\bottomrule
+\end{tabular}
+
+
+\begin{tabular}{llrrllllll}
+\toprule
+domain & model & entities & seeds & cohort & rights & AP & ROC\_AUC & VUS\_PR & VUS\_ROC \\
+\midrule
+PSM & F & 1 & 3 & support eligible & One event + normal support + replay & 0.4685 ± 0.0176 & 0.6858 ± 0.0091 & 0.5078 ± 0.0142 & 0.7172 ± 0.0063 \\
+PSM & U & 1 & 3 & all & Mixed U-FIT + source replay & 0.4684 ± 0.0193 & 0.6850 ± 0.0095 & 0.5084 ± 0.0162 & 0.7162 ± 0.0069 \\
+PSM & U & 1 & 3 & support eligible & Mixed U-FIT + source replay & 0.4684 ± 0.0193 & 0.6850 ± 0.0095 & 0.5084 ± 0.0162 & 0.7162 ± 0.0069 \\
+PSM & Z & 1 & 3 & all & Frozen source & 0.4683 ± 0.0197 & 0.6845 ± 0.0095 & 0.5089 ± 0.0168 & 0.7158 ± 0.0067 \\
+PSM & Z & 1 & 3 & support eligible & Frozen source & 0.4683 ± 0.0197 & 0.6845 ± 0.0095 & 0.5089 ± 0.0168 & 0.7158 ± 0.0067 \\
+PSM & normal\_support & 1 & 3 & support eligible & Normal support + replay & 0.4667 ± 0.0199 & 0.6834 ± 0.0111 & 0.5062 ± 0.0166 & 0.7148 ± 0.0084 \\
+PSM & random\_F & 1 & 3 & support eligible & Random network + same support/replay & 0.3920 ± 0.0092 & 0.5980 ± 0.0129 & 0.3661 ± 0.0043 & 0.5424 ± 0.0036 \\
+PSM & replay & 1 & 3 & all & Mixed U-FIT + source replay & 0.4661 ± 0.0209 & 0.6812 ± 0.0096 & 0.5066 ± 0.0185 & 0.7122 ± 0.0074 \\
+PSM & replay & 1 & 3 & support eligible & Mixed U-FIT + source replay & 0.4661 ± 0.0209 & 0.6812 ± 0.0096 & 0.5066 ± 0.0185 & 0.7122 ± 0.0074 \\
+SMD & F & 10 & 3 & support eligible & One event + normal support + replay & 0.3316 ± 0.0400 & 0.8104 ± 0.0047 & 0.3750 ± 0.0395 & 0.8783 ± 0.0012 \\
+SMD & U & 28 & 3 & all & Mixed U-FIT + source replay & 0.2876 ± 0.0160 & 0.8054 ± 0.0021 & 0.3328 ± 0.0159 & 0.8645 ± 0.0031 \\
+SMD & U & 10 & 3 & support eligible & Mixed U-FIT + source replay & 0.3175 ± 0.0256 & 0.8143 ± 0.0027 & 0.3624 ± 0.0265 & 0.8812 ± 0.0011 \\
+SMD & Z & 28 & 3 & all & Frozen source & 0.2891 ± 0.0186 & 0.8004 ± 0.0014 & 0.3335 ± 0.0189 & 0.8603 ± 0.0023 \\
+SMD & Z & 10 & 3 & support eligible & Frozen source & 0.3265 ± 0.0297 & 0.8121 ± 0.0046 & 0.3710 ± 0.0313 & 0.8797 ± 0.0014 \\
+SMD & normal\_support & 10 & 3 & support eligible & Normal support + replay & 0.3154 ± 0.0295 & 0.8123 ± 0.0038 & 0.3597 ± 0.0303 & 0.8797 ± 0.0013 \\
+SMD & random\_F & 10 & 3 & support eligible & Random network + same support/replay & 0.2235 ± 0.0071 & 0.7132 ± 0.0340 & 0.2473 ± 0.0050 & 0.7921 ± 0.0277 \\
+SMD & replay & 28 & 3 & all & Mixed U-FIT + source replay & 0.2967 ± 0.0159 & 0.8078 ± 0.0015 & 0.3435 ± 0.0161 & 0.8668 ± 0.0028 \\
+SMD & replay & 10 & 3 & support eligible & Mixed U-FIT + source replay & 0.3300 ± 0.0247 & 0.8189 ± 0.0038 & 0.3757 ± 0.0261 & 0.8850 ± 0.0014 \\
+SWAT & F & 1 & 3 & support eligible & One event + normal support + replay & 0.7605 ± 0.0013 & 0.8441 ± 0.0005 & 0.6821 ± 0.0015 & 0.7790 ± 0.0001 \\
+SWAT & U & 1 & 3 & all & Mixed U-FIT + source replay & 0.7604 ± 0.0009 & 0.8442 ± 0.0004 & 0.6820 ± 0.0015 & 0.7789 ± 0.0002 \\
+SWAT & U & 1 & 3 & support eligible & Mixed U-FIT + source replay & 0.7604 ± 0.0009 & 0.8442 ± 0.0004 & 0.6820 ± 0.0015 & 0.7789 ± 0.0002 \\
+SWAT & Z & 1 & 3 & all & Frozen source & 0.7603 ± 0.0010 & 0.8442 ± 0.0005 & 0.6821 ± 0.0014 & 0.7790 ± 0.0002 \\
+SWAT & Z & 1 & 3 & support eligible & Frozen source & 0.7603 ± 0.0010 & 0.8442 ± 0.0005 & 0.6821 ± 0.0014 & 0.7790 ± 0.0002 \\
+SWAT & normal\_support & 1 & 3 & support eligible & Normal support + replay & 0.7605 ± 0.0012 & 0.8441 ± 0.0004 & 0.6821 ± 0.0015 & 0.7790 ± 0.0001 \\
+SWAT & random\_F & 1 & 3 & support eligible & Random network + same support/replay & 0.7910 ± 0.0006 & 0.8443 ± 0.0001 & 0.5469 ± 0.0511 & 0.6714 ± 0.0223 \\
+SWAT & replay & 1 & 3 & all & Mixed U-FIT + source replay & 0.7600 ± 0.0011 & 0.8442 ± 0.0005 & 0.6820 ± 0.0015 & 0.7792 ± 0.0003 \\
+SWAT & replay & 1 & 3 & support eligible & Mixed U-FIT + source replay & 0.7600 ± 0.0011 & 0.8442 ± 0.0005 & 0.6820 ± 0.0015 & 0.7792 ± 0.0003 \\
+\bottomrule
+\end{tabular}
+
+
+\begin{tabular}{llrrllllll}
+\toprule
+domain & model & entities & seeds & rights & availability & AP & ROC\_AUC & VUS\_PR & VUS\_ROC \\
+\midrule
+PSM & joint NLL, FP64 diagnostic & 1 & 3 & Frozen source parent / target scaler & Eight-point block end & 0.4604 ± 0.0141 & 0.6570 ± 0.0056 & 0.4959 ± 0.0106 & 0.6861 ± 0.0036 \\
+PSM & local ratio, FP64 diagnostic & 1 & 3 & Frozen source parent / target scaler & Eight-point block end & 0.4179 ± 0.0074 & 0.6754 ± 0.0152 & 0.4499 ± 0.0046 & 0.6957 ± 0.0143 \\
+PSM & posterior total energy & 1 & 3 & Frozen source parent / target scaler & Eight-point block end & 0.4137 ± 0.0422 & 0.6382 ± 0.0204 & 0.4458 ± 0.0422 & 0.6676 ± 0.0197 \\
+SMD & joint NLL, FP64 diagnostic & 28 & 3 & Frozen source parent / target scaler & Eight-point block end & 0.2514 ± 0.0157 & 0.7986 ± 0.0083 & 0.3016 ± 0.0173 & 0.8570 ± 0.0082 \\
+SMD & local ratio, FP64 diagnostic & 28 & 3 & Frozen source parent / target scaler & Eight-point block end & 0.1822 ± 0.0104 & 0.7050 ± 0.0178 & 0.2248 ± 0.0109 & 0.7911 ± 0.0159 \\
+SMD & posterior total energy & 28 & 3 & Frozen source parent / target scaler & Eight-point block end & 0.2269 ± 0.0179 & 0.7305 ± 0.0150 & 0.2716 ± 0.0191 & 0.8115 ± 0.0121 \\
+SWAT & joint NLL, FP64 diagnostic & 1 & 3 & Frozen source parent / target scaler & Eight-point block end & 0.6911 ± 0.0014 & 0.8095 ± 0.0006 & 0.5483 ± 0.0090 & 0.7027 ± 0.0028 \\
+SWAT & local ratio, FP64 diagnostic & 1 & 3 & Frozen source parent / target scaler & Eight-point block end & 0.1579 ± 0.0003 & 0.6275 ± 0.0043 & 0.1666 ± 0.0017 & 0.5705 ± 0.0060 \\
+SWAT & posterior total energy & 1 & 3 & Frozen source parent / target scaler & Eight-point block end & 0.6925 ± 0.0016 & 0.8097 ± 0.0013 & 0.5549 ± 0.0082 & 0.7213 ± 0.0082 \\
+\bottomrule
+\end{tabular}
+
+
+\begin{tabular}{llrrlllll}
+\toprule
+domain & model & entities & seeds & cohort & AP & ROC\_AUC & VUS\_PR & VUS\_ROC \\
+\midrule
+PSM & F minus Z & 1 & 3 & support eligible & 0.0002 ± 0.0023 & 0.0013 ± 0.0004 & -0.0011 ± 0.0027 & 0.0014 ± 0.0004 \\
+PSM & F minus normal\_support & 1 & 3 & support eligible & 0.0018 ± 0.0023 & 0.0024 ± 0.0021 & 0.0016 ± 0.0024 & 0.0024 ± 0.0022 \\
+PSM & F minus random\_F & 1 & 3 & support eligible & 0.0765 ± 0.0257 & 0.0878 ± 0.0198 & 0.1417 ± 0.0182 & 0.1748 ± 0.0097 \\
+PSM & U minus Z & 1 & 3 & all & 0.0001 ± 0.0009 & 0.0004 ± 0.0011 & -0.0005 ± 0.0011 & 0.0004 ± 0.0011 \\
+PSM & U minus Z & 1 & 3 & support eligible & 0.0001 ± 0.0009 & 0.0004 ± 0.0011 & -0.0005 ± 0.0011 & 0.0004 ± 0.0011 \\
+PSM & U minus replay & 1 & 3 & all & 0.0023 ± 0.0017 & 0.0038 ± 0.0001 & 0.0018 ± 0.0024 & 0.0040 ± 0.0004 \\
+PSM & U minus replay & 1 & 3 & support eligible & 0.0023 ± 0.0017 & 0.0038 ± 0.0001 & 0.0018 ± 0.0024 & 0.0040 ± 0.0004 \\
+PSM & normal\_support minus Z & 1 & 3 & support eligible & -0.0016 ± 0.0009 & -0.0011 ± 0.0017 & -0.0027 ± 0.0013 & -0.0010 ± 0.0018 \\
+PSM & replay minus Z & 1 & 3 & all & -0.0022 ± 0.0012 & -0.0033 ± 0.0010 & -0.0023 ± 0.0018 & -0.0036 ± 0.0013 \\
+PSM & replay minus Z & 1 & 3 & support eligible & -0.0022 ± 0.0012 & -0.0033 ± 0.0010 & -0.0023 ± 0.0018 & -0.0036 ± 0.0013 \\
+SMD & F minus Z & 10 & 3 & support eligible & 0.0052 ± 0.0103 & -0.0016 ± 0.0001 & 0.0039 ± 0.0082 & -0.0014 ± 0.0003 \\
+SMD & F minus normal\_support & 10 & 3 & support eligible & 0.0162 ± 0.0106 & -0.0019 ± 0.0017 & 0.0152 ± 0.0092 & -0.0014 ± 0.0012 \\
+SMD & F minus random\_F & 10 & 3 & support eligible & 0.1081 ± 0.0400 & 0.0972 ± 0.0294 & 0.1277 ± 0.0400 & 0.0862 ± 0.0266 \\
+SMD & U minus Z & 28 & 3 & all & -0.0015 ± 0.0030 & 0.0051 ± 0.0008 & -0.0007 ± 0.0033 & 0.0042 ± 0.0008 \\
+SMD & U minus Z & 10 & 3 & support eligible & -0.0090 ± 0.0044 & 0.0022 ± 0.0024 & -0.0087 ± 0.0049 & 0.0014 ± 0.0017 \\
+SMD & U minus replay & 28 & 3 & all & -0.0090 ± 0.0007 & -0.0024 ± 0.0006 & -0.0107 ± 0.0009 & -0.0023 ± 0.0004 \\
+SMD & U minus replay & 10 & 3 & support eligible & -0.0124 ± 0.0008 & -0.0046 ± 0.0015 & -0.0134 ± 0.0004 & -0.0039 ± 0.0014 \\
+SMD & normal\_support minus Z & 10 & 3 & support eligible & -0.0111 ± 0.0009 & 0.0002 ± 0.0017 & -0.0113 ± 0.0013 & -0.0001 ± 0.0015 \\
+SMD & replay minus Z & 28 & 3 & all & 0.0076 ± 0.0027 & 0.0075 ± 0.0004 & 0.0100 ± 0.0028 & 0.0065 ± 0.0004 \\
+SMD & replay minus Z & 10 & 3 & support eligible & 0.0035 ± 0.0052 & 0.0068 ± 0.0009 & 0.0047 ± 0.0053 & 0.0053 ± 0.0005 \\
+SWAT & F minus Z & 1 & 3 & support eligible & 0.0003 ± 0.0003 & -0.0001 ± 0.0002 & -0.0000 ± 0.0001 & -0.0001 ± 0.0002 \\
+SWAT & F minus normal\_support & 1 & 3 & support eligible & -0.0000 ± 0.0001 & 0.0000 ± 0.0001 & -0.0000 ± 0.0000 & -0.0000 ± 0.0000 \\
+SWAT & F minus random\_F & 1 & 3 & support eligible & -0.0305 ± 0.0013 & -0.0002 ± 0.0006 & 0.1351 ± 0.0517 & 0.1076 ± 0.0223 \\
+SWAT & U minus Z & 1 & 3 & all & 0.0001 ± 0.0000 & -0.0000 ± 0.0001 & -0.0000 ± 0.0001 & -0.0001 ± 0.0001 \\
+SWAT & U minus Z & 1 & 3 & support eligible & 0.0001 ± 0.0000 & -0.0000 ± 0.0001 & -0.0000 ± 0.0001 & -0.0001 ± 0.0001 \\
+SWAT & U minus replay & 1 & 3 & all & 0.0004 ± 0.0001 & -0.0000 ± 0.0001 & 0.0000 ± 0.0001 & -0.0002 ± 0.0002 \\
+SWAT & U minus replay & 1 & 3 & support eligible & 0.0004 ± 0.0001 & -0.0000 ± 0.0001 & 0.0000 ± 0.0001 & -0.0002 ± 0.0002 \\
+SWAT & normal\_support minus Z & 1 & 3 & support eligible & 0.0003 ± 0.0002 & -0.0002 ± 0.0001 & 0.0000 ± 0.0001 & -0.0001 ± 0.0002 \\
+SWAT & replay minus Z & 1 & 3 & all & -0.0003 ± 0.0001 & -0.0000 ± 0.0000 & -0.0000 ± 0.0001 & 0.0001 ± 0.0002 \\
+SWAT & replay minus Z & 1 & 3 & support eligible & -0.0003 ± 0.0001 & -0.0000 ± 0.0000 & -0.0000 ± 0.0001 & 0.0001 ± 0.0002 \\
+\bottomrule
+\end{tabular}
+
+
+\begin{tabular}{llrllrr}
+\toprule
+family & contrast & end & bank & score & mean & std \\
+\midrule
+platform & propagated-clean & 120 & archived & energy & 0.698400 & 0.086000 \\
+platform & propagated-clean & 120 & archived & nll & 0.985300 & 0.015100 \\
+platform & propagated-clean & 120 & archived & no\_peer\_energy & 0.413300 & 0.174700 \\
+platform & propagated-clean & 120 & archived & no\_peer\_nll & 0.968000 & 0.031100 \\
+platform & propagated-clean & 120 & archived & no\_peer\_ratio & 0.278400 & 0.071300 \\
+platform & propagated-clean & 120 & archived & ratio & 0.616400 & 0.077000 \\
+platform & propagated-clean & 120 & new\_draw & energy & 0.711300 & 0.094000 \\
+platform & propagated-clean & 120 & new\_draw & nll & 0.985600 & 0.014400 \\
+platform & propagated-clean & 120 & new\_draw & no\_peer\_energy & 0.455900 & 0.166100 \\
+platform & propagated-clean & 120 & new\_draw & no\_peer\_nll & 0.974600 & 0.027300 \\
+platform & propagated-clean & 120 & new\_draw & no\_peer\_ratio & 0.281400 & 0.072100 \\
+platform & propagated-clean & 120 & new\_draw & ratio & 0.632600 & 0.086900 \\
+platform & propagated-clean & 191 & archived & energy & 0.991800 & 0.008300 \\
+platform & propagated-clean & 191 & archived & nll & 0.999200 & 0.001300 \\
+platform & propagated-clean & 191 & archived & no\_peer\_energy & 0.982400 & 0.022100 \\
+platform & propagated-clean & 191 & archived & no\_peer\_nll & 0.998400 & 0.002600 \\
+platform & propagated-clean & 191 & archived & no\_peer\_ratio & 0.766200 & 0.127200 \\
+platform & propagated-clean & 191 & archived & ratio & 0.976900 & 0.016200 \\
+platform & propagated-clean & 191 & new\_draw & energy & 0.993300 & 0.005900 \\
+platform & propagated-clean & 191 & new\_draw & nll & 0.997200 & 0.004500 \\
+platform & propagated-clean & 191 & new\_draw & no\_peer\_energy & 0.967400 & 0.042600 \\
+platform & propagated-clean & 191 & new\_draw & no\_peer\_nll & 0.998200 & 0.002300 \\
+platform & propagated-clean & 191 & new\_draw & no\_peer\_ratio & 0.749000 & 0.142000 \\
+platform & propagated-clean & 191 & new\_draw & ratio & 0.956100 & 0.035900 \\
+platform & violation-propagated & 120 & archived & energy & 0.600100 & 0.019600 \\
+platform & violation-propagated & 120 & archived & nll & 0.820900 & 0.030300 \\
+platform & violation-propagated & 120 & archived & no\_peer\_energy & 0.450700 & 0.079800 \\
+platform & violation-propagated & 120 & archived & no\_peer\_nll & 0.553900 & 0.005000 \\
+platform & violation-propagated & 120 & archived & no\_peer\_ratio & 0.536900 & 0.038600 \\
+platform & violation-propagated & 120 & archived & ratio & 0.566300 & 0.020400 \\
+platform & violation-propagated & 120 & new\_draw & energy & 0.592200 & 0.007200 \\
+platform & violation-propagated & 120 & new\_draw & nll & 0.806800 & 0.029000 \\
+platform & violation-propagated & 120 & new\_draw & no\_peer\_energy & 0.395900 & 0.076800 \\
+platform & violation-propagated & 120 & new\_draw & no\_peer\_nll & 0.541400 & 0.005500 \\
+platform & violation-propagated & 120 & new\_draw & no\_peer\_ratio & 0.514100 & 0.040600 \\
+platform & violation-propagated & 120 & new\_draw & ratio & 0.569800 & 0.012300 \\
+platform & violation-propagated & 191 & archived & energy & 0.599200 & 0.325300 \\
+platform & violation-propagated & 191 & archived & nll & 0.948900 & 0.013900 \\
+platform & violation-propagated & 191 & archived & no\_peer\_energy & 0.542500 & 0.015000 \\
+platform & violation-propagated & 191 & archived & no\_peer\_nll & 0.545800 & 0.015300 \\
+platform & violation-propagated & 191 & archived & no\_peer\_ratio & 0.529900 & 0.011500 \\
+platform & violation-propagated & 191 & archived & ratio & 0.674800 & 0.163800 \\
+platform & violation-propagated & 191 & new\_draw & energy & 0.586800 & 0.289400 \\
+platform & violation-propagated & 191 & new\_draw & nll & 0.944400 & 0.015600 \\
+platform & violation-propagated & 191 & new\_draw & no\_peer\_energy & 0.519400 & 0.016800 \\
+platform & violation-propagated & 191 & new\_draw & no\_peer\_nll & 0.521700 & 0.014200 \\
+platform & violation-propagated & 191 & new\_draw & no\_peer\_ratio & 0.519700 & 0.011300 \\
+platform & violation-propagated & 191 & new\_draw & ratio & 0.710100 & 0.145800 \\
+response & delay-propagated & 191 & archived & energy & 0.616900 & 0.044400 \\
+response & delay-propagated & 191 & archived & nll & 0.631100 & 0.039000 \\
+response & delay-propagated & 191 & archived & no\_peer\_energy & 0.466000 & 0.001500 \\
+response & delay-propagated & 191 & archived & no\_peer\_nll & 0.473500 & 0.001600 \\
+response & delay-propagated & 191 & archived & no\_peer\_ratio & 0.446700 & 0.003000 \\
+response & delay-propagated & 191 & archived & ratio & 0.625600 & 0.030900 \\
+response & delay-propagated & 191 & new\_draw & energy & 0.636400 & 0.049900 \\
+response & delay-propagated & 191 & new\_draw & nll & 0.655500 & 0.041000 \\
+response & delay-propagated & 191 & new\_draw & no\_peer\_energy & 0.471900 & 0.002800 \\
+response & delay-propagated & 191 & new\_draw & no\_peer\_nll & 0.480900 & 0.000600 \\
+response & delay-propagated & 191 & new\_draw & no\_peer\_ratio & 0.461800 & 0.004300 \\
+response & delay-propagated & 191 & new\_draw & ratio & 0.653700 & 0.038600 \\
+response & weak-clean & 191 & archived & energy & 0.503300 & 0.001300 \\
+response & weak-clean & 191 & archived & nll & 0.503100 & 0.001000 \\
+response & weak-clean & 191 & archived & no\_peer\_energy & 0.502600 & 0.001200 \\
+response & weak-clean & 191 & archived & no\_peer\_nll & 0.502700 & 0.001300 \\
+response & weak-clean & 191 & archived & no\_peer\_ratio & 0.502400 & 0.001200 \\
+response & weak-clean & 191 & archived & ratio & 0.501700 & 0.001000 \\
+response & weak-clean & 191 & new\_draw & energy & 0.503200 & 0.002300 \\
+response & weak-clean & 191 & new\_draw & nll & 0.503200 & 0.001900 \\
+response & weak-clean & 191 & new\_draw & no\_peer\_energy & 0.501900 & 0.001300 \\
+response & weak-clean & 191 & new\_draw & no\_peer\_nll & 0.502000 & 0.001700 \\
+response & weak-clean & 191 & new\_draw & no\_peer\_ratio & 0.501200 & 0.001000 \\
+response & weak-clean & 191 & new\_draw & ratio & 0.501800 & 0.001900 \\
+\bottomrule
+\end{tabular}

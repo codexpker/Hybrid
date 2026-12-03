@@ -5,8 +5,8 @@
 | 节点 | 当前研究任务 | 实际进度 |
 |---|---|---|
 | 12 月 2–3 日 | 端点接收变量条件检测、正常源学习及开发验证 | 12 月 2 日完成。固定正常水平约束与杠杆保护，验证接收变量真值隔离、正常条件均值和不确定性。[定义](experiments/receiver_conditional/METHOD.md) |
-| 12 月 4–8 日 | 公开比较、同模型 Z/U/F 与必要消融 | 12 月 3 日提前完成联合分布损失定位、受保护轨迹模型及匹配比较。公共和 U 使用 SMD28，F 与同轴对照使用原合格 10 台。[归因](experiments/trajectory_recovery/ATTRIBUTION.md) · [结果](experiments/trajectory_recovery/TABLES.md) |
-| 12 月 9–10 日 | 方法正文与贡献边界 | 研究稿区分历史参照、局部背景判据和已恢复的受控延迟能力。[当前正文](../manuscript/next_generation_20261115/draft.md) |
+| 12 月 4–8 日 | 公开比较、同模型 Z/U/F 与必要消融 | 12 月 3 日提前完成固定预测结构下的正常联合 NLL、两套机制银行和同版适配。SMD 公共及 U 用 28 台，F 与同轴对照用原 10 台。[当前三组结果](experiments/normal_evidence/TABLES.md) · [归档局部比值](experiments/trajectory_recovery/TABLES.md) |
+| 12 月 9–10 日 | 方法正文与贡献边界 | 已将真实排序改善、合法平台反例、弱变化与混合适配边界写入同一方法稿。[当前正文](../manuscript/next_generation_20261115/draft.md) |
 | 12 月 11 日 | 导师审阅 | 原定节点保留。 |
 | 12 月 12 日 | 阶段总结 | 按实测贡献判断方法成熟度。 |
 
