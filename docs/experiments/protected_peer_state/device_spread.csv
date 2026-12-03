@@ -1,0 +1,43 @@
+cohort,comparison,devices,mean,median,wins,ties,losses,largest_gain_share
+all,four-coordinate summary N minus four-coordinate summary Z,28,0.013518703035262244,0.009173789837032164,22,0,6,0.22461852678318156
+all,four-coordinate summary U minus four-coordinate summary Z,28,-0.0008017011110078749,0.0007068913797568706,17,0,11,0.5135847401516148
+all,four-coordinate summary replay minus four-coordinate summary Z,28,0.00807265986052493,0.006749923469067597,21,0,7,0.33632844059736333
+all,receiver peer N minus four-coordinate summary N,28,0.007875912604067543,0.0002173727967794923,16,0,12,0.419480651918905
+all,receiver peer N minus receiver peer Z,28,0.020665441441041838,0.008026124625582392,19,0,9,0.3116872947140087
+all,receiver peer N minus ten parameter parent N,28,0.003846940316450875,0.001156286947481119,16,0,12,0.4031350627251297
+all,receiver peer U minus four-coordinate summary U,28,0.008159651520310778,0.001649521131142333,19,0,9,0.2442952453709547
+all,receiver peer U minus receiver peer Z,28,0.00662877621101495,0.0042463914706199445,17,0,11,0.3183355435815305
+all,receiver peer U minus receiver peer replay,28,-0.010950733578942119,-0.006101226216587846,3,0,25,0.8322746250590644
+all,receiver peer U minus ten parameter parent U,28,0.004491973426649242,0.002888003138989366,17,0,11,0.2931784624737298
+all,receiver peer Z minus four-coordinate summary Z,28,0.000729174198287951,0.00011454609354109394,19,0,9,0.25656499966229357
+all,receiver peer Z minus ten parameter parent Z,28,0.0012069177413783533,0.0002932658706606972,18,0,10,0.22045224048680928
+all,receiver peer Z minus uniform peers Z,28,0.00027442861477646954,1.5349257099217063e-05,18,0,10,0.1851135264608739
+all,receiver peer replay minus four-coordinate summary replay,28,0.01023602412772009,0.001879537870096713,19,0,9,0.25036991955969734
+all,receiver peer replay minus receiver peer Z,28,0.01757950978995707,0.009018493442725645,19,0,9,0.2291374612519426
+all,receiver peer replay minus ten parameter parent replay,28,0.0061102636106506346,0.0022931754774584935,19,0,9,0.23968231199515486
+support eligible,four-coordinate summary N minus four-coordinate summary Z,10,0.020483114533757247,0.010175479815972222,7,0,3,0.39936483374824266
+support eligible,four-coordinate summary U minus four-coordinate summary Z,10,0.002441158852164016,0.0005984499368409018,5,0,5,0.8920907912371767
+support eligible,four-coordinate summary replay minus four-coordinate summary Z,10,0.014480470735958909,0.006819603616673366,7,0,3,0.635960244148904
+support eligible,receiver peer F minus four-coordinate summary F,10,0.009772355996351224,-0.00047159229701256543,5,0,5,0.49449586528646255
+support eligible,receiver peer F minus receiver peer Z,10,0.04415666902349622,0.001643381951780184,6,0,4,0.4190627611427578
+support eligible,receiver peer F minus receiver peer normal_support,10,0.04117106542028595,0.0003600228619620831,6,0,4,0.44675540134962116
+support eligible,receiver peer F minus receiver peer random_F,10,-0.004163295019642363,0.006455250926319982,7,0,3,0.6424034665310585
+support eligible,receiver peer F minus ten parameter parent F,10,0.028040015277543674,-0.00013409192368986472,4,0,6,0.41372856876441394
+support eligible,receiver peer N minus four-coordinate summary N,10,0.017173165680502304,0.004452227639707966,8,0,2,0.6216820673731289
+support eligible,receiver peer N minus receiver peer Z,10,0.036405780835369744,0.011764455247883361,7,0,3,0.48307091617494663
+support eligible,receiver peer N minus ten parameter parent N,10,0.008848386318604184,0.004058660923940532,7,0,3,0.5967029216531855
+support eligible,receiver peer U minus four-coordinate summary U,10,0.013072893216169019,0.005102055149218335,8,0,2,0.49923106382672733
+support eligible,receiver peer U minus receiver peer Z,10,0.014263552689443227,0.0057294568256359485,6,0,4,0.582214877020358
+support eligible,receiver peer U minus receiver peer replay,10,-0.009980767800312306,-0.005260776588112266,2,0,8,0.9136847110157598
+support eligible,receiver peer U minus ten parameter parent U,10,0.01547052260180326,0.004745210603388449,7,0,3,0.4467412384237466
+support eligible,receiver peer Z minus four-coordinate summary Z,10,0.0012504993788898045,0.0010182995007762357,8,0,2,0.44383146332967366
+support eligible,receiver peer Z minus ten parameter parent Z,10,0.002029382652217278,0.001356422482288261,7,0,3,0.3824092138853992
+support eligible,receiver peer Z minus uniform peers Z,10,0.0003364537844886324,0.0002117085683931245,7,0,3,0.39087748258070126
+support eligible,receiver peer normal_support minus four-coordinate summary normal_support,10,0.006328493033382046,0.0006314024958401831,6,0,4,0.4933107685238882
+support eligible,receiver peer normal_support minus receiver peer Z,10,0.0029856036032102594,0.003042658245359773,7,0,3,0.5483607087498226
+support eligible,receiver peer normal_support minus ten parameter parent normal_support,10,0.009574342043779816,0.0011377743883979152,6,0,4,0.48906659002699904
+support eligible,receiver peer random_F minus four-coordinate summary random_F,10,0.14704675113089927,0.02358109121159298,7,0,3,0.4193559109824855
+support eligible,receiver peer random_F minus ten parameter parent random_F,10,0.14895985709338436,0.020698499292779952,7,0,3,0.41300651206339295
+support eligible,receiver peer replay minus four-coordinate summary replay,10,0.011014349132686426,0.007419925935668703,7,0,3,0.4220027411393995
+support eligible,receiver peer replay minus receiver peer Z,10,0.02424432048975553,0.005867959085396678,6,0,4,0.49327805236319905
+support eligible,receiver peer replay minus ten parameter parent replay,10,0.012107379334339096,0.00386526445784025,7,0,3,0.45115854428341207

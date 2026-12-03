@@ -1,6 +1,6 @@
 # Hybrid TSAD 独立研究工程
 
-当前研究从已封存 receiver 继承受保护的正常参照与滞后响应，用真实正常创新拟合共享轨迹分布，并在同一判据上检验混合适配及事件支持。[同权定位](docs/experiments/trajectory_recovery/ATTRIBUTION.md) · [方法](docs/experiments/trajectory_recovery/METHOD.md) · [三组结果](docs/experiments/trajectory_recovery/TABLES.md) · [研究稿](manuscript/next_generation_20261115/draft.md)
+当前方法从其他变量的严格过去学习接收变量的正常水平，并在原有联合轨迹似然中检验这种信息的检测价值。[模型与权限](docs/experiments/protected_peer_state/METHOD.md) · [三组实验](docs/experiments/protected_peer_state/RESULTS.md) · [研究稿](manuscript/next_generation_20261115/draft.md)
 
 ## 2026-11-22 原生 LEFT 局部跨通道评分保持，源端前检完成
 

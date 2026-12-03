@@ -1,6 +1,6 @@
-# Learning normal levels and delayed peer responses in a protected multivariate trajectory model
+# Learning a protected normal level from peer histories for multivariate anomaly detection
 
-[Active manuscript](draft.md) · [Conditional target permissions](../../docs/experiments/protected_target_response/METHOD.md) · [Public, target and mechanism tables](../../docs/experiments/protected_target_response/TABLES.md) · [Reproduction](../../docs/experiments/protected_target_response/REPRODUCTION.md). The [normal evidence manuscript](draft_protected_nll_calibration.md) retains the calibrated source and three-parameter endpoints.
+[Active manuscript](draft.md) · [Model and permissions](../../docs/experiments/protected_peer_state/METHOD.md) · [Three experiment groups](../../docs/experiments/protected_peer_state/RESULTS.md) · [Reproduction](../../docs/experiments/protected_peer_state/REPRODUCTION.md). The [preceding target adaptation manuscript](draft_protected_target_response.md) and [normal NLL manuscript](draft_protected_nll_calibration.md) retain their archived identities.
 
 ## Archived history-conditioned TimeRadar
 
