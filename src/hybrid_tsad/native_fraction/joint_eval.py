@@ -49,12 +49,12 @@ def replay(seed, init):
     return [torch.cat(v) for v in source]
 
 
-def update(f, p, seed, init, mode):
+def update(f, p, seed, init, mode, source_banks=None):
     u = mode in ("U", "replay")
     seq = p["u" if u else "copy"]
     n = len(seq)
     assert n == (2000 if u else 240)
-    banks = replay(seed, init)
+    banks = replay(seed, init) if source_banks is None else source_banks
     rng = np.random.default_rng(90127)
     draws = np.stack([[rng.integers(len(bank), size=8) for bank in banks] for _ in seq])
     arrays = [seq, draws[:, 0], draws[:, 1]]
@@ -127,12 +127,17 @@ def update(f, p, seed, init, mode):
     return w.detach().clone()
 
 
-def run(inp, arm, seed, init):
+def run(inp, arm, seed, init, backend=None):
     ident = json.loads((inp / "identity.json").read_text())
     if init == "random" and not ident["eligible"]:
         return
-    net, sha = parent(arm, seed, init)
-    dst = OUT / "banks" / inp.name / f"{arm}_{seed}_{init}"
+    net, sha = (parent if backend is None else backend.parent)(arm, seed, init)
+    dst = (
+        (OUT if backend is None else backend.OUT)
+        / "banks"
+        / inp.name
+        / f"{arm}_{seed}_{init}"
+    )
     receipt = dst / "receipt.json"
     if receipt.exists():
         j = json.loads(receipt.read_text())
@@ -153,7 +158,7 @@ def run(inp, arm, seed, init):
 
     modes = {}
     steps = {}
-    if arm == "full":
+    if arm in ("full", "protected"):
         assert digest(inp / "plan.npz") == ident["plan"]
         plan = dict(np.load(inp / "plan.npz"))
         eligible = ident["eligible"]
@@ -176,7 +181,14 @@ def run(inp, arm, seed, init):
         for k in keys:
             plan[k] = np.searchsorted(ends, plan[k])
         for name in names:
-            modes[name] = update(feat, plan, seed, init, name)
+            modes[name] = update(
+                feat,
+                plan,
+                seed,
+                init,
+                name,
+                None if backend is None else backend.replay(seed, init),
+            )
             steps[name] = len(plan["u" if name in ("U", "replay") else "copy"])
         del feat
     trained = time.monotonic()
@@ -185,7 +197,7 @@ def run(inp, arm, seed, init):
         qp
         if init == "random"
         else (min(pp[0], qp[0]), max(pp[1], qp[1]))
-        if arm == "full"
+        if arm in ("full", "protected")
         else pp
     )
     arr = {}
@@ -199,13 +211,17 @@ def run(inp, arm, seed, init):
         for a in range(lo, hi, 192):
             b = min(a + 192, hi)
             x = windows(np.arange(a, b))
-            law = net.law(x[:, :64].transpose(1, 2))
-            f = net.features(x, law)
+            law = net.law(x[:, :64].transpose(1, 2)) if backend is None else None
+            f = net.features(x, law) if backend is None else net.features(x)
             if init == "source":
                 sc = score(f)
                 add("Z_public", sc, a, b, pp)
-                if arm == "full":
+                if arm in ("full", "protected"):
                     add("Z_query", sc, a, b, qp)
+                if arm == "protected":
+                    for key, value in backend.controls(x, f).items():
+                        add(key + "_public", value, a, b, pp)
+                if arm == "full":
                     add("uniform_prior_public", score(f, fixed_prior=True), a, b, pp)
                     add(
                         "independent_marginals_public",
@@ -254,5 +270,5 @@ if __name__ == "__main__":
         for seed in SEEDS:
             for task in all_tasks[shard::count]:
                 run(task, arm, seed, "source")
-                if arm == "full":
+                if arm in ("full", "protected"):
                     run(task, arm, seed, "random")

@@ -1,6 +1,6 @@
-# Joint normal trajectory modeling for multivariate anomaly detection and transfer
+# Protected normal trajectories for multivariate response anomaly detection
 
-[Active manuscript](draft.md) · [Joint model](../../docs/experiments/joint_trajectory/METHOD.md) · [Public, transfer and mechanism tables](../../docs/experiments/joint_trajectory/TABLES.md) · [Reproduction](../../docs/experiments/joint_trajectory/REPRODUCTION.md). The [source-constrained receiver manuscript](draft_receiver_response_gap.md) and earlier PDFs retain their archived identities.
+[Active manuscript](draft.md) · [Attribution](../../docs/experiments/trajectory_recovery/ATTRIBUTION.md) · [Model](../../docs/experiments/trajectory_recovery/METHOD.md) · [Absolute comparisons](../../docs/experiments/trajectory_recovery/TABLES.md) · [Reproduction](../../docs/experiments/trajectory_recovery/REPRODUCTION.md). Both the [preceding joint model](draft_joint_trajectory.md) and the [source-constrained receiver](draft_receiver_response_gap.md) retain their archived results.
 
 ## Archived history-conditioned TimeRadar
 

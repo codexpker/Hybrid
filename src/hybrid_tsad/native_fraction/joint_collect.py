@@ -10,12 +10,12 @@ from .revision_metrics import measure
 from .train import digest, write
 
 
-def main():
+def main(out=OUT, arms=ARMS):
     start = time.monotonic()
-    expected = len(SEEDS) * (30 * len(ARMS) + 12)
+    expected = len(SEEDS) * (30 * len(arms) + 12)
     with ProcessPoolExecutor(10) as workers:
         while True:
-            paths = sorted((OUT / "banks").glob("*/*/receipt.json"))
+            paths = sorted((out / "banks").glob("*/*/receipt.json"))
             pending = [
                 p
                 for p in paths
@@ -72,19 +72,19 @@ def main():
     assert not result.duplicated(
         ["task", "seed", "init", "variant", "name", "panel"]
     ).any()
-    result.to_csv(OUT / "entity.csv", index=False)
-    pd.DataFrame(jobs).to_csv(OUT / "banks.csv", index=False)
-    pd.DataFrame(changes).to_csv(OUT / "updates.csv", index=False)
+    result.to_csv(out / "entity.csv", index=False)
+    pd.DataFrame(jobs).to_csv(out / "banks.csv", index=False)
+    pd.DataFrame(changes).to_csv(out / "updates.csv", index=False)
     sources = [
         json.loads(p.read_text())
-        for p in sorted((OUT / "models").glob("*/receipt.json"))
+        for p in sorted((out / "models").glob("*/receipt.json"))
     ]
-    assert len(sources) == len(ARMS) * len(SEEDS) and all(
+    assert len(sources) == len(arms) * len(SEEDS) and all(
         len({s["plan"] for s in sources if s["seed"] == seed}) == 1 for seed in SEEDS
     )
-    write(OUT / "sources.json", sources)
+    write(out / "sources.json", sources)
     write(
-        OUT / "cost.json",
+        out / "cost.json",
         dict(
             source_seconds=sum(s["seconds"] for s in sources),
             target_seconds=sum(j["seconds"] for j in jobs),

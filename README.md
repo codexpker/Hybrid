@@ -1,6 +1,6 @@
 # Hybrid TSAD 独立研究工程
 
-当前模型用同一份多变量轨迹联合分布评价发送端与接收端，并以正常／背景归属进行目标学习。三域比较保留归档 receiver 的全部正负结果。[方法](docs/experiments/joint_trajectory/METHOD.md) · [三组结果](docs/experiments/joint_trajectory/TABLES.md) · [研究稿](manuscript/next_generation_20261115/draft.md) · [受限响应对照](docs/experiments/receiver_response_gap/RESULTS.md)
+当前研究从已封存 receiver 继承受保护的正常参照与滞后响应，用真实正常创新拟合共享轨迹分布，并在同一判据上检验混合适配及事件支持。[同权定位](docs/experiments/trajectory_recovery/ATTRIBUTION.md) · [方法](docs/experiments/trajectory_recovery/METHOD.md) · [三组结果](docs/experiments/trajectory_recovery/TABLES.md) · [研究稿](manuscript/next_generation_20261115/draft.md)
 
 ## 2026-11-22 原生 LEFT 局部跨通道评分保持，源端前检完成
 

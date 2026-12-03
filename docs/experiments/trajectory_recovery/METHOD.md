@@ -1,0 +1,26 @@
+# Protected trajectory innovations
+
+## Problem and attribution
+
+The preceding receiver constrained the response of a variable to its peers. The subsequent joint density introduced an unconstrained dependence of the nominal level on that receiver's history and a background centered at the origin in project units. Retrospective decompositions of its frozen weights give SWaT public AP 0.3321 for normal NLL, 0.0778 for the signed density ratio, and 0.7152 for the original ratio after replacing only both component means with the protected self forecast. SMD shows a different pattern. Its NLL AP falls from 0.2108 to 0.1778 under that mean substitution. On the fixed delay panels the correct sender is selected, yet the source model's effective lag-16 response averages 0.058 versus the generator coefficient 0.8. Both nominal response and background interpretation therefore enter the repair. All targets and the two simulated banks have development exposure.
+
+## Design frozen before repair fitting
+
+Inherit the three archived receiver networks, with physical preprocessing, historical relationship validation and their source-learned response restriction intact. Use one model for every domain. Let \(b(H)=L(H)+d(H)\) be the archived self forecast. Its role uses centered own history, its state reads other historical variables, and its level and centered dynamics require no value in the current block. Test both full-network substitution and the history-only implementation. Evaluate the archived peer forecast at the history-only completion \(Y=b\). Write \(\delta(H)=\mu_{\rm old}(H,b)-b\). The anchored lag-four slope \(g\) includes the archived routing weight, response gain, reliability, sender slope and envelope multiplier evaluated at this same completion. History-aligned information at all four old lags enters the archived proposal. The only new-observation feedback retained inside the normalized joint law is the strictly delayed lag-four innovation. Contemporary cycles and a radius that depends on future observations would require a different Jacobian. This gives exact inheritance at the normal completion, with a measurable approximation elsewhere.
+
+Write \(Gz|_c=g_c L_4 z_{j(c)}\), \(A=I-G\). Define
+\[
+e=y-b-\delta-G(y-b),\qquad m=b+(I+G)\delta.
+\]
+Since \(G^2=0\), these are normalized physical-coordinate innovations with unit Jacobian. The deployment mean is \(m\). Use the endpoint's history-only physical precision \(P_c^0\) as a direction and scale initialization. Two history-conditioned noise components \(P_{kc}=\exp(l_{kc})P_c^0\) share the protected response. The component scale reads mean log precision, historical receiver scale, proposal magnitude and actual lag gain; the same features pooled across variables determine the prior. The scale has numerical log range ±4. Source training minimizes the exact mixture normal NLL of the **actual** innovations, with the full determinant. Fixed strata cover both halves of the legal TEP and HAI FIT records. Normal SOURCE SELECT picks the best equal-domain NLL. The matched rolling control substitutes the receiver's own 64-point history mean for its predicted block level, keeping the innovation response and its direction fixed, and fits the same source noise model under the same plan.
+
+## Background and transfer
+
+A latent variable selects one receiver uniformly and adds an independent draw of its normal innovation. Its covariance doubles only in that receiver block before propagation through \(A^{-1}\). This specifies a normalized alternative for localized excess response errors in normal coordinates, including the resulting propagated effects. It has limited power against an equally plausible coherent regime, a very small mean change, and widespread low-energy shifts. There is no raw-level background offset. For normal-component log density \(n_k\) including log prior and local energy \(Q_{kc}\),
+\[
+ \log p_N=\mathrm{LSE}_k n_k,\qquad
+ \log q_Z=\mathrm{LSE}_k\{n_k+\mathrm{LSE}_c(Q_{kc}/4-4\log2)-\log C\}.
+\]
+The eight-point system score is \((\log q_Z-\log p_{N,w})/(8C)\). Both models are normalized, with the same history and observed block. Freeze the alternative at Z throughout adaptation. It need not be a calibrated law of real failures. A sole same-weight diagnostic keeps the repaired normal density and substitutes the preceding raw Student background.
+
+Target coefficients per mode modify a structural intercept, nominal level, centered shape, delayed response and prior logit. Normal innovations' precision and source reference stay fixed. The adjusted lag operator remains unit triangular. Use the established 2,000-step ordinary or mixture U and 240-step F objectives, same replay, parameter anchor, source-window streams and legal support plans as the preceding joint model. Random F retains the archived random network's source statistics and replay but skips project network pretraining and the new noise fit. The mixture weight remains 0.1. The receiver's conditional distribution for mechanism evaluation is derived by Gaussian conditioning and posterior mode weighting; the background conditional follows from its exact joint and peer marginal. The system readout sees every receiver and never uses generator identity.
