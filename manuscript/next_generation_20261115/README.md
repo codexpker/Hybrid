@@ -1,6 +1,6 @@
-# Source-supported peer responses for conditional multivariate anomaly detection
+# Joint normal trajectory modeling for multivariate anomaly detection and transfer
 
-[Active manuscript](draft.md) · [Method and training](../../docs/experiments/receiver_response_gap/NEXT_METHOD.md) · [Ranking attribution](../../docs/experiments/receiver_response_gap/DETECTION_GAP.md) · [Complete comparisons](../../docs/experiments/receiver_response_gap/TABLES.md). The [previous predictive-increment model](../../docs/experiments/receiver_increment/RESULTS.md) and earlier PDFs retain their archived identities.
+[Active manuscript](draft.md) · [Joint model](../../docs/experiments/joint_trajectory/METHOD.md) · [Public, transfer and mechanism tables](../../docs/experiments/joint_trajectory/TABLES.md) · [Reproduction](../../docs/experiments/joint_trajectory/REPRODUCTION.md). The [source-constrained receiver manuscript](draft_receiver_response_gap.md) and earlier PDFs retain their archived identities.
 
 ## Archived history-conditioned TimeRadar
 

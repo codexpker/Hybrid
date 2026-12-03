@@ -5,8 +5,8 @@
 | 节点 | 当前研究任务 | 实际进度 |
 |---|---|---|
 | 12 月 2–3 日 | 端点接收变量条件检测、正常源学习及开发验证 | 12 月 2 日完成。固定正常水平约束与杠杆保护，验证接收变量真值隔离、正常条件均值和不确定性。[定义](experiments/receiver_conditional/METHOD.md) |
-| 12 月 4–8 日 | 公开比较、同模型 Z/U/F 与必要消融 | 12 月 3 日提前执行同权重真实排序归因和统一响应范围修订。公共与 U 覆盖 SMD28，F 及其对照为原合格 10 台。[排序归因](experiments/receiver_response_gap/DETECTION_GAP.md) · [正式比较](experiments/receiver_response_gap/TABLES.md) |
-| 12 月 9–10 日 | 方法正文与贡献边界 | 研究稿围绕 peer 在什么条件下解释正常变化及异常偏离展开。[整组判断](experiments/receiver_response_gap/RESULTS.md) · [前版](experiments/receiver_increment/RESULTS.md) |
+| 12 月 4–8 日 | 公开比较、同模型 Z/U/F 与必要消融 | 12 月 3 日提前完成轨迹联合分布版本的同轴验证。PSM、SWaT、SMD28 保留三种子，F 使用原合格任务。[联合模型](experiments/joint_trajectory/METHOD.md) · [正式比较](experiments/joint_trajectory/TABLES.md) · [前版](experiments/receiver_response_gap/RESULTS.md) |
+| 12 月 9–10 日 | 方法正文与贡献边界 | 研究稿已记录联合概率模型的局部与系统证据、背景归属及目标适配限制。[当前正文](../manuscript/next_generation_20261115/draft.md) |
 | 12 月 11 日 | 导师审阅 | 原定节点保留。 |
 | 12 月 12 日 | 阶段总结 | 按实测贡献判断方法成熟度。 |
 

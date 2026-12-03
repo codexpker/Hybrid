@@ -1,6 +1,6 @@
 # Hybrid TSAD 独立研究工程
 
-当前模型用正常源上可观测的 peer 响应范围约束接收变量预测，同时保留状态、物理滞后和随适配变化的条件精度。[排序归因](docs/experiments/receiver_response_gap/DETECTION_GAP.md) · [方法](docs/experiments/receiver_response_gap/NEXT_METHOD.md) · [正式比较](docs/experiments/receiver_response_gap/TABLES.md) · [研究稿](manuscript/next_generation_20261115/draft.md) · [前版](docs/experiments/receiver_increment/RESULTS.md)
+当前模型用同一份多变量轨迹联合分布评价发送端与接收端，并以正常／背景归属进行目标学习。三域比较保留归档 receiver 的全部正负结果。[方法](docs/experiments/joint_trajectory/METHOD.md) · [三组结果](docs/experiments/joint_trajectory/TABLES.md) · [研究稿](manuscript/next_generation_20261115/draft.md) · [受限响应对照](docs/experiments/receiver_response_gap/RESULTS.md)
 
 ## 2026-11-22 原生 LEFT 局部跨通道评分保持，源端前检完成
 

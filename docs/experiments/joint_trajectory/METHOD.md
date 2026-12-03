@@ -1,0 +1,47 @@
+# Joint normal trajectories and target membership
+
+## Detection problem and previous evidence
+
+A normal response can be large. A conditional receiver can also follow an abnormal peer convincingly. In the archived study, a source-estimated response radius improved some public rankings and reduced extra-delay selectivity. In SMD the response-constrained receiver beat its own same-weight, same-precision self predictor on all four public metrics at each of three seeds. These findings motivate asking how plausible the **entire observed trajectory** is under normal operation, including the sender's own excursion. [Archived experiment](../receiver_response_gap/RESULTS.md)
+
+## Normal law
+
+In project-preprocessed units let \(H\in\mathbb R^{C\times64}\) precede \(Y\in\mathbb R^{C\times8}\) within one record and role. All eight observations arrive before one score is issued. Given \(H\), one shared categorical variable \(k\in\{1,2\}\) selects a Gaussian trajectory for all variables. History roles use level, log scale, terminal displacement, increments, and the average of a fine terminal patch and eight pooled four-point patches. Shared networks read each role, the mean of the other roles, and history-only lag correlations. A softmax from the pooled roles selects \(\pi(H)\). All target datasets use these same functions.
+
+For physical lags 4, 8 and 16, each receiver chooses a nonself sender with largest absolute ridge-stabilized history correlation. Ties use the array order. The signed history slope is bounded for numerical stability and attenuated by absolute correlation. Selection is a statistical history estimate. A mode decoder produces a source-learned level, a fractional persistence of the historical level, an eight-position conditional shape, and signed sender responses via the history slope and learned gain. For indices with \(i-\ell<0\) it reads the corresponding observed sender value from \(H\) after subtracting the sender's history level. This yields \(m_k(H)\). A persistent abnormal platform can still bias the history summary. Source training supplies a reference distribution; membership is uncertain after transfer.
+
+Let \(L\) shift a block four physical times to the right with zeros on its left, \(j(c)\) denote the lag-four sender, and \(G_k z|_c=g_{ck} L z_{j(c)}\). Define \(A_k=I-G_k\) and \(e_k=A_k(y-m_k)\). Because \(L^2=0\), \(A_k^{-1}=I+G_k\) and its determinant is one, including when sender identities form cycles. In physical-time order these are strictly lagged links. No amplitude radius truncates an observed response. For channel \(c\) the eight-dimensional innovation precision is \(P_{ck}=\mathrm{diag}(d_{ck})+v_{ck}v_{ck}^{T}\), with strictly positive diagonal. Its log determinant is \(\sum_i\log d_i+\log(1+\sum_i v_i^2/d_i)\). The normal distribution is
+
+\[
+p_N(y\mid H)=\sum_k\pi_k(H)\,\mathcal N(y;m_k,\ A_k^{-1}\mathrm{blockdiag}_c(P_{ck}^{-1})A_k^{-T}).
+\]
+
+The log density of a component is \((\sum_c\log|P_{ck}|-\sum_c e_{ck}^{T}P_{ck}e_{ck}-8C\log(2\pi))/2\). This gives mass one over all \(8C\) future coordinates. The rank-one correction is within each temporal innovation block. The induced joint covariance can have many nonzero cross-variable entries.
+
+The fractional order is a sigmoid of the pooled strict-history descriptor. The real and imaginary parts of the transformed history patch enter role encoding. An inverse-coordinate real projection of a learned spectral vector sets the rank-one precision direction in physical coordinates. The density is evaluated directly on \(Y\). Conditional on \(H\), all basis parameters are fixed, and the only observation transformation \(e=A(y-m)\) has unit Jacobian. For a raw-coordinate density the common fixed preprocessing contributes its own Jacobian to both normal and background laws and cancels in the likelihood ratio.
+
+## Receiver inference
+
+Partition the **same** component mean and covariance into receiver \(c\) and visible peers \(o\). Its conditional mean is \(m_c+\Sigma_{co}\Sigma_{oo}^{-1}(y_o-m_o)\) and its covariance is \(\Sigma_{cc}-\Sigma_{co}\Sigma_{oo}^{-1}\Sigma_{oc}\). Conditional mode weights are proportional to \(\pi_k\,p_k(y_o\mid H)\). The eight hidden receiver values enter only when evaluating their conditional density. The equality \(p_N(y)=p_N(y_o)p_N(y_c\mid y_o)\) accounts for the normality cost of the sender even when a follower is predicted perfectly. [Implementation](../../../src/hybrid_tsad/native_fraction/joint_trajectory.py)
+
+## Training, scoring and adaptation
+
+The design fixes two shared modes for a context-dependent alternative and one precision direction per channel to keep conditionals tractable. These are source-stage capacity choices with no target-specific search. Matched encoding and precision controls train with the same initialization policy, windows, optimizer and selection. Each 256-start stratum of each eligible source FIT record is sampled in randomized cycles. The full predictor trains in both temporal halves. Batches contain 16 TEP and 16 HAI windows. AdamW minimizes average negative normal log density per scalar; normal SOURCE SELECT chooses the lowest equal-source loss at the fixed checkpoints, with earliest ties. Three project network seeds are paired across arms.
+
+The background \(q_0(y)=\prod_{ci}t_3(y_{ci};0,3)\) is a normalized broad distribution in fixed project input units. Fix \(\epsilon=0.1\). The sole deployment score is \(S=(\log q_0-\log p_N)/(8C)\), at the end of the block. The posterior background log odds are \(8CS+\log(\epsilon/(1-\epsilon))\). A broad independent background describes dispersed variation better than a narrow coherent alternative. A slight delay in one of many channels need not produce a high system score. No claim is made that the mixture weight equals target prevalence.
+
+Z freezes the normal source model. U and F start independently with zero changes to it. Each mode can change a structural intercept, the source block level and centered shape responses, its lag-four structural gain, and its prior logit. The ten stored coefficients include one redundant common logit shift. Concretely subtract \(w_0+w_1\bar m+w_2(m-\bar m)+w_3G_k(y-m)\) from \(e_k\) and add \(w_4\) to its prior logit. The modified lag operator remains unit triangular. The innovations' precision stays fixed given history; the induced joint covariance changes when \(w_3\) changes. Quadratic sufficient statistics give the exact adaptive density and gradient. Normal source replay and a \(0.01\,\mathrm{mean}(w^2)\) anchor constrain all adaptation.
+
+U minimizes per-coordinate negative log likelihood of \((1-\epsilon)p_{N,w}+\epsilon q_0\) on the original mixed target exposure, plus an equally weighted source-only normal likelihood on the two replay streams. Gaussian-mixture normal replay uses the identical exposures and coefficients and assigns the normal likelihood to each target window. Both use the complete 2,000 steps. The normal posterior responsibility multiplies the target normal-model gradient. It can be close to one even for a true anomaly if the specified background poorly describes that anomaly.
+
+F uses the fixed 240-step normal-support plan, source replay and anchor. Matched event and normal examples add weighted negative log posterior background and normal membership respectively, divided by dimension. Normal support continuation removes this membership term. Random-network F uses the stored initialization preceding source training, the same preprocessing, analytic history statistics, background law, and normal source replay. Public and QUERY panels are distinct. F uses one eligible event per task, and all F comparisons use the same eligible devices.
+
+## Comparisons and interpretation
+
+| Prior work | Implemented distinction and test |
+|---|---|
+| GANF jointly estimates a graph and normalizing flows for multivariate density estimation. | Physical lag makes each finite-block linear operator triangular by construction. Its Gaussian mixture permits exact marginal and conditional controls; dependence is tested against the product of the model's own receiver marginals. [GANF](https://arxiv.org/abs/2202.07857) |
+| DeepAR shares a probabilistic autoregressive forecaster across related series. | Here one conditional density scores a simultaneous multivariate block, including sender likelihood. A receiver conditional is an inference query on that joint law. [DeepAR](https://arxiv.org/abs/1704.04110) |
+| CANDI uses curated reference false positives for test-time adaptation under shift. | Here every permitted mixed example enters a normalized two-distribution likelihood with a continuous posterior responsibility. The fixed background assumption is tested against ordinary normal replay. [CANDI](https://doi.org/10.1609/aaai.v40i17.38524) |
+
+Gaussian mixtures, likelihood ratios, fractional transforms and contamination mixtures all have prior uses. The research question concerns their specified joint trajectory model and its transfer on the fixed panels. Independently retrained time-encoding and time-precision controls each change one coordinate use. Same-weight independent receiver marginals remove cross-channel dependence including shared component identity. Uniform prior weights test context-dependent mode probabilities only; component means and covariance stay history dependent. Existing public targets and mechanism generators were exposed during development.
