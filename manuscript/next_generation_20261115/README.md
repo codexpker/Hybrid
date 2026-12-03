@@ -1,6 +1,6 @@
-# Normal peer responses constrain operating-state adaptation in multivariate anomaly detection
+# Detecting violations of operating-state-conditioned multivariate responses
 
-[Active manuscript](draft.md) · [Current method](../../docs/experiments/receiver_response/METHOD.md) · [Results](../../docs/experiments/receiver_response/RESULTS.md) · [Full tables](../../docs/experiments/receiver_response/TABLES.md). The [preceding operating-state detector](../../docs/experiments/receiver_operating_state/RESULTS.md), [directional receiver](../../docs/experiments/receiver_metric_shape/RESULTS.md) and PDFs below retain their archived status.
+[Active manuscript](draft.md) · [Current equations](../../docs/experiments/receiver_coherent/METHOD.md) · [Results](../../docs/experiments/receiver_coherent/RESULTS.md) · [Full tables](../../docs/experiments/receiver_coherent/TABLES.md). The [preceding peer-constrained receiver](../../docs/experiments/receiver_response/RESULTS.md), [earlier operating-state model](../../docs/experiments/receiver_operating_state/RESULTS.md), [directional receiver](../../docs/experiments/receiver_metric_shape/RESULTS.md) and PDFs below remain archived.
 
 ## Archived history-conditioned TimeRadar
 

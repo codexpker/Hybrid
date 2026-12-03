@@ -10,7 +10,8 @@ from build_anchored_receiver import render
 D = Path(__file__).resolve().parents[1] / "docs/experiments/receiver_operating_state"
 
 
-def build(destination=D, *, response=False):
+def build(destination=D, *, response=False, coherent=False):
+    response = response or coherent
     D = destination
     full = "response_adaptive" if response else "adaptive"
     controls = (
@@ -24,6 +25,16 @@ def build(destination=D, *, response=False):
         if response
         else ["time", "fourier", "interval", "no_peer_response"]
     )
+    if coherent:
+        full = "coherent_full"
+        controls = [
+            "coherent_origin",
+            "coherent_role_prec",
+            "coherent_forced",
+            "coherent_time_repr",
+            "coherent_time_prec",
+            "no_peer_response",
+        ]
     df = pd.read_csv(D / "entity.csv")
     elig = set(df[df.name == "F"].task)
     eligibility = D.parent / "timeradar_history_smd28/F_support_eligibility.json"
@@ -49,8 +60,19 @@ def build(destination=D, *, response=False):
     previous = []
     if response:
         earlier = (
-            pd.read_csv(D.parent / "receiver_operating_state/entity.csv")
-            .query("panel=='public' and name=='Z' and variant=='adaptive'")
+            pd.read_csv(
+                D.parent
+                / (
+                    "receiver_response/entity.csv"
+                    if coherent
+                    else "receiver_operating_state/entity.csv"
+                )
+            )
+            .query(
+                "panel=='public' and name=='Z' and variant=='response_adaptive'"
+                if coherent
+                else "panel=='public' and name=='Z' and variant=='adaptive'"
+            )
             .copy()
         )
         earlier["method"] = "previous_state"
@@ -126,7 +148,11 @@ def build(destination=D, *, response=False):
     prev = pd.read_csv(D.parent / "relation_residual_scale/seed_macro.csv")
     public = pd.concat([mac[mac.panel == "public"], prev, ext])
     md = [
-        "# Peer-constrained operating-state receiver"
+        (
+            "# Same-state peer innovation and conditional uncertainty"
+            if coherent
+            else "# Peer-constrained operating-state receiver"
+        )
         if response
         else "# Operating-state receiver comparison",
         "",
@@ -202,7 +228,11 @@ def build(destination=D, *, response=False):
             ),
             (
                 full,
-                "Peer-constrained state" if response else "Continuous operating state",
+                "Same-state conditional receiver"
+                if coherent
+                else "Peer-constrained state"
+                if response
+                else "Continuous operating state",
                 "Normal sources / target scaler",
             ),
         ],

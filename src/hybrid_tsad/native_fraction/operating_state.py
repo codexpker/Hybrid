@@ -107,14 +107,31 @@ RESPONSE_ARMS = (
 )
 
 
+COHERENT_OUT = Path("results/receiver_coherent")
+COHERENT_ARMS = (
+    "coherent_full",
+    "coherent_origin",
+    "coherent_role_prec",
+    "coherent_forced",
+    "coherent_time_repr",
+    "coherent_time_prec",
+)
+
+
 def output_root(arm):
+    if arm in COHERENT_ARMS:
+        return COHERENT_OUT
     return RESPONSE_OUT if arm in RESPONSE_ARMS else OUT
 
 
 def fresh(arm, seed):
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(seed)
-        if arm in RESPONSE_ARMS:
+        if arm in COHERENT_ARMS:
+            from .coherent_state import CoherentState
+
+            m = CoherentState(arm).cuda()
+        elif arm in RESPONSE_ARMS:
             from .response_state import ResponseState
 
             m = ResponseState(arm).cuda()
@@ -166,7 +183,7 @@ def fit(arm, seed):
             float((out[i][:, 1] - other[i][:, 1]).abs().max()) for i in (0, 1, 4)
         )
         assert isolation == 0 and torch.equal(out[2], other[2])
-    if arm in RESPONSE_ARMS:
+    if arm in (*RESPONSE_ARMS, *COHERENT_ARMS):
         shifted = x.clone()
         shifted[:, :64, 1] += 2.0
         with torch.no_grad():

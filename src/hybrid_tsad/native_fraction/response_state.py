@@ -15,7 +15,7 @@ class ResponseState(OperatingState):
         nn.init.zeros_(self.response.weight)
         nn.init.constant_(self.response.bias, 0.5493061443340549)
 
-    def components(self, x):
+    def components(self, x, *, diagnostics=False):
         h = x[:, :64].mT
         b, c, _ = h.shape
         centered = h - h.mean(-1, True)
@@ -43,6 +43,7 @@ class ResponseState(OperatingState):
         sy = (yc.square().mean(-1, True) + 1e-6).sqrt()
         positions = torch.arange(64, 72, device=x.device)
         values, descriptors, masks = [], [], []
+        relationships = []
         for lag in LAGS:
             a = h[..., 16 - lag : 48 - lag]
             ac = a - a.mean(-1, True)
@@ -72,6 +73,28 @@ class ResponseState(OperatingState):
                 1 / 32 + ((current - a.mean(-1, True).gather(1, ix)) / sd).square() / 32
             )
             reliability = valid / (1 + risk * (1 + leverage))
+            if diagnostics:
+                # Current values are used in the prediction; reliability information here is strictly historical.
+                baseline_risk = (v - v.mean(-1, True)).square().mean(
+                    -1, True
+                ) / s.square()
+                past_leverage = (
+                    1
+                    + ((check - a.mean(-1, True).gather(1, ix)) / sd)
+                    .square()
+                    .mean(-1, True)
+                ) / 32
+                relationships.append(
+                    (
+                        ix,
+                        current,
+                        slope,
+                        risk,
+                        baseline_risk,
+                        past_leverage,
+                        reliability,
+                    )
+                )
             values.append(reliability * slope * (current - origin.gather(1, ix)))
             descriptors.append(
                 torch.cat(
@@ -92,13 +115,17 @@ class ResponseState(OperatingState):
         dyn, spec = self.decode(enc).chunk(2, -1)
         dyn = s * (dyn - dyn.mean(-1, True))
         spectral = (3 * (spec / 3).tanh()).exp()
-        p = sum(
-            mat.mT @ (spectral[..., None] * mat)
-            for mat in (re.reshape(b, c, 8, 8), im.reshape(b, c, 8, 8))
+        p = (
+            torch.diag_embed(spectral)
+            if getattr(self, "time_precision", False)
+            else sum(
+                mat.mT @ (spectral[..., None] * mat)
+                for mat in (re.reshape(b, c, 8, 8), im.reshape(b, c, 8, 8))
+            )
         )
         logv = 2 * s[..., 0].log() + 6 * (self.variance_head(role)[..., 0] / 6).tanh()
         p = p * (-logv).exp()[..., None, None]
-        return (
+        result = (
             (
                 scene,
                 role,
@@ -113,6 +140,8 @@ class ResponseState(OperatingState):
             p,
             order.reshape(b, c),
         )
+
+        return (*result, relationships) if diagnostics else result
 
     def coefficients(self, features, sw=None, rw=None):
         scene, role, lv, load, bias, mask, gain = features

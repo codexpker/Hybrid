@@ -1,0 +1,656 @@
+\begin{table*}[t]
+\caption{1. Public detection — AP}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+Official / normal scaler & TimeRadar & 0.49407 & 0.73418 & 0.44502 \\
+Official / full normal scaler, W100 retrospective & DADA & 0.39664 & 0.50777 & 0.41522 \\
+Official / FIT scaler, W5000 & TimeRCD & 0.30321 & 0.21739 & 0.47404 \\
+Target normal / normal prefix, W192 retrospective & LEFT & 0.57741 & 0.54388 & 0.49928 \\
+Target normal / FIT scaler, W192 retrospective & CATCH & 0.43728 $\pm$ 0.00844 & NA & NA \\
+Target normal / FIT scaler & PCA & 0.53469 & NA & NA \\
+Normal prefix statistics & Level deviation & 0.43926 & 0.74480 & 0.42206 \\
+Normal source reference / target scaler & Constrained persistence & 0.39170 & 0.73076 & 0.17319 \\
+Normal sources / target scaler & Prior operating state & 0.37630 $\pm$ 0.00712 & 0.72539 $\pm$ 0.00105 & 0.25715 $\pm$ 0.01092 \\
+Normal sources / target scaler & Original receiver & 0.36483 $\pm$ 0.01256 & 0.72332 $\pm$ 0.00368 & 0.11861 $\pm$ 0.01186 \\
+Normal sources / target scaler & Directional projected-mean receiver & 0.36052 $\pm$ 0.00645 & 0.73147 $\pm$ 0.00090 & 0.19473 $\pm$ 0.01408 \\
+Normal sources / target scaler & Same-state conditional receiver & 0.45828 $\pm$ 0.00881 & 0.73124 $\pm$ 0.00063 & 0.28433 $\pm$ 0.00659 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{1. Public detection — ROC-AUC}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+Official / normal scaler & TimeRadar & 0.71466 & 0.83964 & 0.81190 \\
+Official / full normal scaler, W100 retrospective & DADA & 0.60411 & 0.79934 & 0.85033 \\
+Official / FIT scaler, W5000 & TimeRCD & 0.47647 & 0.67652 & 0.85920 \\
+Target normal / normal prefix, W192 retrospective & LEFT & 0.77542 & 0.82067 & 0.87759 \\
+Target normal / FIT scaler, W192 retrospective & CATCH & 0.64611 $\pm$ 0.00608 & NA & NA \\
+Target normal / FIT scaler & PCA & 0.79204 & NA & NA \\
+Normal prefix statistics & Level deviation & 0.65373 & 0.83160 & 0.78987 \\
+Normal source reference / target scaler & Constrained persistence & 0.61317 & 0.82804 & 0.76957 \\
+Normal sources / target scaler & Prior operating state & 0.61153 $\pm$ 0.00759 & 0.82921 $\pm$ 0.00083 & 0.76867 $\pm$ 0.00660 \\
+Normal sources / target scaler & Original receiver & 0.58524 $\pm$ 0.01135 & 0.82430 $\pm$ 0.00207 & 0.70453 $\pm$ 0.02655 \\
+Normal sources / target scaler & Directional projected-mean receiver & 0.60917 $\pm$ 0.00434 & 0.82717 $\pm$ 0.00098 & 0.79418 $\pm$ 0.00712 \\
+Normal sources / target scaler & Same-state conditional receiver & 0.65426 $\pm$ 0.00443 & 0.83112 $\pm$ 0.00059 & 0.77516 $\pm$ 0.00567 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{1. Public detection — VUS-PR}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+Official / normal scaler & TimeRadar & 0.46238 & 0.47547 & 0.46744 \\
+Official / full normal scaler, W100 retrospective & DADA & 0.44051 & 0.43490 & 0.47564 \\
+Official / FIT scaler, W5000 & TimeRCD & 0.34991 & 0.20888 & 0.51689 \\
+Target normal / normal prefix, W192 retrospective & LEFT & 0.57461 & 0.53472 & 0.54262 \\
+Target normal / FIT scaler, W192 retrospective & CATCH & 0.52762 $\pm$ 0.00866 & NA & NA \\
+Target normal / FIT scaler & PCA & 0.52924 & NA & NA \\
+Normal prefix statistics & Level deviation & 0.44819 & 0.46424 & 0.42066 \\
+Normal source reference / target scaler & Constrained persistence & 0.37051 & 0.60620 & 0.21423 \\
+Normal sources / target scaler & Prior operating state & 0.40857 $\pm$ 0.00701 & 0.59978 $\pm$ 0.00285 & 0.28634 $\pm$ 0.01153 \\
+Normal sources / target scaler & Original receiver & 0.36827 $\pm$ 0.00930 & 0.63174 $\pm$ 0.00314 & 0.14832 $\pm$ 0.01180 \\
+Normal sources / target scaler & Directional projected-mean receiver & 0.36843 $\pm$ 0.00294 & 0.62612 $\pm$ 0.00135 & 0.23574 $\pm$ 0.01280 \\
+Normal sources / target scaler & Same-state conditional receiver & 0.48630 $\pm$ 0.00810 & 0.62772 $\pm$ 0.00252 & 0.31823 $\pm$ 0.00330 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{1. Public detection — VUS-ROC}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+Official / normal scaler & TimeRadar & 0.65406 & 0.67138 & 0.86879 \\
+Official / full normal scaler, W100 retrospective & DADA & 0.65121 & 0.76478 & 0.89866 \\
+Official / FIT scaler, W5000 & TimeRCD & 0.53235 & 0.64086 & 0.90940 \\
+Target normal / normal prefix, W192 retrospective & LEFT & 0.78491 & 0.80910 & 0.91732 \\
+Target normal / FIT scaler, W192 retrospective & CATCH & 0.69557 $\pm$ 0.00667 & NA & NA \\
+Target normal / FIT scaler & PCA & 0.76573 & NA & NA \\
+Normal prefix statistics & Level deviation & 0.65555 & 0.64378 & 0.85445 \\
+Normal source reference / target scaler & Constrained persistence & 0.59628 & 0.76387 & 0.81870 \\
+Normal sources / target scaler & Prior operating state & 0.63846 $\pm$ 0.00622 & 0.76150 $\pm$ 0.00235 & 0.84124 $\pm$ 0.00692 \\
+Normal sources / target scaler & Original receiver & 0.59109 $\pm$ 0.01128 & 0.78397 $\pm$ 0.00405 & 0.77770 $\pm$ 0.01920 \\
+Normal sources / target scaler & Directional projected-mean receiver & 0.60177 $\pm$ 0.00345 & 0.77802 $\pm$ 0.00266 & 0.83911 $\pm$ 0.00670 \\
+Normal sources / target scaler & Same-state conditional receiver & 0.68156 $\pm$ 0.00478 & 0.76137 $\pm$ 0.00093 & 0.84674 $\pm$ 0.00393 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{2. Isolated QUERY, all — AP}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+all & Z & 0.47624 $\pm$ 0.01148 & 0.80397 $\pm$ 0.00060 & 0.32000 $\pm$ 0.01172 \\
+all & U & 0.45136 $\pm$ 0.01252 & 0.80531 $\pm$ 0.00246 & 0.30668 $\pm$ 0.00381 \\
+all & replay & 0.46769 $\pm$ 0.01621 & 0.80376 $\pm$ 0.00074 & 0.30451 $\pm$ 0.01816 \\
+all & ordinary32 & 0.45757 $\pm$ 0.02198 & 0.80732 $\pm$ 0.00188 & 0.28354 $\pm$ 0.02639 \\
+all & fixed\_state & 0.45003 $\pm$ 0.01151 & 0.80342 $\pm$ 0.00157 & 0.30697 $\pm$ 0.00682 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{2. Isolated QUERY, all — ROC-AUC}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+all & Z & 0.68894 $\pm$ 0.00239 & 0.87776 $\pm$ 0.00071 & 0.78696 $\pm$ 0.00596 \\
+all & U & 0.68960 $\pm$ 0.01406 & 0.87684 $\pm$ 0.00059 & 0.77597 $\pm$ 0.00246 \\
+all & replay & 0.68876 $\pm$ 0.01101 & 0.87722 $\pm$ 0.00050 & 0.78122 $\pm$ 0.00878 \\
+all & ordinary32 & 0.68417 $\pm$ 0.01383 & 0.87760 $\pm$ 0.00009 & 0.77326 $\pm$ 0.01330 \\
+all & fixed\_state & 0.68678 $\pm$ 0.01072 & 0.87610 $\pm$ 0.00054 & 0.77506 $\pm$ 0.00298 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{2. Isolated QUERY, all — VUS-PR}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+all & Z & 0.50682 $\pm$ 0.01143 & 0.74414 $\pm$ 0.00223 & 0.35484 $\pm$ 0.01084 \\
+all & U & 0.48251 $\pm$ 0.01217 & 0.74585 $\pm$ 0.00157 & 0.34169 $\pm$ 0.00476 \\
+all & replay & 0.49847 $\pm$ 0.01661 & 0.74311 $\pm$ 0.00181 & 0.33601 $\pm$ 0.02208 \\
+all & ordinary32 & 0.48829 $\pm$ 0.02239 & 0.74445 $\pm$ 0.00304 & 0.31355 $\pm$ 0.02968 \\
+all & fixed\_state & 0.48088 $\pm$ 0.01171 & 0.74506 $\pm$ 0.00224 & 0.34129 $\pm$ 0.00622 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{2. Isolated QUERY, all — VUS-ROC}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+all & Z & 0.71438 $\pm$ 0.00344 & 0.84748 $\pm$ 0.00070 & 0.85813 $\pm$ 0.00453 \\
+all & U & 0.71510 $\pm$ 0.01312 & 0.84681 $\pm$ 0.00034 & 0.84840 $\pm$ 0.00317 \\
+all & replay & 0.71408 $\pm$ 0.01094 & 0.84645 $\pm$ 0.00029 & 0.85413 $\pm$ 0.00704 \\
+all & ordinary32 & 0.70894 $\pm$ 0.01392 & 0.84718 $\pm$ 0.00063 & 0.84789 $\pm$ 0.01047 \\
+all & fixed\_state & 0.71180 $\pm$ 0.01093 & 0.84708 $\pm$ 0.00067 & 0.84760 $\pm$ 0.00269 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{2. Isolated QUERY, eligible — AP}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+eligible & Z & 0.47624 $\pm$ 0.01148 & 0.80397 $\pm$ 0.00060 & 0.35765 $\pm$ 0.02289 \\
+eligible & U & 0.45136 $\pm$ 0.01252 & 0.80531 $\pm$ 0.00246 & 0.34762 $\pm$ 0.01564 \\
+eligible & replay & 0.46769 $\pm$ 0.01621 & 0.80376 $\pm$ 0.00074 & 0.33856 $\pm$ 0.03239 \\
+eligible & ordinary32 & 0.45757 $\pm$ 0.02198 & 0.80732 $\pm$ 0.00188 & 0.33342 $\pm$ 0.03936 \\
+eligible & fixed\_state & 0.45003 $\pm$ 0.01151 & 0.80342 $\pm$ 0.00157 & 0.34670 $\pm$ 0.02161 \\
+eligible & normal\_support & 0.49989 $\pm$ 0.00402 & 0.80399 $\pm$ 0.00079 & 0.32138 $\pm$ 0.01320 \\
+eligible & F & 0.49782 $\pm$ 0.01075 & 0.80468 $\pm$ 0.00066 & 0.32148 $\pm$ 0.00585 \\
+eligible & random\_F & 0.28537 $\pm$ 0.00720 & 0.81564 $\pm$ 0.00191 & 0.18104 $\pm$ 0.00606 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{2. Isolated QUERY, eligible — ROC-AUC}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+eligible & Z & 0.68894 $\pm$ 0.00239 & 0.87776 $\pm$ 0.00071 & 0.81065 $\pm$ 0.00615 \\
+eligible & U & 0.68960 $\pm$ 0.01406 & 0.87684 $\pm$ 0.00059 & 0.80623 $\pm$ 0.00342 \\
+eligible & replay & 0.68876 $\pm$ 0.01101 & 0.87722 $\pm$ 0.00050 & 0.79592 $\pm$ 0.01128 \\
+eligible & ordinary32 & 0.68417 $\pm$ 0.01383 & 0.87760 $\pm$ 0.00009 & 0.79240 $\pm$ 0.01248 \\
+eligible & fixed\_state & 0.68678 $\pm$ 0.01072 & 0.87610 $\pm$ 0.00054 & 0.80576 $\pm$ 0.00619 \\
+eligible & normal\_support & 0.70896 $\pm$ 0.00722 & 0.87922 $\pm$ 0.00038 & 0.79463 $\pm$ 0.00754 \\
+eligible & F & 0.71188 $\pm$ 0.00287 & 0.87919 $\pm$ 0.00028 & 0.79368 $\pm$ 0.00720 \\
+eligible & random\_F & 0.50451 $\pm$ 0.01051 & 0.87553 $\pm$ 0.00038 & 0.56686 $\pm$ 0.00674 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{2. Isolated QUERY, eligible — VUS-PR}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+eligible & Z & 0.50682 $\pm$ 0.01143 & 0.74414 $\pm$ 0.00223 & 0.40238 $\pm$ 0.02483 \\
+eligible & U & 0.48251 $\pm$ 0.01217 & 0.74585 $\pm$ 0.00157 & 0.39094 $\pm$ 0.01626 \\
+eligible & replay & 0.49847 $\pm$ 0.01661 & 0.74311 $\pm$ 0.00181 & 0.37669 $\pm$ 0.03944 \\
+eligible & ordinary32 & 0.48829 $\pm$ 0.02239 & 0.74445 $\pm$ 0.00304 & 0.37010 $\pm$ 0.04636 \\
+eligible & fixed\_state & 0.48088 $\pm$ 0.01171 & 0.74506 $\pm$ 0.00224 & 0.39163 $\pm$ 0.02432 \\
+eligible & normal\_support & 0.53166 $\pm$ 0.00321 & 0.74728 $\pm$ 0.00168 & 0.35746 $\pm$ 0.01410 \\
+eligible & F & 0.53030 $\pm$ 0.00999 & 0.75007 $\pm$ 0.00155 & 0.35336 $\pm$ 0.00102 \\
+eligible & random\_F & 0.30131 $\pm$ 0.00688 & 0.64513 $\pm$ 0.00745 & 0.18485 $\pm$ 0.00534 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{2. Isolated QUERY, eligible — VUS-ROC}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+eligible & Z & 0.71438 $\pm$ 0.00344 & 0.84748 $\pm$ 0.00070 & 0.88191 $\pm$ 0.00251 \\
+eligible & U & 0.71510 $\pm$ 0.01312 & 0.84681 $\pm$ 0.00034 & 0.88074 $\pm$ 0.00156 \\
+eligible & replay & 0.71408 $\pm$ 0.01094 & 0.84645 $\pm$ 0.00029 & 0.87520 $\pm$ 0.00706 \\
+eligible & ordinary32 & 0.70894 $\pm$ 0.01392 & 0.84718 $\pm$ 0.00063 & 0.87361 $\pm$ 0.00857 \\
+eligible & fixed\_state & 0.71180 $\pm$ 0.01093 & 0.84708 $\pm$ 0.00067 & 0.87861 $\pm$ 0.00290 \\
+eligible & normal\_support & 0.73498 $\pm$ 0.00683 & 0.84977 $\pm$ 0.00064 & 0.87163 $\pm$ 0.00485 \\
+eligible & F & 0.73803 $\pm$ 0.00320 & 0.85104 $\pm$ 0.00117 & 0.87398 $\pm$ 0.00543 \\
+eligible & random\_F & 0.48163 $\pm$ 0.00888 & 0.79307 $\pm$ 0.00736 & 0.68380 $\pm$ 0.00831 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{3. Matched detection ablations — AP}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+Matched source training & coherent\_full & 0.45828 $\pm$ 0.00881 & 0.73124 $\pm$ 0.00063 & 0.28433 $\pm$ 0.00659 \\
+Matched source training & coherent\_origin & 0.46059 $\pm$ 0.00772 & 0.73088 $\pm$ 0.00112 & 0.27906 $\pm$ 0.00355 \\
+Matched source training & coherent\_role\_prec & 0.40726 $\pm$ 0.00327 & 0.73332 $\pm$ 0.00194 & 0.25355 $\pm$ 0.02193 \\
+Matched source training & coherent\_forced & 0.41812 $\pm$ 0.00754 & 0.73101 $\pm$ 0.00064 & 0.23504 $\pm$ 0.00397 \\
+Matched source training & coherent\_time\_repr & 0.46456 $\pm$ 0.00493 & 0.73154 $\pm$ 0.00224 & 0.27490 $\pm$ 0.01083 \\
+Matched source training & coherent\_time\_prec & 0.50531 $\pm$ 0.01730 & 0.73791 $\pm$ 0.00092 & 0.30715 $\pm$ 0.01191 \\
+Same weights & no\_peer\_response & 0.51182 $\pm$ 0.01243 & 0.73210 $\pm$ 0.00051 & 0.29843 $\pm$ 0.00403 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{3. Matched detection ablations — ROC-AUC}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+Matched source training & coherent\_full & 0.65426 $\pm$ 0.00443 & 0.83112 $\pm$ 0.00059 & 0.77516 $\pm$ 0.00567 \\
+Matched source training & coherent\_origin & 0.65534 $\pm$ 0.00538 & 0.83121 $\pm$ 0.00029 & 0.77499 $\pm$ 0.00816 \\
+Matched source training & coherent\_role\_prec & 0.62442 $\pm$ 0.00078 & 0.83142 $\pm$ 0.00112 & 0.76604 $\pm$ 0.01633 \\
+Matched source training & coherent\_forced & 0.64381 $\pm$ 0.01026 & 0.83674 $\pm$ 0.00050 & 0.75263 $\pm$ 0.00140 \\
+Matched source training & coherent\_time\_repr & 0.65843 $\pm$ 0.00478 & 0.83185 $\pm$ 0.00096 & 0.76593 $\pm$ 0.00927 \\
+Matched source training & coherent\_time\_prec & 0.69361 $\pm$ 0.01083 & 0.83145 $\pm$ 0.00056 & 0.78751 $\pm$ 0.00193 \\
+Same weights & no\_peer\_response & 0.69494 $\pm$ 0.00831 & 0.83115 $\pm$ 0.00053 & 0.75999 $\pm$ 0.00425 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{3. Matched detection ablations — VUS-PR}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+Matched source training & coherent\_full & 0.48630 $\pm$ 0.00810 & 0.62772 $\pm$ 0.00252 & 0.31823 $\pm$ 0.00330 \\
+Matched source training & coherent\_origin & 0.48779 $\pm$ 0.00722 & 0.62763 $\pm$ 0.00312 & 0.31383 $\pm$ 0.00306 \\
+Matched source training & coherent\_role\_prec & 0.43586 $\pm$ 0.00164 & 0.62820 $\pm$ 0.00370 & 0.28665 $\pm$ 0.02425 \\
+Matched source training & coherent\_forced & 0.45317 $\pm$ 0.00728 & 0.62174 $\pm$ 0.00223 & 0.27387 $\pm$ 0.00421 \\
+Matched source training & coherent\_time\_repr & 0.49039 $\pm$ 0.00550 & 0.62708 $\pm$ 0.00155 & 0.31140 $\pm$ 0.01126 \\
+Matched source training & coherent\_time\_prec & 0.50717 $\pm$ 0.01523 & 0.46702 $\pm$ 0.00533 & 0.31344 $\pm$ 0.00703 \\
+Same weights & no\_peer\_response & 0.54272 $\pm$ 0.01164 & 0.62700 $\pm$ 0.00186 & 0.30555 $\pm$ 0.00254 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{3. Matched detection ablations — VUS-ROC}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+Matched source training & coherent\_full & 0.68156 $\pm$ 0.00478 & 0.76137 $\pm$ 0.00093 & 0.84674 $\pm$ 0.00393 \\
+Matched source training & coherent\_origin & 0.68199 $\pm$ 0.00608 & 0.76151 $\pm$ 0.00089 & 0.84723 $\pm$ 0.00573 \\
+Matched source training & coherent\_role\_prec & 0.65131 $\pm$ 0.00248 & 0.76112 $\pm$ 0.00183 & 0.84049 $\pm$ 0.01263 \\
+Matched source training & coherent\_forced & 0.67534 $\pm$ 0.00950 & 0.77140 $\pm$ 0.00059 & 0.83046 $\pm$ 0.00196 \\
+Matched source training & coherent\_time\_repr & 0.68417 $\pm$ 0.00344 & 0.76214 $\pm$ 0.00165 & 0.84084 $\pm$ 0.00682 \\
+Matched source training & coherent\_time\_prec & 0.69717 $\pm$ 0.00927 & 0.64877 $\pm$ 0.00153 & 0.84943 $\pm$ 0.00178 \\
+Same weights & no\_peer\_response & 0.72241 $\pm$ 0.00838 & 0.76098 $\pm$ 0.00064 & 0.83433 $\pm$ 0.00261 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Paired effects: public, all — AP}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+all & coherent\_full minus coherent\_forced & 0.04016 $\pm$ 0.00421 & 0.00023 $\pm$ 0.00123 & 0.04929 $\pm$ 0.01028 \\
+all & coherent\_full minus coherent\_origin & -0.00231 $\pm$ 0.00210 & 0.00036 $\pm$ 0.00174 & 0.00527 $\pm$ 0.00579 \\
+all & coherent\_full minus coherent\_role\_prec & 0.05103 $\pm$ 0.00608 & -0.00208 $\pm$ 0.00145 & 0.03078 $\pm$ 0.02669 \\
+all & coherent\_full minus coherent\_time\_prec & -0.04702 $\pm$ 0.02412 & -0.00667 $\pm$ 0.00154 & -0.02282 $\pm$ 0.00669 \\
+all & coherent\_full minus coherent\_time\_repr & -0.00628 $\pm$ 0.00389 & -0.00030 $\pm$ 0.00165 & 0.00943 $\pm$ 0.00453 \\
+all & coherent\_full minus no\_peer\_response & -0.05354 $\pm$ 0.00558 & -0.00086 $\pm$ 0.00012 & -0.01410 $\pm$ 0.01057 \\
+all & coherent\_full minus old\_directional & 0.09777 $\pm$ 0.00946 & -0.00023 $\pm$ 0.00149 & 0.08960 $\pm$ 0.00806 \\
+all & coherent\_full minus previous\_state & 0.08199 $\pm$ 0.00852 & 0.00585 $\pm$ 0.00168 & 0.02718 $\pm$ 0.01707 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Paired effects: public, all — ROC-AUC}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+all & coherent\_full minus coherent\_forced & 0.01045 $\pm$ 0.01138 & -0.00561 $\pm$ 0.00109 & 0.02253 $\pm$ 0.00706 \\
+all & coherent\_full minus coherent\_origin & -0.00108 $\pm$ 0.00618 & -0.00008 $\pm$ 0.00059 & 0.00017 $\pm$ 0.00492 \\
+all & coherent\_full minus coherent\_role\_prec & 0.02984 $\pm$ 0.00516 & -0.00030 $\pm$ 0.00077 & 0.00911 $\pm$ 0.01546 \\
+all & coherent\_full minus coherent\_time\_prec & -0.03935 $\pm$ 0.01490 & -0.00033 $\pm$ 0.00051 & -0.01236 $\pm$ 0.00686 \\
+all & coherent\_full minus coherent\_time\_repr & -0.00417 $\pm$ 0.00365 & -0.00072 $\pm$ 0.00059 & 0.00922 $\pm$ 0.00371 \\
+all & coherent\_full minus no\_peer\_response & -0.04068 $\pm$ 0.00644 & -0.00002 $\pm$ 0.00008 & 0.01516 $\pm$ 0.00183 \\
+all & coherent\_full minus old\_directional & 0.04509 $\pm$ 0.00091 & 0.00395 $\pm$ 0.00129 & -0.01903 $\pm$ 0.00300 \\
+all & coherent\_full minus previous\_state & 0.04273 $\pm$ 0.00393 & 0.00192 $\pm$ 0.00071 & 0.00649 $\pm$ 0.00906 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Paired effects: public, all — VUS-PR}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+all & coherent\_full minus coherent\_forced & 0.03313 $\pm$ 0.00271 & 0.00598 $\pm$ 0.00423 & 0.04435 $\pm$ 0.00716 \\
+all & coherent\_full minus coherent\_origin & -0.00150 $\pm$ 0.00238 & 0.00009 $\pm$ 0.00127 & 0.00440 $\pm$ 0.00478 \\
+all & coherent\_full minus coherent\_role\_prec & 0.05043 $\pm$ 0.00762 & -0.00049 $\pm$ 0.00125 & 0.03157 $\pm$ 0.02667 \\
+all & coherent\_full minus coherent\_time\_prec & -0.02087 $\pm$ 0.02181 & 0.16069 $\pm$ 0.00784 & 0.00479 $\pm$ 0.00485 \\
+all & coherent\_full minus coherent\_time\_repr & -0.00410 $\pm$ 0.00306 & 0.00063 $\pm$ 0.00341 & 0.00683 $\pm$ 0.00814 \\
+all & coherent\_full minus no\_peer\_response & -0.05643 $\pm$ 0.00629 & 0.00072 $\pm$ 0.00163 & 0.01267 $\pm$ 0.00585 \\
+all & coherent\_full minus old\_directional & 0.11787 $\pm$ 0.00731 & 0.00160 $\pm$ 0.00316 & 0.08249 $\pm$ 0.01000 \\
+all & coherent\_full minus previous\_state & 0.07772 $\pm$ 0.00866 & 0.02793 $\pm$ 0.00322 & 0.03189 $\pm$ 0.01479 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Paired effects: public, all — VUS-ROC}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+all & coherent\_full minus coherent\_forced & 0.00622 $\pm$ 0.00960 & -0.01003 $\pm$ 0.00135 & 0.01628 $\pm$ 0.00588 \\
+all & coherent\_full minus coherent\_origin & -0.00043 $\pm$ 0.00606 & -0.00014 $\pm$ 0.00016 & -0.00048 $\pm$ 0.00370 \\
+all & coherent\_full minus coherent\_role\_prec & 0.03025 $\pm$ 0.00675 & 0.00024 $\pm$ 0.00100 & 0.00625 $\pm$ 0.01198 \\
+all & coherent\_full minus coherent\_time\_prec & -0.01562 $\pm$ 0.01381 & 0.11260 $\pm$ 0.00245 & -0.00269 $\pm$ 0.00552 \\
+all & coherent\_full minus coherent\_time\_repr & -0.00261 $\pm$ 0.00324 & -0.00077 $\pm$ 0.00115 & 0.00590 $\pm$ 0.00296 \\
+all & coherent\_full minus no\_peer\_response & -0.04085 $\pm$ 0.00478 & 0.00039 $\pm$ 0.00030 & 0.01241 $\pm$ 0.00133 \\
+all & coherent\_full minus old\_directional & 0.07979 $\pm$ 0.00343 & -0.01666 $\pm$ 0.00346 & 0.00763 $\pm$ 0.00334 \\
+all & coherent\_full minus previous\_state & 0.04310 $\pm$ 0.00182 & -0.00013 $\pm$ 0.00241 & 0.00550 $\pm$ 0.00911 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Paired effects: query, all — AP}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+all & U minus Z & -0.02488 $\pm$ 0.00530 & 0.00133 $\pm$ 0.00280 & -0.01332 $\pm$ 0.01553 \\
+all & U minus fixed\_state & 0.00133 $\pm$ 0.00287 & 0.00189 $\pm$ 0.00134 & -0.00029 $\pm$ 0.01033 \\
+all & U minus ordinary32 & -0.00621 $\pm$ 0.01444 & -0.00202 $\pm$ 0.00063 & 0.02314 $\pm$ 0.02270 \\
+all & U minus replay & -0.01632 $\pm$ 0.00796 & 0.00155 $\pm$ 0.00175 & 0.00217 $\pm$ 0.01455 \\
+all & replay minus Z & -0.00856 $\pm$ 0.01320 & -0.00021 $\pm$ 0.00123 & -0.01549 $\pm$ 0.02953 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Paired effects: query, all — ROC-AUC}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+all & U minus Z & 0.00066 $\pm$ 0.01215 & -0.00092 $\pm$ 0.00069 & -0.01100 $\pm$ 0.00790 \\
+all & U minus fixed\_state & 0.00282 $\pm$ 0.00337 & 0.00074 $\pm$ 0.00057 & 0.00091 $\pm$ 0.00459 \\
+all & U minus ordinary32 & 0.00543 $\pm$ 0.00590 & -0.00076 $\pm$ 0.00065 & 0.00270 $\pm$ 0.01096 \\
+all & U minus replay & 0.00084 $\pm$ 0.00751 & -0.00038 $\pm$ 0.00010 & -0.00525 $\pm$ 0.00660 \\
+all & replay minus Z & -0.00018 $\pm$ 0.00861 & -0.00054 $\pm$ 0.00069 & -0.00575 $\pm$ 0.01450 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Paired effects: query, all — VUS-PR}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+all & U minus Z & -0.02431 $\pm$ 0.00506 & 0.00171 $\pm$ 0.00069 & -0.01315 $\pm$ 0.01560 \\
+all & U minus fixed\_state & 0.00163 $\pm$ 0.00281 & 0.00079 $\pm$ 0.00212 & 0.00040 $\pm$ 0.01078 \\
+all & U minus ordinary32 & -0.00578 $\pm$ 0.01465 & 0.00140 $\pm$ 0.00239 & 0.02813 $\pm$ 0.02514 \\
+all & U minus replay & -0.01595 $\pm$ 0.00823 & 0.00274 $\pm$ 0.00058 & 0.00568 $\pm$ 0.01769 \\
+all & replay minus Z & -0.00836 $\pm$ 0.01328 & -0.00103 $\pm$ 0.00063 & -0.01883 $\pm$ 0.03257 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Paired effects: query, all — VUS-ROC}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+all & U minus Z & 0.00072 $\pm$ 0.00969 & -0.00067 $\pm$ 0.00037 & -0.00973 $\pm$ 0.00634 \\
+all & U minus fixed\_state & 0.00330 $\pm$ 0.00225 & -0.00026 $\pm$ 0.00043 & 0.00080 $\pm$ 0.00365 \\
+all & U minus ordinary32 & 0.00616 $\pm$ 0.00434 & -0.00036 $\pm$ 0.00096 & 0.00051 $\pm$ 0.00768 \\
+all & U minus replay & 0.00102 $\pm$ 0.00540 & 0.00037 $\pm$ 0.00045 & -0.00573 $\pm$ 0.00453 \\
+all & replay minus Z & -0.00030 $\pm$ 0.00780 & -0.00104 $\pm$ 0.00078 & -0.00400 $\pm$ 0.01085 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Paired effects: query, eligible — AP}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+eligible & F minus Z & 0.02158 $\pm$ 0.01411 & 0.00071 $\pm$ 0.00042 & -0.03618 $\pm$ 0.02078 \\
+eligible & F minus normal\_support & -0.00207 $\pm$ 0.00945 & 0.00069 $\pm$ 0.00138 & 0.00010 $\pm$ 0.00962 \\
+eligible & F minus random\_F & 0.21245 $\pm$ 0.01502 & -0.01096 $\pm$ 0.00167 & 0.14043 $\pm$ 0.00110 \\
+eligible & U minus Z & -0.02488 $\pm$ 0.00530 & 0.00133 $\pm$ 0.00280 & -0.01003 $\pm$ 0.01464 \\
+eligible & U minus fixed\_state & 0.00133 $\pm$ 0.00287 & 0.00189 $\pm$ 0.00134 & 0.00092 $\pm$ 0.01458 \\
+eligible & U minus ordinary32 & -0.00621 $\pm$ 0.01444 & -0.00202 $\pm$ 0.00063 & 0.01420 $\pm$ 0.03640 \\
+eligible & U minus replay & -0.01632 $\pm$ 0.00796 & 0.00155 $\pm$ 0.00175 & 0.00906 $\pm$ 0.02775 \\
+eligible & normal\_support minus Z & 0.02364 $\pm$ 0.00776 & 0.00001 $\pm$ 0.00138 & -0.03627 $\pm$ 0.02892 \\
+eligible & replay minus Z & -0.00856 $\pm$ 0.01320 & -0.00021 $\pm$ 0.00123 & -0.01909 $\pm$ 0.04224 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Paired effects: query, eligible — ROC-AUC}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+eligible & F minus Z & 0.02294 $\pm$ 0.00321 & 0.00143 $\pm$ 0.00045 & -0.01697 $\pm$ 0.00431 \\
+eligible & F minus normal\_support & 0.00292 $\pm$ 0.00697 & -0.00003 $\pm$ 0.00042 & -0.00095 $\pm$ 0.01005 \\
+eligible & F minus random\_F & 0.20738 $\pm$ 0.00794 & 0.00366 $\pm$ 0.00048 & 0.22683 $\pm$ 0.01319 \\
+eligible & U minus Z & 0.00066 $\pm$ 0.01215 & -0.00092 $\pm$ 0.00069 & -0.00442 $\pm$ 0.00413 \\
+eligible & U minus fixed\_state & 0.00282 $\pm$ 0.00337 & 0.00074 $\pm$ 0.00057 & 0.00047 $\pm$ 0.00353 \\
+eligible & U minus ordinary32 & 0.00543 $\pm$ 0.00590 & -0.00076 $\pm$ 0.00065 & 0.01382 $\pm$ 0.01071 \\
+eligible & U minus replay & 0.00084 $\pm$ 0.00751 & -0.00038 $\pm$ 0.00010 & 0.01030 $\pm$ 0.00902 \\
+eligible & normal\_support minus Z & 0.02002 $\pm$ 0.00483 & 0.00146 $\pm$ 0.00083 & -0.01602 $\pm$ 0.00584 \\
+eligible & replay minus Z & -0.00018 $\pm$ 0.00861 & -0.00054 $\pm$ 0.00069 & -0.01473 $\pm$ 0.01201 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Paired effects: query, eligible — VUS-PR}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+eligible & F minus Z & 0.02347 $\pm$ 0.01449 & 0.00593 $\pm$ 0.00205 & -0.04902 $\pm$ 0.02392 \\
+eligible & F minus normal\_support & -0.00137 $\pm$ 0.00950 & 0.00279 $\pm$ 0.00169 & -0.00410 $\pm$ 0.01462 \\
+eligible & F minus random\_F & 0.22899 $\pm$ 0.01262 & 0.10493 $\pm$ 0.00796 & 0.16851 $\pm$ 0.00599 \\
+eligible & U minus Z & -0.02431 $\pm$ 0.00506 & 0.00171 $\pm$ 0.00069 & -0.01144 $\pm$ 0.01876 \\
+eligible & U minus fixed\_state & 0.00163 $\pm$ 0.00281 & 0.00079 $\pm$ 0.00212 & -0.00069 $\pm$ 0.01787 \\
+eligible & U minus ordinary32 & -0.00578 $\pm$ 0.01465 & 0.00140 $\pm$ 0.00239 & 0.02084 $\pm$ 0.04146 \\
+eligible & U minus replay & -0.01595 $\pm$ 0.00823 & 0.00274 $\pm$ 0.00058 & 0.01425 $\pm$ 0.03246 \\
+eligible & normal\_support minus Z & 0.02484 $\pm$ 0.00833 & 0.00315 $\pm$ 0.00055 & -0.04492 $\pm$ 0.02885 \\
+eligible & replay minus Z & -0.00836 $\pm$ 0.01328 & -0.00103 $\pm$ 0.00063 & -0.02569 $\pm$ 0.05091 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Paired effects: query, eligible — VUS-ROC}
+\centering\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Panel / rights & Detector & PSM & SWaT & SMD \\
+\midrule
+eligible & F minus Z & 0.02365 $\pm$ 0.00542 & 0.00355 $\pm$ 0.00058 & -0.00793 $\pm$ 0.00443 \\
+eligible & F minus normal\_support & 0.00305 $\pm$ 0.00671 & 0.00127 $\pm$ 0.00054 & 0.00235 $\pm$ 0.00793 \\
+eligible & F minus random\_F & 0.25640 $\pm$ 0.00647 & 0.05797 $\pm$ 0.00717 & 0.19018 $\pm$ 0.01324 \\
+eligible & U minus Z & 0.00072 $\pm$ 0.00969 & -0.00067 $\pm$ 0.00037 & -0.00116 $\pm$ 0.00165 \\
+eligible & U minus fixed\_state & 0.00330 $\pm$ 0.00225 & -0.00026 $\pm$ 0.00043 & 0.00214 $\pm$ 0.00157 \\
+eligible & U minus ordinary32 & 0.00616 $\pm$ 0.00434 & -0.00036 $\pm$ 0.00096 & 0.00713 $\pm$ 0.00748 \\
+eligible & U minus replay & 0.00102 $\pm$ 0.00540 & 0.00037 $\pm$ 0.00045 & 0.00555 $\pm$ 0.00580 \\
+eligible & normal\_support minus Z & 0.02060 $\pm$ 0.00448 & 0.00228 $\pm$ 0.00020 & -0.01027 $\pm$ 0.00364 \\
+eligible & replay minus Z & -0.00030 $\pm$ 0.00780 & -0.00104 $\pm$ 0.00078 & -0.00671 $\pm$ 0.00673 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table}
+\caption{response counterexamples}
+\begin{tabular}{rllll}
+\toprule
+end & contrast & readout & local & system \\
+\midrule
+191 & delay-clean & deployed & 0.86929 $\pm$ 0.01938 & 0.68185 $\pm$ 0.03113 \\
+191 & delay-clean & peer\_off & 0.81861 $\pm$ 0.03065 & 0.65013 $\pm$ 0.01875 \\
+191 & delay-clean & without\_dc & 0.88986 $\pm$ 0.02285 & 0.71052 $\pm$ 0.04362 \\
+191 & delay-propagated & deployed & 0.53707 $\pm$ 0.04277 & 0.52883 $\pm$ 0.02741 \\
+191 & delay-propagated & peer\_off & 0.45228 $\pm$ 0.02317 & 0.47213 $\pm$ 0.01303 \\
+191 & delay-propagated & without\_dc & 0.49328 $\pm$ 0.02382 & 0.49847 $\pm$ 0.01389 \\
+191 & propagated-clean & deployed & 0.84657 $\pm$ 0.02651 & 0.65949 $\pm$ 0.02957 \\
+191 & propagated-clean & peer\_off & 0.83943 $\pm$ 0.03292 & 0.67270 $\pm$ 0.02602 \\
+191 & propagated-clean & without\_dc & 0.88741 $\pm$ 0.02676 & 0.71111 $\pm$ 0.04712 \\
+191 & weak-clean & deployed & 0.50765 $\pm$ 0.00128 & 0.50160 $\pm$ 0.00051 \\
+191 & weak-clean & peer\_off & 0.50695 $\pm$ 0.00151 & 0.50193 $\pm$ 0.00061 \\
+191 & weak-clean & without\_dc & 0.50716 $\pm$ 0.00101 & 0.50177 $\pm$ 0.00044 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}
+\caption{state counterexamples}
+\begin{tabular}{rllll}
+\toprule
+end & contrast & readout & local & system \\
+\midrule
+120 & propagated-clean & deployed & 0.60632 $\pm$ 0.06058 & 0.73510 $\pm$ 0.09430 \\
+120 & propagated-clean & peer\_off & 0.58789 $\pm$ 0.03259 & 0.71973 $\pm$ 0.07341 \\
+120 & propagated-clean & without\_dc & 0.63592 $\pm$ 0.07823 & 0.75951 $\pm$ 0.11004 \\
+120 & violation-clean & deployed & 0.56991 $\pm$ 0.03029 & 0.72971 $\pm$ 0.08740 \\
+120 & violation-clean & peer\_off & 0.47573 $\pm$ 0.10450 & 0.69535 $\pm$ 0.05125 \\
+120 & violation-clean & without\_dc & 0.57075 $\pm$ 0.02972 & 0.74863 $\pm$ 0.09896 \\
+120 & violation-propagated & deployed & 0.46043 $\pm$ 0.07213 & 0.48839 $\pm$ 0.01818 \\
+120 & violation-propagated & peer\_off & 0.38191 $\pm$ 0.12172 & 0.47081 $\pm$ 0.02710 \\
+120 & violation-propagated & without\_dc & 0.42734 $\pm$ 0.10070 & 0.48427 $\pm$ 0.02081 \\
+191 & propagated-clean & deployed & 0.85594 $\pm$ 0.08134 & 0.99392 $\pm$ 0.01006 \\
+191 & propagated-clean & peer\_off & 0.86603 $\pm$ 0.08636 & 0.99353 $\pm$ 0.01037 \\
+191 & propagated-clean & without\_dc & 0.88372 $\pm$ 0.09615 & 0.99454 $\pm$ 0.00918 \\
+191 & violation-clean & deployed & 0.94162 $\pm$ 0.06053 & 0.99761 $\pm$ 0.00413 \\
+191 & violation-clean & peer\_off & 0.91743 $\pm$ 0.05424 & 0.99656 $\pm$ 0.00576 \\
+191 & violation-clean & without\_dc & 0.93157 $\pm$ 0.06097 & 0.99736 $\pm$ 0.00457 \\
+191 & violation-propagated & deployed & 0.77434 $\pm$ 0.10473 & 0.60952 $\pm$ 0.10571 \\
+191 & violation-propagated & peer\_off & 0.62652 $\pm$ 0.03166 & 0.53798 $\pm$ 0.01734 \\
+191 & violation-propagated & without\_dc & 0.63238 $\pm$ 0.02886 & 0.53888 $\pm$ 0.02014 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}
+\caption{Matched controls on the archived mechanism records}
+\begin{tabular}{llllrrr}
+\toprule
+bank & contrast & unit & arm & mean & std & count \\
+\midrule
+response & delay-clean & local & coherent\_forced & 0.91841 & 0.01286 & 3 \\
+response & delay-clean & local & coherent\_full & 0.86929 & 0.01938 & 3 \\
+response & delay-clean & local & coherent\_origin & 0.87208 & 0.00923 & 3 \\
+response & delay-clean & local & coherent\_role\_prec & 0.87218 & 0.00123 & 3 \\
+response & delay-clean & local & coherent\_time\_prec & 0.92731 & 0.00272 & 3 \\
+response & delay-clean & local & coherent\_time\_repr & 0.85950 & 0.00881 & 3 \\
+response & delay-clean & system & coherent\_forced & 0.67516 & 0.01958 & 3 \\
+response & delay-clean & system & coherent\_full & 0.68185 & 0.03113 & 3 \\
+response & delay-clean & system & coherent\_origin & 0.67892 & 0.02420 & 3 \\
+response & delay-clean & system & coherent\_role\_prec & 0.58957 & 0.00234 & 3 \\
+response & delay-clean & system & coherent\_time\_prec & 0.72144 & 0.00308 & 3 \\
+response & delay-clean & system & coherent\_time\_repr & 0.66562 & 0.00543 & 3 \\
+response & delay-propagated & local & coherent\_forced & 0.85561 & 0.02775 & 3 \\
+response & delay-propagated & local & coherent\_full & 0.53707 & 0.04277 & 3 \\
+response & delay-propagated & local & coherent\_origin & 0.53755 & 0.04389 & 3 \\
+response & delay-propagated & local & coherent\_role\_prec & 0.59070 & 0.01413 & 3 \\
+response & delay-propagated & local & coherent\_time\_prec & 0.45437 & 0.00787 & 3 \\
+response & delay-propagated & local & coherent\_time\_repr & 0.53811 & 0.04056 & 3 \\
+response & delay-propagated & system & coherent\_forced & 0.67694 & 0.01824 & 3 \\
+response & delay-propagated & system & coherent\_full & 0.52883 & 0.02741 & 3 \\
+response & delay-propagated & system & coherent\_origin & 0.52734 & 0.02738 & 3 \\
+response & delay-propagated & system & coherent\_role\_prec & 0.52034 & 0.00623 & 3 \\
+response & delay-propagated & system & coherent\_time\_prec & 0.47293 & 0.00512 & 3 \\
+response & delay-propagated & system & coherent\_time\_repr & 0.52698 & 0.02696 & 3 \\
+response & propagated-clean & local & coherent\_forced & 0.67262 & 0.04601 & 3 \\
+response & propagated-clean & local & coherent\_full & 0.84657 & 0.02651 & 3 \\
+response & propagated-clean & local & coherent\_origin & 0.84875 & 0.01657 & 3 \\
+response & propagated-clean & local & coherent\_role\_prec & 0.81497 & 0.00808 & 3 \\
+response & propagated-clean & local & coherent\_time\_prec & 0.92957 & 0.00346 & 3 \\
+response & propagated-clean & local & coherent\_time\_repr & 0.83482 & 0.01212 & 3 \\
+response & propagated-clean & system & coherent\_forced & 0.50517 & 0.00001 & 3 \\
+response & propagated-clean & system & coherent\_full & 0.65949 & 0.02957 & 3 \\
+response & propagated-clean & system & coherent\_origin & 0.65702 & 0.02376 & 3 \\
+response & propagated-clean & system & coherent\_role\_prec & 0.57159 & 0.00700 & 3 \\
+response & propagated-clean & system & coherent\_time\_prec & 0.74206 & 0.00781 & 3 \\
+response & propagated-clean & system & coherent\_time\_repr & 0.64299 & 0.02239 & 3 \\
+response & weak-clean & local & coherent\_forced & 0.50545 & 0.00211 & 3 \\
+response & weak-clean & local & coherent\_full & 0.50765 & 0.00128 & 3 \\
+response & weak-clean & local & coherent\_origin & 0.50839 & 0.00098 & 3 \\
+response & weak-clean & local & coherent\_role\_prec & 0.50707 & 0.00242 & 3 \\
+response & weak-clean & local & coherent\_time\_prec & 0.50937 & 0.00108 & 3 \\
+response & weak-clean & local & coherent\_time\_repr & 0.50669 & 0.00066 & 3 \\
+response & weak-clean & system & coherent\_forced & 0.50056 & 0.00048 & 3 \\
+response & weak-clean & system & coherent\_full & 0.50160 & 0.00051 & 3 \\
+response & weak-clean & system & coherent\_origin & 0.50165 & 0.00043 & 3 \\
+response & weak-clean & system & coherent\_role\_prec & 0.50071 & 0.00014 & 3 \\
+response & weak-clean & system & coherent\_time\_prec & 0.50216 & 0.00120 & 3 \\
+response & weak-clean & system & coherent\_time\_repr & 0.50139 & 0.00048 & 3 \\
+state & propagated-clean & local & coherent\_forced & 0.68594 & 0.04638 & 3 \\
+state & propagated-clean & local & coherent\_full & 0.85594 & 0.08134 & 3 \\
+state & propagated-clean & local & coherent\_origin & 0.86513 & 0.07110 & 3 \\
+state & propagated-clean & local & coherent\_role\_prec & 0.81854 & 0.05152 & 3 \\
+state & propagated-clean & local & coherent\_time\_prec & 0.99805 & 0.00210 & 3 \\
+state & propagated-clean & local & coherent\_time\_repr & 0.92296 & 0.01515 & 3 \\
+state & propagated-clean & system & coherent\_forced & 0.98513 & 0.01168 & 3 \\
+state & propagated-clean & system & coherent\_full & 0.99392 & 0.01006 & 3 \\
+state & propagated-clean & system & coherent\_origin & 0.99700 & 0.00511 & 3 \\
+state & propagated-clean & system & coherent\_role\_prec & 0.98825 & 0.01360 & 3 \\
+state & propagated-clean & system & coherent\_time\_prec & 1.00000 & 0.00000 & 3 \\
+state & propagated-clean & system & coherent\_time\_repr & 0.99986 & 0.00025 & 3 \\
+state & violation-clean & local & coherent\_forced & 0.99729 & 0.00298 & 3 \\
+state & violation-clean & local & coherent\_full & 0.94162 & 0.06053 & 3 \\
+state & violation-clean & local & coherent\_origin & 0.94672 & 0.06113 & 3 \\
+state & violation-clean & local & coherent\_role\_prec & 0.93667 & 0.04791 & 3 \\
+state & violation-clean & local & coherent\_time\_prec & 1.00000 & 0.00000 & 3 \\
+state & violation-clean & local & coherent\_time\_repr & 0.96973 & 0.01369 & 3 \\
+state & violation-clean & system & coherent\_forced & 0.99812 & 0.00173 & 3 \\
+state & violation-clean & system & coherent\_full & 0.99761 & 0.00413 & 3 \\
+state & violation-clean & system & coherent\_origin & 0.99888 & 0.00194 & 3 \\
+state & violation-clean & system & coherent\_role\_prec & 0.99573 & 0.00540 & 3 \\
+state & violation-clean & system & coherent\_time\_prec & 1.00000 & 0.00000 & 3 \\
+state & violation-clean & system & coherent\_time\_repr & 0.99996 & 0.00006 & 3 \\
+state & violation-propagated & local & coherent\_forced & 0.99468 & 0.00456 & 3 \\
+state & violation-propagated & local & coherent\_full & 0.77434 & 0.10473 & 3 \\
+state & violation-propagated & local & coherent\_origin & 0.78100 & 0.09031 & 3 \\
+state & violation-propagated & local & coherent\_role\_prec & 0.77333 & 0.03472 & 3 \\
+state & violation-propagated & local & coherent\_time\_prec & 0.81011 & 0.03876 & 3 \\
+state & violation-propagated & local & coherent\_time\_repr & 0.70450 & 0.05294 & 3 \\
+state & violation-propagated & system & coherent\_forced & 0.88140 & 0.02511 & 3 \\
+state & violation-propagated & system & coherent\_full & 0.60952 & 0.10571 & 3 \\
+state & violation-propagated & system & coherent\_origin & 0.62876 & 0.06876 & 3 \\
+state & violation-propagated & system & coherent\_role\_prec & 0.55541 & 0.00659 & 3 \\
+state & violation-propagated & system & coherent\_time\_prec & 0.57541 & 0.03875 & 3 \\
+state & violation-propagated & system & coherent\_time\_repr & 0.56832 & 0.02821 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}
+\caption{SMD paired device distribution and concentration}
+\begin{tabular}{lllrrrrrr}
+\toprule
+panel & cohort & contrast & n & mean & median & wins & losses & top3\_positive\_share \\
+\midrule
+public & all & coherent\_full minus previous\_state & 28 & 0.02718 & -0.00004 & 14 & 14 & 0.68923 \\
+query & all & U minus Z & 28 & -0.01332 & -0.00537 & 8 & 20 & 0.92591 \\
+query & all & U minus replay & 28 & 0.00217 & -0.00183 & 13 & 15 & 0.55842 \\
+query & eligible & F minus normal\_support & 10 & 0.00010 & 0.00189 & 6 & 4 & 0.92226 \\
+query & eligible & F minus random\_F & 10 & 0.14043 & 0.14492 & 10 & 0 & 0.51803 \\
+query & eligible & U minus Z & 10 & -0.01003 & -0.01003 & 2 & 8 & 1.00000 \\
+query & eligible & U minus replay & 10 & 0.00906 & 0.00711 & 6 & 4 & 0.76500 \\
+\bottomrule
+\end{tabular}
+\end{table}

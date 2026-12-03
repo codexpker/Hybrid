@@ -11,7 +11,7 @@ from .anchored_probe import records
 from .train import write
 
 
-def regime(seed, count):
+def regime(seed, count, *, identities=False):
     # Same receiver waveform, onset, support and energy; flip only its signed edit.
     # A driver edit is transmitted to its paired follower eight observations later.
     t = np.arange(192)
@@ -19,6 +19,7 @@ def regime(seed, count):
     late = np.r_[np.zeros(8), envelope[:-8]]
     bank = {k: [] for k in ("clean", "propagated", "violation")}
     receiver = []
+    permutations = []
     for i in range(count):
         rng = np.random.default_rng(seed + i)
         driver = rng.normal(0, 0.5, (192, 4))
@@ -39,13 +40,23 @@ def regime(seed, count):
             ep[8:], 0.8 * (kept[:-8, 0] - driver[:-8, 0]), atol=1e-12
         )
         perm = rng.permutation(8)
+        permutations.append(perm)
         receiver.append(int(np.flatnonzero(perm == 4)[0]))
         for k, x in zip(bank, [baseline, kept, broken]):
             bank[k].append(x[:, perm])
-    return {
-        k: torch.tensor(np.stack(v), dtype=torch.float32, device="cuda")
-        for k, v in bank.items()
-    }, torch.tensor(receiver, device="cuda")
+    result = (
+        {
+            k: torch.tensor(np.stack(v), dtype=torch.float32, device="cuda")
+            for k, v in bank.items()
+        },
+        torch.tensor(receiver, device="cuda"),
+    )
+
+    return (
+        (*result, torch.as_tensor(np.stack(permutations), device="cuda"))
+        if identities
+        else result
+    )
 
 
 @torch.no_grad()
@@ -53,6 +64,9 @@ def observe(m, scale, w, rc):
     f, d, v, p, o = m.components(w)
     c = m.coefficients(f)
     resp = (v * c[..., 1:, None]).sum(-2)
+    if hasattr(m, "version"):
+        mu, p, _, level, d, resp, _ = m.physical(w, diagnostics=True)
+        c = level[..., None]
     y = w[:, 64:].transpose(1, 2)
     readings = [("deployed", d + c[..., :1] + resp), ("peer_off", d + c[..., :1])]
     if hasattr(m, "rolling"):

@@ -93,7 +93,12 @@ class FractionalDensity(nn.Module):
         patch = torch.stack(patches, 2)
         b, c, k, _ = patch.shape
         flat = patch.reshape(b, c * k, 8)
-        tokens = torch.cat((flat @ re.mT, flat @ im.mT), -1).reshape(b, c, k, 16)
+        real_tokens, imag_tokens = (
+            (flat, torch.zeros_like(flat))
+            if getattr(self, "time_tokens", False)
+            else (flat @ re.mT, flat @ im.mT)
+        )
+        tokens = torch.cat((real_tokens, imag_tokens), -1).reshape(b, c, k, 16)
         level = summary[:, :, :2].unsqueeze(2).expand(-1, -1, k, -1)
         enc = self.token(torch.cat((tokens, level), -1)) + torch.stack(coords)
         q, key, val = self.qkv(enc).chunk(3, -1)

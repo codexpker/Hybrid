@@ -11,13 +11,13 @@ from .revision_metrics import measure
 from .train import digest, write
 
 
-def main(follow, out=OUT):
+def main(follow, out=OUT, expected=396):
     tic = time.monotonic()
     with ProcessPoolExecutor(10) as pool:
         while True:
             paths = sorted((out / "banks").glob("*/*/receipt.json"))
-            if not follow and len(paths) != 396:
-                raise RuntimeError(f"Expected 396 receipts; found {len(paths)}")
+            if not follow and len(paths) != expected:
+                raise RuntimeError(f"Expected {expected} receipts; found {len(paths)}")
             ready = [
                 p
                 for p in paths
@@ -26,7 +26,7 @@ def main(follow, out=OUT):
             ]
             if ready:
                 list(pool.map(measure, ready))
-            if len(paths) == 396 and all(
+            if len(paths) == expected and all(
                 p.with_name("metrics.csv").exists() for p in paths
             ):
                 break

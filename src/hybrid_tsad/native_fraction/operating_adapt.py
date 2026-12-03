@@ -5,6 +5,7 @@ from functools import lru_cache
 import numpy as np
 import torch
 from .operating_state import parent
+from . import coherent_cache
 from .train import batches
 from .revision_tail import groups
 
@@ -14,6 +15,10 @@ FIELD_WIDTHS = (4, 16, 5, 16, 4, 4, 1, 5, 1, 5, 25)
 
 
 def source_energy(cache, *, without_peer=False):
+    if cache.shape[-1] == coherent_cache.WIDTH:
+        return coherent_cache.evaluate(
+            cache, cache.new_zeros(36), without_peer=without_peer
+        )
     *_, coeff, q, cross, gram = cache.split(FIELD_WIDTHS, -1)
     if not without_peer:
         return q[..., 0]
@@ -32,6 +37,8 @@ def theta(w):
 
 @torch.no_grad()
 def extract(m, x, *, with_dc=False):
+    if hasattr(m, "version"):
+        return coherent_cache.extract(m, x)
     features, dyn, v, p, order = m.components(x)
     scene, role, lv, load, bias, mask, gain = features
     coeff = m.coefficients(features)
@@ -69,6 +76,8 @@ def extract(m, x, *, with_dc=False):
 
 
 def evaluate(cache, w, details=False):
+    if cache.shape[-1] == coherent_cache.WIDTH:
+        return coherent_cache.evaluate(cache, w, details)
     scene, role, lv, load, bias, mask, gain, coeff0, q0, cross, gram = cache.split(
         FIELD_WIDTHS, -1
     )
@@ -125,6 +134,8 @@ def replay(seed, init, arm="adaptive"):
 
 
 def check(seed, init, arm="adaptive"):
+    if arm.startswith("coherent_"):
+        return coherent_cache.check(seed, init, arm)
     m, sha = parent(arm, seed, init)
     x = next(batches(groups("source")["select"], np.random.default_rng(8021), 8))
     f = extract(m, x).double()
@@ -194,12 +205,19 @@ def train(feat, plans, seed, init, mode, scale, arm="adaptive"):
     )
     lr = schedule[0].clone()
 
+    def likelihood(batch, robust):
+        if arm.startswith("coherent_"):
+            q, ld = coherent_cache.evaluate(batch, w, density=True)
+        else:
+            q, ld = evaluate(batch, w), 0
+        energy = 12 * (q / 4).log1p() if robust else q
+        return (energy - ld).mean() / 16
+
     def step():
-        q = evaluate(feat[ids[0]], w)
-        loss = (12 * (q / 4).log1p() if mode in ("U", "fixed_state") else q).mean() / 16
+        loss = likelihood(feat[ids[0]], mode in ("U", "fixed_state"))
         if mode != "ordinary32":
             for j, bank in enumerate(banks):
-                loss = loss + evaluate(bank[ids[1 + j]], w).mean() / 32
+                loss = loss + likelihood(bank[ids[1 + j]], False) / 2
         if mode == "F":
             po, ne = [score(evaluate(feat[i], w), scale) for i in ids[-2:]]
             loss = (
