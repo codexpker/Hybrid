@@ -1,6 +1,6 @@
-# Normal trajectory likelihood for multivariate response anomaly detection
+# Learning normal levels and delayed peer responses in a protected multivariate trajectory model
 
-[Active manuscript](draft.md) · [Normal evidence and target learning](../../docs/experiments/normal_evidence/METHOD.md) · [Absolute and paired comparisons](../../docs/experiments/normal_evidence/TABLES.md) · [Reproduction](../../docs/experiments/normal_evidence/REPRODUCTION.md). Archived manuscripts cover the [protected local ratio](draft_protected_local_ratio.md), [preceding joint model](draft_joint_trajectory.md) and [source-constrained receiver](draft_receiver_response_gap.md).
+[Active manuscript](draft.md) · [Conditional target permissions](../../docs/experiments/protected_target_response/METHOD.md) · [Public, target and mechanism tables](../../docs/experiments/protected_target_response/TABLES.md) · [Reproduction](../../docs/experiments/protected_target_response/REPRODUCTION.md). The [normal evidence manuscript](draft_protected_nll_calibration.md) retains the calibrated source and three-parameter endpoints.
 
 ## Archived history-conditioned TimeRadar
 

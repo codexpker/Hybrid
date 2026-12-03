@@ -64,9 +64,9 @@ class Protected:
         self.noise = Noise().cuda()
         self.arm = arm
 
-    def structure(self, x):
+    def structure(self, x, *, return_state=False):
         h = x[:, :64].mT
-        b = self_mean(self.old, h)
+        b, state, role_loading = self_mean(self.old, h, return_state=True)
         xb = torch.cat([h, b], -1).mT
         proposal, cert, p, logv, _, _, coef, *_ = self.old.parts(xb)
         delta = proposal - cert
@@ -89,7 +89,8 @@ class Protected:
             ],
             -1,
         )
-        return b, center, loc, ix, g, p, logdet, desc
+        parts = (b, center, loc, ix, g, p, logdet, desc)
+        return (*parts, state, role_loading) if return_state else parts
 
     def raw(self, x):
         b, center, _, ix, g, p, ld, desc = self.structure(x)

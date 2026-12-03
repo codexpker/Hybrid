@@ -73,13 +73,13 @@ def source(seed, init):
     return banks, b, scale
 
 
-def gradient_audit(f, w, b, scale, mode, t):
+def gradient_audit(f, w, b, scale, mode, t, readout=score):
     # Per-window derivatives of the implemented loss on actual scheduled windows.
     def single(ww, ff):
-        return score(ff.unsqueeze(0), ww)[0]
+        return readout(ff.unsqueeze(0), ww)[0]
 
     grad = torch.func.vmap(torch.func.grad(single), in_dims=(None, 0))(w.detach(), f)
-    s = score(f, w.detach())
+    s = readout(f, w.detach())
     weight = influence(s, b, scale) if mode == "U" else torch.ones_like(s)
     norm = grad.norm(dim=1)
     weighted = grad * weight[:, None]
@@ -106,8 +106,20 @@ def gradient_audit(f, w, b, scale, mode, t):
     )
 
 
-def update(f, plan, seed, init, mode):
-    banks, b, scale = source(seed, init)
+def update(
+    f,
+    plan,
+    seed,
+    init,
+    mode,
+    *,
+    source_pack=None,
+    readout=score,
+    parameters=3,
+    regularizer=None,
+    path=None,
+):
+    banks, b, scale = source(seed, init) if source_pack is None else source_pack
     is_u = mode in ("U", "replay")
     seq = plan["u" if is_u else "copy"]
     n = len(seq)
@@ -120,7 +132,7 @@ def update(f, plan, seed, init, mode):
         weights = torch.as_tensor(plan["weights"], device="cuda", dtype=torch.float32)
     ids = [torch.as_tensor(a, device="cuda") for a in seqs]
     slots = [a[0].clone() for a in ids]
-    w = torch.zeros(3, device="cuda", requires_grad=True)
+    w = torch.zeros(parameters, device="cuda", requires_grad=True)
     m = torch.zeros_like(w)
     v = torch.zeros_like(w)
     i = np.arange(1, n + 1)
@@ -138,14 +150,14 @@ def update(f, plan, seed, init, mode):
     rate = schedule[0].clone()
 
     def step():
-        s = score(f[slots[0]], w)
-        loss = (
-            robust(s, b, scale) if mode == "U" else s
-        ).mean() + 0.01 * w.square().mean()
+        s = readout(f[slots[0]], w)
+        loss = (robust(s, b, scale) if mode == "U" else s).mean() + (
+            0.01 * w.square().mean() if regularizer is None else regularizer(w)
+        )
         for j, bank in enumerate(banks):
-            loss = loss + 0.5 * score(bank[slots[j + 1]], w).mean()
+            loss = loss + 0.5 * readout(bank[slots[j + 1]], w).mean()
         if mode == "F":
-            diff = score(f[slots[3]], w) - score(f[slots[4]], w)
+            diff = readout(f[slots[3]], w) - readout(f[slots[4]], w)
             loss = loss + (F.softplus(1 - diff / scale) * weights).sum() / weights.sum()
         grad = torch.autograd.grad(loss, w)[0]
         with torch.no_grad():
@@ -171,8 +183,10 @@ def update(f, plan, seed, init, mode):
         for slot, arr in zip(slots, ids):
             slot.copy_(arr[i])
         rate.copy_(schedule[i])
-        if is_u and (i % 100 == 0 or i == n - 1):
-            trace.append(gradient_audit(f[slots[0]], w, b, scale, mode, i + 1))
+        if path is not None:
+            path[i].copy_(w.detach())
+        elif is_u and (i % 100 == 0 or i == n - 1):
+            trace.append(gradient_audit(f[slots[0]], w, b, scale, mode, i + 1, readout))
         graph.replay()
     assert torch.isfinite(w).all()
     return w.detach().clone(), trace

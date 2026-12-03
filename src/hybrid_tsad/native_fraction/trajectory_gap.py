@@ -13,7 +13,7 @@ from .train import ROOT, digest, write
 OUT = Path("results/trajectory_recovery")
 
 
-def self_mean(m, h):
+def self_mean(m, h, *, return_state=False):
     """Exact history-only b=L+d from the fitted constrained receiver, with unused relation work omitted."""
     b, c, _ = h.shape
     centered = h - h.mean(-1, True)
@@ -31,7 +31,10 @@ def self_mean(m, h):
     lv = m.level(role)
     level = lv[..., :1] + (lv[..., 1:] * state).sum(-1, True)
     dyn = m.decode(enc).chunk(2, -1)[0]
-    return level + s * (dyn - dyn.mean(-1, True))
+    prediction = level + s * (dyn - dyn.mean(-1, True))
+    if return_state:
+        return prediction, state, lv[..., 1:]
+    return prediction
 
 
 def parts(net, x, law):

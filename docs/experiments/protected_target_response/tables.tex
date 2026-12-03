@@ -1,0 +1,524 @@
+\begin{tabular}{llllrrllll}
+\toprule
+model & rights & availability & domain & entities & seeds & AP & ROC\_AUC & VUS\_PR & VUS\_ROC \\
+\midrule
+CATCH & Target normal FIT and SELECT; FIT-only scaler & Offline W192; score available at window end & PSM & 1 & 3 & 0.4373 ± 0.0084 & 0.6461 ± 0.0061 & 0.5276 ± 0.0087 & 0.6956 ± 0.0067 \\
+DADA & Official checkpoint, target full normal training scaler only & Offline W100; score available at window end & PSM & 1 & 1 & 0.3966 & 0.6041 & 0.4405 & 0.6512 \\
+LEFT & Target-normal FIT and SELECT with full normal-prefix scaler & Offline W192; score available at window end & PSM & 1 & 1 & 0.5774 & 0.7754 & 0.5746 & 0.7849 \\
+Level deviation & No learned parameters; uses TimeRadar's target-normal scaler & Per timestamp & PSM & 1 & 1 & 0.4393 & 0.6537 & 0.4482 & 0.6555 \\
+PCA & Target normal FIT-only scaler and PCA & Per timestamp & PSM & 1 & 1 & 0.5347 & 0.7920 & 0.5292 & 0.7657 \\
+TimeRCD & Official checkpoint, target FIT-only scaler & Offline W5000; score available at actual window end & PSM & 1 & 1 & 0.3032 & 0.4765 & 0.3499 & 0.5323 \\
+archived\_local\_ratio\_Z & Normal TEP + HAI / existing target scaler & Eight-point block end & PSM & 1 & 3 & 0.4179 ± 0.0074 & 0.6754 ± 0.0152 & 0.4499 ± 0.0046 & 0.6957 ± 0.0143 \\
+official & Official pretrained TimeRadar, target normal scaler only & Causal at TimeRadar W100 endpoint & PSM & 1 & 1 & 0.4941 & 0.7147 & 0.4624 & 0.6541 \\
+persistence & Normal source reference / target scaler & Last observation of eight-point block & PSM & 1 & 1 & 0.3917 & 0.6132 & 0.3705 & 0.5963 \\
+protected\_joint\_NLL\_Z & Normal TEP + HAI / existing target scaler & Eight-point block end & PSM & 1 & 3 & 0.4604 ± 0.0141 & 0.6570 ± 0.0056 & 0.4959 ± 0.0106 & 0.6861 ± 0.0036 \\
+receiver\_reference & Normal TEP + HAI / existing target scaler & Eight-point block end & PSM & 1 & 3 & 0.4326 ± 0.0121 & 0.6405 ± 0.0046 & 0.4599 ± 0.0103 & 0.6682 ± 0.0035 \\
+CATCH & Target normal FIT and SELECT; FIT-only scaler & Offline W192; score available at window end & SMD & 28 & 0 & nan & nan & nan & nan \\
+DADA & Official checkpoint, target full normal training scaler only & Offline W100; score available at window end & SMD & 28 & 1 & 0.4152 & 0.8503 & 0.4756 & 0.8987 \\
+LEFT & Target-normal FIT and SELECT with full normal-prefix scaler & Offline W192; score available at window end & SMD & 28 & 1 & 0.4993 & 0.8776 & 0.5426 & 0.9173 \\
+Level deviation & No learned parameters; uses TimeRadar's target-normal scaler & Per timestamp & SMD & 28 & 1 & 0.4221 & 0.7899 & 0.4207 & 0.8544 \\
+PCA & Target normal FIT-only scaler and PCA & Per timestamp & SMD & 28 & 0 & nan & nan & nan & nan \\
+TimeRCD & Official checkpoint, target FIT-only scaler & Offline W5000; score available at actual window end & SMD & 28 & 1 & 0.4740 & 0.8592 & 0.5169 & 0.9094 \\
+archived\_local\_ratio\_Z & Normal TEP + HAI / existing target scaler & Eight-point block end & SMD & 28 & 3 & 0.1822 ± 0.0104 & 0.7050 ± 0.0178 & 0.2248 ± 0.0109 & 0.7911 ± 0.0159 \\
+official & Official pretrained TimeRadar, target normal scaler only & Causal at TimeRadar W100 endpoint & SMD & 28 & 1 & 0.4450 & 0.8119 & 0.4674 & 0.8688 \\
+persistence & Normal source reference / target scaler & Last observation of eight-point block & SMD & 28 & 1 & 0.1732 & 0.7696 & 0.2142 & 0.8187 \\
+protected\_joint\_NLL\_Z & Normal TEP + HAI / existing target scaler & Eight-point block end & SMD & 28 & 3 & 0.2514 ± 0.0157 & 0.7986 ± 0.0083 & 0.3016 ± 0.0173 & 0.8570 ± 0.0082 \\
+receiver\_reference & Normal TEP + HAI / existing target scaler & Eight-point block end & SMD & 28 & 3 & 0.2886 ± 0.0197 & 0.7675 ± 0.0123 & 0.3035 ± 0.0202 & 0.8377 ± 0.0103 \\
+CATCH & Target normal FIT and SELECT; FIT-only scaler & Offline W192; score available at window end & SWAT & 1 & 0 & nan & nan & nan & nan \\
+DADA & Official checkpoint, target full normal training scaler only & Offline W100; score available at window end & SWAT & 1 & 1 & 0.5078 & 0.7993 & 0.4349 & 0.7648 \\
+LEFT & Target-normal FIT and SELECT with full normal-prefix scaler & Offline W192; score available at window end & SWAT & 1 & 1 & 0.5439 & 0.8207 & 0.5347 & 0.8091 \\
+Level deviation & No learned parameters; uses TimeRadar's target-normal scaler & Per timestamp & SWAT & 1 & 1 & 0.7448 & 0.8316 & 0.4642 & 0.6438 \\
+PCA & Target normal FIT-only scaler and PCA & Per timestamp & SWAT & 1 & 0 & nan & nan & nan & nan \\
+TimeRCD & Official checkpoint, target FIT-only scaler & Offline W5000; score available at actual window end & SWAT & 1 & 1 & 0.2174 & 0.6765 & 0.2089 & 0.6409 \\
+archived\_local\_ratio\_Z & Normal TEP + HAI / existing target scaler & Eight-point block end & SWAT & 1 & 3 & 0.1581 ± 0.0002 & 0.6275 ± 0.0043 & 0.1666 ± 0.0017 & 0.5705 ± 0.0060 \\
+official & Official pretrained TimeRadar, target normal scaler only & Causal at TimeRadar W100 endpoint & SWAT & 1 & 1 & 0.7342 & 0.8396 & 0.4755 & 0.6714 \\
+persistence & Normal source reference / target scaler & Last observation of eight-point block & SWAT & 1 & 1 & 0.7308 & 0.8280 & 0.6062 & 0.7639 \\
+protected\_joint\_NLL\_Z & Normal TEP + HAI / existing target scaler & Eight-point block end & SWAT & 1 & 3 & 0.6911 ± 0.0014 & 0.8095 ± 0.0006 & 0.5483 ± 0.0090 & 0.7027 ± 0.0028 \\
+receiver\_reference & Normal TEP + HAI / existing target scaler & Eight-point block end & SWAT & 1 & 3 & 0.7362 ± 0.0011 & 0.8332 ± 0.0010 & 0.6291 ± 0.0021 & 0.7640 ± 0.0014 \\
+\bottomrule
+\end{tabular}
+
+
+\begin{tabular}{llrrlllllll}
+\toprule
+domain & model & entities & seeds & cohort & rights & permissions & AP & ROC\_AUC & VUS\_PR & VUS\_ROC \\
+\midrule
+PSM & N & 1 & 3 & all & Known-normal target FIT + source replay & level/response + calibration & 0.4845 ± 0.0217 & 0.6929 ± 0.0133 & 0.5242 ± 0.0184 & 0.7243 ± 0.0115 \\
+PSM & U & 1 & 3 & all & Mixed U-FIT robust + source replay & level/response + calibration & 0.4667 ± 0.0202 & 0.6790 ± 0.0136 & 0.5065 ± 0.0168 & 0.7102 ± 0.0116 \\
+PSM & Z & 1 & 3 & all & Frozen TEP + HAI & frozen & 0.4683 ± 0.0197 & 0.6845 ± 0.0095 & 0.5089 ± 0.0168 & 0.7158 ± 0.0067 \\
+PSM & cal\_U & 1 & 3 & all & Mixed U-FIT robust + source replay & calibration & 0.4684 ± 0.0193 & 0.6850 ± 0.0095 & 0.5084 ± 0.0162 & 0.7162 ± 0.0069 \\
+PSM & cal\_replay & 1 & 3 & all & Mixed U-FIT ordinary + source replay & calibration & 0.4661 ± 0.0209 & 0.6812 ± 0.0096 & 0.5066 ± 0.0185 & 0.7122 ± 0.0074 \\
+PSM & replay & 1 & 3 & all & Mixed U-FIT ordinary + source replay & level/response + calibration & 0.4652 ± 0.0223 & 0.6759 ± 0.0139 & 0.5053 ± 0.0192 & 0.7069 ± 0.0118 \\
+SMD & N & 28 & 3 & all & Known-normal target FIT + source replay & level/response + calibration & 0.3071 ± 0.0181 & 0.8104 ± 0.0029 & 0.3542 ± 0.0173 & 0.8693 ± 0.0029 \\
+SMD & U & 28 & 3 & all & Mixed U-FIT robust + source replay & level/response + calibration & 0.2925 ± 0.0179 & 0.8104 ± 0.0030 & 0.3386 ± 0.0180 & 0.8678 ± 0.0034 \\
+SMD & Z & 28 & 3 & all & Frozen TEP + HAI & frozen & 0.2891 ± 0.0186 & 0.8004 ± 0.0014 & 0.3335 ± 0.0189 & 0.8603 ± 0.0023 \\
+SMD & cal\_U & 28 & 3 & all & Mixed U-FIT robust + source replay & calibration & 0.2876 ± 0.0160 & 0.8054 ± 0.0021 & 0.3328 ± 0.0159 & 0.8645 ± 0.0031 \\
+SMD & cal\_replay & 28 & 3 & all & Mixed U-FIT ordinary + source replay & calibration & 0.2967 ± 0.0159 & 0.8078 ± 0.0015 & 0.3435 ± 0.0161 & 0.8668 ± 0.0028 \\
+SMD & replay & 28 & 3 & all & Mixed U-FIT ordinary + source replay & level/response + calibration & 0.3018 ± 0.0179 & 0.8134 ± 0.0028 & 0.3495 ± 0.0176 & 0.8706 ± 0.0033 \\
+SWAT & N & 1 & 3 & all & Known-normal target FIT + source replay & level/response + calibration & 0.7597 ± 0.0015 & 0.8441 ± 0.0005 & 0.6817 ± 0.0015 & 0.7787 ± 0.0001 \\
+SWAT & U & 1 & 3 & all & Mixed U-FIT robust + source replay & level/response + calibration & 0.7594 ± 0.0017 & 0.8439 ± 0.0006 & 0.6813 ± 0.0019 & 0.7781 ± 0.0006 \\
+SWAT & Z & 1 & 3 & all & Frozen TEP + HAI & frozen & 0.7603 ± 0.0010 & 0.8442 ± 0.0005 & 0.6821 ± 0.0014 & 0.7790 ± 0.0002 \\
+SWAT & cal\_U & 1 & 3 & all & Mixed U-FIT robust + source replay & calibration & 0.7604 ± 0.0009 & 0.8442 ± 0.0004 & 0.6820 ± 0.0015 & 0.7789 ± 0.0002 \\
+SWAT & cal\_replay & 1 & 3 & all & Mixed U-FIT ordinary + source replay & calibration & 0.7600 ± 0.0011 & 0.8442 ± 0.0005 & 0.6820 ± 0.0015 & 0.7792 ± 0.0003 \\
+SWAT & replay & 1 & 3 & all & Mixed U-FIT ordinary + source replay & level/response + calibration & 0.7581 ± 0.0022 & 0.8438 ± 0.0006 & 0.6807 ± 0.0014 & 0.7779 ± 0.0003 \\
+PSM & F & 1 & 3 & support eligible & One event + normal support + source replay & level/response + calibration & 0.4474 ± 0.0216 & 0.6651 ± 0.0136 & 0.4880 ± 0.0191 & 0.6976 ± 0.0113 \\
+PSM & N & 1 & 3 & support eligible & Known-normal target FIT + source replay & level/response + calibration & 0.4845 ± 0.0217 & 0.6929 ± 0.0133 & 0.5242 ± 0.0184 & 0.7243 ± 0.0115 \\
+PSM & U & 1 & 3 & support eligible & Mixed U-FIT robust + source replay & level/response + calibration & 0.4667 ± 0.0202 & 0.6790 ± 0.0136 & 0.5065 ± 0.0168 & 0.7102 ± 0.0116 \\
+PSM & Z & 1 & 3 & support eligible & Frozen TEP + HAI & frozen & 0.4683 ± 0.0197 & 0.6845 ± 0.0095 & 0.5089 ± 0.0168 & 0.7158 ± 0.0067 \\
+PSM & cal\_F & 1 & 3 & support eligible & One event + normal support + source replay & calibration & 0.4685 ± 0.0176 & 0.6858 ± 0.0091 & 0.5078 ± 0.0142 & 0.7172 ± 0.0063 \\
+PSM & cal\_U & 1 & 3 & support eligible & Mixed U-FIT robust + source replay & calibration & 0.4684 ± 0.0193 & 0.6850 ± 0.0095 & 0.5084 ± 0.0162 & 0.7162 ± 0.0069 \\
+PSM & cal\_normal\_support & 1 & 3 & support eligible & Normal support + source replay & calibration & 0.4667 ± 0.0199 & 0.6834 ± 0.0111 & 0.5062 ± 0.0166 & 0.7148 ± 0.0084 \\
+PSM & cal\_random\_F & 1 & 3 & support eligible & Same event/support + source replay, random parent & calibration & 0.3920 ± 0.0092 & 0.5980 ± 0.0129 & 0.3661 ± 0.0043 & 0.5424 ± 0.0036 \\
+PSM & cal\_replay & 1 & 3 & support eligible & Mixed U-FIT ordinary + source replay & calibration & 0.4661 ± 0.0209 & 0.6812 ± 0.0096 & 0.5066 ± 0.0185 & 0.7122 ± 0.0074 \\
+PSM & normal\_support & 1 & 3 & support eligible & Normal support + source replay & level/response + calibration & 0.4580 ± 0.0203 & 0.6684 ± 0.0137 & 0.4986 ± 0.0168 & 0.7006 ± 0.0112 \\
+PSM & random\_F & 1 & 3 & support eligible & Same event/support + source replay, random parent & level/response + calibration & 0.3881 ± 0.0041 & 0.5965 ± 0.0018 & 0.3644 ± 0.0029 & 0.5334 ± 0.0061 \\
+PSM & replay & 1 & 3 & support eligible & Mixed U-FIT ordinary + source replay & level/response + calibration & 0.4652 ± 0.0223 & 0.6759 ± 0.0139 & 0.5053 ± 0.0192 & 0.7069 ± 0.0118 \\
+SMD & F & 10 & 3 & support eligible & One event + normal support + source replay & level/response + calibration & 0.3446 ± 0.0354 & 0.8193 ± 0.0074 & 0.3891 ± 0.0352 & 0.8849 ± 0.0032 \\
+SMD & N & 10 & 3 & support eligible & Known-normal target FIT + source replay & level/response + calibration & 0.3561 ± 0.0271 & 0.8206 ± 0.0091 & 0.4014 ± 0.0252 & 0.8874 ± 0.0050 \\
+SMD & U & 10 & 3 & support eligible & Mixed U-FIT robust + source replay & level/response + calibration & 0.3273 ± 0.0294 & 0.8200 ± 0.0057 & 0.3734 ± 0.0303 & 0.8852 ± 0.0034 \\
+SMD & Z & 10 & 3 & support eligible & Frozen TEP + HAI & frozen & 0.3265 ± 0.0297 & 0.8121 ± 0.0046 & 0.3710 ± 0.0313 & 0.8797 ± 0.0014 \\
+SMD & cal\_F & 10 & 3 & support eligible & One event + normal support + source replay & calibration & 0.3316 ± 0.0400 & 0.8104 ± 0.0047 & 0.3750 ± 0.0395 & 0.8783 ± 0.0012 \\
+SMD & cal\_U & 10 & 3 & support eligible & Mixed U-FIT robust + source replay & calibration & 0.3175 ± 0.0256 & 0.8143 ± 0.0027 & 0.3624 ± 0.0265 & 0.8812 ± 0.0011 \\
+SMD & cal\_normal\_support & 10 & 3 & support eligible & Normal support + source replay & calibration & 0.3154 ± 0.0295 & 0.8123 ± 0.0038 & 0.3597 ± 0.0303 & 0.8797 ± 0.0013 \\
+SMD & cal\_random\_F & 10 & 3 & support eligible & Same event/support + source replay, random parent & calibration & 0.2235 ± 0.0071 & 0.7132 ± 0.0340 & 0.2473 ± 0.0050 & 0.7921 ± 0.0277 \\
+SMD & cal\_replay & 10 & 3 & support eligible & Mixed U-FIT ordinary + source replay & calibration & 0.3300 ± 0.0247 & 0.8189 ± 0.0038 & 0.3757 ± 0.0261 & 0.8850 ± 0.0014 \\
+SMD & normal\_support & 10 & 3 & support eligible & Normal support + source replay & level/response + calibration & 0.3219 ± 0.0280 & 0.8176 ± 0.0053 & 0.3679 ± 0.0290 & 0.8829 ± 0.0021 \\
+SMD & random\_F & 10 & 3 & support eligible & Same event/support + source replay, random parent & level/response + calibration & 0.2279 ± 0.0077 & 0.7059 ± 0.0258 & 0.2510 ± 0.0086 & 0.7865 ± 0.0220 \\
+SMD & replay & 10 & 3 & support eligible & Mixed U-FIT ordinary + source replay & level/response + calibration & 0.3407 ± 0.0285 & 0.8255 ± 0.0069 & 0.3874 ± 0.0279 & 0.8894 ± 0.0037 \\
+SWAT & F & 1 & 3 & support eligible & One event + normal support + source replay & level/response + calibration & 0.7586 ± 0.0020 & 0.8438 ± 0.0006 & 0.6810 ± 0.0022 & 0.7782 ± 0.0008 \\
+SWAT & N & 1 & 3 & support eligible & Known-normal target FIT + source replay & level/response + calibration & 0.7597 ± 0.0015 & 0.8441 ± 0.0005 & 0.6817 ± 0.0015 & 0.7787 ± 0.0001 \\
+SWAT & U & 1 & 3 & support eligible & Mixed U-FIT robust + source replay & level/response + calibration & 0.7594 ± 0.0017 & 0.8439 ± 0.0006 & 0.6813 ± 0.0019 & 0.7781 ± 0.0006 \\
+SWAT & Z & 1 & 3 & support eligible & Frozen TEP + HAI & frozen & 0.7603 ± 0.0010 & 0.8442 ± 0.0005 & 0.6821 ± 0.0014 & 0.7790 ± 0.0002 \\
+SWAT & cal\_F & 1 & 3 & support eligible & One event + normal support + source replay & calibration & 0.7605 ± 0.0013 & 0.8441 ± 0.0005 & 0.6821 ± 0.0015 & 0.7790 ± 0.0001 \\
+SWAT & cal\_U & 1 & 3 & support eligible & Mixed U-FIT robust + source replay & calibration & 0.7604 ± 0.0009 & 0.8442 ± 0.0004 & 0.6820 ± 0.0015 & 0.7789 ± 0.0002 \\
+SWAT & cal\_normal\_support & 1 & 3 & support eligible & Normal support + source replay & calibration & 0.7605 ± 0.0012 & 0.8441 ± 0.0004 & 0.6821 ± 0.0015 & 0.7790 ± 0.0001 \\
+SWAT & cal\_random\_F & 1 & 3 & support eligible & Same event/support + source replay, random parent & calibration & 0.7910 ± 0.0006 & 0.8443 ± 0.0001 & 0.5469 ± 0.0511 & 0.6714 ± 0.0223 \\
+SWAT & cal\_replay & 1 & 3 & support eligible & Mixed U-FIT ordinary + source replay & calibration & 0.7600 ± 0.0011 & 0.8442 ± 0.0005 & 0.6820 ± 0.0015 & 0.7792 ± 0.0003 \\
+SWAT & normal\_support & 1 & 3 & support eligible & Normal support + source replay & level/response + calibration & 0.7584 ± 0.0027 & 0.8436 ± 0.0007 & 0.6806 ± 0.0023 & 0.7776 ± 0.0005 \\
+SWAT & random\_F & 1 & 3 & support eligible & Same event/support + source replay, random parent & level/response + calibration & 0.7905 ± 0.0006 & 0.8421 ± 0.0003 & 0.5437 ± 0.0518 & 0.6728 ± 0.0249 \\
+SWAT & replay & 1 & 3 & support eligible & Mixed U-FIT ordinary + source replay & level/response + calibration & 0.7581 ± 0.0022 & 0.8438 ± 0.0006 & 0.6807 ± 0.0014 & 0.7779 ± 0.0003 \\
+\bottomrule
+\end{tabular}
+
+
+\begin{tabular}{llrrlllll}
+\toprule
+domain & model & entities & seeds & cohort & AP & ROC\_AUC & VUS\_PR & VUS\_ROC \\
+\midrule
+PSM & U minus Z & 1 & 3 & all & -0.0016 ± 0.0015 & -0.0055 ± 0.0050 & -0.0024 ± 0.0016 & -0.0056 ± 0.0055 \\
+SMD & U minus Z & 28 & 3 & all & 0.0033 ± 0.0042 & 0.0100 ± 0.0019 & 0.0051 ± 0.0051 & 0.0076 ± 0.0018 \\
+SWAT & U minus Z & 1 & 3 & all & -0.0009 ± 0.0008 & -0.0003 ± 0.0001 & -0.0008 ± 0.0005 & -0.0010 ± 0.0007 \\
+PSM & replay minus Z & 1 & 3 & all & -0.0031 ± 0.0027 & -0.0086 ± 0.0052 & -0.0036 ± 0.0026 & -0.0090 ± 0.0055 \\
+SMD & replay minus Z & 28 & 3 & all & 0.0127 ± 0.0035 & 0.0130 ± 0.0019 & 0.0160 ± 0.0045 & 0.0103 ± 0.0016 \\
+SWAT & replay minus Z & 1 & 3 & all & -0.0021 ± 0.0015 & -0.0005 ± 0.0002 & -0.0014 ± 0.0006 & -0.0012 ± 0.0000 \\
+PSM & N minus Z & 1 & 3 & all & 0.0162 ± 0.0038 & 0.0084 ± 0.0040 & 0.0153 ± 0.0036 & 0.0085 ± 0.0049 \\
+SMD & N minus Z & 28 & 3 & all & 0.0180 ± 0.0034 & 0.0100 ± 0.0025 & 0.0207 ± 0.0053 & 0.0090 ± 0.0017 \\
+SWAT & N minus Z & 1 & 3 & all & -0.0006 ± 0.0006 & -0.0001 ± 0.0001 & -0.0003 ± 0.0003 & -0.0004 ± 0.0002 \\
+PSM & U minus cal\_U & 1 & 3 & all & -0.0017 ± 0.0010 & -0.0059 ± 0.0044 & -0.0019 ± 0.0008 & -0.0060 ± 0.0048 \\
+SMD & U minus cal\_U & 28 & 3 & all & 0.0048 ± 0.0031 & 0.0050 ± 0.0019 & 0.0058 ± 0.0038 & 0.0034 ± 0.0014 \\
+SWAT & U minus cal\_U & 1 & 3 & all & -0.0010 ± 0.0008 & -0.0003 ± 0.0002 & -0.0008 ± 0.0005 & -0.0009 ± 0.0006 \\
+PSM & replay minus cal\_replay & 1 & 3 & all & -0.0010 ± 0.0014 & -0.0053 ± 0.0046 & -0.0013 ± 0.0008 & -0.0053 ± 0.0045 \\
+SMD & replay minus cal\_replay & 28 & 3 & all & 0.0051 ± 0.0032 & 0.0055 ± 0.0022 & 0.0060 ± 0.0038 & 0.0038 ± 0.0015 \\
+SWAT & replay minus cal\_replay & 1 & 3 & all & -0.0019 ± 0.0015 & -0.0005 ± 0.0003 & -0.0013 ± 0.0006 & -0.0013 ± 0.0002 \\
+PSM & U minus replay & 1 & 3 & all & 0.0015 ± 0.0022 & 0.0031 ± 0.0003 & 0.0011 ± 0.0026 & 0.0033 ± 0.0005 \\
+SMD & U minus replay & 28 & 3 & all & -0.0093 ± 0.0007 & -0.0029 ± 0.0005 & -0.0109 ± 0.0008 & -0.0027 ± 0.0001 \\
+SWAT & U minus replay & 1 & 3 & all & 0.0013 ± 0.0013 & 0.0001 ± 0.0003 & 0.0006 ± 0.0008 & 0.0002 ± 0.0007 \\
+PSM & cal\_U minus cal\_replay & 1 & 3 & all & 0.0023 ± 0.0017 & 0.0038 ± 0.0001 & 0.0018 ± 0.0024 & 0.0040 ± 0.0004 \\
+SMD & cal\_U minus cal\_replay & 28 & 3 & all & -0.0090 ± 0.0007 & -0.0024 ± 0.0006 & -0.0107 ± 0.0009 & -0.0023 ± 0.0004 \\
+SWAT & cal\_U minus cal\_replay & 1 & 3 & all & 0.0004 ± 0.0001 & -0.0000 ± 0.0001 & 0.0000 ± 0.0001 & -0.0002 ± 0.0002 \\
+PSM & permission by objective interaction & 1 & 3 & all & -0.0008 ± 0.0006 & -0.0006 ± 0.0002 & -0.0006 ± 0.0004 & -0.0007 ± 0.0005 \\
+SMD & permission by objective interaction & 28 & 3 & all & -0.0003 ± 0.0002 & -0.0006 ± 0.0004 & -0.0002 ± 0.0005 & -0.0004 ± 0.0003 \\
+SWAT & permission by objective interaction & 1 & 3 & all & 0.0009 ± 0.0013 & 0.0002 ± 0.0003 & 0.0006 ± 0.0008 & 0.0004 ± 0.0005 \\
+PSM & U minus Z & 1 & 3 & support eligible & -0.0016 ± 0.0015 & -0.0055 ± 0.0050 & -0.0024 ± 0.0016 & -0.0056 ± 0.0055 \\
+SMD & U minus Z & 10 & 3 & support eligible & 0.0008 ± 0.0071 & 0.0079 ± 0.0043 & 0.0024 ± 0.0081 & 0.0054 ± 0.0032 \\
+SWAT & U minus Z & 1 & 3 & support eligible & -0.0009 ± 0.0008 & -0.0003 ± 0.0001 & -0.0008 ± 0.0005 & -0.0010 ± 0.0007 \\
+PSM & replay minus Z & 1 & 3 & support eligible & -0.0031 ± 0.0027 & -0.0086 ± 0.0052 & -0.0036 ± 0.0026 & -0.0090 ± 0.0055 \\
+SMD & replay minus Z & 10 & 3 & support eligible & 0.0142 ± 0.0069 & 0.0134 ± 0.0041 & 0.0164 ± 0.0088 & 0.0097 ± 0.0030 \\
+SWAT & replay minus Z & 1 & 3 & support eligible & -0.0021 ± 0.0015 & -0.0005 ± 0.0002 & -0.0014 ± 0.0006 & -0.0012 ± 0.0000 \\
+PSM & N minus Z & 1 & 3 & support eligible & 0.0162 ± 0.0038 & 0.0084 ± 0.0040 & 0.0153 ± 0.0036 & 0.0085 ± 0.0049 \\
+SMD & N minus Z & 10 & 3 & support eligible & 0.0296 ± 0.0072 & 0.0086 ± 0.0050 & 0.0304 ± 0.0120 & 0.0077 ± 0.0037 \\
+SWAT & N minus Z & 1 & 3 & support eligible & -0.0006 ± 0.0006 & -0.0001 ± 0.0001 & -0.0003 ± 0.0003 & -0.0004 ± 0.0002 \\
+PSM & U minus cal\_U & 1 & 3 & support eligible & -0.0017 ± 0.0010 & -0.0059 ± 0.0044 & -0.0019 ± 0.0008 & -0.0060 ± 0.0048 \\
+SMD & U minus cal\_U & 10 & 3 & support eligible & 0.0098 ± 0.0063 & 0.0057 ± 0.0034 & 0.0110 ± 0.0073 & 0.0040 ± 0.0024 \\
+SWAT & U minus cal\_U & 1 & 3 & support eligible & -0.0010 ± 0.0008 & -0.0003 ± 0.0002 & -0.0008 ± 0.0005 & -0.0009 ± 0.0006 \\
+PSM & replay minus cal\_replay & 1 & 3 & support eligible & -0.0010 ± 0.0014 & -0.0053 ± 0.0046 & -0.0013 ± 0.0008 & -0.0053 ± 0.0045 \\
+SMD & replay minus cal\_replay & 10 & 3 & support eligible & 0.0107 ± 0.0060 & 0.0066 ± 0.0040 & 0.0117 ± 0.0066 & 0.0044 ± 0.0025 \\
+SWAT & replay minus cal\_replay & 1 & 3 & support eligible & -0.0019 ± 0.0015 & -0.0005 ± 0.0003 & -0.0013 ± 0.0006 & -0.0013 ± 0.0002 \\
+PSM & U minus replay & 1 & 3 & support eligible & 0.0015 ± 0.0022 & 0.0031 ± 0.0003 & 0.0011 ± 0.0026 & 0.0033 ± 0.0005 \\
+SMD & U minus replay & 10 & 3 & support eligible & -0.0133 ± 0.0009 & -0.0055 ± 0.0020 & -0.0140 ± 0.0024 & -0.0043 ± 0.0015 \\
+SWAT & U minus replay & 1 & 3 & support eligible & 0.0013 ± 0.0013 & 0.0001 ± 0.0003 & 0.0006 ± 0.0008 & 0.0002 ± 0.0007 \\
+PSM & cal\_U minus cal\_replay & 1 & 3 & support eligible & 0.0023 ± 0.0017 & 0.0038 ± 0.0001 & 0.0018 ± 0.0024 & 0.0040 ± 0.0004 \\
+SMD & cal\_U minus cal\_replay & 10 & 3 & support eligible & -0.0124 ± 0.0008 & -0.0046 ± 0.0015 & -0.0134 ± 0.0004 & -0.0039 ± 0.0014 \\
+SWAT & cal\_U minus cal\_replay & 1 & 3 & support eligible & 0.0004 ± 0.0001 & -0.0000 ± 0.0001 & 0.0000 ± 0.0001 & -0.0002 ± 0.0002 \\
+PSM & F minus Z & 1 & 3 & support eligible & -0.0209 ± 0.0094 & -0.0194 ± 0.0060 & -0.0209 ± 0.0100 & -0.0182 ± 0.0072 \\
+SMD & F minus Z & 10 & 3 & support eligible & 0.0181 ± 0.0058 & 0.0073 ± 0.0029 & 0.0181 ± 0.0052 & 0.0052 ± 0.0018 \\
+SWAT & F minus Z & 1 & 3 & support eligible & -0.0016 ± 0.0011 & -0.0005 ± 0.0002 & -0.0010 ± 0.0007 & -0.0008 ± 0.0010 \\
+PSM & normal\_support minus Z & 1 & 3 & support eligible & -0.0103 ± 0.0084 & -0.0161 ± 0.0075 & -0.0103 ± 0.0074 & -0.0152 ± 0.0063 \\
+SMD & normal\_support minus Z & 10 & 3 & support eligible & -0.0046 ± 0.0045 & 0.0055 ± 0.0017 & -0.0032 ± 0.0055 & 0.0032 ± 0.0014 \\
+SWAT & normal\_support minus Z & 1 & 3 & support eligible & -0.0019 ± 0.0017 & -0.0007 ± 0.0003 & -0.0014 ± 0.0009 & -0.0014 ± 0.0006 \\
+PSM & F minus normal\_support & 1 & 3 & support eligible & -0.0106 ± 0.0177 & -0.0033 ± 0.0124 & -0.0106 ± 0.0172 & -0.0030 ± 0.0124 \\
+SMD & F minus normal\_support & 10 & 3 & support eligible & 0.0227 ± 0.0082 & 0.0018 ± 0.0026 & 0.0212 ± 0.0065 & 0.0020 ± 0.0019 \\
+SWAT & F minus normal\_support & 1 & 3 & support eligible & 0.0002 ± 0.0010 & 0.0002 ± 0.0003 & 0.0004 ± 0.0003 & 0.0006 ± 0.0004 \\
+PSM & F minus random\_F & 1 & 3 & support eligible & 0.0593 ± 0.0231 & 0.0685 ± 0.0144 & 0.1236 ± 0.0203 & 0.1642 ± 0.0151 \\
+SMD & F minus random\_F & 10 & 3 & support eligible & 0.1168 ± 0.0370 & 0.1134 ± 0.0185 & 0.1381 ± 0.0401 & 0.0984 ± 0.0190 \\
+SWAT & F minus random\_F & 1 & 3 & support eligible & -0.0319 ± 0.0017 & 0.0016 ± 0.0005 & 0.1374 ± 0.0529 & 0.1054 ± 0.0257 \\
+PSM & F minus cal\_F & 1 & 3 & support eligible & -0.0211 ± 0.0103 & -0.0207 ± 0.0062 & -0.0198 ± 0.0110 & -0.0196 ± 0.0074 \\
+SMD & F minus cal\_F & 10 & 3 & support eligible & 0.0130 ± 0.0048 & 0.0089 ± 0.0028 & 0.0142 ± 0.0052 & 0.0066 ± 0.0020 \\
+SWAT & F minus cal\_F & 1 & 3 & support eligible & -0.0019 ± 0.0009 & -0.0004 ± 0.0001 & -0.0010 ± 0.0006 & -0.0007 ± 0.0008 \\
+PSM & normal\_support minus cal\_normal\_support & 1 & 3 & support eligible & -0.0087 ± 0.0075 & -0.0151 ± 0.0066 & -0.0076 ± 0.0061 & -0.0142 ± 0.0052 \\
+SMD & normal\_support minus cal\_normal\_support & 10 & 3 & support eligible & 0.0065 ± 0.0036 & 0.0053 ± 0.0016 & 0.0082 ± 0.0044 & 0.0032 ± 0.0010 \\
+SWAT & normal\_support minus cal\_normal\_support & 1 & 3 & support eligible & -0.0021 ± 0.0015 & -0.0005 ± 0.0003 & -0.0014 ± 0.0008 & -0.0014 ± 0.0005 \\
+PSM & random\_F minus cal\_random\_F & 1 & 3 & support eligible & -0.0039 ± 0.0124 & -0.0015 ± 0.0143 & -0.0017 ± 0.0066 & -0.0091 ± 0.0084 \\
+SMD & random\_F minus cal\_random\_F & 10 & 3 & support eligible & 0.0043 ± 0.0018 & -0.0073 ± 0.0095 & 0.0037 ± 0.0051 & -0.0055 ± 0.0072 \\
+SWAT & random\_F minus cal\_random\_F & 1 & 3 & support eligible & -0.0005 ± 0.0001 & -0.0022 ± 0.0004 & -0.0032 ± 0.0113 & 0.0015 ± 0.0103 \\
+PSM & permission by objective interaction & 1 & 3 & support eligible & -0.0008 ± 0.0006 & -0.0006 ± 0.0002 & -0.0006 ± 0.0004 & -0.0007 ± 0.0005 \\
+SMD & permission by objective interaction & 10 & 3 & support eligible & -0.0009 ± 0.0003 & -0.0009 ± 0.0007 & -0.0006 ± 0.0020 & -0.0004 ± 0.0001 \\
+SWAT & permission by objective interaction & 1 & 3 & support eligible & 0.0009 ± 0.0013 & 0.0002 ± 0.0003 & 0.0006 ± 0.0008 & 0.0004 ± 0.0005 \\
+\bottomrule
+\end{tabular}
+
+
+\begin{tabular}{llrrrrrrr}
+\toprule
+domain & mode & level\_MAE & level\_MSE & response\_MSE & full\_MSE & displacement\_RMS2 & NLL & RMS\_mean\_displacement \\
+\midrule
+PSM & F & 0.866520 & 1.275890 & 0.059310 & 1.335200 & 0.117000 & 0.482530 & 0.327900 \\
+PSM & N & 0.760550 & 1.008780 & 0.059260 & 1.068040 & 0.114460 & 0.341040 & 0.283460 \\
+PSM & U & 0.731320 & 0.920340 & 0.059250 & 0.979600 & 0.133680 & 0.314500 & 0.337620 \\
+PSM & Z & 0.848520 & 1.220960 & 0.059240 & 1.280200 & 0.000000 & 0.425930 & 0.000000 \\
+PSM & normal\_support & 0.755890 & 0.957970 & 0.059220 & 1.017200 & 0.083410 & 0.331340 & 0.288750 \\
+PSM & replay & 0.728330 & 0.913940 & 0.059250 & 0.973190 & 0.139790 & 0.309630 & 0.346420 \\
+SMD & F & 0.507900 & 0.801820 & 0.224690 & 1.026520 & 0.048520 & 0.730710 & 0.202230 \\
+SMD & N & 0.479980 & 0.711190 & 0.262350 & 0.973530 & 0.025820 & 0.520790 & 0.132440 \\
+SMD & U & 0.481870 & 0.693620 & 0.262360 & 0.955980 & 0.042410 & 0.661060 & 0.168500 \\
+SMD & Z & 0.490740 & 0.753230 & 0.262250 & 1.015480 & 0.000000 & 0.852530 & 0.000000 \\
+SMD & normal\_support & 0.492940 & 0.766380 & 0.224690 & 0.991070 & 0.035680 & 0.674110 & 0.170740 \\
+SMD & replay & 0.522570 & 0.825110 & 0.262400 & 1.087520 & 0.171150 & 0.530000 & 0.229730 \\
+SWAT & F & 0.581250 & 0.541730 & 0.007570 & 0.549300 & 0.075560 & -0.795610 & 0.265360 \\
+SWAT & N & 0.505680 & 0.480370 & 0.007190 & 0.487560 & 0.003150 & -0.876110 & 0.052850 \\
+SWAT & U & 0.508860 & 0.477910 & 0.007190 & 0.485100 & 0.004150 & -0.879230 & 0.064270 \\
+SWAT & Z & 0.511460 & 0.488920 & 0.007190 & 0.496100 & 0.000000 & -0.871450 & 0.000000 \\
+SWAT & normal\_support & 0.515050 & 0.479500 & 0.007200 & 0.486710 & 0.006690 & -0.860490 & 0.080080 \\
+SWAT & replay & 0.509990 & 0.477700 & 0.007190 & 0.484890 & 0.004800 & -0.879820 & 0.068860 \\
+\bottomrule
+\end{tabular}
+
+
+\begin{tabular}{lllrlrrrl}
+\toprule
+domain & mode & bank & end & contrast & mean & std & entities & cohort \\
+\midrule
+PSM & N & archived & 120 & propagated-clean & 0.985860 & 0.016230 & 1 & full cohort \\
+PSM & N & archived & 120 & violation-propagated & 0.775640 & 0.046260 & 1 & full cohort \\
+PSM & N & archived & 191 & delay-propagated & 0.582860 & 0.023610 & 1 & full cohort \\
+PSM & N & archived & 191 & propagated-clean & 0.996890 & 0.002280 & 1 & full cohort \\
+PSM & N & archived & 191 & violation-propagated & 0.857420 & 0.042230 & 1 & full cohort \\
+PSM & N & archived & 191 & weak-clean & 0.506470 & 0.002690 & 1 & full cohort \\
+PSM & N & new\_draw & 120 & propagated-clean & 0.986940 & 0.013700 & 1 & full cohort \\
+PSM & N & new\_draw & 120 & violation-propagated & 0.764030 & 0.037610 & 1 & full cohort \\
+PSM & N & new\_draw & 191 & delay-propagated & 0.601700 & 0.023460 & 1 & full cohort \\
+PSM & N & new\_draw & 191 & propagated-clean & 0.989840 & 0.001700 & 1 & full cohort \\
+PSM & N & new\_draw & 191 & violation-propagated & 0.839880 & 0.054850 & 1 & full cohort \\
+PSM & N & new\_draw & 191 & weak-clean & 0.506860 & 0.003690 & 1 & full cohort \\
+PSM & U & archived & 120 & propagated-clean & 0.985820 & 0.015320 & 1 & full cohort \\
+PSM & U & archived & 120 & violation-propagated & 0.781030 & 0.047810 & 1 & full cohort \\
+PSM & U & archived & 191 & delay-propagated & 0.596050 & 0.024790 & 1 & full cohort \\
+PSM & U & archived & 191 & propagated-clean & 0.996850 & 0.003980 & 1 & full cohort \\
+PSM & U & archived & 191 & violation-propagated & 0.903750 & 0.034230 & 1 & full cohort \\
+PSM & U & archived & 191 & weak-clean & 0.503530 & 0.001730 & 1 & full cohort \\
+PSM & U & new\_draw & 120 & propagated-clean & 0.984190 & 0.015410 & 1 & full cohort \\
+PSM & U & new\_draw & 120 & violation-propagated & 0.769170 & 0.043230 & 1 & full cohort \\
+PSM & U & new\_draw & 191 & delay-propagated & 0.615490 & 0.023270 & 1 & full cohort \\
+PSM & U & new\_draw & 191 & propagated-clean & 0.983290 & 0.012740 & 1 & full cohort \\
+PSM & U & new\_draw & 191 & violation-propagated & 0.889110 & 0.049470 & 1 & full cohort \\
+PSM & U & new\_draw & 191 & weak-clean & 0.503950 & 0.003110 & 1 & full cohort \\
+PSM & replay & archived & 120 & propagated-clean & 0.986580 & 0.014980 & 1 & full cohort \\
+PSM & replay & archived & 120 & violation-propagated & 0.778460 & 0.045630 & 1 & full cohort \\
+PSM & replay & archived & 191 & delay-propagated & 0.595040 & 0.024130 & 1 & full cohort \\
+PSM & replay & archived & 191 & propagated-clean & 0.996780 & 0.003940 & 1 & full cohort \\
+PSM & replay & archived & 191 & violation-propagated & 0.899270 & 0.033450 & 1 & full cohort \\
+PSM & replay & archived & 191 & weak-clean & 0.503570 & 0.001660 & 1 & full cohort \\
+PSM & replay & new\_draw & 120 & propagated-clean & 0.984850 & 0.014600 & 1 & full cohort \\
+PSM & replay & new\_draw & 120 & violation-propagated & 0.767400 & 0.042180 & 1 & full cohort \\
+PSM & replay & new\_draw & 191 & delay-propagated & 0.614190 & 0.021960 & 1 & full cohort \\
+PSM & replay & new\_draw & 191 & propagated-clean & 0.981990 & 0.011670 & 1 & full cohort \\
+PSM & replay & new\_draw & 191 & violation-propagated & 0.886210 & 0.049900 & 1 & full cohort \\
+PSM & replay & new\_draw & 191 & weak-clean & 0.504010 & 0.002590 & 1 & full cohort \\
+SMD & N & archived & 120 & propagated-clean & 0.986630 & 0.014780 & 28 & full cohort \\
+SMD & N & archived & 120 & violation-propagated & 0.830590 & 0.025860 & 28 & full cohort \\
+SMD & N & archived & 191 & delay-propagated & 0.627650 & 0.038360 & 28 & full cohort \\
+SMD & N & archived & 191 & propagated-clean & 0.998000 & 0.000990 & 28 & full cohort \\
+SMD & N & archived & 191 & violation-propagated & 0.924220 & 0.039110 & 28 & full cohort \\
+SMD & N & archived & 191 & weak-clean & 0.505400 & 0.001050 & 28 & full cohort \\
+SMD & N & new\_draw & 120 & propagated-clean & 0.986890 & 0.014410 & 28 & full cohort \\
+SMD & N & new\_draw & 120 & violation-propagated & 0.816490 & 0.026540 & 28 & full cohort \\
+SMD & N & new\_draw & 191 & delay-propagated & 0.651560 & 0.039760 & 28 & full cohort \\
+SMD & N & new\_draw & 191 & propagated-clean & 0.991750 & 0.006990 & 28 & full cohort \\
+SMD & N & new\_draw & 191 & violation-propagated & 0.916800 & 0.047080 & 28 & full cohort \\
+SMD & N & new\_draw & 191 & weak-clean & 0.505720 & 0.002070 & 28 & full cohort \\
+SMD & U & archived & 120 & propagated-clean & 0.985980 & 0.017070 & 28 & full cohort \\
+SMD & U & archived & 120 & violation-propagated & 0.836360 & 0.027440 & 28 & full cohort \\
+SMD & U & archived & 191 & delay-propagated & 0.630920 & 0.036860 & 28 & full cohort \\
+SMD & U & archived & 191 & propagated-clean & 0.996840 & 0.003090 & 28 & full cohort \\
+SMD & U & archived & 191 & violation-propagated & 0.927880 & 0.028380 & 28 & full cohort \\
+SMD & U & archived & 191 & weak-clean & 0.503920 & 0.001420 & 28 & full cohort \\
+SMD & U & new\_draw & 120 & propagated-clean & 0.984430 & 0.018740 & 28 & full cohort \\
+SMD & U & new\_draw & 120 & violation-propagated & 0.821420 & 0.028480 & 28 & full cohort \\
+SMD & U & new\_draw & 191 & delay-propagated & 0.654710 & 0.037890 & 28 & full cohort \\
+SMD & U & new\_draw & 191 & propagated-clean & 0.989600 & 0.010460 & 28 & full cohort \\
+SMD & U & new\_draw & 191 & violation-propagated & 0.920180 & 0.035660 & 28 & full cohort \\
+SMD & U & new\_draw & 191 & weak-clean & 0.504080 & 0.002310 & 28 & full cohort \\
+SMD & replay & archived & 120 & propagated-clean & 0.967900 & 0.024930 & 28 & full cohort \\
+SMD & replay & archived & 120 & violation-propagated & 0.829990 & 0.023920 & 28 & full cohort \\
+SMD & replay & archived & 191 & delay-propagated & 0.628690 & 0.038210 & 28 & full cohort \\
+SMD & replay & archived & 191 & propagated-clean & 0.982710 & 0.014810 & 28 & full cohort \\
+SMD & replay & archived & 191 & violation-propagated & 0.920430 & 0.025230 & 28 & full cohort \\
+SMD & replay & archived & 191 & weak-clean & 0.503950 & 0.001320 & 28 & full cohort \\
+SMD & replay & new\_draw & 120 & propagated-clean & 0.966290 & 0.027920 & 28 & full cohort \\
+SMD & replay & new\_draw & 120 & violation-propagated & 0.816000 & 0.025470 & 28 & full cohort \\
+SMD & replay & new\_draw & 191 & delay-propagated & 0.651950 & 0.039200 & 28 & full cohort \\
+SMD & replay & new\_draw & 191 & propagated-clean & 0.974900 & 0.015170 & 28 & full cohort \\
+SMD & replay & new\_draw & 191 & violation-propagated & 0.915080 & 0.031670 & 28 & full cohort \\
+SMD & replay & new\_draw & 191 & weak-clean & 0.504140 & 0.002060 & 28 & full cohort \\
+SWAT & N & archived & 120 & propagated-clean & 0.980790 & 0.018290 & 1 & full cohort \\
+SWAT & N & archived & 120 & violation-propagated & 0.745370 & 0.016800 & 1 & full cohort \\
+SWAT & N & archived & 191 & delay-propagated & 0.583530 & 0.045100 & 1 & full cohort \\
+SWAT & N & archived & 191 & propagated-clean & 0.998910 & 0.001880 & 1 & full cohort \\
+SWAT & N & archived & 191 & violation-propagated & 0.877500 & 0.030490 & 1 & full cohort \\
+SWAT & N & archived & 191 & weak-clean & 0.502590 & 0.002370 & 1 & full cohort \\
+SWAT & N & new\_draw & 120 & propagated-clean & 0.981770 & 0.019610 & 1 & full cohort \\
+SWAT & N & new\_draw & 120 & violation-propagated & 0.737230 & 0.011350 & 1 & full cohort \\
+SWAT & N & new\_draw & 191 & delay-propagated & 0.601400 & 0.050180 & 1 & full cohort \\
+SWAT & N & new\_draw & 191 & propagated-clean & 0.995990 & 0.006310 & 1 & full cohort \\
+SWAT & N & new\_draw & 191 & violation-propagated & 0.868710 & 0.039990 & 1 & full cohort \\
+SWAT & N & new\_draw & 191 & weak-clean & 0.502980 & 0.002910 & 1 & full cohort \\
+SWAT & U & archived & 120 & propagated-clean & 0.980760 & 0.019670 & 1 & full cohort \\
+SWAT & U & archived & 120 & violation-propagated & 0.755680 & 0.019620 & 1 & full cohort \\
+SWAT & U & archived & 191 & delay-propagated & 0.582250 & 0.041530 & 1 & full cohort \\
+SWAT & U & archived & 191 & propagated-clean & 0.998080 & 0.003230 & 1 & full cohort \\
+SWAT & U & archived & 191 & violation-propagated & 0.874960 & 0.025720 & 1 & full cohort \\
+SWAT & U & archived & 191 & weak-clean & 0.502560 & 0.003150 & 1 & full cohort \\
+SWAT & U & new\_draw & 120 & propagated-clean & 0.979820 & 0.023350 & 1 & full cohort \\
+SWAT & U & new\_draw & 120 & violation-propagated & 0.746820 & 0.014050 & 1 & full cohort \\
+SWAT & U & new\_draw & 191 & delay-propagated & 0.600580 & 0.045490 & 1 & full cohort \\
+SWAT & U & new\_draw & 191 & propagated-clean & 0.991720 & 0.013690 & 1 & full cohort \\
+SWAT & U & new\_draw & 191 & violation-propagated & 0.859920 & 0.043070 & 1 & full cohort \\
+SWAT & U & new\_draw & 191 & weak-clean & 0.503050 & 0.003600 & 1 & full cohort \\
+SWAT & replay & archived & 120 & propagated-clean & 0.982020 & 0.020900 & 1 & full cohort \\
+SWAT & replay & archived & 120 & violation-propagated & 0.754670 & 0.018010 & 1 & full cohort \\
+SWAT & replay & archived & 191 & delay-propagated & 0.582350 & 0.043590 & 1 & full cohort \\
+SWAT & replay & archived & 191 & propagated-clean & 0.997830 & 0.003390 & 1 & full cohort \\
+SWAT & replay & archived & 191 & violation-propagated & 0.866750 & 0.031440 & 1 & full cohort \\
+SWAT & replay & archived & 191 & weak-clean & 0.503070 & 0.003740 & 1 & full cohort \\
+SWAT & replay & new\_draw & 120 & propagated-clean & 0.980720 & 0.023940 & 1 & full cohort \\
+SWAT & replay & new\_draw & 120 & violation-propagated & 0.747830 & 0.015740 & 1 & full cohort \\
+SWAT & replay & new\_draw & 191 & delay-propagated & 0.600030 & 0.048860 & 1 & full cohort \\
+SWAT & replay & new\_draw & 191 & propagated-clean & 0.991430 & 0.014010 & 1 & full cohort \\
+SWAT & replay & new\_draw & 191 & violation-propagated & 0.853730 & 0.048200 & 1 & full cohort \\
+SWAT & replay & new\_draw & 191 & weak-clean & 0.503540 & 0.004330 & 1 & full cohort \\
+source & Z & archived & 120 & propagated-clean & 0.985320 & 0.015140 & 1 & full cohort \\
+source & Z & archived & 120 & violation-propagated & 0.820890 & 0.030290 & 1 & full cohort \\
+source & Z & archived & 191 & delay-propagated & 0.631090 & 0.039010 & 1 & full cohort \\
+source & Z & archived & 191 & propagated-clean & 0.999240 & 0.001320 & 1 & full cohort \\
+source & Z & archived & 191 & violation-propagated & 0.948860 & 0.013850 & 1 & full cohort \\
+source & Z & archived & 191 & weak-clean & 0.503090 & 0.001000 & 1 & full cohort \\
+source & Z & new\_draw & 120 & propagated-clean & 0.985570 & 0.014380 & 1 & full cohort \\
+source & Z & new\_draw & 120 & violation-propagated & 0.806820 & 0.029020 & 1 & full cohort \\
+source & Z & new\_draw & 191 & delay-propagated & 0.655510 & 0.040990 & 1 & full cohort \\
+source & Z & new\_draw & 191 & propagated-clean & 0.997180 & 0.004520 & 1 & full cohort \\
+source & Z & new\_draw & 191 & violation-propagated & 0.944440 & 0.015560 & 1 & full cohort \\
+source & Z & new\_draw & 191 & weak-clean & 0.503190 & 0.001910 & 1 & full cohort \\
+PSM & F & archived & 120 & propagated-clean & 0.983540 & 0.016700 & 1 & support eligible \\
+PSM & F & archived & 120 & violation-propagated & 0.767720 & 0.038960 & 1 & support eligible \\
+PSM & F & archived & 191 & delay-propagated & 0.603810 & 0.069740 & 1 & support eligible \\
+PSM & F & archived & 191 & propagated-clean & 0.996820 & 0.004210 & 1 & support eligible \\
+PSM & F & archived & 191 & violation-propagated & 0.845810 & 0.146880 & 1 & support eligible \\
+PSM & F & archived & 191 & weak-clean & 0.499860 & 0.005950 & 1 & support eligible \\
+PSM & F & new\_draw & 120 & propagated-clean & 0.980070 & 0.021930 & 1 & support eligible \\
+PSM & F & new\_draw & 120 & violation-propagated & 0.759220 & 0.032200 & 1 & support eligible \\
+PSM & F & new\_draw & 191 & delay-propagated & 0.621210 & 0.075020 & 1 & support eligible \\
+PSM & F & new\_draw & 191 & propagated-clean & 0.985600 & 0.016120 & 1 & support eligible \\
+PSM & F & new\_draw & 191 & violation-propagated & 0.850590 & 0.138650 & 1 & support eligible \\
+PSM & F & new\_draw & 191 & weak-clean & 0.500230 & 0.006990 & 1 & support eligible \\
+PSM & N & archived & 120 & propagated-clean & 0.985860 & 0.016230 & 1 & support eligible \\
+PSM & N & archived & 120 & violation-propagated & 0.775640 & 0.046260 & 1 & support eligible \\
+PSM & N & archived & 191 & delay-propagated & 0.582860 & 0.023610 & 1 & support eligible \\
+PSM & N & archived & 191 & propagated-clean & 0.996890 & 0.002280 & 1 & support eligible \\
+PSM & N & archived & 191 & violation-propagated & 0.857420 & 0.042230 & 1 & support eligible \\
+PSM & N & archived & 191 & weak-clean & 0.506470 & 0.002690 & 1 & support eligible \\
+PSM & N & new\_draw & 120 & propagated-clean & 0.986940 & 0.013700 & 1 & support eligible \\
+PSM & N & new\_draw & 120 & violation-propagated & 0.764030 & 0.037610 & 1 & support eligible \\
+PSM & N & new\_draw & 191 & delay-propagated & 0.601700 & 0.023460 & 1 & support eligible \\
+PSM & N & new\_draw & 191 & propagated-clean & 0.989840 & 0.001700 & 1 & support eligible \\
+PSM & N & new\_draw & 191 & violation-propagated & 0.839880 & 0.054850 & 1 & support eligible \\
+PSM & N & new\_draw & 191 & weak-clean & 0.506860 & 0.003690 & 1 & support eligible \\
+PSM & U & archived & 120 & propagated-clean & 0.985820 & 0.015320 & 1 & support eligible \\
+PSM & U & archived & 120 & violation-propagated & 0.781030 & 0.047810 & 1 & support eligible \\
+PSM & U & archived & 191 & delay-propagated & 0.596050 & 0.024790 & 1 & support eligible \\
+PSM & U & archived & 191 & propagated-clean & 0.996850 & 0.003980 & 1 & support eligible \\
+PSM & U & archived & 191 & violation-propagated & 0.903750 & 0.034230 & 1 & support eligible \\
+PSM & U & archived & 191 & weak-clean & 0.503530 & 0.001730 & 1 & support eligible \\
+PSM & U & new\_draw & 120 & propagated-clean & 0.984190 & 0.015410 & 1 & support eligible \\
+PSM & U & new\_draw & 120 & violation-propagated & 0.769170 & 0.043230 & 1 & support eligible \\
+PSM & U & new\_draw & 191 & delay-propagated & 0.615490 & 0.023270 & 1 & support eligible \\
+PSM & U & new\_draw & 191 & propagated-clean & 0.983290 & 0.012740 & 1 & support eligible \\
+PSM & U & new\_draw & 191 & violation-propagated & 0.889110 & 0.049470 & 1 & support eligible \\
+PSM & U & new\_draw & 191 & weak-clean & 0.503950 & 0.003110 & 1 & support eligible \\
+PSM & normal\_support & archived & 120 & propagated-clean & 0.981770 & 0.019610 & 1 & support eligible \\
+PSM & normal\_support & archived & 120 & violation-propagated & 0.745480 & 0.028030 & 1 & support eligible \\
+PSM & normal\_support & archived & 191 & delay-propagated & 0.587740 & 0.044140 & 1 & support eligible \\
+PSM & normal\_support & archived & 191 & propagated-clean & 0.995410 & 0.006430 & 1 & support eligible \\
+PSM & normal\_support & archived & 191 & violation-propagated & 0.876740 & 0.031720 & 1 & support eligible \\
+PSM & normal\_support & archived & 191 & weak-clean & 0.498980 & 0.004860 & 1 & support eligible \\
+PSM & normal\_support & new\_draw & 120 & propagated-clean & 0.976820 & 0.024070 & 1 & support eligible \\
+PSM & normal\_support & new\_draw & 120 & violation-propagated & 0.741360 & 0.028270 & 1 & support eligible \\
+PSM & normal\_support & new\_draw & 191 & delay-propagated & 0.605370 & 0.047140 & 1 & support eligible \\
+PSM & normal\_support & new\_draw & 191 & propagated-clean & 0.981010 & 0.020100 & 1 & support eligible \\
+PSM & normal\_support & new\_draw & 191 & violation-propagated & 0.862230 & 0.045870 & 1 & support eligible \\
+PSM & normal\_support & new\_draw & 191 & weak-clean & 0.498630 & 0.005400 & 1 & support eligible \\
+PSM & replay & archived & 120 & propagated-clean & 0.986580 & 0.014980 & 1 & support eligible \\
+PSM & replay & archived & 120 & violation-propagated & 0.778460 & 0.045630 & 1 & support eligible \\
+PSM & replay & archived & 191 & delay-propagated & 0.595040 & 0.024130 & 1 & support eligible \\
+PSM & replay & archived & 191 & propagated-clean & 0.996780 & 0.003940 & 1 & support eligible \\
+PSM & replay & archived & 191 & violation-propagated & 0.899270 & 0.033450 & 1 & support eligible \\
+PSM & replay & archived & 191 & weak-clean & 0.503570 & 0.001660 & 1 & support eligible \\
+PSM & replay & new\_draw & 120 & propagated-clean & 0.984850 & 0.014600 & 1 & support eligible \\
+PSM & replay & new\_draw & 120 & violation-propagated & 0.767400 & 0.042180 & 1 & support eligible \\
+PSM & replay & new\_draw & 191 & delay-propagated & 0.614190 & 0.021960 & 1 & support eligible \\
+PSM & replay & new\_draw & 191 & propagated-clean & 0.981990 & 0.011670 & 1 & support eligible \\
+PSM & replay & new\_draw & 191 & violation-propagated & 0.886210 & 0.049900 & 1 & support eligible \\
+PSM & replay & new\_draw & 191 & weak-clean & 0.504010 & 0.002590 & 1 & support eligible \\
+SMD & F & archived & 120 & propagated-clean & 0.962670 & 0.026750 & 10 & support eligible \\
+SMD & F & archived & 120 & violation-propagated & 0.771310 & 0.028850 & 10 & support eligible \\
+SMD & F & archived & 191 & delay-propagated & 0.610270 & 0.037880 & 10 & support eligible \\
+SMD & F & archived & 191 & propagated-clean & 0.992360 & 0.004590 & 10 & support eligible \\
+SMD & F & archived & 191 & violation-propagated & 0.884220 & 0.028060 & 10 & support eligible \\
+SMD & F & archived & 191 & weak-clean & 0.505850 & 0.000950 & 10 & support eligible \\
+SMD & F & new\_draw & 120 & propagated-clean & 0.966040 & 0.028670 & 10 & support eligible \\
+SMD & F & new\_draw & 120 & violation-propagated & 0.764460 & 0.024920 & 10 & support eligible \\
+SMD & F & new\_draw & 191 & delay-propagated & 0.631880 & 0.040880 & 10 & support eligible \\
+SMD & F & new\_draw & 191 & propagated-clean & 0.988420 & 0.009970 & 10 & support eligible \\
+SMD & F & new\_draw & 191 & violation-propagated & 0.880220 & 0.025990 & 10 & support eligible \\
+SMD & F & new\_draw & 191 & weak-clean & 0.506540 & 0.001520 & 10 & support eligible \\
+SMD & N & archived & 120 & propagated-clean & 0.985120 & 0.016360 & 10 & support eligible \\
+SMD & N & archived & 120 & violation-propagated & 0.822080 & 0.028560 & 10 & support eligible \\
+SMD & N & archived & 191 & delay-propagated & 0.628230 & 0.037350 & 10 & support eligible \\
+SMD & N & archived & 191 & propagated-clean & 0.998170 & 0.001120 & 10 & support eligible \\
+SMD & N & archived & 191 & violation-propagated & 0.922040 & 0.035010 & 10 & support eligible \\
+SMD & N & archived & 191 & weak-clean & 0.504870 & 0.001040 & 10 & support eligible \\
+SMD & N & new\_draw & 120 & propagated-clean & 0.985120 & 0.016400 & 10 & support eligible \\
+SMD & N & new\_draw & 120 & violation-propagated & 0.808550 & 0.029020 & 10 & support eligible \\
+SMD & N & new\_draw & 191 & delay-propagated & 0.651830 & 0.038720 & 10 & support eligible \\
+SMD & N & new\_draw & 191 & propagated-clean & 0.992080 & 0.007000 & 10 & support eligible \\
+SMD & N & new\_draw & 191 & violation-propagated & 0.914140 & 0.044790 & 10 & support eligible \\
+SMD & N & new\_draw & 191 & weak-clean & 0.505240 & 0.001750 & 10 & support eligible \\
+SMD & U & archived & 120 & propagated-clean & 0.986590 & 0.015900 & 10 & support eligible \\
+SMD & U & archived & 120 & violation-propagated & 0.830900 & 0.025860 & 10 & support eligible \\
+SMD & U & archived & 191 & delay-propagated & 0.626810 & 0.033330 & 10 & support eligible \\
+SMD & U & archived & 191 & propagated-clean & 0.996900 & 0.003470 & 10 & support eligible \\
+SMD & U & archived & 191 & violation-propagated & 0.923880 & 0.025570 & 10 & support eligible \\
+SMD & U & archived & 191 & weak-clean & 0.503920 & 0.001470 & 10 & support eligible \\
+SMD & U & new\_draw & 120 & propagated-clean & 0.984680 & 0.017960 & 10 & support eligible \\
+SMD & U & new\_draw & 120 & violation-propagated & 0.815630 & 0.027960 & 10 & support eligible \\
+SMD & U & new\_draw & 191 & delay-propagated & 0.649870 & 0.034150 & 10 & support eligible \\
+SMD & U & new\_draw & 191 & propagated-clean & 0.989160 & 0.011120 & 10 & support eligible \\
+SMD & U & new\_draw & 191 & violation-propagated & 0.916180 & 0.033730 & 10 & support eligible \\
+SMD & U & new\_draw & 191 & weak-clean & 0.504190 & 0.002220 & 10 & support eligible \\
+SMD & normal\_support & archived & 120 & propagated-clean & 0.978580 & 0.021960 & 10 & support eligible \\
+SMD & normal\_support & archived & 120 & violation-propagated & 0.800600 & 0.027910 & 10 & support eligible \\
+SMD & normal\_support & archived & 191 & delay-propagated & 0.611150 & 0.040990 & 10 & support eligible \\
+SMD & normal\_support & archived & 191 & propagated-clean & 0.994130 & 0.003520 & 10 & support eligible \\
+SMD & normal\_support & archived & 191 & violation-propagated & 0.899260 & 0.020180 & 10 & support eligible \\
+SMD & normal\_support & archived & 191 & weak-clean & 0.505580 & 0.001840 & 10 & support eligible \\
+SMD & normal\_support & new\_draw & 120 & propagated-clean & 0.979160 & 0.022400 & 10 & support eligible \\
+SMD & normal\_support & new\_draw & 120 & violation-propagated & 0.791750 & 0.026290 & 10 & support eligible \\
+SMD & normal\_support & new\_draw & 191 & delay-propagated & 0.632500 & 0.043420 & 10 & support eligible \\
+SMD & normal\_support & new\_draw & 191 & propagated-clean & 0.988960 & 0.009770 & 10 & support eligible \\
+SMD & normal\_support & new\_draw & 191 & violation-propagated & 0.890460 & 0.026850 & 10 & support eligible \\
+SMD & normal\_support & new\_draw & 191 & weak-clean & 0.505990 & 0.002290 & 10 & support eligible \\
+SMD & replay & archived & 120 & propagated-clean & 0.934220 & 0.051750 & 10 & support eligible \\
+SMD & replay & archived & 120 & violation-propagated & 0.809570 & 0.021290 & 10 & support eligible \\
+SMD & replay & archived & 191 & delay-propagated & 0.620940 & 0.036010 & 10 & support eligible \\
+SMD & replay & archived & 191 & propagated-clean & 0.957620 & 0.042160 & 10 & support eligible \\
+SMD & replay & archived & 191 & violation-propagated & 0.901390 & 0.016620 & 10 & support eligible \\
+SMD & replay & archived & 191 & weak-clean & 0.504330 & 0.001000 & 10 & support eligible \\
+SMD & replay & new\_draw & 120 & propagated-clean & 0.932110 & 0.055140 & 10 & support eligible \\
+SMD & replay & new\_draw & 120 & violation-propagated & 0.795810 & 0.023740 & 10 & support eligible \\
+SMD & replay & new\_draw & 191 & delay-propagated & 0.642870 & 0.037400 & 10 & support eligible \\
+SMD & replay & new\_draw & 191 & propagated-clean & 0.948850 & 0.040150 & 10 & support eligible \\
+SMD & replay & new\_draw & 191 & violation-propagated & 0.895180 & 0.025910 & 10 & support eligible \\
+SMD & replay & new\_draw & 191 & weak-clean & 0.504470 & 0.001520 & 10 & support eligible \\
+SWAT & F & archived & 120 & propagated-clean & 0.971170 & 0.031660 & 1 & support eligible \\
+SWAT & F & archived & 120 & violation-propagated & 0.770220 & 0.006640 & 1 & support eligible \\
+SWAT & F & archived & 191 & delay-propagated & 0.584460 & 0.032820 & 1 & support eligible \\
+SWAT & F & archived & 191 & propagated-clean & 0.998260 & 0.001510 & 1 & support eligible \\
+SWAT & F & archived & 191 & violation-propagated & 0.866430 & 0.038580 & 1 & support eligible \\
+SWAT & F & archived & 191 & weak-clean & 0.503190 & 0.005180 & 1 & support eligible \\
+SWAT & F & new\_draw & 120 & propagated-clean & 0.967850 & 0.036940 & 1 & support eligible \\
+SWAT & F & new\_draw & 120 & violation-propagated & 0.759550 & 0.009980 & 1 & support eligible \\
+SWAT & F & new\_draw & 191 & delay-propagated & 0.604980 & 0.037850 & 1 & support eligible \\
+SWAT & F & new\_draw & 191 & propagated-clean & 0.995950 & 0.003670 & 1 & support eligible \\
+SWAT & F & new\_draw & 191 & violation-propagated & 0.850800 & 0.051230 & 1 & support eligible \\
+SWAT & F & new\_draw & 191 & weak-clean & 0.503210 & 0.005840 & 1 & support eligible \\
+SWAT & N & archived & 120 & propagated-clean & 0.980790 & 0.018290 & 1 & support eligible \\
+SWAT & N & archived & 120 & violation-propagated & 0.745370 & 0.016800 & 1 & support eligible \\
+SWAT & N & archived & 191 & delay-propagated & 0.583530 & 0.045100 & 1 & support eligible \\
+SWAT & N & archived & 191 & propagated-clean & 0.998910 & 0.001880 & 1 & support eligible \\
+SWAT & N & archived & 191 & violation-propagated & 0.877500 & 0.030490 & 1 & support eligible \\
+SWAT & N & archived & 191 & weak-clean & 0.502590 & 0.002370 & 1 & support eligible \\
+SWAT & N & new\_draw & 120 & propagated-clean & 0.981770 & 0.019610 & 1 & support eligible \\
+SWAT & N & new\_draw & 120 & violation-propagated & 0.737230 & 0.011350 & 1 & support eligible \\
+SWAT & N & new\_draw & 191 & delay-propagated & 0.601400 & 0.050180 & 1 & support eligible \\
+SWAT & N & new\_draw & 191 & propagated-clean & 0.995990 & 0.006310 & 1 & support eligible \\
+SWAT & N & new\_draw & 191 & violation-propagated & 0.868710 & 0.039990 & 1 & support eligible \\
+SWAT & N & new\_draw & 191 & weak-clean & 0.502980 & 0.002910 & 1 & support eligible \\
+SWAT & U & archived & 120 & propagated-clean & 0.980760 & 0.019670 & 1 & support eligible \\
+SWAT & U & archived & 120 & violation-propagated & 0.755680 & 0.019620 & 1 & support eligible \\
+SWAT & U & archived & 191 & delay-propagated & 0.582250 & 0.041530 & 1 & support eligible \\
+SWAT & U & archived & 191 & propagated-clean & 0.998080 & 0.003230 & 1 & support eligible \\
+SWAT & U & archived & 191 & violation-propagated & 0.874960 & 0.025720 & 1 & support eligible \\
+SWAT & U & archived & 191 & weak-clean & 0.502560 & 0.003150 & 1 & support eligible \\
+SWAT & U & new\_draw & 120 & propagated-clean & 0.979820 & 0.023350 & 1 & support eligible \\
+SWAT & U & new\_draw & 120 & violation-propagated & 0.746820 & 0.014050 & 1 & support eligible \\
+SWAT & U & new\_draw & 191 & delay-propagated & 0.600580 & 0.045490 & 1 & support eligible \\
+SWAT & U & new\_draw & 191 & propagated-clean & 0.991720 & 0.013690 & 1 & support eligible \\
+SWAT & U & new\_draw & 191 & violation-propagated & 0.859920 & 0.043070 & 1 & support eligible \\
+SWAT & U & new\_draw & 191 & weak-clean & 0.503050 & 0.003600 & 1 & support eligible \\
+SWAT & normal\_support & archived & 120 & propagated-clean & 0.986980 & 0.011560 & 1 & support eligible \\
+SWAT & normal\_support & archived & 120 & violation-propagated & 0.763820 & 0.001700 & 1 & support eligible \\
+SWAT & normal\_support & archived & 191 & delay-propagated & 0.572760 & 0.044730 & 1 & support eligible \\
+SWAT & normal\_support & archived & 191 & propagated-clean & 0.998480 & 0.002540 & 1 & support eligible \\
+SWAT & normal\_support & archived & 191 & violation-propagated & 0.848420 & 0.057480 & 1 & support eligible \\
+SWAT & normal\_support & archived & 191 & weak-clean & 0.503400 & 0.004580 & 1 & support eligible \\
+SWAT & normal\_support & new\_draw & 120 & propagated-clean & 0.986000 & 0.012720 & 1 & support eligible \\
+SWAT & normal\_support & new\_draw & 120 & violation-propagated & 0.753330 & 0.001850 & 1 & support eligible \\
+SWAT & normal\_support & new\_draw & 191 & delay-propagated & 0.589090 & 0.050910 & 1 & support eligible \\
+SWAT & normal\_support & new\_draw & 191 & propagated-clean & 0.994360 & 0.007990 & 1 & support eligible \\
+SWAT & normal\_support & new\_draw & 191 & violation-propagated & 0.833480 & 0.079230 & 1 & support eligible \\
+SWAT & normal\_support & new\_draw & 191 & weak-clean & 0.503430 & 0.005550 & 1 & support eligible \\
+SWAT & replay & archived & 120 & propagated-clean & 0.982020 & 0.020900 & 1 & support eligible \\
+SWAT & replay & archived & 120 & violation-propagated & 0.754670 & 0.018010 & 1 & support eligible \\
+SWAT & replay & archived & 191 & delay-propagated & 0.582350 & 0.043590 & 1 & support eligible \\
+SWAT & replay & archived & 191 & propagated-clean & 0.997830 & 0.003390 & 1 & support eligible \\
+SWAT & replay & archived & 191 & violation-propagated & 0.866750 & 0.031440 & 1 & support eligible \\
+SWAT & replay & archived & 191 & weak-clean & 0.503070 & 0.003740 & 1 & support eligible \\
+SWAT & replay & new\_draw & 120 & propagated-clean & 0.980720 & 0.023940 & 1 & support eligible \\
+SWAT & replay & new\_draw & 120 & violation-propagated & 0.747830 & 0.015740 & 1 & support eligible \\
+SWAT & replay & new\_draw & 191 & delay-propagated & 0.600030 & 0.048860 & 1 & support eligible \\
+SWAT & replay & new\_draw & 191 & propagated-clean & 0.991430 & 0.014010 & 1 & support eligible \\
+SWAT & replay & new\_draw & 191 & violation-propagated & 0.853730 & 0.048200 & 1 & support eligible \\
+SWAT & replay & new\_draw & 191 & weak-clean & 0.503540 & 0.004330 & 1 & support eligible \\
+source & Z & archived & 120 & propagated-clean & 0.985320 & 0.015140 & 1 & support eligible \\
+source & Z & archived & 120 & violation-propagated & 0.820890 & 0.030290 & 1 & support eligible \\
+source & Z & archived & 191 & delay-propagated & 0.631090 & 0.039010 & 1 & support eligible \\
+source & Z & archived & 191 & propagated-clean & 0.999240 & 0.001320 & 1 & support eligible \\
+source & Z & archived & 191 & violation-propagated & 0.948860 & 0.013850 & 1 & support eligible \\
+source & Z & archived & 191 & weak-clean & 0.503090 & 0.001000 & 1 & support eligible \\
+source & Z & new\_draw & 120 & propagated-clean & 0.985570 & 0.014380 & 1 & support eligible \\
+source & Z & new\_draw & 120 & violation-propagated & 0.806820 & 0.029020 & 1 & support eligible \\
+source & Z & new\_draw & 191 & delay-propagated & 0.655510 & 0.040990 & 1 & support eligible \\
+source & Z & new\_draw & 191 & propagated-clean & 0.997180 & 0.004520 & 1 & support eligible \\
+source & Z & new\_draw & 191 & violation-propagated & 0.944440 & 0.015560 & 1 & support eligible \\
+source & Z & new\_draw & 191 & weak-clean & 0.503190 & 0.001910 & 1 & support eligible \\
+\bottomrule
+\end{tabular}
