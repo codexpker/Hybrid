@@ -1,6 +1,6 @@
-# Receiver-conditional deviations from a normal reference
+# Receiver-conditioned residual scales
 
-[Active manuscript](draft.md) · [Anchored conditionals](../../docs/experiments/anchored_receiver/METHOD.md) · [Current results](../../docs/experiments/anchored_receiver/RESULTS.md) · [Publication tables](../../docs/experiments/anchored_receiver/TABLES.md). The [previous receiver model](../../docs/experiments/receiver_conditional/RESULTS.md) retains its controlled delay evidence. The PDFs below describe archived methods.
+[Active research manuscript](draft.md) · [Current detector definition](../../docs/experiments/relation_residual_scale/METHOD.md) · [Public and controlled results](../../docs/experiments/relation_residual_scale/RESULTS.md) · [Publication tables](../../docs/experiments/relation_residual_scale/TABLES.md). The [anchored comparison](../../docs/experiments/anchored_receiver/RESULTS.md) and the [earlier receiver](../../docs/experiments/receiver_conditional/RESULTS.md) retain their original training and readouts. PDFs below describe archived methods.
 
 ## Archived history-conditioned TimeRadar
 

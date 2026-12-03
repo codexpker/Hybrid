@@ -141,11 +141,15 @@ def diagnostics():
     ).to_csv(OUT / "normal_top.csv", index=False)
 
 
-def bank(path, inp, variant, seed, parent_sha, scorer, names, ref=None):
+def bank(path, inp, variant, seed, parent_sha, scorer, names, ref=None, panels=None):
     tic = time.monotonic()
     identity = json.loads((inp / "identity.json").read_text())
     x = torch.as_tensor(np.load(inp / "numeric.npy"), device="cuda")
-    p = identity["panels"]
+    p = (
+        identity["panels"]
+        if panels is None
+        else {k: identity["panels"][k] for k in panels}
+    )
     lo = min(a for a, b in p.values())
     hi = max(b for a, b in p.values())
     scores = {}

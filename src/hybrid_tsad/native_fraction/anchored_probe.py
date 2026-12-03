@@ -28,7 +28,7 @@ def records(first, count, lag, noise, edit):
     return w, ix
 
 
-def oracle(w, ids, lag, noise, have_peers):
+def oracle(w, ids, lag, noise, have_peers, *, receiver_arrays=False):
     raw = w.gather(-1, ids[:, None].expand_as(w))
     mean = torch.zeros_like(raw[:, 64:])
     var = torch.ones_like(mean)
@@ -45,6 +45,12 @@ def oracle(w, ids, lag, noise, have_peers):
     mse = (raw[:, 64:] - mean).square()
     energy = (mse / var).sum(1)
     ls = (raw[:, :64].var(1, correction=0) + 0.01).log() / 2
+    if receiver_arrays:
+        return (
+            packed(energy, ls),
+            (raw[:, 64:] - mean).transpose(1, 2),
+            var.transpose(1, 2),
+        )
     return packed(energy, ls), mse[:, :, 4].mean().item(), var[:, :, 4].mean().item()
 
 

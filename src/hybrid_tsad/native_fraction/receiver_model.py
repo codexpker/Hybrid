@@ -32,10 +32,11 @@ class ReceiverModel(FractionalDensity):
         nn.init.zeros_(self.noise.weight)
         nn.init.zeros_(self.noise.bias)
 
-    def parts(self, x):
+    def parts(self, x, *, relation_details=False):
         h = x[:, :64].transpose(1, 2)
         base, s, p, order = super().distribution(h)
-        values, desc, ids, _ = self.candidates(x, h, base, s)
+        details = [] if relation_details else None
+        values, desc, ids, _ = self.candidates(x, h, base, s, details)
         d = torch.stack(desc, -2)
         # Smooth shared attention over past-estimated candidate alignments.
         alpha = self.edge(d).squeeze(-1).softmax(-1)
@@ -53,9 +54,10 @@ class ReceiverModel(FractionalDensity):
         prec = p * (8 * (self.noise(phi) / 8).tanh()).exp()[..., None]
         bounds = self.bounds[torch.bucketize(level.contiguous(), self.cuts)]
         limits = (bounds - base.mean(-1, True)) / s
-        return base, s, prec, order, phi, direction, limits, alpha, torch.cat(ids, -1)
+        parts = base, s, prec, order, phi, direction, limits, alpha, torch.cat(ids, -1)
+        return (*parts, torch.stack(details, -2)) if relation_details else parts
 
-    def candidates(self, x, h, base, s):
+    def candidates(self, x, h, base, s, details=None):
         b, c, _ = h.shape
         y = h[..., 16:48]
         yc = y - y.mean(-1, True)
@@ -125,6 +127,28 @@ class ReceiverModel(FractionalDensity):
             )
             ids.append(ix)
             available.append(visible & unique)
+            if details is not None:
+                check_sender = sender[..., 48 - lag : 64 - lag]
+                u = check_sender - check_sender.mean(-1, True)
+                v = h[..., 48:] - h[..., 48:].mean(-1, True)
+                check_corr = (u * v).mean(-1, True) / (
+                    (u.square().mean(-1, True) + 1e-6)
+                    * (v.square().mean(-1, True) + 1e-6)
+                ).sqrt()
+                mass = (visible & unique).float().mean(-1, True)
+                details.append(
+                    torch.cat(
+                        (
+                            mass,
+                            (visible * credibility).mean(-1, True),
+                            risk,
+                            (coef - check_corr).abs(),
+                            lev.amax(-1, True),
+                            coef.abs(),
+                        ),
+                        -1,
+                    )
+                )
         return values, desc, ids, available
 
     def conditional(self, x):
