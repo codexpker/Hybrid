@@ -34,7 +34,7 @@ FEATURES = [
 ]
 
 
-def parts(m, x):
+def parts(m, x, *, decoder_cache=False):
     base, s, p, order, phi, d, limits, alpha, ids, details = m.parts(
         x, relation_details=True
     )
@@ -76,7 +76,10 @@ def parts(m, x):
         ),
         -1,
     )
-    return mu, p / s[..., None].square(), v0, ls, features, ids
+    result = mu, p / s[..., None].square(), v0, ls, features, ids
+    if decoder_cache:
+        return result, (base, s, phi, d, limits, center, clipped)
+    return result
 
 
 def variance(x, v0, fit):

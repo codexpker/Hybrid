@@ -1,6 +1,6 @@
-# Receiver-conditioned residual scales
+# Receiver innovations, temporal shape and condition-specific scale
 
-[Active research manuscript](draft.md) · [Current detector definition](../../docs/experiments/relation_residual_scale/METHOD.md) · [Public and controlled results](../../docs/experiments/relation_residual_scale/RESULTS.md) · [Publication tables](../../docs/experiments/relation_residual_scale/TABLES.md). The [anchored comparison](../../docs/experiments/anchored_receiver/RESULTS.md) and the [earlier receiver](../../docs/experiments/receiver_conditional/RESULTS.md) retain their original training and readouts. PDFs below describe archived methods.
+[Active manuscript](draft.md) · [Current method](../../docs/experiments/receiver_metric_shape/METHOD.md) · [Three groups of results](../../docs/experiments/receiver_metric_shape/RESULTS.md) · [Full tables](../../docs/experiments/receiver_metric_shape/TABLES.md). The [scalar-scale study](../../docs/experiments/relation_residual_scale/RESULTS.md) and [anchored controls](../../docs/experiments/anchored_receiver/RESULTS.md) keep their original readouts. The PDFs below are archived.
 
 ## Archived history-conditioned TimeRadar
 

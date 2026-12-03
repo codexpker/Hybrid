@@ -1,6 +1,6 @@
 # Hybrid TSAD 独立研究工程
 
-当前接收变量条件模型从正常区间最近值及其残差精度出发，学习均值、精度及可见滞后贡献。三种子 SMD 公共 AP 从上一版的 .119 升至 .153，仍低于简单对照的 .173；上一版的系统延迟 AUC .857 保留为归档证据，本版为 .529。[完整方法](docs/experiments/anchored_receiver/METHOD.md) · [三组四指标表](docs/experiments/anchored_receiver/TABLES.md) · [研究稿](manuscript/next_generation_20261115/draft.md)
+当前版本固定旧 receiver 父模型，以冻结时间方向和正常源条件残差尺度进行检测，U/F 独立更新 32 个均值系数。固定版本部分恢复系统延迟辨别；公开 AP 和适配收益随目标变化。[方法定义](docs/experiments/receiver_metric_shape/METHOD.md) · [三组结果](docs/experiments/receiver_metric_shape/RESULTS.md) · [四指标表](docs/experiments/receiver_metric_shape/TABLES.md) · [活跃研究稿](manuscript/next_generation_20261115/draft.md)
 
 ## 2026-11-22 原生 LEFT 局部跨通道评分保持，源端前检完成
 
