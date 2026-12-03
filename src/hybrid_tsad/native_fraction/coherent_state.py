@@ -39,7 +39,7 @@ class CoherentState(ResponseState):
         )
         nn.init.zeros_(self.relation_variance[-1].bias)
 
-    def components(self, x):
+    def components(self, x, *, return_edges=False):
         f, d, _, base, order, edges = super().components(x, diagnostics=True)
         scene, role, lv, load, bias, mask, gain = f
         dirs = []
@@ -79,7 +79,7 @@ class CoherentState(ResponseState):
         null = self.null(role)
         if self.version == "coherent_forced":
             null = null * 0 - 1e4
-        return (
+        result = (
             (
                 scene,
                 role,
@@ -97,6 +97,8 @@ class CoherentState(ResponseState):
             base,
             order,
         )
+
+        return (*result, edges) if return_edges else result
 
     def coefficients(self, f, sw=None, rw=None):
         return mapping(

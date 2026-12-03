@@ -1,6 +1,6 @@
-# Detecting violations of operating-state-conditioned multivariate responses
+# Learning the predictive increment of multivariate normal responses
 
-[Active manuscript](draft.md) · [Current equations](../../docs/experiments/receiver_coherent/METHOD.md) · [Results](../../docs/experiments/receiver_coherent/RESULTS.md) · [Full tables](../../docs/experiments/receiver_coherent/TABLES.md). The [preceding peer-constrained receiver](../../docs/experiments/receiver_response/RESULTS.md), [earlier operating-state model](../../docs/experiments/receiver_operating_state/RESULTS.md), [directional receiver](../../docs/experiments/receiver_metric_shape/RESULTS.md) and PDFs below remain archived.
+[Active manuscript](draft.md) · [Current mathematical definition](../../docs/experiments/receiver_increment/METHOD.md) · [Three-group results](../../docs/experiments/receiver_increment/RESULTS.md) · [Absolute metrics](../../docs/experiments/receiver_increment/TABLES.md). The [preceding receiver model](../../docs/experiments/receiver_coherent/RESULTS.md) and historical PDFs retain their archived identities.
 
 ## Archived history-conditioned TimeRadar
 

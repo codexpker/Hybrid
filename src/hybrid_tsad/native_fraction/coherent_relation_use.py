@@ -10,10 +10,10 @@ from .receiver_model import LAGS
 
 
 @torch.no_grad()
-def run():
+def run(arms=("coherent_full", "coherent_forced"), destination=COHERENT_OUT):
     rows = []
     for seed in SEEDS:
-        for arm in ("coherent_full", "coherent_forced"):
+        for arm in arms:
             m, _ = parent(arm, seed)
             for lag in (4, 8, 16):
                 for noise in (0.04, 0.4):
@@ -21,9 +21,15 @@ def run():
                         x, ids = records(680001, 96, lag, noise, view)
                         f, *_ = m.components(x)
                         # Finish the model calculation before reading the generator identities.
-                        _, _, _, alpha, gain = mapping(
-                            f, m.state_update, m.response_update
-                        )
+                        if arm.startswith("increment_"):
+                            from .increment_model import unpack
+
+                            _, _, _, alpha, all_gains = unpack(f, m.vector())
+                            gain = all_gains[..., LAGS.index(lag)]
+                        else:
+                            _, _, _, alpha, gain = mapping(
+                                f, m.state_update, m.response_update
+                            )
                         edges = ResponseState.components(m, x, diagnostics=True)[-1]
                         b = torch.arange(len(x), device=x.device)
                         rc = ids[:, 4]
@@ -49,7 +55,7 @@ def run():
                                 ),
                             )
                         )
-    pd.DataFrame(rows).to_csv(COHERENT_OUT / "relation_use.csv", index=False)
+    pd.DataFrame(rows).to_csv(destination / "relation_use.csv", index=False)
 
 
 if __name__ == "__main__":

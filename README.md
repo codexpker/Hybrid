@@ -1,6 +1,6 @@
 # Hybrid TSAD 独立研究工程
 
-当前模型从其余变量推断工况，用同一工况给发送端和接收端定水平，允许没有可靠 peer，并随实际关系贡献调整条件精度。合法平台、持续违规和短时延迟均保留逐变量归因。[方法](docs/experiments/receiver_coherent/METHOD.md) · [三组结果](docs/experiments/receiver_coherent/RESULTS.md) · [四指标表](docs/experiments/receiver_coherent/TABLES.md) · [研究稿](manuscript/next_generation_20261115/draft.md) · [前版结果](docs/experiments/receiver_response/RESULTS.md)
+当前模型用接收变量查询学习正常关系对自身预测的增量，并在部署和目标适配时保留同一条件精度与异常判据。[方法](docs/experiments/receiver_increment/METHOD.md) · [三组结果](docs/experiments/receiver_increment/RESULTS.md) · [四指标表](docs/experiments/receiver_increment/TABLES.md) · [研究稿](manuscript/next_generation_20261115/draft.md) · [前版结果](docs/experiments/receiver_coherent/RESULTS.md)
 
 ## 2026-11-22 原生 LEFT 局部跨通道评分保持，源端前检完成
 

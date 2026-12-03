@@ -5,8 +5,8 @@
 | 节点 | 当前研究任务 | 实际进度 |
 |---|---|---|
 | 12 月 2–3 日 | 端点接收变量条件检测、正常源学习及开发验证 | 12 月 2 日完成。固定正常水平约束与杠杆保护，验证接收变量真值隔离、正常条件均值和不确定性。[定义](experiments/receiver_conditional/METHOD.md) |
-| 12 月 4–8 日 | 公开比较、同模型 Z/U/F 与机制消融 | 12 月 3 日完成同工况发送与接收参照、无 peer 退回和关系条件精度的三种子正式矩阵。SMD 公开及 U 为 28 台，F 及同轴对照为 10 台。[绝对指标](experiments/receiver_coherent/TABLES.md) · [逐设备配对](experiments/receiver_coherent/paired_entities.csv) |
-| 12 月 9–10 日 | 组织方法正文与成立范围 | 已按同一模型更新研究稿。三个域的公共 AP 超过前版；合法平台仍高分，短时延迟和八点弱变化未恢复，事件监督与源初始化的收益分布不同。[整组判断](experiments/receiver_coherent/RESULTS.md) · [前版证据](experiments/receiver_response/RESULTS.md) |
+| 12 月 4–8 日 | 公开比较、同模型 Z/U/F 与机制消融 | 12 月 3 日执行接收变量查询与预测增量学习的匹配三种子比较。公共及 U 保留 SMD 全部 28 台，F 及其同轴对照保留 10 台。[绝对指标](experiments/receiver_increment/TABLES.md) · [前版](experiments/receiver_coherent/RESULTS.md) |
+| 12 月 9–10 日 | 方法正文与贡献范围 | 研究稿承接正常预测、完整部署评分及适配结果，分别判断短时延迟、弱变化与支持迁移的证据。[整组判断](experiments/receiver_increment/RESULTS.md) |
 | 12 月 11 日 | 导师审阅 | 原定节点保留。 |
 | 12 月 12 日 | 阶段总结 | 按实测贡献判断方法成熟度。 |
 

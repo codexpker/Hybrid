@@ -36,9 +36,9 @@ def banks():
 
 
 @torch.no_grad()
-def run(arm):
+def run(arm, destination=OUT):
     start = time.monotonic()
-    folder = OUT / "traces" / arm
+    folder = destination / "traces" / arm
     folder.mkdir(parents=True, exist_ok=True)
     saved = folder / "manifest.json"
     if saved.exists():
@@ -53,7 +53,7 @@ def run(arm):
                 and digest(folder / e["file"]) == e["sha256"]
                 for e in entries
             )
-            and (OUT / f"{arm}_receivers.csv.gz").exists()
+            and (destination / f"{arm}_receivers.csv.gz").exists()
         ):
             return
     rows = []
@@ -157,7 +157,7 @@ def run(arm):
                 )
             )
     frame = pd.concat(rows, ignore_index=True)
-    frame.to_csv(OUT / f"{arm}_receivers.csv.gz", index=False)
+    frame.to_csv(destination / f"{arm}_receivers.csv.gz", index=False)
     summary = (
         frame.assign(
             abs_dx=lambda x: x.dx.abs(),
@@ -172,7 +172,7 @@ def run(arm):
         )
         .mean(numeric_only=True)
     )
-    summary.to_csv(OUT / f"{arm}_roles.csv", index=False)
+    summary.to_csv(destination / f"{arm}_roles.csv", index=False)
     write(
         folder / "manifest.json",
         dict(seconds=time.monotonic() - start, records=manifest),

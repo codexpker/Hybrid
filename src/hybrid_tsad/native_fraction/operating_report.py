@@ -38,7 +38,11 @@ def main(follow, out=OUT, expected=396):
     for p in paths:
         j = json.loads(p.read_text())
         assert digest(p.with_name("scores.npz")) == j["bank"]
-        df = pd.read_csv(p.with_name("metrics.csv"))
+        df = pd.read_csv(
+            p.with_name("metrics.csv"),
+            engine="python",
+            dtype={"bank": str, "parent": str},
+        )
         assert (df.bank == j["bank"]).all()
         df["init"] = j["init"]
         rows.append(df)

@@ -10,7 +10,8 @@ from build_anchored_receiver import render
 D = Path(__file__).resolve().parents[1] / "docs/experiments/receiver_operating_state"
 
 
-def build(destination=D, *, response=False, coherent=False):
+def build(destination=D, *, response=False, coherent=False, increment=False):
+    coherent = coherent or increment
     response = response or coherent
     D = destination
     full = "response_adaptive" if response else "adaptive"
@@ -33,6 +34,15 @@ def build(destination=D, *, response=False, coherent=False):
             "coherent_forced",
             "coherent_time_repr",
             "coherent_time_prec",
+            "no_peer_response",
+        ]
+    if increment:
+        full = "increment_full"
+        controls = [
+            "increment_uniform",
+            "increment_joint",
+            "increment_time_repr",
+            "increment_time_prec",
             "no_peer_response",
         ]
     df = pd.read_csv(D / "entity.csv")
@@ -63,13 +73,17 @@ def build(destination=D, *, response=False, coherent=False):
             pd.read_csv(
                 D.parent
                 / (
-                    "receiver_response/entity.csv"
+                    "receiver_coherent/entity.csv"
+                    if increment
+                    else "receiver_response/entity.csv"
                     if coherent
                     else "receiver_operating_state/entity.csv"
                 )
             )
             .query(
-                "panel=='public' and name=='Z' and variant=='response_adaptive'"
+                "panel=='public' and name=='Z' and variant=='coherent_full'"
+                if increment
+                else "panel=='public' and name=='Z' and variant=='response_adaptive'"
                 if coherent
                 else "panel=='public' and name=='Z' and variant=='adaptive'"
             )
@@ -149,7 +163,9 @@ def build(destination=D, *, response=False, coherent=False):
     public = pd.concat([mac[mac.panel == "public"], prev, ext])
     md = [
         (
-            "# Same-state peer innovation and conditional uncertainty"
+            "# Receiver-conditioned predictive increments"
+            if increment
+            else "# Same-state peer innovation and conditional uncertainty"
             if coherent
             else "# Peer-constrained operating-state receiver"
         )
@@ -228,7 +244,9 @@ def build(destination=D, *, response=False, coherent=False):
             ),
             (
                 full,
-                "Same-state conditional receiver"
+                "Receiver-conditioned predictive increment"
+                if increment
+                else "Same-state conditional receiver"
                 if coherent
                 else "Peer-constrained state"
                 if response

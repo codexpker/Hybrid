@@ -15,6 +15,9 @@ class ResponseState(OperatingState):
         nn.init.zeros_(self.response.weight)
         nn.init.constant_(self.response.bias, 0.5493061443340549)
 
+    def pool_peers(self, role, peer, mask):
+        return mask.to(peer.dtype) @ peer / max(1, peer.size(1) - 1)
+
     def components(self, x, *, diagnostics=False):
         h = x[:, :64].mT
         b, c, _ = h.shape
@@ -31,7 +34,7 @@ class ResponseState(OperatingState):
             torch.cat((role, h.mean(-1, True).asinh(), s.log()), -1)
         )
         offdiag = ~torch.eye(c, dtype=torch.bool, device=x.device)
-        peers = offdiag.to(x.dtype) @ peer / max(1, c - 1)
+        peers = self.pool_peers(role, peer, offdiag)
         scene = self.scene(peers)
         lv = self.level(role)
         # The same origin is used on both ends of an edge. Its source-learned map

@@ -24,12 +24,16 @@ def normal_diagnostic(m, x, scale, weights):
     features, d, v, p, _ = m.components(x)
     y = x[:, 64:].transpose(1, 2)
     mean_sd = (torch.linalg.inv(p).sum((-2, -1)).clamp_min(0) / 64).sqrt()
-    z = torch.zeros(36, device=x.device)
+    z = torch.zeros(
+        44 if getattr(m, "version", "").startswith("increment_") else 36,
+        device=x.device,
+    )
     rows = {}
     for mode, w in {"Z": z, **weights}.items():
         q, lv, alpha, g = evaluate(f, w, True)
-        centered_response = (v * alpha[..., None]).sum(-2) * g[..., None]
-        if hasattr(m, "version"):
+        if not hasattr(m, "version"):
+            centered_response = (v * alpha[..., None]).sum(-2) * g[..., None]
+        else:
             mu, physical, lv, alpha, g = m.physical(x, w)
             centered_response = mu - lv[..., None] - d
             mean_sd = (
@@ -80,7 +84,7 @@ def run(inp, arm, seed, init, normal_windows):
 
     weights = {}
     steps = {}
-    if arm in ("adaptive", "response_adaptive", "coherent_full"):
+    if arm in ("adaptive", "response_adaptive", "coherent_full", "increment_full"):
         assert ident["plan"] == digest(inp / "plan.npz")
         plan = dict(np.load(inp / "plan.npz"))
         modes = (
@@ -114,7 +118,7 @@ def run(inp, arm, seed, init, normal_windows):
         qp
         if init == "random"
         else (min(pp[0], qp[0]), max(pp[1], qp[1]))
-        if arm in ("adaptive", "response_adaptive", "coherent_full")
+        if arm in ("adaptive", "response_adaptive", "coherent_full", "increment_full")
         else pp
     )
     scores = {}
@@ -137,7 +141,12 @@ def run(inp, arm, seed, init, normal_windows):
                 q = source_energy(f)
                 zz = score(q, scale)
                 add("Z_public", zz, a, b, pp)
-                if arm in ("adaptive", "response_adaptive", "coherent_full"):
+                if arm in (
+                    "adaptive",
+                    "response_adaptive",
+                    "coherent_full",
+                    "increment_full",
+                ):
                     add("Z_query", zz, a, b, qp)
                     # Same source weights; remove only the centered peer contribution in deployment.
                     q_off = source_energy(f, without_peer=True)
@@ -200,7 +209,12 @@ def main(shard, total, seeds=SEEDS, arms=ARMS):
                 output_root(arm) / "models" / f"{arm}_{seed}" / "receipt.json"
             ).exists():
                 time.sleep(2)
-            if arm in ("adaptive", "response_adaptive", "coherent_full"):
+            if arm in (
+                "adaptive",
+                "response_adaptive",
+                "coherent_full",
+                "increment_full",
+            ):
                 for init in ("source", "random"):
                     write(
                         output_root(arm) / "checks" / f"{seed}_{init}_{shard}.json",
@@ -208,7 +222,12 @@ def main(shard, total, seeds=SEEDS, arms=ARMS):
                     )
             for inp in tasks[shard::total]:
                 run(inp, arm, seed, "source", normals_by_task)
-                if arm in ("adaptive", "response_adaptive", "coherent_full"):
+                if arm in (
+                    "adaptive",
+                    "response_adaptive",
+                    "coherent_full",
+                    "increment_full",
+                ):
                     run(inp, arm, seed, "random", normals_by_task)
 
 

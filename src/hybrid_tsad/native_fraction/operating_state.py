@@ -119,6 +119,8 @@ COHERENT_ARMS = (
 
 
 def output_root(arm):
+    if arm.startswith("increment_"):
+        return Path("results/receiver_increment")
     if arm in COHERENT_ARMS:
         return COHERENT_OUT
     return RESPONSE_OUT if arm in RESPONSE_ARMS else OUT
@@ -127,7 +129,11 @@ def output_root(arm):
 def fresh(arm, seed):
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(seed)
-        if arm in COHERENT_ARMS:
+        if arm.startswith("increment_"):
+            from .increment_model import IncrementReceiver
+
+            m = IncrementReceiver(arm).cuda()
+        elif arm in COHERENT_ARMS:
             from .coherent_state import CoherentState
 
             m = CoherentState(arm).cuda()
@@ -229,6 +235,18 @@ def fit(arm, seed):
     best = float("inf")
     at = 0
     curve = []
+    incremental = arm.startswith("increment_")
+    if incremental:
+        first = [[r[: len(r) // 2] for r in records] for records in data["fit"]]
+        second = [[r[len(r) // 2 :] for r in records] for records in data["fit"]]
+        assert all(
+            len(r) >= 72 for half in (first, second) for dom in half for r in dom
+        )
+        risk_parameters = [
+            p
+            for layer in (m.edge, m.null, m.risk_read, m.lag_loading)
+            for p in layer.parameters()
+        ]
     for i in range(1921):
         if i % 80 == 0:
             with torch.no_grad():
@@ -245,8 +263,14 @@ def fit(arm, seed):
             break
         opt.zero_grad(set_to_none=True)
         opt.param_groups[0]["lr"] = 0.001 * min((i + 1) / 48, 1)
-        for w in batches(data["fit"], rng, 16, fingerprint):
-            (m(w) / 2).backward()
+        if incremental:
+            for w in batches(first, rng, 8, fingerprint):
+                (m.source_loss(w, False) / 2).backward()
+            for w in batches(second, rng, 8, fingerprint):
+                (m.source_loss(w, True) / 2).backward(inputs=risk_parameters)
+        else:
+            for w in batches(data["fit"], rng, 16, fingerprint):
+                (m(w) / 2).backward()
         torch.nn.utils.clip_grad_norm_(m.parameters(), 3, error_if_nonfinite=True)
         opt.step()
     write(

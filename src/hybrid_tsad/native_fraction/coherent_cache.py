@@ -5,6 +5,7 @@ from .coherent_state import WIDTHS, mapping
 
 SIZES = WIDTHS + (5, 1, 5, 25, 1)
 WIDTH = sum(SIZES)
+INCREMENT_WIDTH = WIDTH + 20
 
 
 @torch.no_grad()
@@ -14,7 +15,8 @@ def extract(m, x):
     design = torch.cat((torch.ones_like(v[..., :1, :]), v), -2)
     r = x[:, 64:].mT - d - (c[..., None] * design).sum(-2)
     pd = base @ design.mT
-    flat = [a.reshape(*c.shape[:2], n) for a, n in zip(f, WIDTHS, strict=True)]
+    widths = WIDTHS + (16, 4) if m.version.startswith("increment_") else WIDTHS
+    flat = [a.reshape(*c.shape[:2], n) for a, n in zip(f, widths, strict=True)]
     return torch.cat(
         (
             *flat,
@@ -29,11 +31,19 @@ def extract(m, x):
 
 
 def evaluate(cache, w, details=False, *, density=False, without_peer=False):
-    *f, c0, q0, cross, gram, logdet = cache.split(SIZES, -1)
+    incremental = cache.size(-1) == INCREMENT_WIDTH
+    sizes = WIDTHS + (16, 4) + SIZES[len(WIDTHS) :] if incremental else SIZES
+    *f, c0, q0, cross, gram, logdet = cache.split(sizes, -1)
     f[3] = f[3].unflatten(-1, (4, 4))
     f[7] = f[7].unflatten(-1, (4, 4))
     f[8] = f[8].unflatten(-1, (4, 2))
-    c, logv, lv, alpha, g = mapping(f, w[:20].reshape(4, 5), w[20:])
+    if incremental:
+        from .increment_model import unpack
+
+        f[10] = f[10].unflatten(-1, (4, 4))
+        c, logv, lv, alpha, g = unpack(f, w)
+    else:
+        c, logv, lv, alpha, g = mapping(f, w[:20].reshape(4, 5), w[20:])
     if without_peer:
         c = torch.cat((lv[..., None], torch.zeros_like(c[..., 1:])), -1)
     delta = c - c0
@@ -64,7 +74,11 @@ def check(seed, init, arm):
         errors = []
         for shift in (0, 0.045):
             w = torch.full(
-                (36,), shift, device=x.device, dtype=torch.float64, requires_grad=True
+                (44 if arm.startswith("increment_") else 36,),
+                shift,
+                device=x.device,
+                dtype=torch.float64,
+                requires_grad=True,
             )
             mu, p, *_ = ref.physical(x.double(), w)
             r = x[:, 64:].mT - mu
