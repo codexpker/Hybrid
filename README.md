@@ -1,6 +1,6 @@
 # Hybrid TSAD 独立研究工程
 
-当前模型用接收变量查询学习正常关系对自身预测的增量，并在部署和目标适配时保留同一条件精度与异常判据。[方法](docs/experiments/receiver_increment/METHOD.md) · [三组结果](docs/experiments/receiver_increment/RESULTS.md) · [四指标表](docs/experiments/receiver_increment/TABLES.md) · [研究稿](manuscript/next_generation_20261115/draft.md) · [前版结果](docs/experiments/receiver_coherent/RESULTS.md)
+当前模型用正常源上可观测的 peer 响应范围约束接收变量预测，同时保留状态、物理滞后和随适配变化的条件精度。[排序归因](docs/experiments/receiver_response_gap/DETECTION_GAP.md) · [方法](docs/experiments/receiver_response_gap/NEXT_METHOD.md) · [正式比较](docs/experiments/receiver_response_gap/TABLES.md) · [研究稿](manuscript/next_generation_20261115/draft.md) · [前版](docs/experiments/receiver_increment/RESULTS.md)
 
 ## 2026-11-22 原生 LEFT 局部跨通道评分保持，源端前检完成
 

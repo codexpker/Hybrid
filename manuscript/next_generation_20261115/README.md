@@ -1,6 +1,6 @@
-# Learning the predictive increment of multivariate normal responses
+# Source-supported peer responses for conditional multivariate anomaly detection
 
-[Active manuscript](draft.md) · [Current mathematical definition](../../docs/experiments/receiver_increment/METHOD.md) · [Three-group results](../../docs/experiments/receiver_increment/RESULTS.md) · [Absolute metrics](../../docs/experiments/receiver_increment/TABLES.md). The [preceding receiver model](../../docs/experiments/receiver_coherent/RESULTS.md) and historical PDFs retain their archived identities.
+[Active manuscript](draft.md) · [Method and training](../../docs/experiments/receiver_response_gap/NEXT_METHOD.md) · [Ranking attribution](../../docs/experiments/receiver_response_gap/DETECTION_GAP.md) · [Complete comparisons](../../docs/experiments/receiver_response_gap/TABLES.md). The [previous predictive-increment model](../../docs/experiments/receiver_increment/RESULTS.md) and earlier PDFs retain their archived identities.
 
 ## Archived history-conditioned TimeRadar
 

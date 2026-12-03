@@ -84,7 +84,13 @@ def run(inp, arm, seed, init, normal_windows):
 
     weights = {}
     steps = {}
-    if arm in ("adaptive", "response_adaptive", "coherent_full", "increment_full"):
+    if arm in (
+        "adaptive",
+        "response_adaptive",
+        "coherent_full",
+        "increment_full",
+        "envelope_full",
+    ):
         assert ident["plan"] == digest(inp / "plan.npz")
         plan = dict(np.load(inp / "plan.npz"))
         modes = (
@@ -118,7 +124,14 @@ def run(inp, arm, seed, init, normal_windows):
         qp
         if init == "random"
         else (min(pp[0], qp[0]), max(pp[1], qp[1]))
-        if arm in ("adaptive", "response_adaptive", "coherent_full", "increment_full")
+        if arm
+        in (
+            "adaptive",
+            "response_adaptive",
+            "coherent_full",
+            "increment_full",
+            "envelope_full",
+        )
         else pp
     )
     scores = {}
@@ -146,6 +159,7 @@ def run(inp, arm, seed, init, normal_windows):
                     "response_adaptive",
                     "coherent_full",
                     "increment_full",
+                    "envelope_full",
                 ):
                     add("Z_query", zz, a, b, qp)
                     # Same source weights; remove only the centered peer contribution in deployment.
@@ -214,6 +228,7 @@ def main(shard, total, seeds=SEEDS, arms=ARMS):
                 "response_adaptive",
                 "coherent_full",
                 "increment_full",
+                "envelope_full",
             ):
                 for init in ("source", "random"):
                     write(
@@ -227,6 +242,7 @@ def main(shard, total, seeds=SEEDS, arms=ARMS):
                     "response_adaptive",
                     "coherent_full",
                     "increment_full",
+                    "envelope_full",
                 ):
                     run(inp, arm, seed, "random", normals_by_task)
 

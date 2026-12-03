@@ -119,6 +119,8 @@ COHERENT_ARMS = (
 
 
 def output_root(arm):
+    if arm.startswith("envelope_"):
+        return Path("results/receiver_response_gap")
     if arm.startswith("increment_"):
         return Path("results/receiver_increment")
     if arm in COHERENT_ARMS:
@@ -149,6 +151,10 @@ def fresh(arm, seed):
 
 @lru_cache(16)
 def parent(arm, seed, init="source"):
+    if arm.startswith("envelope_"):
+        from .response_envelope import load_parent
+
+        return load_parent(arm, seed, init)
     path = output_root(arm) / "models" / f"{arm}_{seed}"
     m = fresh(arm, seed)
     if init == "random":

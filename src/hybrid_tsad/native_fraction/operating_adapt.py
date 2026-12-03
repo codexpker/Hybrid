@@ -15,12 +15,14 @@ FIELD_WIDTHS = (4, 16, 5, 16, 4, 4, 1, 5, 1, 5, 25)
 
 
 def source_energy(cache, *, without_peer=False):
-    if cache.shape[-1] in (coherent_cache.WIDTH, coherent_cache.INCREMENT_WIDTH):
+    if cache.shape[-1] in (
+        coherent_cache.WIDTH,
+        coherent_cache.INCREMENT_WIDTH,
+        coherent_cache.ENVELOPE_WIDTH,
+    ):
         return coherent_cache.evaluate(
             cache,
-            cache.new_zeros(
-                44 if cache.size(-1) == coherent_cache.INCREMENT_WIDTH else 36
-            ),
+            cache.new_zeros(44 if cache.size(-1) != coherent_cache.WIDTH else 36),
             without_peer=without_peer,
         )
     *_, coeff, q, cross, gram = cache.split(FIELD_WIDTHS, -1)
@@ -80,7 +82,11 @@ def extract(m, x, *, with_dc=False):
 
 
 def evaluate(cache, w, details=False):
-    if cache.shape[-1] in (coherent_cache.WIDTH, coherent_cache.INCREMENT_WIDTH):
+    if cache.shape[-1] in (
+        coherent_cache.WIDTH,
+        coherent_cache.INCREMENT_WIDTH,
+        coherent_cache.ENVELOPE_WIDTH,
+    ):
         return coherent_cache.evaluate(cache, w, details)
     scene, role, lv, load, bias, mask, gain, coeff0, q0, cross, gram = cache.split(
         FIELD_WIDTHS, -1
@@ -138,7 +144,7 @@ def replay(seed, init, arm="adaptive"):
 
 
 def check(seed, init, arm="adaptive"):
-    if arm.startswith(("coherent_", "increment_")):
+    if arm.startswith(("coherent_", "increment_", "envelope_")):
         return coherent_cache.check(seed, init, arm)
     m, sha = parent(arm, seed, init)
     x = next(batches(groups("source")["select"], np.random.default_rng(8021), 8))
@@ -189,7 +195,9 @@ def train(feat, plans, seed, init, mode, scale, arm="adaptive"):
         )
         weights = torch.as_tensor(plans["weights"], dtype=torch.float32, device="cuda")
     w = torch.zeros(
-        44 if arm.startswith("increment_") else 36, device="cuda", requires_grad=True
+        44 if arm.startswith(("increment_", "envelope_")) else 36,
+        device="cuda",
+        requires_grad=True,
     )
     first = torch.zeros_like(w)
     second = first.clone()
@@ -212,7 +220,7 @@ def train(feat, plans, seed, init, mode, scale, arm="adaptive"):
     lr = schedule[0].clone()
 
     def likelihood(batch, robust):
-        if arm.startswith(("coherent_", "increment_")):
+        if arm.startswith(("coherent_", "increment_", "envelope_")):
             q, ld = coherent_cache.evaluate(batch, w, density=True)
         else:
             q, ld = evaluate(batch, w), 0

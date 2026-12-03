@@ -10,7 +10,10 @@ from build_anchored_receiver import render
 D = Path(__file__).resolve().parents[1] / "docs/experiments/receiver_operating_state"
 
 
-def build(destination=D, *, response=False, coherent=False, increment=False):
+def build(
+    destination=D, *, response=False, coherent=False, increment=False, envelope=False
+):
+    increment = increment or envelope
     coherent = coherent or increment
     response = response or coherent
     D = destination
@@ -45,6 +48,14 @@ def build(destination=D, *, response=False, coherent=False, increment=False):
             "increment_time_prec",
             "no_peer_response",
         ]
+    if envelope:
+        full = "envelope_full"
+        controls = [
+            "envelope_uncapped",
+            "envelope_time_repr",
+            "envelope_time_prec",
+            "no_peer_response",
+        ]
     df = pd.read_csv(D / "entity.csv")
     elig = set(df[df.name == "F"].task)
     eligibility = D.parent / "timeradar_history_smd28/F_support_eligibility.json"
@@ -73,7 +84,9 @@ def build(destination=D, *, response=False, coherent=False, increment=False):
             pd.read_csv(
                 D.parent
                 / (
-                    "receiver_coherent/entity.csv"
+                    "receiver_increment/entity.csv"
+                    if envelope
+                    else "receiver_coherent/entity.csv"
                     if increment
                     else "receiver_response/entity.csv"
                     if coherent
@@ -81,7 +94,9 @@ def build(destination=D, *, response=False, coherent=False, increment=False):
                 )
             )
             .query(
-                "panel=='public' and name=='Z' and variant=='coherent_full'"
+                "panel=='public' and name=='Z' and variant=='increment_full'"
+                if envelope
+                else "panel=='public' and name=='Z' and variant=='coherent_full'"
                 if increment
                 else "panel=='public' and name=='Z' and variant=='response_adaptive'"
                 if coherent
@@ -163,7 +178,9 @@ def build(destination=D, *, response=False, coherent=False, increment=False):
     public = pd.concat([mac[mac.panel == "public"], prev, ext])
     md = [
         (
-            "# Receiver-conditioned predictive increments"
+            "# Normal-source support for the conditional peer response"
+            if envelope
+            else "# Receiver-conditioned predictive increments"
             if increment
             else "# Same-state peer innovation and conditional uncertainty"
             if coherent
@@ -229,7 +246,9 @@ def build(destination=D, *, response=False, coherent=False, increment=False):
                 [
                     (
                         "previous_state",
-                        "Prior operating state",
+                        "Prior predictive increment"
+                        if envelope
+                        else "Prior operating state",
                         "Normal sources / target scaler",
                     )
                 ]
@@ -244,7 +263,9 @@ def build(destination=D, *, response=False, coherent=False, increment=False):
             ),
             (
                 full,
-                "Receiver-conditioned predictive increment"
+                "Source-supported peer response"
+                if envelope
+                else "Receiver-conditioned predictive increment"
                 if increment
                 else "Same-state conditional receiver"
                 if coherent
@@ -255,13 +276,32 @@ def build(destination=D, *, response=False, coherent=False, increment=False):
             ),
         ],
     )
+    labels = (
+        {
+            "envelope_full": "Source-supported peer response",
+            "envelope_uncapped": "Unrestricted response, matched dispersion fit",
+            "envelope_time_repr": "Time-domain representation",
+            "envelope_time_prec": "Time-diagonal precision",
+            "no_peer_response": "Own forecast, same fitted precision",
+            "Z": "Frozen source (Z)",
+            "U": "Robust mixed update with replay",
+            "replay": "Gaussian mixed update with replay",
+            "ordinary32": "Gaussian target-only update",
+            "fixed_state": "Robust replay with fixed state",
+            "normal_support": "Normal support continuation",
+            "F": "Single-event adaptation (F)",
+            "random_F": "Single-event F, random network",
+        }
+        if envelope
+        else {}
+    )
     for cohort, group in mac[mac.panel == "query"].groupby("cohort"):
         display(
             "table2_" + cohort,
             "2. Isolated QUERY, " + cohort,
             group,
             [
-                (k, k, cohort)
+                (k, labels.get(k, k), cohort)
                 for k in all_query + ["normal_support", "F", "random_F"]
                 if k in set(group.method)
             ],
@@ -273,7 +313,7 @@ def build(destination=D, *, response=False, coherent=False, increment=False):
         [
             (
                 k,
-                k,
+                labels.get(k, k),
                 (
                     "Same weights"
                     if k in ("without_dc", "no_peer_response")

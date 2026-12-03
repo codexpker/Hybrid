@@ -29,7 +29,8 @@ def main(arm="coherent_full", destination=COHERENT_OUT):
             cache = extract(m, x)
             with np.load(folder / "scores.npz") as bank:
                 for mode, vector in {
-                    "Z": [0.0] * (44 if arm.startswith("increment_") else 36),
+                    "Z": [0.0]
+                    * (44 if arm.startswith(("increment_", "envelope_")) else 36),
                     **receipt["weights"],
                 }.items():
                     w = torch.tensor(

@@ -5,8 +5,8 @@
 | 节点 | 当前研究任务 | 实际进度 |
 |---|---|---|
 | 12 月 2–3 日 | 端点接收变量条件检测、正常源学习及开发验证 | 12 月 2 日完成。固定正常水平约束与杠杆保护，验证接收变量真值隔离、正常条件均值和不确定性。[定义](experiments/receiver_conditional/METHOD.md) |
-| 12 月 4–8 日 | 公开比较、同模型 Z/U/F 与机制消融 | 12 月 3 日执行接收变量查询与预测增量学习的匹配三种子比较。公共及 U 保留 SMD 全部 28 台，F 及其同轴对照保留 10 台。[绝对指标](experiments/receiver_increment/TABLES.md) · [前版](experiments/receiver_coherent/RESULTS.md) |
-| 12 月 9–10 日 | 方法正文与贡献范围 | 研究稿承接正常预测、完整部署评分及适配结果，分别判断短时延迟、弱变化与支持迁移的证据。[整组判断](experiments/receiver_increment/RESULTS.md) |
+| 12 月 4–8 日 | 公开比较、同模型 Z/U/F 与必要消融 | 12 月 3 日提前执行同权重真实排序归因和统一响应范围修订。公共与 U 覆盖 SMD28，F 及其对照为原合格 10 台。[排序归因](experiments/receiver_response_gap/DETECTION_GAP.md) · [正式比较](experiments/receiver_response_gap/TABLES.md) |
+| 12 月 9–10 日 | 方法正文与贡献边界 | 研究稿围绕 peer 在什么条件下解释正常变化及异常偏离展开。[整组判断](experiments/receiver_response_gap/RESULTS.md) · [前版](experiments/receiver_increment/RESULTS.md) |
 | 12 月 11 日 | 导师审阅 | 原定节点保留。 |
 | 12 月 12 日 | 阶段总结 | 按实测贡献判断方法成熟度。 |
 

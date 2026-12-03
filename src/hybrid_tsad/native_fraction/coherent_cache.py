@@ -6,6 +6,7 @@ from .coherent_state import WIDTHS, mapping
 SIZES = WIDTHS + (5, 1, 5, 25, 1)
 WIDTH = sum(SIZES)
 INCREMENT_WIDTH = WIDTH + 20
+ENVELOPE_WIDTH = INCREMENT_WIDTH + 2
 
 
 @torch.no_grad()
@@ -17,7 +18,7 @@ def extract(m, x):
     pd = base @ design.mT
     widths = WIDTHS + (16, 4) if m.version.startswith("increment_") else WIDTHS
     flat = [a.reshape(*c.shape[:2], n) for a, n in zip(f, widths, strict=True)]
-    return torch.cat(
+    packed = torch.cat(
         (
             *flat,
             c,
@@ -29,8 +30,22 @@ def extract(m, x):
         -1,
     ).contiguous()
 
+    if hasattr(m, "envelope_arm"):
+        return torch.cat(
+            (
+                packed,
+                m.radius_sq.expand_as(packed[..., :1]),
+                m.dispersion.expand_as(packed[..., :1]),
+            ),
+            dim=-1,
+        )
+    return packed
+
 
 def evaluate(cache, w, details=False, *, density=False, without_peer=False):
+    envelope = cache.shape[-1] == ENVELOPE_WIDTH
+    if envelope:
+        cache, radius, dispersion = cache.split((INCREMENT_WIDTH, 1, 1), dim=-1)
     incremental = cache.size(-1) == INCREMENT_WIDTH
     sizes = WIDTHS + (16, 4) + SIZES[len(WIDTHS) :] if incremental else SIZES
     *f, c0, q0, cross, gram, logdet = cache.split(sizes, -1)
@@ -44,6 +59,16 @@ def evaluate(cache, w, details=False, *, density=False, without_peer=False):
         c, logv, lv, alpha, g = unpack(f, w)
     else:
         c, logv, lv, alpha, g = mapping(f, w[:20].reshape(4, 5), w[20:])
+    if envelope:
+        from .response_envelope import multiplier
+
+        own = torch.cat((lv[..., None], torch.zeros_like(c[..., 1:])), dim=-1)
+        raw = c - own
+        norm = (raw[..., None, :] @ gram.unflatten(-1, (5, 5)) @ raw[..., None])[
+            ..., 0, 0
+        ] * (-logv).exp()
+        c = own + multiplier(norm, radius[..., 0])[..., None] * raw
+        logv = logv + dispersion[..., 0].log()
     if without_peer:
         c = torch.cat((lv[..., None], torch.zeros_like(c[..., 1:])), -1)
     delta = c - c0
@@ -74,7 +99,7 @@ def check(seed, init, arm):
         errors = []
         for shift in (0, 0.045):
             w = torch.full(
-                (44 if arm.startswith("increment_") else 36,),
+                (44 if arm.startswith(("increment_", "envelope_")) else 36,),
                 shift,
                 device=x.device,
                 dtype=torch.float64,

@@ -90,14 +90,25 @@ def observe(m, scale, w, rc):
         )
 
 
-def run(arms=("adaptive", "interval", "time", "fourier"), out=OUT):
+def run(
+    arms=("adaptive", "interval", "time", "fourier"),
+    out=OUT,
+    *,
+    source_out=None,
+    record_seed=680001,
+    platform_seed=721031,
+):
+    out.mkdir(parents=True, exist_ok=True)
+    source_out = out if source_out is None else source_out
     tic = time.monotonic()
     rows = []
     traces = []
-    levels, level_id = regime(721031, 96)
+    levels, level_id = regime(platform_seed, 96)
     for seed in SEEDS:
         for arm in arms:
-            while not (out / "models" / f"{arm}_{seed}" / "receipt.json").exists():
+            while not (
+                source_out / "models" / f"{arm}_{seed}" / "receipt.json"
+            ).exists():
                 time.sleep(2)
             m, _ = parent(arm, seed)
             unit = calibration(arm, seed, "source")
@@ -113,7 +124,7 @@ def run(arms=("adaptive", "interval", "time", "fourier"), out=OUT):
                     else ["clean", "propagated", "violation"]
                 ):
                     if label == "response":
-                        w, ids = records(680001, 96, lag, noise, view)
+                        w, ids = records(record_seed, 96, lag, noise, view)
                         rc = ids[:, 4]
                     else:
                         w = levels[view][:, t - 71 : t + 1]
