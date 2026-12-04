@@ -1,0 +1,38 @@
+{
+  "same_source_initial_state": true,
+  "source_selection": "earliest minimum SOURCE SELECT classification loss",
+  "continuation_plan": "77c9cc32b682d41e8151b774b6840f196d445503b599bc5999456f3f6c944131",
+  "batch_single_score_error": 4.76837158203125e-07,
+  "exact_generic_actual_window_audit": [
+    {
+      "role": "fit",
+      "source": "TEP",
+      "relative_energy_error_max": 5.345189038052922e-07,
+      "changed_entry_mismatch": 0
+    },
+    {
+      "role": "fit",
+      "source": "HAI",
+      "relative_energy_error_max": 1.8307445088794339e-06,
+      "changed_entry_mismatch": 0
+    },
+    {
+      "role": "select",
+      "source": "TEP",
+      "relative_energy_error_max": 3.1694858648734225e-07,
+      "changed_entry_mismatch": 0
+    },
+    {
+      "role": "select",
+      "source": "HAI",
+      "relative_energy_error_max": 1.2546349807962542e-06,
+      "changed_entry_mismatch": 0
+    }
+  ],
+  "parameters": 12724,
+  "no_target_training_in_S": true,
+  "no_target_anomaly_labels_in_losses": true,
+  "conditional_predictor_not_present": true,
+  "score": "single shared learned logit",
+  "seconds": 4.287652850616723
+}

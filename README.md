@@ -1,6 +1,6 @@
 # Hybrid TSAD 独立研究工程
 
-当前已完成固定 C880 的真实公开检测、混合 U 与共享源续训 S。源端机制保持未转化为普遍 AP 增量，目标数据与保留任务作用按域区分。[完整结果](docs/experiments/source_discrimination/C880_RESULTS.md) · [方法与固定对照](docs/experiments/source_discrimination/C880_METHOD.md) · [活跃研究稿](manuscript/next_generation_20261115/draft.md)。工作父模型 4c907711、receiver_response_gap 及旧结果继续保留；本轮不新增 F、种子或坐标实验。
+当前已完成跨背景代理检测对象与目标时间配对的固定开发包。新共享 logit 的公共 Z 明显弱于工作父模型；PSM 的关系模型 U 有局部目标贡献，SWaT 未超过源续训 S，整体检测与机制优势尚未建立。[本轮结果](docs/experiments/source_discrimination/cross_background/RESULTS.md) · [唯一模型定义](docs/experiments/source_discrimination/cross_background/METHOD.md) · [复现入口](docs/experiments/source_discrimination/cross_background/REPRODUCTION.md)。4c907711、receiver_response_gap、C880 及旧资产继续保留；本版不包含 F、SMD U、额外种子或坐标消融。
 
 ## 2026-11-22 原生 LEFT 局部跨通道评分保持，源端前检完成
 

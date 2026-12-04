@@ -1,5 +1,9 @@
-# Native multivariate fractional-coordinate model
+# Active method definition: cross-background proxy reference
 
-The current [precision and normal-evidence revision](../../docs/experiments/native_fraction_revision/METHOD.md) has a [complete three-seed comparison and diagnostic figure](../../docs/experiments/native_fraction_revision/RESULTS.md). The original model and archived reports follow.
+The current complete model definition is [cross-background representation and single logit](../../docs/experiments/source_discrimination/cross_background/METHOD.md), with [fixed development protocol](../../docs/experiments/source_discrimination/cross_background/PROTOCOL.md).
 
-The maintained [mathematical definition, causal input, density, objectives and Z/N/U/F permissions](../../docs/experiments/native_fraction/METHOD.md) correspond to the [runnable model](../../src/hybrid_tsad/native_fraction/model.py) and its three-seed study. The [previous TimeRadar conditional model definition](method_normal_agreement_frozen.md) is archived.
+The working parent remains4c907711. C880 and its complete public/U/S package are finished as a separately identified experiment: source proxy discrimination and delay retention did not establish general real AP gains; source-only S exposed domain-dependent target-data effects. [C880 closure](../../docs/experiments/source_discrimination/C880_RESULTS.md)
+
+This round trains a new shared native detector initialized only from compatible4c encoding weights. It reads raw history/current tokens and physical-lag relationships, not an old NLL. True normal source windows and proxy disruptions define the source task; preserving views are not certified normal. R/G share architecture and matched qualified exposure. Target U adds actual H/Y time correspondence, not normal labels.
+
+The current authorized package is two source fits, public Z on PSM/SWaT/SMD28, four PSM/SWaT U and two shared S. It completed on 4 December 2026, ahead of the 5 December development milestone. The [results](../../docs/experiments/source_discrimination/cross_background/RESULTS.md) do not support replacing the working parent: new public Z is substantially worse, while PSM R-U has only a limited same-version positive and SWaT R-U does not exceed S. No new SMD U/F, extra seed, coordinate ablation or claim of complete-method maturity is made. [Earlier native definition](method_definition_native_archived.md) and all historical models remain archived under their own identities.

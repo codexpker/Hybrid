@@ -396,6 +396,77 @@ def c880_tables():
         write(z, "c880_optimizer_effect")
 
 
+
+def cross_tables():
+    d=OUT/"cross_background"
+    if not (d/"entity.csv").exists():return
+    t=pd.read_csv(d/"entity.csv")
+    t["domain"]=t.task.where(~t.task.str.startswith("machine"),"SMD")
+    def emit(frame,name):
+        frame.to_csv(d/(name+".csv"),index=False)
+        shown=frame.replace({"SWAT":"SWaT"}).fillna("NA")
+        (d/(name+".md")).write_text(shown.to_markdown(index=False,floatfmt=".6f")+"\n",encoding="utf-8")
+        (d/(name+".tex")).write_text(frame.replace({"SWAT":"SWaT"}).to_latex(index=False,float_format="%.6f",escape=True,na_rep="NA"),encoding="utf-8")
+    pub=t.query("panel=='public'").groupby(["domain","variant"])[M].mean().reset_index()
+    pub["arm"]=pub.variant.str.replace("cross_","",regex=False)
+    pub["entities"]=pub.domain.map({"PSM":1,"SWAT":1,"SMD":28})
+    pub["training_seeds"]=1
+    pub["training"]="shared true-normal source + declared proxy labels; existing target scaler only"
+    pub["availability"]="completed eight-point block end"
+    refs=pd.read_csv(OUT/"c880_public_comparison.csv")
+    refs=refs[~refs.arm.isin(["B","G"])].copy()
+    refs["identity"]="archived method reference; not a loss-only ablation"
+    pub["identity"]="new single-logit model"
+    pub["requested_entities"]=pub["entities"]
+    pub["permission_group"]="shared source with proxy labels"
+    cols=["domain","arm",*M,"entities","training_seeds","training","availability","identity"]
+    extra=[k for k in ("AP_sd","ROC_AUC_sd","VUS_PR_sd","VUS_ROC_sd","requested_entities","permission_group") if k in refs]
+    emit(pd.concat([pub,refs],ignore_index=True)[cols+extra],"table1_public")
+    q=t.query("panel=='query' and domain!='SMD'").groupby(["domain","variant","name"])[M].mean().reset_index()
+    q["arm"]=q.variant.str.replace("cross_","",regex=False)
+    q["entities"]=1;q["training_seeds"]=1
+    q["training"]=q.name.map({"Z":"shared source only; target scaler","S":"source-only continuation; no target task",
+        "U":"mixed target time pairing + matched source proxy replay"})
+    emit(q[["domain","arm","name",*M,"entities","training_seeds","training"]],"table2_query")
+    old=pd.read_csv(OUT/"c880_query_absolute.csv").query("domain!='SMD'").copy()
+    old["identity"]="archived different detector / permissions; not strict R/G control"
+    q["identity"]="current fixed single-logit version"
+    emit(pd.concat([q,old],ignore_index=True)[["domain","arm","name",*M,"entities","training_seeds","training","identity"]],"query_with_references")
+    pairs=[]
+    for domain in ("PSM","SWAT"):
+        for arm in ("R","G"):
+            v=q[(q.domain==domain)&(q.arm==arm)].set_index("name")
+            for a,b in (("U","Z"),("U","S"),("S","Z")):
+                pairs.append(dict(domain=domain,contrast=arm+" "+a+" minus "+b,**{m:v.loc[a,m]-v.loc[b,m] for m in M},entities=1,training_seeds=1))
+        for mode in ("Z","U","S"):
+            r=q[(q.domain==domain)&(q.arm=="R")&(q.name==mode)].iloc[0]
+            g=q[(q.domain==domain)&(q.arm=="G")&(q.name==mode)].iloc[0]
+            pairs.append(dict(domain=domain,contrast="R minus G "+mode,**{m:r[m]-g[m] for m in M},entities=1,training_seeds=1))
+    emit(pd.DataFrame(pairs),"query_pairs")
+    z=t.query("panel=='public'").pivot(index="task",columns="variant",values=M)
+    p=pd.DataFrame({m:z[m]["cross_R"]-z[m]["cross_G"] for m in M}).reset_index()
+    p["domain"]=p.task.where(~p.task.str.startswith("machine"),"SMD")
+    emit(p,"public_paired_entity")
+    spread=[]
+    for metric in M:
+        vals=p.query("domain=='SMD'")[metric]
+        spread.append(dict(metric=metric,devices=len(vals),mean=vals.mean(),median=vals.median(),
+            device_sample_sd=vals.std(ddof=1),wins=int((vals>0).sum()),ties=int((vals==0).sum()),losses=int((vals<0).sum()),
+            top3_positive_share=vals.clip(lower=0).nlargest(3).sum()/max(vals.clip(lower=0).sum(),1e-30)))
+    emit(pd.DataFrame(spread),"smd_spread")
+    emit(t.query("domain=='SMD' and panel=='public'")[["task","variant",*M,"start","stop","positives"]],"smd28_public")
+    for name in ("source_metrics","curve"):
+        emit(pd.read_csv(d/(name+".csv")),name+"_table")
+    mech=pd.read_csv(d/"mechanism.csv")
+    emit(mech,"mechanism_strata")
+    emit(mech.groupby(["arm","stage","task","bank","kind","scope"])[["AUC","delta_mean","delta_median","weight_positive","weight_negative"]].mean().reset_index(),"table3_mechanism")
+    scope=[]
+    for domain in ("PSM","SWAT","SMD"):
+        for mode in ("public Z","QUERY Z","QUERY U","QUERY S","F","coordinate ablation","extra training seeds"):
+            done=(mode in ("public Z","QUERY Z")) or (domain!="SMD" and mode in ("QUERY U","QUERY S"))
+            scope.append(dict(domain=domain,comparison=mode,status="executed" if done else "not executed this version",entities=(28 if domain=="SMD" else 1) if done else 0,training_seeds=1 if done else 0))
+    emit(pd.DataFrame(scope),"scope")
+
 def main():
     t = pd.read_csv(OUT / "entity.csv")
     assert set(t.seed) == {2025} and t.task.nunique() == 30
@@ -560,6 +631,7 @@ def main():
     )
     dose_tables()
     c880_tables()
+    cross_tables()
     print("all30 tasks, single development seed, complete matched tables")
 
 

@@ -1,0 +1,49 @@
+{
+  "old_pool": "f962e78c94a01b3e61235b1d25cb1e3ef436866a236af4a329d242b147de47f3",
+  "pool": "db7d0f365aa447f031495a3ebf36024c275aa5de77c06c4a53050446ace116f7",
+  "source_plan": "46f5496d138dd1765b71faa78340be4afdaed742dd2dc0370ef214bdf9c72a94",
+  "continuation_plan": "77c9cc32b682d41e8151b774b6840f196d445503b599bc5999456f3f6c944131",
+  "generic_seed": 875001,
+  "audit": [
+    {
+      "role": "fit",
+      "source": "TEP",
+      "qualified": 3823,
+      "source_total": 4096,
+      "support_equal": true,
+      "max_relative_energy_error": 2.949622910364269e-07,
+      "energy_median": 1.6603072881698608,
+      "changed_entries_mean": 5.918388843536377
+    },
+    {
+      "role": "fit",
+      "source": "HAI",
+      "qualified": 4076,
+      "source_total": 4096,
+      "support_equal": true,
+      "max_relative_energy_error": 3.078438624015689e-07,
+      "energy_median": 0.2194618284702301,
+      "changed_entries_mean": 6.552502632141113
+    },
+    {
+      "role": "select",
+      "source": "TEP",
+      "qualified": 122,
+      "source_total": 128,
+      "support_equal": true,
+      "max_relative_energy_error": 2.494708439826354e-07,
+      "energy_median": 1.3428840637207031,
+      "changed_entries_mean": 5.393442153930664
+    },
+    {
+      "role": "select",
+      "source": "HAI",
+      "qualified": 128,
+      "source_total": 128,
+      "support_equal": true,
+      "max_relative_energy_error": 2.6058810931317566e-07,
+      "energy_median": 0.254340261220932,
+      "changed_entries_mean": 6.140625
+    }
+  ]
+}

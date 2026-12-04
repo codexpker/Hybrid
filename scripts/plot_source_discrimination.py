@@ -199,3 +199,69 @@ if (cd / "entity.csv").exists():
     ax.legend(fontsize=8)
     ax.spines[["top", "right"]].set_visible(False)
     fg.savefig(D / "c880_mechanism.png", dpi=180)
+
+
+# New detector: deterministic architecture and fixed-score evidence, without a PDF.
+X = D / "cross_background"
+if (X / "METHOD.md").exists():
+    from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+    matplotlib.rcParams["svg.hashsalt"] = "cross-background-v1"
+    fig, ax = plt.subplots(figsize=(14, 7), layout="constrained")
+    ax.set(xlim=(0,14),ylim=(0,7));ax.axis("off")
+    def box(x,y,w,h,text,color="#e6eff7"):
+        ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle="round,pad=0.1",fc=color,ec="#35566f",lw=1))
+        ax.text(x+w/2,y+h/2,text,ha="center",va="center",fontsize=10)
+    def arrow(a,b):
+        ax.add_patch(FancyArrowPatch(a,b,arrowstyle="-|>",mutation_scale=14,lw=1.2,color="#35566f"))
+    box(.2,4.7,2.5,1.35,"Strict past H: 64 points\nlevel / scale retained\nshared fractional encoder")
+    box(.2,2.25,2.5,1.4,"Arrived Y: 8 points\nraw-time sender blocks\nlags 0 / 4 / 8 / 16")
+    box(3.25,3.7,3.0,1.8,"History-conditioned FRFT\nshared coordinate per window\nreceiver queries, sender keys\nself/lag0 masked; null allowed")
+    box(7.0,3.7,2.6,1.8,"Shared variable fusion\nlearned variable pooling\n12,724 trainable parameters")
+    box(10.4,3.85,3.2,1.5,"ONE detection logit s(H,Y)\nNo NLL, V or score fusion\nPublished at completed Y end", "#dceee6")
+    arrow((2.7,5.2),(3.25,4.9));arrow((2.7,3.05),(3.25,4.2))
+    arrow((6.25,4.6),(7.0,4.6));arrow((9.6,4.6),(10.4,4.6))
+    box(3.2,.35,4.45,1.65,"Source classification, R or G\nreal normal: softplus(s)\nproxy disrupted: softplus(-s)\npreserve views: diagnostics only")
+    box(8.2,.35,5.35,1.65,"U: source task + H/Y InfoNCE\nH-only and Y-only embeddings share detector maps\nactual time positives; disjoint-footprint negatives\nS: identical source continuation, no target forward")
+    arrow((5.5,2),(5.5,3.7));arrow((10.3,2),(10.3,3.85))
+    ax.text(.25,.7,"Conceptual inheritance:\nTimeRadar FRFT idea;\nindependent native detector",fontsize=9,color="#35566f")
+    fig.suptitle("Cross-background proxy detector and temporal correspondence",fontsize=14)
+    fig.savefig(X/"architecture.svg", metadata={"Date":None})
+    svg=X/"architecture.svg"
+    svg.write_text("\n".join(line.rstrip() for line in svg.read_text(encoding="utf-8").splitlines())+"\n",encoding="utf-8")
+    fig.savefig(X/"architecture.png",dpi=180)
+    plt.close(fig)
+if (X/"table2_query.csv").exists():
+    t=pd.read_csv(X/"table2_query.csv")
+    fig,axs=plt.subplots(1,2,figsize=(11,4.6),layout="constrained")
+    for ax,domain in zip(axs,("PSM","SWAT")):
+        for arm,color in (("R","#246d8f"),("G","#b65a30")):
+            v=t[(t.domain==domain)&(t.arm==arm)].set_index("name")
+            ax.plot(range(3),[v.loc[k,"AP"] for k in ("Z","S","U")],marker="o",label=arm,color=color)
+        ax.set(xticks=range(3),xticklabels=["Z","Source-only S","Target time U"],ylim=(0,1),
+               title={"SWAT":"SWaT"}.get(domain,domain),ylabel="Same-QUERY AP")
+        ax.spines[["top","right"]].set_visible(False);ax.legend()
+    fig.suptitle("One development seed; U and S start independently from matching Z")
+    fig.savefig(X/"query.png",dpi=180);plt.close(fig)
+    c=pd.read_csv(X/"curve.csv")
+    fig,axs=plt.subplots(1,2,figsize=(11,4.4),layout="constrained")
+    for ax,metric in zip(axs,("loss","AUC")):
+        for arm,color in (("R","#246d8f"),("G","#b65a30")):
+            for source,style in (("TEP","-"),("HAI","--")):
+                v=c[(c.arm==arm)&(c.source==source)]
+                ax.plot(v.step,v[metric],ls=style,color=color,label=arm+" "+source)
+        ax.set(xlabel="Source update",ylabel="SOURCE SELECT "+metric)
+        ax.spines[["top","right"]].set_visible(False);ax.legend(fontsize=8)
+    fig.savefig(X/"source_learning.png",dpi=180);plt.close(fig)
+    m=pd.read_csv(X/"table3_mechanism.csv")
+    z=m[(m.stage=="source")&(m.bank=="archived")&(m.scope=="system")]
+    fig,ax=plt.subplots(figsize=(10,4.4),layout="constrained")
+    kinds=["delay","weak","violation","legal"]
+    for j,arm in enumerate(("R","G")):
+        v=z[z.arm==arm].set_index("kind")
+        ax.bar(np.arange(4)+(j-.5)*.32,[v.loc[k,"AUC"] for k in kinds],.32,label=arm)
+    ax.axhline(.5,ls="--",color="gray",lw=.8)
+    ax.set(xticks=range(4),xticklabels=["Delay / propagated","8-point weak / clean","Violation / legal","Legal / clean"],
+           ylabel="Deployed system-score AUC",ylim=(0,1))
+    ax.legend();ax.spines[["top","right"]].set_visible(False)
+    fig.suptitle("Original exposed bank; legal-vs-clean AUC is not false-positive rate")
+    fig.savefig(X/"mechanism.png",dpi=180);plt.close(fig)

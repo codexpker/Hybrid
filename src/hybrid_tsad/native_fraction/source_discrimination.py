@@ -3065,11 +3065,563 @@ def c880_verify():
     )
 
 
+
+# Direct cross-background classification; historical density experiments above are immutable.
+CROSS = OUT / "cross_background"
+
+
+def cross_model(path=None):
+    from .cross_background import CrossBackground
+    torch.manual_seed(2025)
+    if path is None:
+        parent_live = Live()
+        m = CrossBackground(parent_live.encoder).cuda()
+        m.parent_identity = parent_live.identity
+        del parent_live
+    else:
+        m = CrossBackground().cuda()
+        d = torch.load(path, weights_only=False, map_location="cuda")
+        m.load_state_dict(d["state"])
+        m.parent_identity = d["parent"]
+    return m
+
+
+def cross_save(m, path, **meta):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(dict(state=m.state_dict(), parent=m.parent_identity, **meta), path)
+
+
+def cross_prepare():
+    CROSS.mkdir(parents=True, exist_ok=True)
+    if (CROSS / "prepared.json").exists():
+        return
+    data = pool()
+    rng = torch.Generator(device="cuda").manual_seed(875001)
+    audit = []
+    for role in ("fit", "select"):
+        for d, item in enumerate(data[role]):
+            pr, di, mask = item["relation"]
+            ids = mask.nonzero().flatten()
+            clean = item["clean"][ids]
+            delta = di[ids]-clean
+            support = delta != 0
+            generic = torch.randn(delta.shape, generator=rng, device="cuda")*support
+            energy = delta.square().sum((1, 2), keepdim=True)
+            generic *= (energy / generic.square().sum((1, 2), keepdim=True).clamp_min(1e-30)).sqrt()
+            assert torch.isfinite(generic).all()
+            audit.append(dict(role=role, source=("TEP","HAI")[d], qualified=len(ids),
+                              source_total=len(mask), support_equal=bool(torch.equal(generic != 0, support)),
+                              max_relative_energy_error=float(((generic.square().sum((1,2), True)-energy).abs()/energy.clamp_min(1e-20)).max()),
+                              energy_median=float(energy.median()), changed_entries_mean=float(support.float().sum((1,2)).mean())))
+            data[role][d] = dict(clean=clean.cpu(), R=di[ids].cpu(),
+                                G=(clean+generic).cpu(), preserve=pr[ids].cpu(), original_ids=ids.cpu())
+    torch.save(data, CROSS / "pool.pt")
+    rng_np = np.random.default_rng(2058)
+    src = {str(d):rng_np.integers(len(data["fit"][d]["clean"]),size=(960,16)) for d in range(2)}
+    rng_np = np.random.default_rng(90127)
+    cont = {str(d):rng_np.integers(len(data["fit"][d]["clean"]),size=(2000,8)) for d in range(2)}
+    np.savez_compressed(CROSS/"source_plan.npz", **src)
+    np.savez_compressed(CROSS/"continuation_plan.npz", **cont)
+    write(CROSS/"prepared.json", dict(old_pool=digest(OUT/"source_pool.pt"), pool=digest(CROSS/"pool.pt"),
+          source_plan=digest(CROSS/"source_plan.npz"), continuation_plan=digest(CROSS/"continuation_plan.npz"),
+          generic_seed=875001, audit=audit))
+    print("Cross-background pool and matched plans sealed", audit, flush=True)
+
+
+def cross_data():
+    data = torch.load(CROSS/"pool.pt", weights_only=False)
+    for role in ("fit","select"):
+        for item in data[role]:
+            for k in ("clean","R","G","preserve"):
+                item[k] = item[k].cuda()
+    return data
+
+
+def cross_source(m, data, ids, arm, role="fit"):
+    loss = 0
+    for d, ix in enumerate(ids):
+        item=data[role][d]
+        x=torch.cat((item["clean"][ix], item[arm][ix]))
+        sc=m(x)
+        a,b=sc.chunk(2)
+        loss=loss+.5*(F.softplus(a).mean()+F.softplus(-b).mean())
+    return loss
+
+
+@torch.no_grad()
+def cross_evaluate(m, data, arm, role="select"):
+    from sklearn.metrics import roc_auc_score
+    rows=[]
+    for d,item in enumerate(data[role]):
+        scores={}
+        for k in ("clean",arm,"preserve","R"):
+            if k in scores: continue
+            scores[k]=torch.cat([m(item[k][j:j+64]) for j in range(0,len(item[k]),64)]).cpu().numpy()
+        normal,proxy=scores["clean"],scores[arm]
+        diff=proxy-normal
+        values=dict(source=("TEP","HAI")[d], role=role,
+                    normal_loss=float(np.logaddexp(0,normal).mean()),
+                    proxy_loss=float(np.logaddexp(0,-proxy).mean()),
+                    AUC=float(roc_auc_score(np.r_[np.zeros(len(normal)),np.ones(len(proxy))],np.r_[normal,proxy])),
+                    paired_win=float((diff>0).mean()), delta_mean=float(diff.mean()),delta_median=float(np.median(diff)),
+                    normal_mean=float(normal.mean()),normal_q95=float(np.quantile(normal,.95)),normal_q99=float(np.quantile(normal,.99)),
+                    preserve_mean=float(scores["preserve"].mean()),
+                    relation_win=float((scores["R"]>scores["preserve"]).mean()),
+                    relation_delta_median=float(np.median(scores["R"]-scores["preserve"])))
+        values["loss"]=values["normal_loss"]+values["proxy_loss"]
+        rows.append(values)
+    return rows
+
+
+def cross_mask(ends):
+    ends=torch.as_tensor(ends,device="cuda")
+    return ((ends[:,None]-ends[None]).abs()>=72)|torch.eye(len(ends),device="cuda",dtype=torch.bool)
+
+
+def cross_target(task):
+    cfg,target,idx=c880_target(task)
+    ends=np.load(ROOT/"inputs"/task/"plan.npz")["u"]
+    # Exact repeated raw windows at distinct times are also excluded as negatives.
+    import hashlib
+    fingerprints=[hashlib.sha256(a.tobytes()).digest() for a in target.cpu().numpy()]
+    codes={v:k for k,v in enumerate(dict.fromkeys(fingerprints))}
+    uid=torch.tensor([codes[v] for v in fingerprints],device="cuda")
+    masks=[]
+    for step,e in enumerate(ends):
+        valid=cross_mask(e)
+        u=uid[idx[step]]
+        distinct=u[:,None]!=u[None]
+        valid &= distinct|torch.eye(len(e),device="cuda",dtype=torch.bool)
+        masks.append(valid)
+    masks=torch.stack(masks)
+    return cfg,target,idx,masks
+
+
+def cross_check():
+    import copy
+    from .cross_background import CrossBackground
+    tic=time.monotonic()
+    data=cross_data()
+    m=cross_model()
+    init=copy.deepcopy(m.state_dict())
+    groups={}
+    for name,p in m.named_parameters():
+        groups.setdefault(name.split(".")[0],[]).append(p)
+    ids=[torch.arange(8,device="cuda")]*2
+    m.zero_grad(set_to_none=True)
+    loss=cross_source(m,data,ids,"R")
+    loss.backward()
+    grad={k:float(torch.cat([p.grad.flatten() for p in ps if p.grad is not None]).norm()) for k,ps in groups.items()}
+    assert all(np.isfinite(list(grad.values()))) and grad["history"]>0 and grad["head"]>0
+    opt=torch.optim.AdamW(m.parameters(),lr=1e-4)
+    opt.step()
+    with torch.no_grad():
+        change=float((m(data["select"][0]["clean"][:8])-cross_model()(data["select"][0]["clean"][:8])).abs().max())
+    assert change>0
+    m.load_state_dict(init)
+    cfg,target,ix=c880_target("PSM")
+    plan=np.load(ROOT/"inputs/PSM/plan.npz")["u"]
+    x=target[ix[0]]
+    mask=cross_mask(plan[0])
+    m.zero_grad(set_to_none=True)
+    temporal, detail=m.temporal(x,mask,True)
+    temporal.backward()
+    tgrad={k:float(torch.cat([p.grad.flatten() for p in ps if p.grad is not None]).norm()) for k,ps in groups.items()
+           if any(p.grad is not None for p in ps)}
+    assert tgrad["history"]>0 and tgrad["history_projection"]>0 and tgrad["block_projection"]>0
+    with torch.no_grad():
+        zh=m.history_embedding(x[:,:64])
+        zy=m.block_embedding(x[:,64:])
+        # Calls expose only their declared input. Perturb the opposite block.
+        altered=x.clone();altered[:,64:]+=3
+        h_error=float((zh-m.history_embedding(altered[:,:64])).abs().max())
+        altered=x.clone();altered[:,:64]+=3
+        y_error=float((zy-m.block_embedding(altered[:,64:])).abs().max())
+        assert h_error==y_error==0
+        p=m(x,True)
+        sum_error=float((p["contribution"].sum(-1)-p["score"]).abs().max())
+        old=Live()(x).cpu().numpy()
+        new=m(x).cpu().numpy()
+        from scipy.stats import spearmanr
+        correlation=float(spearmanr(old,new).statistic)
+        assert abs(correlation)<.999
+    # Check SWaT target and unequal source channel counts on real inputs.
+    swcfg,sw,swix=c880_target("SWAT")
+    swmask=cross_mask(np.load(ROOT/"inputs/SWAT/plan.npz")["u"][0])
+    swloss=m.temporal(sw[swix[0]],swmask)
+    assert torch.isfinite(swloss)
+    # Time actual eager end-to-end steps with 2 source domains, no warmup mutations to formal init.
+    torch.cuda.synchronize()
+    start=time.monotonic()
+    for _ in range(10):
+        opt.zero_grad(set_to_none=True)
+        ls=cross_source(m,data,ids,"R")+m.temporal(x,mask)
+        ls.backward()
+        torch.nn.utils.clip_grad_norm_(m.parameters(),1)
+        opt.step()
+    torch.cuda.synchronize()
+    seconds=(time.monotonic()-start)/10
+    params=sum(p.numel() for p in m.parameters())
+    write(CROSS/"engineering.json",dict(parameters=params,groups={k:sum(p.numel() for p in ps) for k,ps in groups.items()},
+          copied=m.copied,parent=m.parent_identity,source_gradient=grad,temporal_gradient=tgrad,loss=float(loss),
+          time_loss=float(temporal),SWAT_time_loss=float(swloss),temporal_inputs=[h_error,y_error],negative_mask=detail,
+          score_contribution_error=sum_error,old_nll_spearman=correlation,updated_score_change=change,
+          eager_seconds_per_update=seconds,peak_bytes=torch.cuda.max_memory_allocated(),seconds=time.monotonic()-tic,
+          no_conditional_predictor=True,formal_initial_state_untouched=True))
+    print("CHECK PASSED",params,"parameters",seconds,"seconds/update",flush=True)
+
+
+def cross_train(arm,stage,task=None):
+    assert arm in ("R","G") and stage in ("source","U","S")
+    dst=CROSS/"models"/arm/(stage if task is None else stage+"_"+task)
+    if (dst/"trained.json").exists(): return
+    dst.mkdir(parents=True,exist_ok=True)
+    tic=time.monotonic()
+    data=cross_data()
+    planpath=CROSS/("source_plan.npz" if stage=="source" else "continuation_plan.npz")
+    with np.load(planpath) as z: plans=[torch.as_tensor(z[str(d)],device="cuda") for d in range(2)]
+    initial=None if stage=="source" else CROSS/"models"/arm/"source/selected.pt"
+    m=cross_model(initial)
+    cross_save(m,dst/"initial.pt",step=0)
+    opt=torch.optim.AdamW(m.parameters(),lr=1e-4,weight_decay=1e-4)
+    cfg=None
+    if stage=="U":
+        cfg,target,idx,masks=cross_target(task)
+        assert len(idx)==2000
+    n=960 if stage=="source" else 2000
+    warm=80 if stage=="source" else 200
+    rows=[]; trace=[];best=float("inf");selected=0
+    def observe(step):
+        nonlocal best,selected
+        r=cross_evaluate(m,data,arm)
+        for v in r: v["step"]=step
+        rows.extend(r)
+        val=sum(v["loss"] for v in r)/2
+        if val<best:
+            best=val;selected=step;cross_save(m,dst/"selected.pt",step=step)
+        pd.DataFrame(rows).to_csv(dst/"curve.csv",index=False)
+        print(arm,stage,task,"SELECT",step,val,"chosen",selected,flush=True)
+    if stage=="source":observe(0)
+    for step in range(n):
+        lr=1e-4*min((step+1)/warm,1)
+        for g in opt.param_groups:g["lr"]=lr
+        opt.zero_grad(set_to_none=True)
+        source=cross_source(m,data,[p[step] for p in plans],arm)
+        time_loss=m.temporal(target[idx[step]],masks[step]) if stage=="U" else source*0
+        loss=source+time_loss
+        assert torch.isfinite(loss)
+        loss.backward()
+        grad=torch.nn.utils.clip_grad_norm_(m.parameters(),1)
+        assert torch.isfinite(grad)
+        opt.step()
+        if step==0 or (step+1)%80==0 or step+1==n:
+            torch.cuda.synchronize()
+            trace.append(dict(step=step+1,source=float(source),time=float(time_loss),loss=float(loss),
+                              gradient=float(grad),lr=lr,seconds=time.monotonic()-tic))
+            write(dst/"progress.json",dict(arm=arm,stage=stage,task=task,trace=trace))
+            print(arm,stage,task,"STEP",step+1,float(loss),"seconds",time.monotonic()-tic,flush=True)
+        if stage=="source" and (step+1)%80==0:observe(step+1)
+        if step+1==880 and stage=="source":cross_save(m,dst/"step880.pt",step=step+1)
+    cross_save(m,dst/"final.pt",step=n)
+    if stage!="source": selected=n
+    metrics=cross_evaluate(m,data,arm)
+    fitmetrics=cross_evaluate(m,data,arm,"fit")
+    pd.DataFrame(metrics+fitmetrics).to_csv(dst/"source_metrics.csv",index=False)
+    write(dst/"trained.json",dict(arm=arm,stage=stage,task=task,steps=n,selected=selected,
+          parameters=sum(p.numel() for p in m.parameters()),source_plan=digest(planpath),
+          pool=digest(CROSS/"pool.pt"),initial=digest(dst/"initial.pt"),final=digest(dst/"final.pt"),
+          parent=m.parent_identity,source_selected=None if initial is None else digest(initial),
+          target_input=cfg,trace=trace,peak_bytes=torch.cuda.max_memory_allocated(),
+          seconds=time.monotonic()-tic,fresh_adam=True,target_forward=stage=="U",
+          coefficients=dict(source=1,time=1 if stage=="U" else 0)))
+    print("DONE",arm,stage,task,flush=True)
+
+
+@torch.no_grad()
+def cross_score(task,arm):
+    from .target_response_run import windows
+    dst=CROSS/"scores"/arm/task
+    if (dst/"receipt.json").exists():return
+    dst.mkdir(parents=True,exist_ok=True)
+    cfg=json.loads((ROOT/"inputs"/task/"identity.json").read_text())
+    assert digest(ROOT/"inputs"/task/"numeric.npy")==cfg["numeric"]
+    paths={"Z":CROSS/"models"/arm/"source/selected.pt"}
+    if task in ("PSM","SWAT"):
+        paths.update(U=CROSS/"models"/arm/("U_"+task)/"final.pt", S=CROSS/"models"/arm/"S/final.pt")
+    models={k:cross_model(v) for k,v in paths.items()}
+    raw=torch.as_tensor(np.load(ROOT/"inputs"/task/"numeric.npy"),device="cuda")
+    tic=time.monotonic();scores={}
+    lo=min(a for a,b in cfg["panels"].values());hi=max(b for a,b in cfg["panels"].values())
+    for start in range(lo,hi,128):
+        stop=min(start+128,hi)
+        x=windows(raw,np.arange(start,stop)-cfg["origin"])
+        for mode,m in models.items():
+            panels=cfg["panels"] if mode=="Z" else {"query":cfg["panels"]["query"]}
+            if not any(max(a,start)<min(b,stop) for a,b in panels.values()):continue
+            out=m(x).cpu().numpy()
+            assert np.isfinite(out).all()
+            for panel,(a,b) in panels.items():
+                if max(a,start)<min(b,stop):
+                    scores.setdefault(mode+"_"+panel,[]).append(out[max(a,start)-start:min(b,stop)-start])
+    arrays={k:np.concatenate(v) for k,v in scores.items()}
+    p,q=cfg["panels"]["public"],cfg["panels"]["query"]
+    if p[0]<=q[0] and q[1]<=p[1]:
+        np.testing.assert_array_equal(arrays["Z_query"],arrays["Z_public"][q[0]-p[0]:q[1]-p[0]])
+    np.savez_compressed(dst/"scores.npz",**arrays)
+    write(dst/"receipt.json",dict(task=task,variant="cross_"+arm,seed=2025,input=cfg,
+          parent=models["Z"].parent_identity,weights={k:digest(v) for k,v in paths.items()},
+          bank=digest(dst/"scores.npz"),seconds=time.monotonic()-tic,score="single learned logit",
+          peak_bytes=torch.cuda.max_memory_allocated()))
+    print("SEALED",arm,task,time.monotonic()-tic,flush=True)
+
+
+def cross_probe(arm,stage,task=None):
+    from .anchored_probe import records
+    from .operating_probe import regime
+    from sklearn.metrics import roc_auc_score
+    dst=CROSS/"models"/arm/(stage if task is None else stage+"_"+task)
+    if (dst/"mechanism.csv").exists():return
+    m=cross_model(dst/("selected.pt" if stage=="source" else "final.pt"))
+    rows=[];tic=time.monotonic()
+    def compare(outputs,kind,positive,negative,bank,lag,noise):
+        a,b=outputs[positive],outputs[negative]
+        for scope in ("system","local","contribution"):
+            aa,bb=a[scope],b[scope]
+            rows.append(dict(arm=arm,stage=stage,task=task or "shared",bank=bank,lag=lag,noise=noise,
+                kind=kind,scope=scope,AUC=roc_auc_score(np.r_[np.zeros(len(bb)),np.ones(len(aa))],np.r_[bb,aa]),
+                delta_mean=float((aa-bb).mean()),delta_median=float(np.median(aa-bb)),
+                weight_positive=float(a["weight"].mean()),weight_negative=float(b["weight"].mean()),n=len(aa)))
+    def observe(w,rc):
+        with torch.no_grad():
+            d=m(w,True)
+            ids=torch.arange(len(w),device=w.device)
+            return {k:v.cpu().numpy() for k,v in dict(system=d["score"],local=d["local"][ids,rc],
+                    contribution=d["contribution"][ids,rc],weight=d["weight"][ids,rc]).items()}
+    for bank,first,ps in (("archived",680001,721031),("resampled",848021,948031),("previous_fresh_exposed",1204064,1240192)):
+        for lag in (4,8,16):
+            for noise in (.04,.4):
+                outs={}
+                for edit in ("clean","propagated","delay","weak"):
+                    w,ids=records(first,96,lag,noise,edit)
+                    outs[edit]=observe(w,ids[:,4])
+                compare(outs,"delay","delay","propagated",bank,lag,noise)
+                compare(outs,"weak","weak","clean",bank,lag,noise)
+        w,rc=regime(ps,96)
+        outs={k:observe(v[:,-72:],rc) for k,v in w.items()}
+        compare(outs,"violation","violation","propagated",bank,8,.1)
+        compare(outs,"legal","propagated","clean",bank,8,.1)
+    pd.DataFrame(rows).to_csv(dst/"mechanism.csv",index=False)
+    write(dst/"mechanism_receipt.json",dict(seconds=time.monotonic()-tic,weight=digest(dst/("selected.pt" if stage=="source" else "final.pt")),
+          all_banks_development_exposed=True))
+    print("PROBE",arm,stage,task,flush=True)
+
+
+
+
+
+def cross_posthoc():
+    tic=time.monotonic()
+    paths=sorted((CROSS/"scores").glob("*/*/receipt.json"))
+    assert len(paths)==60
+    for p in paths:c880_distributions(p)
+    for name in ("distributions","events"):
+        tables=[]
+        for p in paths:
+            t=pd.read_csv(p.parent/(name+".csv"))
+            t["arm"]=p.parent.parent.name;tables.append(t)
+        pd.concat(tables,ignore_index=True).to_csv(CROSS/(name+".csv"),index=False)
+    write(CROSS/"posthoc.json",dict(seconds=time.monotonic()-tic,labels_opened_after_banks_sealed=True))
+    print("POSTHOC COMPLETE",flush=True)
+
+
+def cross_verify():
+    import copy
+    from .cross_background import CrossBackground
+    tic=time.monotonic()
+    base=CROSS/"models"
+    initial=[torch.load(base/a/"source/initial.pt",weights_only=False,map_location="cpu") for a in ("R","G")]
+    assert all(torch.equal(initial[0]["state"][k],initial[1]["state"][k]) for k in initial[0]["state"])
+    data=cross_data()
+    changed=[];temporal=[];negative=[]
+    for arm in ("R","G"):
+        source_meta=json.loads((base/arm/"source/trained.json").read_text())
+        curve=pd.read_csv(base/arm/"source/curve.csv").groupby("step").loss.mean()
+        assert source_meta["selected"]==int(curve.idxmin())
+        for stage,task in (("source",None),("S",None),("U","PSM"),("U","SWAT")):
+            dst=base/arm/(stage if task is None else stage+"_"+task)
+            info=json.loads((dst/"trained.json").read_text())
+            assert info["steps"]==(960 if stage=="source" else 2000)
+            assert info["parameters"]==12724 and info["fresh_adam"]
+            assert info["source_plan"]==digest(CROSS/("source_plan.npz" if stage=="source" else "continuation_plan.npz"))
+            a=torch.load(dst/"initial.pt",weights_only=False,map_location="cpu")["state"]
+            b=torch.load(dst/"final.pt",weights_only=False,map_location="cpu")["state"]
+            for group in {k.split(".")[0] for k in a}:
+                keys=[k for k in a if k.split(".")[0]==group]
+                delta=sum((b[k]-a[k]).square().sum().item() for k in keys)**.5
+                assert np.isfinite(delta)
+                changed.append(dict(arm=arm,stage=stage,task=task or "shared",group=group,delta_norm=delta))
+            assert all(abs(t["loss"]-t["source"]-t["time"])<1e-5 for t in info["trace"])
+            if stage in ("U","S"):
+                zz=torch.load(base/arm/"source/selected.pt",weights_only=False,map_location="cpu")["state"]
+                assert all(torch.equal(a[k],zz[k]) for k in a)
+            if stage=="S":
+                assert not info["target_forward"] and info["target_input"] is None
+                assert all(t["time"]==0 for t in info["trace"])
+    for task in ("PSM","SWAT"):
+        cfg,target,idx,masks=cross_target(task)
+        valid=masks.sum(-1)>1
+        negative.append(dict(task=task,steps=len(masks),mean_negatives=float((masks.sum((1,2))-16).float().mean()),
+                             minimum_negatives=int((masks.sum((1,2))-16).min()),valid_rows=int(valid.sum()),total_rows=valid.numel()))
+        x=target[idx[0]]
+        for arm in ("R","G"):
+            z=cross_model(base/arm/"source/selected.pt")
+            for state,path in (("Z",base/arm/"source/selected.pt"),("S",base/arm/"S/final.pt"),("U",base/arm/("U_"+task)/"final.pt")):
+                m=cross_model(path)
+                with torch.no_grad():
+                    losses=[float(m.temporal(target[idx[j]],masks[j])) for j in (0,1000,1999)]
+                    temporal.append(dict(arm=arm,task=task,state=state,time_loss_mean=float(np.mean(losses)),sampled_plan_steps="1,1001,2000"))
+            m=cross_model(base/arm/"source/selected.pt")
+            m.zero_grad(set_to_none=True)
+            lt=m.temporal(x,masks[0])
+            lt.backward()
+            before=m(x).detach()
+            opt=torch.optim.AdamW(m.parameters(),lr=1e-4,weight_decay=0)
+            opt.step()
+            after=m(x).detach()
+            temporal.append(dict(arm=arm,task=task,state="time_only_counterfactual",score_max_change=float((after-before).abs().max())))
+            assert float((after-before).abs().max())>0
+        with torch.no_grad():
+            m=cross_model(base/"R/source/selected.pt")
+            together=m(x[:4])
+            separate=torch.cat([m(v[None]) for v in x[:4]])
+            err=float((together-separate).abs().max())
+            assert err<2e-5
+    pd.DataFrame(changed).to_csv(CROSS/"parameter_updates.csv",index=False)
+    pd.DataFrame(temporal).to_csv(CROSS/"temporal_diagnostics.csv",index=False)
+    pd.DataFrame(negative).to_csv(CROSS/"negative_audit.csv",index=False)
+    # Audit actual rounded generic windows, not merely their pre-addition noise.
+    energy=[]
+    for role in ("fit","select"):
+        for d,item in enumerate(data[role]):
+            r=item["R"]-item["clean"];g=item["G"]-item["clean"]
+            re=r.square().sum((1,2));ge=g.square().sum((1,2))
+            energy.append(dict(role=role,source=("TEP","HAI")[d],
+                               relative_energy_error_max=float(((re-ge).abs()/re.clamp_min(1e-20)).max()),
+                               changed_entry_mismatch=int(((r!=0)!=(g!=0)).sum())))
+    write(CROSS/"verification.json",dict(same_source_initial_state=True,
+        source_selection="earliest minimum SOURCE SELECT classification loss",
+        continuation_plan=digest(CROSS/"continuation_plan.npz"),batch_single_score_error=err,
+        exact_generic_actual_window_audit=energy,parameters=12724,
+        no_target_training_in_S=True,no_target_anomaly_labels_in_losses=True,
+        conditional_predictor_not_present=True,score="single shared learned logit",
+        seconds=time.monotonic()-tic))
+    print("CROSS VERIFIED",flush=True)
+
+def cross_queue(j):
+    tic=time.monotonic()
+    if j in (0,1):
+        task=("PSM","SWAT")[j]
+        for arm in ("R","G"):
+            cross_train(arm,"U",task)
+            cross_probe(arm,"U",task)
+        # S has no target forward; only wait for its completed matching reference.
+        for arm in ("R","G"):
+            while not (CROSS/"models"/arm/"S/trained.json").exists():
+                time.sleep(2)
+            cross_score(task,arm)
+    else:
+        arm=("R","G")[j-2]
+        cross_train(arm,"S")
+        cross_probe(arm,"source")
+        cross_probe(arm,"S")
+        for task in [t for t in c880_tasks() if t.startswith("machine")][j-2::2]:
+            for a in ("R","G"):cross_score(task,a)
+    write(CROSS/("worker_"+str(j)+".json"),dict(worker=j,seconds=time.monotonic()-tic))
+
+
+def cross_collect():
+    # Label source-final and source-selected explicitly; public Z uses selected only.
+    started=time.monotonic()
+    for arm in ("R","G"):
+        dst=CROSS/"models"/arm/"source"
+        t=pd.read_csv(dst/"source_metrics.csv",engine="python")
+        if "state" not in t:
+            data=cross_data()
+            t["state"]="final"
+            m=cross_model(dst/"selected.pt")
+            rows=cross_evaluate(m,data,arm)+cross_evaluate(m,data,arm,"fit")
+            for r in rows:r["state"]="selected"
+            pd.concat([t,pd.DataFrame(rows)],ignore_index=True).to_csv(dst/"source_metrics.csv",index=False)
+            del data,m
+            torch.cuda.empty_cache()
+    from .revision_metrics import measure
+    import csv
+    paths=sorted((CROSS/"scores").glob("*/*/receipt.json"))
+    assert len(paths)==60
+    for p in paths:measure(p)
+    # Preserve literal full-precision fields; avoid platform parser inference on hashes.
+    def read_rows(p):
+        with p.open(newline="") as f:return list(csv.DictReader(f))
+    def save_rows(rows,p):
+        fields=list(dict.fromkeys(k for r in rows for k in r))
+        with p.open("w",newline="") as f:
+            w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
+    allmetrics=[r for p in paths for r in read_rows(p.parent/"metrics.csv")]
+    for r in allmetrics:
+        assert all(np.isfinite(float(r[k])) for k in ("AP","ROC_AUC","VUS_PR","VUS_ROC"))
+        assert float(r["check"])<1e-10
+    save_rows(allmetrics,CROSS/"entity.csv")
+    identities=[]
+    for p in paths:
+        r=json.loads(p.read_text())
+        for mode,sha in r["weights"].items():
+            panels=r["input"]["panels"] if mode=="Z" else {"query":r["input"]["panels"]["query"]}
+            for panel,(lo,hi) in panels.items():
+                identities.append(dict(arm=p.parent.parent.name,task=r["task"],mode=mode,panel=panel,
+                    start=lo,stop=hi,points=hi-lo,history=64,current=8,publication="current block end",
+                    input=r["input"]["numeric"],plan=r["input"]["plan"],origin=r["input"]["origin"],
+                    weight=sha,score_bank=r["bank"],parent=r["parent"],score=r["score"]))
+    save_rows(identities,CROSS/"identities.csv")
+    manifests=[]
+    for p in (CROSS/"models").glob("*/*/trained.json"):
+        r=json.loads(p.read_text());manifests.append({k:v for k,v in r.items() if k not in ("trace","target_input","coefficients")})
+    assert len(manifests)==8
+    save_rows(manifests,CROSS/"manifest.csv")
+    for name in ("mechanism","source_metrics","curve"):
+        rows=[]
+        for f in (CROSS/"models").glob("*/*/"+name+".csv"):
+            for r in read_rows(f):
+                r.update(arm=f.parent.parent.name,endpoint=f.parent.name);rows.append(r)
+        if rows:save_rows(rows,CROSS/(name+".csv"))
+    write(CROSS/"collection.json",dict(seconds=time.monotonic()-started,banks=len(paths),endpoints=len(manifests),rows=len(allmetrics),
+          seeds=1,SMD_public=28,SMD_U=0,SMD_F=0,cost_process_hours=sum(r["seconds"] for r in manifests)/3600
+          +sum(json.loads(p.read_text())["seconds"] for p in paths)/3600))
+    print("COLLECTED",len(allmetrics),flush=True)
+
+
 if __name__ == "__main__":
     import sys
 
     if len(sys.argv) == 1:
         check()
+    elif sys.argv[1] == "cross-prepare":
+        cross_prepare()
+    elif sys.argv[1] == "cross-check":
+        cross_check()
+    elif sys.argv[1] == "cross-train":
+        cross_train(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv)>4 else None)
+    elif sys.argv[1] == "cross-score":
+        cross_score(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "cross-probe":
+        cross_probe(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv)>4 else None)
+    elif sys.argv[1] == "cross-posthoc":
+        cross_posthoc()
+    elif sys.argv[1] == "cross-verify":
+        cross_verify()
+    elif sys.argv[1] == "cross-queue":
+        cross_queue(int(sys.argv[2]))
+    elif sys.argv[1] == "cross-collect":
+        cross_collect()
     elif sys.argv[1] == "c880-verify":
         c880_verify()
     elif sys.argv[1] == "c880-collect":

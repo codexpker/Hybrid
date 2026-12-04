@@ -1,0 +1,29 @@
+domain,arm,name,AP,ROC_AUC,VUS_PR,VUS_ROC,entities,training_seeds,training,identity
+PSM,G,S,0.2693978618830028,0.4911408378857745,0.2898564661765727,0.5219030531498768,1,1,source-only continuation; no target task,current fixed single-logit version
+PSM,G,U,0.2436588574966037,0.4534929702989002,0.266078376552734,0.4801785299916735,1,1,mixed target time pairing + matched source proxy replay,current fixed single-logit version
+PSM,G,Z,0.2653278407102231,0.4871956743090986,0.2867686603696114,0.518633342546663,1,1,shared source only; target scaler,current fixed single-logit version
+PSM,R,S,0.2578033175399495,0.4839968581333757,0.279831232130279,0.5184732474514226,1,1,source-only continuation; no target task,current fixed single-logit version
+PSM,R,U,0.2732897920575367,0.5121494918890337,0.2950785332754539,0.5444495570556672,1,1,mixed target time pairing + matched source proxy replay,current fixed single-logit version
+PSM,R,Z,0.2539599069784789,0.4741929752830843,0.2750951215429306,0.5080893504367254,1,1,shared source only; target scaler,current fixed single-logit version
+SWAT,G,S,0.1687050034874622,0.6277669331796458,0.1731629143618359,0.6352733958338033,1,1,source-only continuation; no target task,current fixed single-logit version
+SWAT,G,U,0.1627880136413097,0.6137068480928619,0.167166895027671,0.6212705401022387,1,1,mixed target time pairing + matched source proxy replay,current fixed single-logit version
+SWAT,G,Z,0.2131954643870117,0.7066014679846911,0.2185677536382353,0.7140505721788867,1,1,shared source only; target scaler,current fixed single-logit version
+SWAT,R,S,0.1421544089170779,0.5541055722595338,0.1457135270252476,0.562015815370696,1,1,source-only continuation; no target task,current fixed single-logit version
+SWAT,R,U,0.1399235527797575,0.5460495744131337,0.1434420771864652,0.553955434335103,1,1,mixed target time pairing + matched source proxy replay,current fixed single-logit version
+SWAT,R,Z,0.1265008937674561,0.4933983783984194,0.1295452315014643,0.5012808377897896,1,1,shared source only; target scaler,current fixed single-logit version
+PSM,C880,S,0.3714973903355889,0.6335799221002777,0.4088744515052078,0.6693020129542286,1,1,source-only continuation from C880; no target training,archived different detector / permissions; not strict R/G control
+PSM,C880,Z,0.3741928707750899,0.6374636541431189,0.4148444040125745,0.6751813118218498,1,1,source C880; target scaler only,archived different detector / permissions; not strict R/G control
+PSM,C880,ordinary,0.4616708688982974,0.669304304675316,0.5129625261590628,0.7065927526194317,1,1,mixed target FIT + normal source replay; full network,archived different detector / permissions; not strict R/G control
+PSM,C880,retain,0.4548003678211638,0.6710186894944578,0.5064492047641733,0.7112875645325925,1,1,mixed target FIT + normal source replay + effective-dose source task; full network,archived different detector / permissions; not strict R/G control
+SWAT,C880,S,0.7649300911307552,0.8458791666607965,0.7116670486934845,0.8089939597690231,1,1,source-only continuation from C880; no target training,archived different detector / permissions; not strict R/G control
+SWAT,C880,Z,0.7514078052349542,0.8459288018959146,0.709780779461634,0.8117814062130708,1,1,source C880; target scaler only,archived different detector / permissions; not strict R/G control
+SWAT,C880,ordinary,0.7549773466815276,0.8445140358059264,0.6797446496352535,0.7835258142381036,1,1,mixed target FIT + normal source replay; full network,archived different detector / permissions; not strict R/G control
+SWAT,C880,retain,0.7591706971787303,0.8451654548648178,0.6878791296149945,0.7870227612043446,1,1,mixed target FIT + normal source replay + effective-dose source task; full network,archived different detector / permissions; not strict R/G control
+PSM,normal A,Z,0.4416271482664926,0.6589885251242665,0.4876750901139851,0.6962463521237652,1,1,normal source continuation; target scaler only,archived different detector / permissions; not strict R/G control
+PSM,normal A,ordinary,0.4624115465563796,0.6695982653623562,0.5135934574311412,0.7068182892241425,1,1,mixed target FIT + normal source replay; full network,archived different detector / permissions; not strict R/G control
+SWAT,normal A,Z,0.7586990553809367,0.8444188648458336,0.6656667394927727,0.7744359381063498,1,1,normal source continuation; target scaler only,archived different detector / permissions; not strict R/G control
+SWAT,normal A,ordinary,0.755259019095674,0.844636740253265,0.681093002932283,0.7843139419214871,1,1,mixed target FIT + normal source replay; full network,archived different detector / permissions; not strict R/G control
+PSM,working parent 2025,U,0.455200447011492,0.6724021722060511,0.498903136187333,0.7069514892685169,1,1,historical U with different update permissions; not matched,archived different detector / permissions; not strict R/G control
+PSM,working parent 2025,Z,0.439454383237693,0.6697247762572409,0.4838183987107435,0.7044973415771169,1,1,archived working source; target scaler only,archived different detector / permissions; not strict R/G control
+SWAT,working parent 2025,U,0.7393407388062471,0.8414282670263235,0.6681486775436648,0.7722346881797897,1,1,historical U with different update permissions; not matched,archived different detector / permissions; not strict R/G control
+SWAT,working parent 2025,Z,0.7629493148069377,0.8447114135537973,0.6828557042045623,0.7795059514953995,1,1,archived working source; target scaler only,archived different detector / permissions; not strict R/G control

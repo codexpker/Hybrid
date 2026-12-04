@@ -1,0 +1,12 @@
+{
+  "reference": "04106fd812090c4e8552dcb6e593882cca01adfb",
+  "working_parent": "4c90771178e0356c37d1bd1854e8dcb9191a6b0f",
+  "implementation": {
+    "src/hybrid_tsad/native_fraction/cross_background.py": "765d9f8e2cf5b4e0d90effdbb78a453e5532ce99d33807b4225dbd4e986b1f0f",
+    "src/hybrid_tsad/native_fraction/source_discrimination.py": "72a17daf79b44b4cfc4ef1121f913b73ee2653b99a436cad58585f28b47bf88e",
+    "scripts/build_source_discrimination.py": "d38216729481dea474bed9dce68a03ce87a62f8c65f979b182ef15b01d329cf6",
+    "scripts/plot_source_discrimination.py": "55e3953da9846a135eb2182c36acbb93b0f1f78c83c45124171286c9340993c6"
+  },
+  "note": "Final runnable implementation identity. Whole-module launch hashes were not recorded for each process; cleanup changed only collection/diagnostic code after training, not the classifier, objectives or update loops.",
+  "normalization": "Source identities normalize CRLF to LF, matching committed Git blobs."
+}

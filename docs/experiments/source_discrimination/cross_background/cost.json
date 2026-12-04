@@ -1,0 +1,47 @@
+{
+  "measured_GPU_process_seconds": 643.730696439743,
+  "measured_A40_process_hours": 0.17881408234437307,
+  "rows": [
+    {
+      "name": "R_source",
+      "seconds": 31.37428379058838,
+      "includes_module_launch": true
+    },
+    {
+      "name": "G_source",
+      "seconds": 34.05623149871826,
+      "includes_module_launch": true
+    },
+    {
+      "name": "worker_0",
+      "seconds": 175.628404378891,
+      "includes_module_launch": true
+    },
+    {
+      "name": "worker_1",
+      "seconds": 222.16551852226257,
+      "includes_module_launch": true
+    },
+    {
+      "name": "worker_2",
+      "seconds": 82.82818269729614,
+      "includes_module_launch": true
+    },
+    {
+      "name": "worker_3",
+      "seconds": 85.23313641548157,
+      "includes_module_launch": true
+    },
+    {
+      "name": "check",
+      "seconds": 4.989407300949097,
+      "includes_module_launch": true
+    },
+    {
+      "name": "verify",
+      "seconds": 7.45553183555603,
+      "includes_module_launch": true
+    }
+  ],
+  "unseparated": "Raw-pool preparation and initial selected-source audit were not independently timed; CPU metric/posthoc aggregation is separate. No exact all-overhead cost is asserted."
+}

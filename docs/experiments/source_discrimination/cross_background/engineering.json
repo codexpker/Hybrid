@@ -1,0 +1,66 @@
+{
+  "parameters": 12724,
+  "groups": {
+    "lag": 96,
+    "null_key": 24,
+    "null_value": 24,
+    "history": 2618,
+    "history_projection": 1176,
+    "block_projection": 600,
+    "fusion": 8136,
+    "pool": 25,
+    "head": 25
+  },
+  "copied": [
+    "coord",
+    "own",
+    "basis",
+    "modes",
+    "order.0.weight",
+    "order.0.bias",
+    "order.2.weight",
+    "order.2.bias",
+    "token.0.weight",
+    "token.0.bias",
+    "token.1.weight",
+    "token.1.bias",
+    "qkv.weight",
+    "qkv.bias"
+  ],
+  "parent": "9e466f9795ffb00e113a9a98bbbf13c9de73ba0c00d0225d5cb1fbe9c6cf350c",
+  "source_gradient": {
+    "lag": 4.171194086666219e-05,
+    "null_key": 6.943427877104114e-08,
+    "null_value": 5.953802997282764e-07,
+    "history": 0.0006975296419113874,
+    "history_projection": 5.631525255012093e-06,
+    "block_projection": 0.0004289810894988477,
+    "fusion": 0.0031418316066265106,
+    "pool": 6.275917030507117e-07,
+    "head": 0.0060697756707668304
+  },
+  "temporal_gradient": {
+    "history": 0.7029120922088623,
+    "history_projection": 0.5582067966461182,
+    "block_projection": 0.39109307527542114
+  },
+  "loss": 1.3863310813903809,
+  "time_loss": 2.871349811553955,
+  "SWAT_time_loss": 2.7969155311584473,
+  "temporal_inputs": [
+    0.0,
+    0.0
+  ],
+  "negative_mask": {
+    "valid": 16,
+    "negatives": 240
+  },
+  "score_contribution_error": 0.0,
+  "old_nll_spearman": -0.03823529411764706,
+  "updated_score_change": 0.06421676278114319,
+  "eager_seconds_per_update": 0.030568361282348633,
+  "peak_bytes": 1053845504,
+  "seconds": 2.8324462729506195,
+  "no_conditional_predictor": true,
+  "formal_initial_state_untouched": true
+}
