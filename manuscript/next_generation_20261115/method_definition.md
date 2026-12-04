@@ -1,6 +1,10 @@
-# Active method definition: cross-background proxy reference
+# Active working parent and fixed innovation-correlation development
 
-The current complete model definition is [cross-background representation and single logit](../../docs/experiments/source_discrimination/cross_background/METHOD.md), with [fixed development protocol](../../docs/experiments/source_discrimination/cross_background/PROTOCOL.md).
+The complete working parent remains4c907711 ([parent definition](../../docs/experiments/protected_peer_state/METHOD.md)). The current bounded [rank-two marginal-preserving innovation correlation](../../docs/experiments/innovation_correlation/METHOD.md) and [fixed results](../../docs/experiments/innovation_correlation/RESULTS.md) are complete development evidence, not an automatic replacement of that parent. R/G and readability are closed as archived work; no F or additional formal matrix is launched.
+
+## Archived cross-background definition and closure
+
+The archived cross-background definition is [cross-background representation and single logit](../../docs/experiments/source_discrimination/cross_background/METHOD.md), with [fixed development protocol](../../docs/experiments/source_discrimination/cross_background/PROTOCOL.md).
 
 The working parent remains4c907711. C880 and its complete public/U/S package are finished as a separately identified experiment: source proxy discrimination and delay retention did not establish general real AP gains; source-only S exposed domain-dependent target-data effects. [C880 closure](../../docs/experiments/source_discrimination/C880_RESULTS.md)
 

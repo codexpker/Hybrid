@@ -1,0 +1,21 @@
+{
+  "recorded_GPU_function_segments": {
+    "cache_source_1": 32.629048694856465,
+    "cache_source_0": 5.541837831959128,
+    "target_cache_PSM": 5.652078658808023,
+    "target_cache_SWAT": 8.825007583014667,
+    "source_fit": 40.350265545304865,
+    "worker_0": 81.25303497863933,
+    "worker_1": 183.0022822045721,
+    "worker_2": 134.34102937718853,
+    "worker_3": 94.10442651389167,
+    "final_numerical_check": 4.647670887876302,
+    "final_verification": 6.114234948065132,
+    "platform_supplement": 3.3277166639454663,
+    "selected_density_numerical_check": 4.774358383845538
+  },
+  "recorded_GPU_seconds": 604.5629922719672,
+  "recorded_A40_process_hours": 0.1679341645199909,
+  "CPU_normal_moments_seconds": 16.997189986985177,
+  "note": "Workers already include U/S, original mechanisms and scoring; do not add their manifests again. Function segments include data loading/model construction, but not every module launch or earlier incremental engineering check; this is not an exact all-overhead bill."
+}

@@ -1,6 +1,8 @@
 # Hybrid TSAD 独立研究工程
 
-当前已完成跨背景代理检测对象与目标时间配对的固定开发包。新共享 logit 的公共 Z 明显弱于工作父模型；PSM 的关系模型 U 有局部目标贡献，SWaT 未超过源续训 S，整体检测与机制优势尚未建立。[本轮结果](docs/experiments/source_discrimination/cross_background/RESULTS.md) · [唯一模型定义](docs/experiments/source_discrimination/cross_background/METHOD.md) · [复现入口](docs/experiments/source_discrimination/cross_background/REPRODUCTION.md)。4c907711、receiver_response_gap、C880 及旧资产继续保留；本版不包含 F、SMD U、额外种子或坐标消融。
+当前已完成完整4c父模型内的边际保持 rank2 创新相关开发：正常源 NLL 改善，PSM 公共 AP 有小幅正项，但 SWaT/SMD AP 下降，正确变量对应未超过固定打乱。双域 U 比自身 Z/S 略好；尚不足替换工作父模型。[完整结果](docs/experiments/innovation_correlation/RESULTS.md) · [模型定义](docs/experiments/innovation_correlation/METHOD.md) · [三张开发表](docs/experiments/innovation_correlation/TABLES.md)。不自动追加 F、种子或新矩阵。
+
+此前已完成跨背景代理检测对象与目标时间配对的固定开发包。新共享 logit 的公共 Z 明显弱于工作父模型；PSM 的关系模型 U 有局部目标贡献，SWaT 未超过源续训 S，整体检测与机制优势尚未建立。[本轮结果](docs/experiments/source_discrimination/cross_background/RESULTS.md) · [唯一模型定义](docs/experiments/source_discrimination/cross_background/METHOD.md) · [复现入口](docs/experiments/source_discrimination/cross_background/REPRODUCTION.md)。4c907711、receiver_response_gap、C880 及旧资产继续保留；本版不包含 F、SMD U、额外种子或坐标消融。
 
 冻结表示的关系可读性诊断已完成：[一页结论与比较表](docs/experiments/source_discrimination/cross_background/readability/CONCLUSION.md)。R 的已知位置读出仅有有限信号，未知位置读出仍弱；不升级 R/G、不重跑目标评分，不自动启动下一轮训练。
 

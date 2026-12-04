@@ -1,0 +1,12 @@
+{
+  "reference": "490e1d7df6c0765f95fdb827be5b8113b805512c",
+  "working_parent": "4c90771178e0356c37d1bd1854e8dcb9191a6b0f",
+  "normalization": "CRLF to LF",
+  "implementation": {
+    "src/hybrid_tsad/native_fraction/innovation_correlation.py": "0585beb3ba8ac65143c41347c603db0bf3670555b5de44fca0e38a5039f27ead",
+    "src/hybrid_tsad/native_fraction/source_discrimination.py": "541a252435814ed3337a32c87cbad4049f91d7a27c595ce679c6c8dcab74d245",
+    "scripts/build_source_discrimination.py": "a0376100e522f629224b2870e6c385a1bcae545a57a0c257b382f3a9e854b07c",
+    "scripts/plot_source_discrimination.py": "76b270bac26595035952530ebb6ff806a15d34a6de2ddc5dc56a7b5da89826e8"
+  },
+  "note": "Final runnable code. Post-training edits added numerical checks and the missing original end120 mechanism only; the trained mapping, likelihood and optimizer rules did not change."
+}

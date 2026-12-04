@@ -48,6 +48,68 @@ def readability_figures():
     fig.savefig(out/"readability.png",dpi=180)
     plt.close(fig)
 
+
+def correlation_figures():
+    out=D.parent/"innovation_correlation"
+    t=pd.read_csv(out/"table1_public.csv")
+    q=pd.read_csv(out/"table2_query.csv")
+    fig,axs=plt.subplots(2,2,figsize=(12,8),layout="constrained")
+    cols={"correlated innovation Z":"#267597","same-weight correlation off":"#697b84","same-weight correspondence shuffle":"#b56635"}
+    x=np.arange(3)
+    for j,(name,color) in enumerate(cols.items()):
+        u=t[t.model==name].set_index("domain")
+        axs[0,0].bar(x+(j-1)*.24,[u.loc[k,"AP"] for k in ("PSM","SWAT","SMD")],.24,color=color,label=name)
+    axs[0,0].set(xticks=x,xticklabels=["PSM","SWaT","SMD (28)"],ylabel="Public AP",ylim=(0,1))
+    axs[0,0].legend(fontsize=7)
+    for ax,domain in zip((axs[0,1],axs[1,0]),("PSM","SWAT")):
+        u=q[q.domain==domain].set_index("name")
+        names=["Z","S","U","archived4c ordinary U"]
+        ax.bar(range(4),[u.loc[k,"AP"] for k in names],color=["#267597","#697b84","#b56635","#9a8f79"])
+        ax.set(xticks=range(4),xticklabels=["Z","Source S","Target U","4c replay"],ylim=(0,1),
+               title=domain.replace("SWAT","SWaT")+" same QUERY",ylabel="AP")
+        ax.tick_params(axis="x",rotation=12)
+    m=pd.read_csv(out/"table3_mechanism.csv")
+    m=m[(m.stage=="source")&(m.bank=="archived")&(m["end"]==191)]
+    for j,control in enumerate(("on","off")):
+        u=m[m.control==control].set_index("kind")
+        axs[1,1].bar(np.arange(4)+(j-.5)*.32,[u.loc[k,"AUC"] for k in ("delay","weak","violation","legal")],.32,label=control)
+    axs[1,1].axhline(.5,color="gray",ls="--",lw=.8)
+    axs[1,1].set(xticks=range(4),xticklabels=["Delay","8-point weak","Violation","Legal/clean"],ylim=(0,1),
+                 ylabel="Exposed-bank system AUC (end191)")
+    axs[1,1].legend()
+    for ax in axs.flat:ax.spines[["top","right"]].set_visible(False)
+    fig.suptitle("Fixed parent and rank-two correlation: one development seed; no per-target score choice")
+    fig.savefig(out/"results.png",dpi=180);plt.close(fig)
+    moments=pd.read_csv(out/"normal_moments.csv")
+    rep=pd.read_csv(out/"normal_repeatability.csv")
+    fig,axs=plt.subplots(1,3,figsize=(15,4.7),layout="constrained")
+    normal=moments[(moments.weighting=="unweighted")&(moments["mode"]==0)]
+    groups=[("TEP","fit"),("TEP","select"),("HAI","fit"),("HAI","select")]
+    for half,color in ((0,"#267597"),(1,"#b56635")):
+        values=[]
+        for source,role in groups:
+            values.append(normal[(normal.source==source)&(normal.role==role)&(normal.half==half)].mean_outer_projection_share.iloc[0])
+        axs[0].bar(np.arange(4)+(half-.5)*.32,values,.32,label="half "+str(half+1),color=color)
+    axs[0].set(xticks=range(4),xticklabels=["TEP FIT","TEP SELECT","HAI FIT","HAI SELECT"],
+               ylabel="Mean outer projection on total cross-second moment",title="Mean bias is not a normal factor")
+    axs[0].tick_params(axis="x",rotation=20,labelsize=8);axs[0].legend(fontsize=8)
+    r=rep[(rep.weighting=="unweighted")&(rep["mode"]==0)&(rep.structure=="centered_covariance")]
+    axs[1].bar(range(4),[r[(r.source==s)&(r.role==v)].cosine.iloc[0] for s,v in groups],color="#267597")
+    axs[1].set(xticks=range(4),xticklabels=["TEP FIT","TEP SELECT","HAI FIT","HAI SELECT"],
+               ylabel="Early/late centered cross-covariance cosine",ylim=(-.1,1),title="Separated normal blocks")
+    axs[1].tick_params(axis="x",rotation=20,labelsize=8)
+    curve=pd.read_csv(out/"source_curve.csv")
+    for source in ("TEP","HAI"):axs[2].plot(curve.step,curve[source],label=source)
+    axs[2].set(xlabel="Source update",ylabel="SOURCE SELECT NLL / dimension",title="Parent unchanged; mapping trained")
+    axs[2].legend()
+    for ax in axs:ax.spines[["top","right"]].set_visible(False)
+    fig.suptitle("Mode0 whitening coordinates, unweighted diagnostics; both modes and posterior weights remain in CSV")
+    fig.savefig(out/"normal_diagnostics.png",dpi=180);plt.close(fig)
+
+if "--innovation-correlation" in __import__("sys").argv:
+    correlation_figures()
+    raise SystemExit(0)
+
 if "--readability" in __import__("sys").argv:
     readability_figures()
     raise SystemExit(0)

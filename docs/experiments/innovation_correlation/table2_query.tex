@@ -1,0 +1,20 @@
+\begin{tabular}{llrrrrrrrl}
+\toprule
+domain & name & AP & ROC\_AUC & VUS\_PR & VUS\_ROC & post\_Z\_update\_parameters & training\_seeds & entities & training \\
+\midrule
+PSM & S & 0.445162 & 0.674243 & 0.492976 & 0.711796 & 2096 & 1 & 1 & normal source continuation only \\
+PSM & U & 0.447081 & 0.676156 & 0.494522 & 0.713161 & 2096 & 1 & 1 & mixed target NLL + normal source replay \\
+PSM & Z & 0.445690 & 0.674603 & 0.493306 & 0.711924 & 0 & 1 & 1 & shared normal source correlation; frozen parent \\
+PSM & off & 0.439454 & 0.669725 & 0.483819 & 0.704497 & 0 & 1 & 1 & same weight, correlation off \\
+PSM & shuffle & 0.451035 & 0.678341 & 0.498466 & 0.715326 & 0 & 1 & 1 & same weight, correspondence shuffle \\
+SWaT & S & 0.733814 & 0.843945 & 0.672717 & 0.783933 & 2096 & 1 & 1 & normal source continuation only \\
+SWaT & U & 0.736848 & 0.844016 & 0.675326 & 0.785332 & 2096 & 1 & 1 & mixed target NLL + normal source replay \\
+SWaT & Z & 0.733858 & 0.843951 & 0.672954 & 0.784122 & 0 & 1 & 1 & shared normal source correlation; frozen parent \\
+SWaT & off & 0.762949 & 0.844711 & 0.682856 & 0.779506 & 0 & 1 & 1 & same weight, correlation off \\
+SWaT & shuffle & 0.740163 & 0.844244 & 0.674006 & 0.784102 & 0 & 1 & 1 & same weight, correspondence shuffle \\
+PSM & archived4c Z & 0.439454 & 0.669725 & 0.483818 & 0.704497 & 0 & 1 & 1 & archived4c; different update permission/optimizer, not strict parameter ablation \\
+PSM & archived4c ordinary U & 0.452698 & 0.670611 & 0.496274 & 0.704869 & 767 & 1 & 1 & archived4c; different update permission/optimizer, not strict parameter ablation \\
+SWaT & archived4c Z & 0.762949 & 0.844711 & 0.682856 & 0.779506 & 0 & 1 & 1 & archived4c; different update permission/optimizer, not strict parameter ablation \\
+SWaT & archived4c ordinary U & 0.739792 & 0.841793 & 0.669129 & 0.773037 & 767 & 1 & 1 & archived4c; different update permission/optimizer, not strict parameter ablation \\
+\bottomrule
+\end{tabular}

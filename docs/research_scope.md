@@ -9,6 +9,7 @@
 | 12 月 5 日 | 跨背景检测对象与目标时间配对学习 | 12 月 4 日提前完成：单一 logit、R/G 源训练、三域公共 Z、双域 U/S 与机制检查。真实 Z 明显弱于工作父；PSM 的 R-U 有局部目标贡献，SWaT 未超过 S。固定开发包已结束，不自动加搜索。[整组结果](experiments/source_discrimination/cross_background/RESULTS.md) |
 | 12 月 5 日前 | 冻结表示的关系可读性研发定位 | 12 月 4 日完成：R 的已知位置头有有限信号，未知位置读出仍弱；小样本拟合成功不代表泛化。结束 R 的后置读出抢救，下一版仅优先处理关系读取到逐变量融合接口。本项不启动下一轮训练。[一页结论](experiments/source_discrimination/cross_background/readability/CONCLUSION.md) |
 | 12 月 4–6 日 | 固定 C880 的真实 Z/U 与共享源续训 S | 12 月 4 日完整完成。C 的公共 AP 未建立源增量；PSM 有目标学习收益但普通 U 的 AP 更高；SWaT 保留 U 的 AP 增量可由 S 解释；SMD 保留 U 低于自身 Z 和普通 U。延迟保持有局部证据，弱变化与稳定综合检测优势仍未成立。本轮按固定范围结束。[整组判断](experiments/source_discrimination/C880_RESULTS.md) |
+| 12 月 5–6 日 | 父创新边际保持的跨变量相关开发比较 | 12 月 5 日完成：固定 rank2 源训练、三域 Z、双域 U/S 与原机制。边际保持及正常源拟合通过；真实排序收益不一致，正确对应未胜过打乱控制。保留4c，不自动进入新正式矩阵。[整组结果](experiments/innovation_correlation/RESULTS.md) |
 | 12 月 9–10 日 | 冻结证据与研究正文 | 综合同权限配对、合法平台反例及弱变化功效，按实测证据复核主张。[正文](../manuscript/next_generation_20261115/draft.md) |
 | 12 月 11 日 | 导师审阅 | 原定节点保留。 |
 | 12 月 12 日 | 阶段总结 | 按实测贡献判断方法成熟度。 |

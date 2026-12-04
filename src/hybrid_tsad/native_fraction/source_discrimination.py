@@ -3979,6 +3979,605 @@ def readability_run():
     readability_fit()
     readability_evaluate()
 
+
+# Frozen complete-parent innovation correlation experiment, rank two only.
+CORR = Path("results/innovation_correlation")
+
+
+def correlation_model(path=None):
+    from .innovation_correlation import InnovationCorrelation
+    torch.manual_seed(2025)
+    m = InnovationCorrelation(Live()).cuda()
+    if path is not None:
+        d = torch.load(path,weights_only=False,map_location="cuda")
+        assert d["parent"] == m.identity
+        m.mapping.load_state_dict(d["mapping"])
+    return m
+
+
+def correlation_save(m,path,step):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    torch.save(dict(mapping=m.mapping.state_dict(),parent=m.identity,step=step),path)
+
+
+def correlation_plan():
+    from .joint_fit import cycles
+    CORR.mkdir(parents=True,exist_ok=True)
+    if (CORR/"plan.json").exists():return
+    groups=normal_groups("source")
+    meta=[]
+    for d in range(2):
+        fit,select=groups["fit"][d],groups["select"][d]
+        stream,seen,ncells=cycles(fit,np.random.default_rng(2025+1009*d))
+        train=np.array([next(stream) for _ in range(1920*32)]).reshape(1920,32,2)
+        stream,seen2,ncells2=cycles(fit,np.random.default_rng(93017+1009*d))
+        replay=np.array([next(stream) for _ in range(2000*8)]).reshape(2000,8,2)
+        rng=np.random.default_rng(88201+d)
+        valid=np.array([(i,int(rng.integers(lo,min(lo+256,len(r)-71))))
+                        for i,r in enumerate(select) for lo in range(0,len(r)-71,256)])
+        diag={}
+        for role,recs in (("fit",fit),("select",select)):
+            for half in (0,1):
+                diag[role+str(half)]=np.array([(i,a) for i,r in enumerate(recs)
+                    for lo,hi in [(0,len(r)//2) if half==0 else (len(r)//2,len(r))]
+                    for a in range(lo,hi-71,72)],dtype=np.int64).reshape(-1,2)
+        fk=np.array(sorted(set(map(tuple,np.concatenate((train.reshape(-1,2),replay.reshape(-1,2),diag["fit0"],diag["fit1"]))))),dtype=np.int64)
+        sk=np.array(sorted(set(map(tuple,np.concatenate((valid,diag["select0"],diag["select1"]))))),dtype=np.int64)
+        lookup={role:{tuple(p):j for j,p in enumerate(keys)} for role,keys in (("fit",fk),("select",sk))}
+        def ids(a,role):
+            return np.array([lookup[role][tuple(p)] for p in a.reshape(-1,2)],dtype=np.int64).reshape(a.shape[:-1])
+        arrays=dict(fit_keys=fk,select_keys=sk,train=ids(train,"fit"),replay=ids(replay,"fit"),select=ids(valid,"select"))
+        arrays.update({k:ids(a,"fit" if k.startswith("fit") else "select") for k,a in diag.items()})
+        for role,keys,recs in (("fit",fk,fit),("select",sk,select)):
+            assert all(0<=a and a+72<=len(recs[i]) for i,a in keys)
+        np.savez_compressed(CORR/("plan_"+str(d)+".npz"),**arrays)
+        meta.append(dict(source=("TEP","HAI")[d],fit_records=len(fit),select_records=len(select),
+            legal_fit_starts=sum(len(r)-71 for r in fit),legal_select_starts=sum(len(r)-71 for r in select),
+            fit_strata=ncells,visited_fit_strata=len(seen),replay_strata=len(seen2),select_windows=len(valid),
+            fit_unique=len(fk),select_unique=len(sk),plan=digest(CORR/("plan_"+str(d)+".npz"))))
+        assert len(seen)==ncells and len(seen2)==ncells2
+    write(CORR/"plan.json",dict(seed=2025,domains=meta,no_teacher_filter=True,
+        source_steps=1920,source_per_domain=32,replay_per_domain=8,U_steps=2000,
+        source_optimizer=dict(lr=.001,wd=.0001,clip=1,warmup=0),
+        continuation_optimizer=dict(lr=.0001,wd=.0001,clip=1,warmup=200)))
+    print("Full normal-role plans frozen",meta,flush=True)
+
+
+@torch.no_grad()
+def correlation_cache(d):
+    CORR.mkdir(parents=True,exist_ok=True)
+    path=CORR/("source_"+str(d)+".pt")
+    if path.exists():return
+    tic=time.monotonic()
+    model=correlation_model()
+    groups=normal_groups("source")
+    plan=np.load(CORR/("plan_"+str(d)+".npz"))
+    output={}
+    for role in ("fit","select"):
+        parts={}
+        for j in range(0,len(plan[role+"_keys"]),128):
+            keys=plan[role+"_keys"][j:j+128]
+            x=torch.tensor(np.stack([groups[role][d][i][a:a+72] for i,a in keys]),device="cuda",dtype=torch.float32)
+            pack=model.pack(x,True)
+            keep=("context","z","tau","q","ld","prior","dims","parent_score","residual")
+            for key in keep:parts.setdefault(key,[]).append(pack[key].cpu())
+        output[role]={k:torch.cat(v) for k,v in parts.items()}
+        print("CACHED source",d,role,len(plan[role+"_keys"]),flush=True)
+    torch.save(output,path)
+    write(CORR/("source_"+str(d)+".json"),dict(source=("TEP","HAI")[d],parent=model.identity,
+          cache=digest(path),plan=digest(CORR/("plan_"+str(d)+".npz")),seconds=time.monotonic()-tic,
+          peak_bytes=torch.cuda.max_memory_allocated(),all_parent_parameters_frozen=True))
+    print("NORMAL CACHE DONE",d,flush=True)
+
+
+@torch.no_grad()
+def correlation_target_cache(task):
+    dst=CORR/"targets"/task
+    if (dst/"cache.json").exists():return
+    dst.mkdir(parents=True,exist_ok=True)
+    tic=time.monotonic()
+    cfg,target,ids=c880_target(task)
+    model=correlation_model()
+    values={}
+    for j in range(0,len(target),128):
+        pack=model.pack(target[j:j+128])
+        for k,v in pack.items():values.setdefault(k,[]).append(v.cpu())
+    torch.save({k:torch.cat(v) for k,v in values.items()},dst/"pack.pt")
+    np.save(dst/"indices.npy",ids.cpu().numpy())
+    write(dst/"cache.json",dict(task=task,input=cfg,parent=model.identity,cache=digest(dst/"pack.pt"),
+          index=digest(dst/"indices.npy"),seconds=time.monotonic()-tic,unique_windows=len(target)))
+    print("TARGET CACHE",task,flush=True)
+
+
+def correlation_check():
+    from .train import batches
+    from .innovation_correlation import covariance_correlation
+    import copy,math
+    CORR.mkdir(parents=True,exist_ok=True)
+    tic=time.monotonic()
+    m=correlation_model()
+    examples=list(batches(normal_groups("source")["select"],np.random.default_rng(982015),4))
+    rows=[]
+    for domain,x in zip(("TEP","HAI"),examples):
+        p=m.pack(x,True)
+        q=m.score(p,"off")
+        parent=m.parent(x)
+        err=float((q-parent).abs().max())
+        torch.testing.assert_close(q,parent.double(),atol=3e-5,rtol=1e-5)
+        # Only current observations change; every law parameter stays identical.
+        alt=x.clone();alt[:,64:,0]+=7
+        other=m.pack(alt,True)
+        for key in ("context","precision","sender","gain","reference","normal_level","location","tau","prior"):
+            torch.testing.assert_close(p[key],other[key],atol=0,rtol=0)
+        torch.testing.assert_close(p["mean"][:,0],other["mean"][:,0],atol=3e-5,rtol=1e-5)
+        shifted=x.clone();shifted[:,:64,0]+=4
+        s=m.pack(shifted,True)
+        b1=m.loadings(p["context"]);b2=m.loadings(s["context"])
+        new_shift=float((b1-b2).abs().max())
+        assert new_shift<2e-5
+        level_error=float((p["normal_level"][:,0]-s["normal_level"][:,0]).abs().max())
+        assert level_error<2e-4
+        rows.append(dict(source=domain,zero_parent_error=err,protected_level_shift_error=level_error,
+            own_mean_shift_error=float((p["mean"][:,0]-s["mean"][:,0]).abs().max()),
+            own_precision_shift_error=float((p["precision"][:,0]-s["precision"][:,0]).abs().max()),
+            new_loading_shift_error=new_shift,
+            joint_NLL_shift=float((m.score(p)-m.score(s)).mean())))
+    dense_errors=[]
+    for c in (1,3):
+        xx=examples[0][:2,:,:c]
+        p=m.pack(xx,True)
+        b=torch.randn(2,c,8,2,device="cuda",dtype=torch.float64)*.4
+        k,t,q=covariance_correlation(b)
+        dense_eig=float(torch.linalg.eigvalsh(k).min())
+        assert dense_eig>0
+        block=k.reshape(2,c,8,c,8)
+        blockerr=max(float((block[:,j,:,j]-torch.eye(8,device="cuda")).abs().max()) for j in range(c))
+        assert blockerr<1e-12
+        z=p["z"][:,None].double()*p["tau"].mT.double().sqrt()[...,None]
+        delta,ld,_=m.correction(z,b)
+        directE=torch.einsum("bki,bij,bkj->bk",z.flatten(2),torch.linalg.inv(k),z.flatten(2))
+        energyerr=float(((delta+z.square().sum((-1,-2)))-directE).abs().max())
+        assert torch.allclose(delta+z.square().sum((-1,-2)),directE,atol=1e-6,rtol=1e-9)
+        assert torch.allclose(ld,torch.linalg.slogdet(k).logabsdet,atol=1e-12,rtol=1e-9)
+        # Build actual per-mode physical covariance from chosen precision factor.
+        baseinv=torch.linalg.inv(p["factor"].double().mT)
+        covariances=[]
+        marginalerr=0.
+        for mode in range(2):
+            factor=baseinv / p["tau"][:,:,mode].double().sqrt()[...,None,None]
+            l=torch.stack([torch.block_diag(*f) for f in factor])
+            cov=l@k@l.mT
+            covariances.append(cov)
+            for j in range(c):
+                expected=factor[:,j]@factor[:,j].mT
+                marginalerr=max(marginalerr,float((cov[:,8*j:8*j+8,8*j:8*j+8]-expected).abs().max()))
+        cov=torch.stack(covariances,1)
+        rr=p["residual"].flatten(1).double()
+        logp=torch.distributions.MultivariateNormal(torch.zeros_like(rr)[:,None],covariance_matrix=cov).log_prob(rr[:,None])
+        exact=-torch.logsumexp(p["prior"].double()+logp,-1)/(8*c)
+        fast=-torch.logsumexp(p["prior"].double()-.5*(p["q"].double()+delta-p["ld"].double()+ld[:,None]+8*c*math.log(2*math.pi)),-1)/(8*c)
+        torch.testing.assert_close(fast,exact,atol=3e-5,rtol=2e-5)
+        if c==1:
+            assert (k-torch.eye(8,device="cuda")).abs().max()<1e-12
+            torch.testing.assert_close(fast,p["parent_score"].double(),atol=3e-5,rtol=1e-5)
+        # Also test the real score() path (including its exact casting order),
+        # with the selected mapping when present, rather than only a manual formula.
+        selected_path=CORR/"models/source/selected.pt"
+        actual=correlation_model(selected_path) if selected_path.exists() else m
+        mapped=actual.loadings(p["context"])
+        km,_,_=covariance_correlation(mapped)
+        real_cov=[]
+        for mode in range(2):
+            factor=baseinv/p["tau"][:,:,mode].double().sqrt()[...,None,None]
+            l=torch.stack([torch.block_diag(*f) for f in factor])
+            real_cov.append(l@km@l.mT)
+        real_logp=torch.distributions.MultivariateNormal(torch.zeros_like(rr)[:,None],
+            covariance_matrix=torch.stack(real_cov,1)).log_prob(rr[:,None])
+        real_dense=-torch.logsumexp(p["prior"].double()+real_logp,-1)/(8*c)
+        real_score=actual.score(p)
+        torch.testing.assert_close(real_score,real_dense,atol=3e-5,rtol=2e-5)
+        dense_errors.append(dict(C=c,min_eigen=dense_eig,K_block_error=blockerr,
+            physical_marginal_error=marginalerr,energy_error=energyerr,NLL_error=float((fast-exact).abs().max()),
+            actual_mapping="selected" if selected_path.exists() else "initial",
+            actual_score_dense_error=float((real_score-real_dense).abs().max())))
+    p=m.pack(examples[0])
+    opt=torch.optim.AdamW(m.mapping.parameters(),lr=.001,weight_decay=.0001)
+    before=m.score(p).detach()
+    old=copy.deepcopy(m.mapping.state_dict())
+    weights=list(m.mapping.parameters())
+    cached_grad=torch.autograd.grad(m.score(p).mean(),weights)
+    direct_grad=torch.autograd.grad(m(examples[0]).mean(),weights)
+    gradient_error=max(float((a-b).abs().max()) for a,b in zip(cached_grad,direct_grad))
+    assert gradient_error<1e-8
+    before_K=covariance_correlation(m.loadings(p["context"][:1]))[0].detach()
+    m.score(p).mean().backward()
+    grad=float(torch.nn.utils.clip_grad_norm_(m.mapping.parameters(),1))
+    assert grad>0 and np.isfinite(grad)
+    opt.step()
+    change=float((m.score(p)-before).abs().max())
+    K_change=float((covariance_correlation(m.loadings(p["context"][:1]))[0]-before_K).abs().max())
+    assert change>0 and K_change>0
+    m.mapping.load_state_dict(old)
+    # Exact all-zero loading is a separate counterfactual, not actual init.
+    with torch.no_grad():
+        zeros=copy.deepcopy(m.mapping.state_dict())
+        m.mapping[-1].weight.zero_();m.mapping[-1].bias.zero_()
+        zero_error=float((m.score(p)-p["parent_score"]).abs().max())
+        m.mapping.load_state_dict(zeros)
+    assert not any(p.requires_grad for p in m.parent.parameters())
+    write(CORR/"check.json",dict(parent=m.identity,normal_checks=rows,dense=dense_errors,
+        parameters=sum(p.numel() for p in m.mapping.parameters()),parent_parameters=sum(p.numel() for p in m.parent.parameters()),
+        initial_gradient=grad,actual_score_update=change,K_actual_update=K_change,
+        direct_cached_gradient_error=gradient_error,zero_map_error=zero_error,
+        actual_init_is_not_zero=True,all_parent_frozen=True,seconds=time.monotonic()-tic))
+    print("CORRELATION CHECK PASSED",dense_errors,flush=True)
+
+
+def correlation_load_source():
+    data=[torch.load(CORR/("source_"+str(d)+".pt"),weights_only=False) for d in range(2)]
+    for item in data:
+        for role in ("fit","select"):
+            item[role]={k:v.cuda() for k,v in item[role].items() if k!="residual"}
+    plans=[np.load(CORR/("plan_"+str(d)+".npz")) for d in range(2)]
+    return data,plans
+
+
+def correlation_take(pack,ids):
+    return {k:v[ids] for k,v in pack.items()}
+
+
+@torch.no_grad()
+def correlation_validation(m,data,plans):
+    rows=[]
+    for d in range(2):
+        ids=plans[d]["select"]
+        vals=[]
+        for j in range(0,len(ids),128):
+            p=correlation_take(data[d]["select"],ids[j:j+128])
+            vals.append(m.score(p))
+        rows.append(float(torch.cat(vals).mean()))
+    return rows
+
+
+def correlation_train(stage,task=None):
+    assert stage in ("source","U","S")
+    dst=CORR/"models"/(stage if task is None else stage+"_"+task)
+    if (dst/"receipt.json").exists():return
+    dst.mkdir(parents=True,exist_ok=True)
+    tic=time.monotonic()
+    data,plans=correlation_load_source()
+    init=None if stage=="source" else CORR/"models/source/selected.pt"
+    m=correlation_model(init)
+    correlation_save(m,dst/"initial.pt",0)
+    opt=torch.optim.AdamW(m.mapping.parameters(),lr=.001 if stage=="source" else .0001,weight_decay=.0001)
+    assert sum(p.numel() for g in opt.param_groups for p in g["params"])==2096
+    assert not any(p.requires_grad for p in m.parent.parameters())
+    if stage=="U":
+        target=torch.load(CORR/"targets"/task/"pack.pt",weights_only=False)
+        target={k:v.cuda() for k,v in target.items()}
+        tid=np.load(CORR/"targets"/task/"indices.npy")
+    n=1920 if stage=="source" else 2000
+    best=float("inf");selected=0;curve=[];trace=[]
+    def observe(step):
+        nonlocal best,selected
+        v=correlation_validation(m,data,plans)
+        curve.append(dict(step=step,TEP=v[0],HAI=v[1],balanced=np.mean(v)))
+        if np.mean(v)<best:
+            best=float(np.mean(v));selected=step;correlation_save(m,dst/"selected.pt",step)
+        pd.DataFrame(curve).to_csv(dst/"curve.csv",index=False)
+        print(stage,task,"SELECT",step,v,"selected",selected,flush=True)
+    if stage=="source":observe(0)
+    for step in range(n):
+        rate=.001 if stage=="source" else .0001*min((step+1)/200,1)
+        for g in opt.param_groups:g["lr"]=rate
+        opt.zero_grad(set_to_none=True)
+        source=sum(m.score(correlation_take(data[d]["fit"],plans[d]["train" if stage=="source" else "replay"][step])).mean()*.5 for d in range(2))
+        nt=m.score(correlation_take(target,tid[step])).mean() if stage=="U" else source*0
+        loss=source+nt
+        assert torch.isfinite(loss)
+        loss.backward()
+        grad=torch.nn.utils.clip_grad_norm_(m.mapping.parameters(),1,error_if_nonfinite=True)
+        opt.step()
+        if step==0 or (step+1)%80==0:
+            trace.append(dict(step=step+1,source=float(source.detach()),target=float(nt.detach()),loss=float(loss.detach()),
+                              gradient=float(grad),lr=rate,seconds=time.monotonic()-tic))
+            write(dst/"progress.json",dict(stage=stage,task=task,trace=trace))
+            print(stage,task,"STEP",step+1,float(loss.detach()),flush=True)
+        if stage=="source" and (step+1)%80==0:observe(step+1)
+    correlation_save(m,dst/"final.pt",n)
+    if stage!="source":selected=n
+    v=correlation_validation(m,data,plans)
+    write(dst/"receipt.json",dict(stage=stage,task=task,steps=n,selected=selected,parameters=2096,
+          parent=m.identity,initial=digest(dst/"initial.pt"),final=digest(dst/"final.pt"),
+          source_selected=None if init is None else digest(init),source_plan=[digest(CORR/("plan_"+str(d)+".npz")) for d in range(2)],
+          final_SELECT=v,trace=trace,seconds=time.monotonic()-tic,peak_bytes=torch.cuda.max_memory_allocated(),
+          fresh_adam=True,target_forward=stage=="U"))
+    print("DONE CORRELATION",stage,task,flush=True)
+
+
+@torch.no_grad()
+def correlation_score(task):
+    from .target_response_run import windows
+    dst=CORR/"scores"/task
+    if (dst/"receipt.json").exists():return
+    dst.mkdir(parents=True,exist_ok=True)
+    cfg=json.loads((ROOT/"inputs"/task/"identity.json").read_text())
+    assert digest(ROOT/"inputs"/task/"numeric.npy")==cfg["numeric"]
+    paths={"Z":CORR/"models/source/selected.pt"}
+    if task in ("PSM","SWAT"):
+        paths.update(U=CORR/"models"/("U_"+task)/"final.pt",S=CORR/"models/S/final.pt")
+    models={k:correlation_model(p) for k,p in paths.items()}
+    raw=torch.as_tensor(np.load(ROOT/"inputs"/task/"numeric.npy"),device="cuda")
+    tic=time.monotonic();outputs={}
+    lo=min(a for a,b in cfg["panels"].values());hi=max(b for a,b in cfg["panels"].values())
+    for start in range(lo,hi,128):
+        stop=min(start+128,hi)
+        pack=models["Z"].pack(windows(raw,np.arange(start,stop)-cfg["origin"]))
+        for mode,m in models.items():
+            panels=cfg["panels"] if mode=="Z" else {"query":cfg["panels"]["query"]}
+            if not any(max(a,start)<min(b,stop) for a,b in panels.values()):continue
+            controls=("on","off","shuffle") if mode=="Z" else ("on",)
+            for control in controls:
+                val=m.score(pack,control).cpu().numpy()
+                assert np.isfinite(val).all()
+                name=mode if control=="on" else control
+                for panel,(a,b) in panels.items():
+                    if max(a,start)<min(b,stop):
+                        outputs.setdefault(name+"_"+panel,[]).append(val[max(a,start)-start:min(b,stop)-start])
+    arrays={k:np.concatenate(v) for k,v in outputs.items()}
+    np.savez_compressed(dst/"scores.npz",**arrays)
+    write(dst/"receipt.json",dict(task=task,variant="innovation_correlation",seed=2025,input=cfg,
+          parent=models["Z"].identity,weights={k:digest(p) for k,p in paths.items()},
+          bank=digest(dst/"scores.npz"),seconds=time.monotonic()-tic,score="complete correlated normal mixture NLL",
+          peak_bytes=torch.cuda.max_memory_allocated()))
+    print("CORR SCORE",task,flush=True)
+
+
+@torch.no_grad()
+def correlation_probe(stage,task=None):
+    from .anchored_probe import records
+    from .operating_probe import regime
+    from sklearn.metrics import roc_auc_score
+    dst=CORR/"models"/(stage if task is None else stage+"_"+task)
+    supplement=(dst/"mechanism.csv").exists()
+    existing=pd.read_csv(dst/"mechanism.csv") if supplement else None
+    if supplement and "end" in existing and (existing["end"]==120).any():return
+    tic=time.monotonic()
+    m=correlation_model(dst/("selected.pt" if stage=="source" else "final.pt"))
+    rows=[] if not supplement else existing.assign(end=191).to_dict("records")
+    def compare(vals,kind,pos,neg,bank,lag,noise,end=191):
+        for control in ("on","off"):
+            a,b=vals[pos][control],vals[neg][control]
+            rows.append(dict(stage=stage,task=task or "shared",control=control,bank=bank,kind=kind,lag=lag,noise=noise,end=end,n=len(a),
+                AUC=roc_auc_score(np.r_[np.zeros(len(b)),np.ones(len(a))],np.r_[b,a]),
+                difference_mean=float((a-b).mean()),difference_median=float(np.median(a-b))))
+    for bank,first,ps in (("archived",680001,721031),("resampled",848021,948031),("previous_fresh_exposed",1204064,1240192)):
+        for lag in (() if supplement else (4,8,16)):
+            for noise in (.04,.4):
+                vals={}
+                for edit in ("clean","propagated","delay","weak"):
+                    x,_=records(first,96,lag,noise,edit)
+                    p=m.pack(x)
+                    vals[edit]={c:m.score(p,c).cpu().numpy() for c in ("on","off")}
+                compare(vals,"delay","delay","propagated",bank,lag,noise)
+                compare(vals,"weak","weak","clean",bank,lag,noise)
+        x,_=regime(ps,96)
+        for end in ((120,) if supplement else (120,191)):
+            vals={}
+            for edit,v in x.items():
+                p=m.pack(v[:,end-71:end+1])
+                vals[edit]={c:m.score(p,c).cpu().numpy() for c in ("on","off")}
+            compare(vals,"violation","violation","propagated",bank,8,.1,end)
+            compare(vals,"legal","propagated","clean",bank,8,.1,end)
+    pd.DataFrame(rows).to_csv(dst/"mechanism.csv",index=False)
+    old_receipt=json.loads((dst/"mechanism.json").read_text()) if supplement else {}
+    write(dst/"mechanism.json",dict(seconds=old_receipt.get("seconds",0)+time.monotonic()-tic,
+          supplement_seconds=time.monotonic()-tic if supplement else 0,
+          score="complete system NLL",no_oracle_receiver=True,platform_ends=[120,191]))
+    print("CORR MECHANISM",stage,task,flush=True)
+
+
+@torch.no_grad()
+def correlation_moments():
+    if (CORR/"normal_moments.csv").exists():return
+    tic=time.monotonic()
+    rows=[]; repeats=[];physical=[];matrices={}
+    for d,source in enumerate(("TEP","HAI")):
+        data=torch.load(CORR/("source_"+str(d)+".pt"),weights_only=False)
+        plan=np.load(CORR/("plan_"+str(d)+".npz"))
+        for role in ("fit","select"):
+            item=data[role]
+            for half in (0,1):
+                ids=plan[role+str(half)]
+                residual=item["residual"][ids].double()
+                rm=residual.mean(0)
+                physical.append(dict(source=source,role=role,half=half,n=len(ids),
+                    residual_mean_RMS=float(rm.square().mean().sqrt()),
+                    residual_MSE=float(residual.square().mean()),
+                    centered_residual_variance=float((residual-rm).square().mean())))
+                q=item["q"][ids].double();ld=item["ld"][ids].double();lp=item["prior"][ids].double()
+                gamma=(lp-.5*(q-ld)).softmax(-1)
+                for mode in (0,1):
+                    z=(item["z"][ids].double()*item["tau"][ids,:,mode].double().sqrt()[...,None]).flatten(1)
+                    n,dim=z.shape
+                    channel=torch.arange(dim)//8
+                    mask=channel[:,None]!=channel[None]
+                    for weighting in ("unweighted","parent_posterior"):
+                        weight=torch.ones(n,dtype=torch.float64) if weighting=="unweighted" else gamma[:,mode]
+                        sw=weight.sum()
+                        if sw<1e-12:
+                            rows.append(dict(source=source,role=role,half=half,mode=mode,weighting=weighting,n=n,valid=False))
+                            continue
+                        ess=float(sw.square()/weight.square().sum())
+                        weight=weight/sw
+                        mean=(z*weight[:,None]).sum(0)
+                        second=(z.mT*weight)@z
+                        outer=mean[:,None]*mean[None,:]
+                        cov=second-outer
+                        totaloff,meanoff,covoff=(a[mask] for a in (second,outer,cov))
+                        projection=float((meanoff*totaloff).sum()/totaloff.square().sum().clamp_min(1e-30))
+                        rows.append(dict(source=source,role=role,half=half,mode=mode,weighting=weighting,n=n,
+                            effective_n=ess,weight_sum=float(sw),valid=True,white_mean_RMS=float(mean.square().mean().sqrt()),
+                            white_second_diagonal_mean=float(second.diagonal().mean()),
+                            cross_second_Frobenius=float(totaloff.norm()),centered_cross_Frobenius=float(covoff.norm()),
+                            mean_outer_cross_Frobenius=float(meanoff.norm()),mean_outer_projection_share=projection,
+                            mean_outer_norm_ratio=float(meanoff.norm()/totaloff.norm().clamp_min(1e-30))))
+                        key=(source,role,half,mode,weighting)
+                        matrices[key]=(mean,second,cov,outer)
+            for mode in (0,1):
+                for weighting in ("unweighted","parent_posterior"):
+                    a=matrices.get((source,role,0,mode,weighting))
+                    b=matrices.get((source,role,1,mode,weighting))
+                    if a is None or b is None:continue
+                    for j,name in ((1,"uncentered_second"),(2,"centered_covariance"),(3,"mean_outer")):
+                        av,bv=a[j][mask],b[j][mask]
+                        repeats.append(dict(source=source,role=role,mode=mode,weighting=weighting,structure=name,
+                            cosine=float(torch.nn.functional.cosine_similarity(av,bv,dim=0)),
+                            norm_early=float(av.norm()),norm_late=float(bv.norm())))
+    pd.DataFrame(rows).to_csv(CORR/"normal_moments.csv",index=False)
+    pd.DataFrame(repeats).to_csv(CORR/"normal_repeatability.csv",index=False)
+    pd.DataFrame(physical).to_csv(CORR/"normal_physical.csv",index=False)
+    np.savez_compressed(CORR/"normal_moment_matrices.npz",
+        **{"_".join(map(str,k))+"_"+name:v.numpy() for k,values in matrices.items()
+           for name,v in zip(("mean","second","covariance","mean_outer"),values)})
+    write(CORR/"moments.json",dict(seconds=time.monotonic()-tic,nonoverlap_full72=True,
+          roles=["fit","select"],halves="within each original record, no cross-half footprint",
+          no_target_calibration=True,posterior_moments_are_descriptive=True))
+    print("NORMAL MOMENTS COMPLETE",flush=True)
+
+
+def correlation_queue(j):
+    tic=time.monotonic()
+    if j in (0,1):
+        task=("PSM","SWAT")[j]
+        correlation_train("U",task)
+        correlation_probe("U",task)
+        while not (CORR/"models/S/receipt.json").exists():time.sleep(2)
+        correlation_score(task)
+    else:
+        if j==2:
+            correlation_train("S")
+            correlation_probe("source")
+            correlation_probe("S")
+        for task in [t for t in c880_tasks() if t.startswith("machine")][j-2::2]:
+            correlation_score(task)
+    write(CORR/("worker_"+str(j)+".json"),dict(worker=j,seconds=time.monotonic()-tic))
+
+
+def correlation_collect():
+    from .revision_metrics import measure
+    import csv
+    paths=sorted((CORR/"scores").glob("*/receipt.json"))
+    assert len(paths)==30
+    tic=time.monotonic()
+    for p in paths:measure(p)
+    def read(p):
+        with p.open(newline="") as f:return list(csv.DictReader(f))
+    def save(rows,p):
+        keys=list(dict.fromkeys(k for r in rows for k in r))
+        with p.open("w",newline="") as f:
+            w=csv.DictWriter(f,fieldnames=keys);w.writeheader();w.writerows(rows)
+    rows=[r for p in paths for r in read(p.parent/"metrics.csv")]
+    save(rows,CORR/"entity.csv")
+    states=[]
+    for p in (CORR/"models").glob("*/receipt.json"):
+        r=json.loads(p.read_text())
+        states.append({k:v for k,v in r.items() if k not in ("trace","source_plan")})
+    assert len(states)==4
+    save(states,CORR/"manifest.csv")
+    mech=[]
+    for p in (CORR/"models").glob("*/mechanism.csv"):mech.extend(read(p))
+    save(mech,CORR/"mechanism.csv")
+    identities=[]
+    for p in paths:
+        r=json.loads(p.read_text())
+        for mode,sha in r["weights"].items():
+            panels=r["input"]["panels"] if mode=="Z" else {"query":r["input"]["panels"]["query"]}
+            for panel,(lo,hi) in panels.items():
+                identities.append(dict(task=r["task"],state=mode,panel=panel,start=lo,stop=hi,n=hi-lo,
+                    input=r["input"]["numeric"],plan=r["input"]["plan"],weight=sha,bank=r["bank"],parent=r["parent"]))
+    save(identities,CORR/"identities.csv")
+    write(CORR/"collection.json",dict(seconds=time.monotonic()-tic,banks=30,metric_rows=len(rows),
+          source_fits=1,U=2,S=1,seed=2025,SMD_Z=28,SMD_U=0,F=0))
+    print("CORRELATION COLLECTED",len(rows),flush=True)
+
+
+@torch.no_grad()
+def correlation_verify():
+    from .innovation_correlation import covariance_correlation
+    import hashlib
+    tic=time.monotonic()
+    paths=[CORR/"models/source/selected.pt"]+[CORR/"models"/s/"final.pt" for s in ("U_PSM","U_SWAT","S")]
+    data,plans=correlation_load_source()
+    rows=[];input_checks=[];parent_hashes=[]
+    from .train import batches
+    example=next(batches(normal_groups("source")["select"],np.random.default_rng(982015),2))
+    for path in paths:
+        m=correlation_model(path)
+        assert not any(p.requires_grad for p in m.parent.parameters())
+        ph=hashlib.sha256()
+        for name,value in m.parent.state_dict().items():
+            ph.update(name.encode());ph.update(value.detach().cpu().numpy().tobytes())
+        parent_hashes.append(ph.hexdigest())
+        raw=m.pack(example,True)
+        current=example.clone();current[:,64:,0]+=7
+        changed=m.pack(current,True)
+        for field in ("context","location","precision","sender","gain","prior","tau"):
+            torch.testing.assert_close(raw[field],changed[field],atol=0,rtol=0)
+        shifted=example.clone();shifted[:,:64,0]+=4
+        sh=m.pack(shifted)
+        before_b=m.loadings(raw["context"]);after_b=m.loadings(sh["context"])
+        shift_error=float((before_b-after_b).abs().max())
+        assert shift_error<2e-5
+        kp,_,_=covariance_correlation(before_b)
+        ks,_,_=covariance_correlation(m.loadings(raw["context"],"shuffle"))
+        perm=torch.arange(before_b.size(1),device="cuda").roll(-1)
+        coordinates=(perm[:,None]*8+torch.arange(8,device="cuda")).flatten()
+        torch.testing.assert_close(ks,kp[:,coordinates][:,:,coordinates],atol=1e-12,rtol=1e-12)
+        input_checks.append(dict(state=path.parent.name,new_B_level_shift_error=shift_error,
+              current_Y_parameter_error=0.,shuffle_is_exact_block_permutation=True,
+              min_K_eigen=float(torch.linalg.eigvalsh(kp).min())))
+        for d in range(2):
+            ids=plans[d]["select"]
+            values=[]
+            for j in range(0,len(ids),128):
+                p=correlation_take(data[d]["select"],ids[j:j+128])
+                a=m.score(p,"on",True);off=m.score(p,"off")
+                shuffle=m.score(p,"shuffle")
+                values.append(dict(on=a["score"],off=off,shuffle=shuffle,
+                    correction=a["score"]-off,logdet=a["logdet_K"],
+                    norm=a["b"].flatten(2).norm(dim=-1).mean(-1),
+                    cap=(a["b"].flatten(2).norm(dim=-1)>=2.999).float().mean(-1)))
+            fields={k:torch.cat([v[k] for v in values]) for k in values[0]}
+            rows.append(dict(state=path.parent.name,source=("TEP","HAI")[d],n=len(ids),
+                **{k+"_mean":float(v.mean()) for k,v in fields.items()},
+                correction_q99=float(torch.quantile(fields["correction"],.99))))
+        # Source-state K changes after adaptation, while all parent tensors match.
+        if path.parent.name!="source":
+            initial=torch.load(path.parent/"initial.pt",weights_only=False)["mapping"]
+            z=torch.load(CORR/"models/source/selected.pt",weights_only=False)["mapping"]
+            assert all(torch.equal(initial[k],z[k]) for k in z)
+        p=correlation_take(data[0]["select"],np.arange(2))
+        b=m.loadings(p["context"])
+        k,_,_=covariance_correlation(b)
+        assert torch.linalg.eigvalsh(k).min()>0
+    assert len(set(parent_hashes))==1
+    pd.DataFrame(rows).to_csv(CORR/"normal_endpoints.csv",index=False)
+    pd.DataFrame(input_checks).to_csv(CORR/"input_checks.csv",index=False)
+    curve=pd.read_csv(CORR/"models/source/curve.csv")
+    selected=int(curve.loc[curve.balanced.idxmin(),"step"])
+    receipt=json.loads((CORR/"models/source/receipt.json").read_text())
+    assert selected==receipt["selected"]
+    for name in ("U_PSM","U_SWAT","S"):
+        r=json.loads((CORR/"models"/name/"receipt.json").read_text())
+        assert r["steps"]==2000 and r["fresh_adam"] and r["parameters"]==2096
+        assert all(abs(t["loss"]-t["source"]-t["target"])<1e-7 for t in r["trace"])
+        if name=="S":assert not r["target_forward"] and all(t["target"]==0 for t in r["trace"])
+    write(CORR/"verification.json",dict(seconds=time.monotonic()-tic,selected=selected,parameters=2096,
+          all_parent_frozen=True,parent_tensor_sha=parent_hashes[0],source_shared_across_targets=True,fresh_continuations_from_selected=True,
+          complete_modes_before_logsumexp=True,only_mapping_updated=True))
+    print("CORRELATION VERIFIED",flush=True)
+
 if __name__ == "__main__":
     import sys
 
@@ -3994,6 +4593,28 @@ if __name__ == "__main__":
         cross_score(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "cross-probe":
         cross_probe(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv)>4 else None)
+    elif sys.argv[1] == "correlation-moments":
+        correlation_moments()
+    elif sys.argv[1] == "correlation-queue":
+        correlation_queue(int(sys.argv[2]))
+    elif sys.argv[1] == "correlation-collect":
+        correlation_collect()
+    elif sys.argv[1] == "correlation-verify":
+        correlation_verify()
+    elif sys.argv[1] == "correlation-plan":
+        correlation_plan()
+    elif sys.argv[1] == "correlation-check":
+        correlation_check()
+    elif sys.argv[1] == "correlation-cache":
+        correlation_cache(int(sys.argv[2]))
+    elif sys.argv[1] == "correlation-target":
+        correlation_target_cache(sys.argv[2])
+    elif sys.argv[1] == "correlation-train":
+        correlation_train(sys.argv[2],sys.argv[3] if len(sys.argv)>3 else None)
+    elif sys.argv[1] == "correlation-score":
+        correlation_score(sys.argv[2])
+    elif sys.argv[1] == "correlation-probe":
+        correlation_probe(sys.argv[2],sys.argv[3] if len(sys.argv)>3 else None)
     elif sys.argv[1] == "cross-readability-control":
         readability_control()
         readability_feature_audit()

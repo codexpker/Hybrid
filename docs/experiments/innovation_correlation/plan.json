@@ -1,0 +1,50 @@
+{
+  "seed": 2025,
+  "domains": [
+    {
+      "source": "TEP",
+      "fit_records": 20,
+      "select_records": 5,
+      "legal_fit_starts": 8580,
+      "legal_select_starts": 2145,
+      "fit_strata": 40,
+      "visited_fit_strata": 40,
+      "replay_strata": 40,
+      "select_windows": 10,
+      "fit_unique": 8579,
+      "select_unique": 40,
+      "plan": "c26072260ecad30f2bc4db52bbc1ea34dc154ac9e768e0ee3ac504d039cc50c3"
+    },
+    {
+      "source": "HAI",
+      "fit_records": 2,
+      "select_records": 1,
+      "legal_fit_starts": 694660,
+      "legal_select_starts": 226730,
+      "fit_strata": 2715,
+      "visited_fit_strata": 2715,
+      "replay_strata": 2715,
+      "select_windows": 886,
+      "fit_unique": 82021,
+      "select_unique": 4020,
+      "plan": "9b0ade27fad700ce94037a65f94dd59346269691a5dfc1edce34b198161c7291"
+    }
+  ],
+  "no_teacher_filter": true,
+  "source_steps": 1920,
+  "source_per_domain": 32,
+  "replay_per_domain": 8,
+  "U_steps": 2000,
+  "source_optimizer": {
+    "lr": 0.001,
+    "wd": 0.0001,
+    "clip": 1,
+    "warmup": 0
+  },
+  "continuation_optimizer": {
+    "lr": 0.0001,
+    "wd": 0.0001,
+    "clip": 1,
+    "warmup": 200
+  }
+}

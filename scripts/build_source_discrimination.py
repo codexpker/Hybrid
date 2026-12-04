@@ -468,6 +468,70 @@ def cross_tables():
     emit(pd.DataFrame(scope),"scope")
 
 
+
+def correlation_tables():
+    d=ROOT/"docs/experiments/innovation_correlation"
+    if not (d/"entity.csv").exists():raise FileNotFoundError("Collect the fixed correlated innovation banks first")
+    def emit(t,name):
+        t.to_csv(d/(name+".csv"),index=False)
+        (d/(name+".md")).write_text(t.replace({"SWAT":"SWaT"}).fillna("NA").to_markdown(index=False,floatfmt=".6f")+"\n",encoding="utf-8")
+        (d/(name+".tex")).write_text(t.replace({"SWAT":"SWaT"}).to_latex(index=False,float_format="%.6f",escape=True,na_rep="NA"),encoding="utf-8")
+    t=pd.read_csv(d/"entity.csv")
+    t["domain"]=t.task.where(~t.task.str.startswith("machine"),"SMD")
+    pub=t.query("panel=='public'").groupby(["domain","name"])[M].mean().reset_index()
+    pub["model"]=pub.name.map({"Z":"correlated innovation Z","off":"same-weight correlation off","shuffle":"same-weight correspondence shuffle"})
+    pub["entities"]=pub.domain.map({"PSM":1,"SWAT":1,"SMD":28})
+    pub["training_seeds"]=1
+    pub["training"]="frozen4c + TEP/HAI normal correlation fit; original target scaler"
+    pub["availability"]="completed eight-point block end"
+    baseline=pd.read_csv(OUT/"c880_public_comparison.csv")
+    baseline=baseline[baseline.arm.isin(["working parent 2025","CATCH","DADA","LEFT","Level deviation","PCA","TimeRCD","TimeRadar (official pretrained)"])].copy()
+    baseline=baseline.rename(columns={"arm":"model"})
+    baseline["name"]="archive"
+    emit(pd.concat([pub,baseline],ignore_index=True)[["domain","model",*M,"entities","training_seeds","training","availability","AP_sd","ROC_AUC_sd","VUS_PR_sd","VUS_ROC_sd"]],"table1_public")
+    q=t.query("panel=='query' and domain!='SMD'").groupby(["domain","name"])[M].mean().reset_index()
+    q["post_Z_update_parameters"]=q.name.map({"Z":0,"off":0,"shuffle":0,"U":2096,"S":2096})
+    q["training_seeds"]=1;q["entities"]=1
+    q["training"]=q.name.map({"Z":"shared normal source correlation; frozen parent","off":"same weight, correlation off",
+        "shuffle":"same weight, correspondence shuffle","U":"mixed target NLL + normal source replay","S":"normal source continuation only"})
+    old=pd.read_csv(ROOT/"docs/experiments/protected_peer_state/entity.csv").query("variant=='protected_peer' and seed==2025 and panel=='query' and task in ['PSM','SWAT'] and name in ['Z','replay']")
+    old["domain"]=old.task;old["post_Z_update_parameters"]=old.name.map({"Z":0,"replay":767})
+    old["name"]=old.name.map({"Z":"archived4c Z","replay":"archived4c ordinary U"})
+    old["training_seeds"]=1;old["entities"]=1
+    old["training"]="archived4c; different update permission/optimizer, not strict parameter ablation"
+    emit(pd.concat([q,old],ignore_index=True)[["domain","name",*M,"post_Z_update_parameters","training_seeds","entities","training"]],"table2_query")
+    pairrows=[]
+    for domain in ("PSM","SWAT"):
+        z=q[q.domain==domain].set_index("name")
+        for a,b in (("U","Z"),("U","S"),("S","Z"),("Z","off"),("Z","shuffle")):
+            pairrows.append(dict(domain=domain,contrast=a+" minus "+b,**{m:z.loc[a,m]-z.loc[b,m] for m in M}))
+    emit(pd.DataFrame(pairrows),"query_pairs")
+    contrasts=[]
+    for panel in ("public","query"):
+        u=t[t.panel==panel].pivot(index="task",columns="name",values=M)
+        for a,b in (("Z","off"),("Z","shuffle")):
+            r=pd.DataFrame({m:u[m][a]-u[m][b] for m in M}).reset_index()
+            r["domain"]=r.task.where(~r.task.str.startswith("machine"),"SMD")
+            r["contrast"]=a+" minus "+b;r["panel"]=panel;contrasts.append(r)
+    pair=pd.concat(contrasts,ignore_index=True)
+    emit(pair,"paired_entity")
+    emit(pair.groupby(["domain","panel","contrast"])[M].mean().reset_index(),"table3_controls")
+    emit(t.query("domain=='SMD'")[["task","panel","name",*M,"start","stop","positives"]],"smd28_entity")
+    spread=[]
+    for contrast,g in pair.query("domain=='SMD' and panel=='public'").groupby("contrast"):
+        for metric in M:
+            v=g[metric]
+            spread.append(dict(contrast=contrast,metric=metric,devices=len(v),mean=v.mean(),median=v.median(),
+                device_sample_sd=v.std(ddof=1),wins=int((v>0).sum()),ties=int((v==0).sum()),losses=int((v<0).sum()),
+                top3_positive_share=v.clip(lower=0).nlargest(3).sum()/max(v.clip(lower=0).sum(),1e-30)))
+    emit(pd.DataFrame(spread),"smd_spread")
+    mech=pd.read_csv(d/"mechanism.csv")
+    emit(mech.groupby(["stage","task","control","bank","kind","end"])[["AUC","difference_mean","difference_median"]].mean().reset_index(),"table3_mechanism")
+    emit(mech,"mechanism_strata")
+    for name in ("normal_moments","normal_repeatability","normal_physical","normal_endpoints","source_curve"):
+        emit(pd.read_csv(d/(name+".csv")),name+"_table")
+    print("Marginal-preserving model tables rebuilt; all28 SMD devices retained")
+
 def readability_tables():
     d=OUT/"cross_background/readability"
     if not (d/"comparison.csv").exists():
@@ -658,7 +722,9 @@ def main():
 
 if __name__ == "__main__":
     import sys
-    if "--readability" in sys.argv:
+    if "--innovation-correlation" in sys.argv:
+        correlation_tables()
+    elif "--readability" in sys.argv:
         readability_tables()
     else:
         main()
