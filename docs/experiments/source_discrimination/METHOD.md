@@ -49,3 +49,7 @@ The core is A/B source initialization × ordinary/relation-retained U. G with or
 ## What this experiment can establish
 
 A change in source paired loss or gradient is insufficient. The test requires additional final-score discrimination relative to normal-only and generic learning, actual public detection, and retention or net QUERY improvement relative to own Z and ordinary replay. Independent time/Fourier/adaptive-representation or frozen-representation claims require the corresponding later matched training controls. Their use is conditional on a useful core signal, and their contribution is not inferred from gradient flow alone.
+
+## Source-only learning-dose supplement
+
+A subsequent, bounded P/C intervention tests the original objective's learnability and actual optimizer strength. It changes no model or score and does not reinterpret the old weak-dose experiment as a high-dose comparison. [Supplement mathematics](DOSE_METHOD.md) · [Results and normal-risk caveats](DOSE_RESULTS.md)

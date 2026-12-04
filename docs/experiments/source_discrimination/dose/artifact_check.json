@@ -1,0 +1,74 @@
+{
+  "initial_parameter_max_error": {
+    "P": 0.0,
+    "C": 0.0
+  },
+  "states": [
+    {
+      "state": "A_880",
+      "path": "results/source_discrimination/models/A/selected.pt",
+      "sha256": "20780dabefa3b3ccc38d9c77cb7a2a8fb5b0829b9761730af89ae6acd6316e72"
+    },
+    {
+      "state": "A_960",
+      "path": "results/source_discrimination/models/A/final.pt",
+      "sha256": "4c610f909bcc6761cf1d06c00495b0e51500e063b3d2235b5d5a31a21d273d0a"
+    },
+    {
+      "state": "B_880",
+      "path": "results/source_discrimination/models/B/selected.pt",
+      "sha256": "9733d4f5bfbea0aff74231d43345eae7c6651ee5346b69d2baedef4eb4864043"
+    },
+    {
+      "state": "B_960",
+      "path": "results/source_discrimination/models/B/final.pt",
+      "sha256": "c4bf9f1ce01c2c22080e8d60c62e97f130cd71c5db57e289c3dbc7e2ff36d993"
+    },
+    {
+      "state": "G_880",
+      "path": "results/source_discrimination/models/G/selected.pt",
+      "sha256": "b30a60f4fee46faf20734cff9f8da0d65bbb870c6ab2237d7727aaa5dc5ea662"
+    },
+    {
+      "state": "G_960",
+      "path": "results/source_discrimination/models/G/final.pt",
+      "sha256": "e4807d8d89f810e472d380025a47502995e998849e3d430917249a025477fa49"
+    },
+    {
+      "state": "P_880",
+      "path": "results/source_discrimination/dose/models/P/step880.pt",
+      "sha256": "24833eae80d805787ecdf5a925bdcfff4b66fe5f3718db541d896c344e5f8f4b"
+    },
+    {
+      "state": "P_960",
+      "path": "results/source_discrimination/dose/models/P/step960.pt",
+      "sha256": "23e77bffbd133fa4dd2dca1fbf1f8ebbdd4b51dc487fa1d9cc1ec54de3123146"
+    },
+    {
+      "state": "P_selected",
+      "path": "results/source_discrimination/dose/models/P/selected.pt",
+      "sha256": "f25037f2aa915a750a19b2e7dae1977faf53a95c3f6537c586ff8f19ddb2ca52"
+    },
+    {
+      "state": "C_880",
+      "path": "results/source_discrimination/dose/models/C/step880.pt",
+      "sha256": "f29b45503adeb72def817547ba4bc263db51def9c438050bf3c6119501d1e09e"
+    },
+    {
+      "state": "C_960",
+      "path": "results/source_discrimination/dose/models/C/step960.pt",
+      "sha256": "b91800c68b5ecb1bbe3e99400d28e43828ab7abfe6b2c2c3daf0c9ad86d41410"
+    },
+    {
+      "state": "C_selected",
+      "path": "results/source_discrimination/dose/models/C/selected.pt",
+      "sha256": "a3b0e80ffe188450675fe4ba2eab8fcc345697dc2b9308a6c63cc67e6b15dd1f"
+    }
+  ],
+  "source_pool_sha256": "f962e78c94a01b3e61235b1d25cb1e3ef436866a236af4a329d242b147de47f3",
+  "targets_trained_this_supplement": 0,
+  "new_source_arms": [
+    "P",
+    "C"
+  ]
+}

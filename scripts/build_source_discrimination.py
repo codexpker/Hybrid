@@ -32,6 +32,126 @@ def write(t, name):
     )
 
 
+def dose_tables():
+    d = OUT / "dose"
+    if not (d / "source_validation.csv").exists():
+        return
+    t = pd.read_csv(d / "source_validation.csv")
+    selected = (
+        pd.read_csv(d / "source_manifest.csv").set_index("arm").selected.to_dict()
+    )
+    t["step"] = t.state.map(
+        lambda s: 0
+        if s == "initial"
+        else int(selected[s[0]])
+        if s.endswith("selected")
+        else int(s.split("_")[1])
+    )
+    t["training_seeds"] = 1
+    write(
+        t[
+            [
+                "state",
+                "step",
+                "role",
+                "domain",
+                "normal_n",
+                "pair_n",
+                "difference_mean",
+                "difference_median",
+                "difference_q05",
+                "difference_q95",
+                "paired_win",
+                "system_auc",
+                "pair_loss",
+                "training_seeds",
+            ]
+        ],
+        "dose_pair_learning",
+    )
+    n = t.query("role=='select'").copy()
+    ref = n.query("state=='initial'").set_index("domain").normal_score_mean
+    scale = float(pd.read_json(d / "calibration.json", typ="series")["scale"])
+    n["normal_excess"] = n.normal_score_mean - n.domain.map(ref)
+    n["individual_within_0_1a"] = n.normal_excess <= 0.1 * scale
+    mean_excess = n.groupby("state").normal_excess.mean()
+    n["original_balanced_eligibility"] = n.state.map(mean_excess) <= 0.1 * scale
+    write(
+        n[
+            [
+                "state",
+                "step",
+                "domain",
+                "normal_n",
+                "normal_score_mean",
+                "normal_score_q99",
+                "normal_mse_mean",
+                "normal_level_mse_mean",
+                "normal_shape_mse_mean",
+                "normal_innovation_variance_mean",
+                "normal_geometric_precision_mean",
+                "normal_excess",
+                "individual_within_0_1a",
+                "original_balanced_eligibility",
+            ]
+        ],
+        "dose_normal_risk",
+    )
+    z = pd.read_csv(d / "interventions.csv")
+    z["weighted_gradient_ratio"] = (
+        z.coefficient * z.pair_gradient_norm / z.normal_gradient_norm.clip(lower=1e-12)
+    )
+    a = (
+        z.groupby(["arm", "update", "group"])[
+            [
+                "weighted_gradient_ratio",
+                "relative_update_difference",
+                "gradient_cosine",
+                "update_cosine",
+            ]
+        ]
+        .median()
+        .reset_index()
+    )
+    a["optimizer_states"] = 4
+    write(a, "dose_optimizer_effect")
+    loc = pd.read_csv(d / "local_pairs.csv")
+    write(
+        loc[
+            [
+                "state",
+                "role",
+                "domain",
+                "stat",
+                "n",
+                "difference_mean",
+                "difference_median",
+                "difference_q05",
+                "difference_q95",
+                "paired_win",
+                "auc",
+            ]
+        ],
+        "dose_local_pair",
+    )
+    m = pd.read_csv(d / "mechanism.csv")
+    keys = ["state", "bank", "stat", "contrast"]
+    u = (
+        m.groupby(keys)
+        .agg(
+            auc=("auc", "mean"),
+            strata=("auc", "size"),
+            difference=("difference_mean", "mean"),
+        )
+        .reset_index()
+    )
+    u["samples_per_view_per_stratum"] = 96
+    u["training_seeds"] = 1
+    write(u, "dose_mechanism_summary")
+    # Preserve each lag and noise instead of replacing the strata by a macro number.
+    write(m, "dose_mechanism_strata")
+
+
 def main():
     t = pd.read_csv(OUT / "entity.csv")
     assert set(t.seed) == {2025} and t.task.nunique() == 30
@@ -194,6 +314,7 @@ def main():
     write(
         pd.concat([pub, external], ignore_index=True, sort=False), "public_comparison"
     )
+    dose_tables()
     print("all30 tasks, single development seed, complete matched tables")
 
 

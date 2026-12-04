@@ -1260,11 +1260,768 @@ def queue(j):
         retained_source(task, arm)
 
 
+# Supplement: an explicitly calibrated learning dose, with no target evaluation.
+DOSE = OUT / "dose"
+
+
+def dose_group(name):
+    if name.startswith(
+        ("encoder.order", "encoder.token", "encoder.qkv", "encoder.coord")
+    ):
+        return "time_frequency"
+    if name.startswith(
+        (
+            "encoder.receiver_query",
+            "encoder.sender_key",
+            "encoder.risk_read",
+            "encoder.innovation_read",
+            "encoder.edge",
+            "encoder.null",
+            "encoder.peer_context",
+            "encoder.scene_query",
+            "encoder.scene_key",
+        )
+    ):
+        return "relation_read"
+    if name.startswith(("encoder.variance", "encoder.relation_variance", "mixture")):
+        return "precision_mixture"
+    if name.startswith(
+        (
+            "flat",
+            "encoder.decode",
+            "encoder.response",
+            "encoder.own",
+            "encoder.state_update",
+            "encoder.response_update",
+        )
+    ):
+        return "mean_response"
+    return "normal_state"
+
+
+def dose_flat(model, grads):
+    return torch.cat(
+        [
+            (torch.zeros_like(p) if g is None else g).flatten()
+            for p, g in zip(model.parameters(), grads)
+        ]
+    )
+
+
+def dose_batch(data, normal_rng, pair_rng):
+    return [
+        {
+            "normal": normal_rng.integers(len(item["clean"]), size=16).tolist(),
+            "pair": pair_rng.integers(len(item["clean"]), size=4).tolist(),
+        }
+        for item in data["fit"]
+    ]
+
+
+def dose_losses(model, data, batch):
+    normal = sum(
+        model(item["clean"][ix["normal"]]).mean() / 2
+        for item, ix in zip(data["fit"], batch)
+    )
+    pair = sum(
+        pair_loss(model, item, ix["pair"], "relation", data["scale"]) / 2
+        for item, ix in zip(data["fit"], batch)
+    )
+    return normal, pair
+
+
+def dose_calibrate():
+    path = DOSE / "calibration.json"
+    if path.exists():
+        return
+    DOSE.mkdir(parents=True, exist_ok=True)
+    data, m = pool(), Live()
+    params = list(m.parameters())
+    rng = np.random.default_rng(724901)
+    ratios, rows, batches = [], [], []
+    tic = time.monotonic()
+    groups = {
+        g: [i for i, (n, _) in enumerate(m.named_parameters()) if dose_group(n) == g]
+        for g in {dose_group(n) for n, _ in m.named_parameters()}
+    }
+    for k in range(8):
+        batch = dose_batch(data, rng, rng)
+        batches.append(batch)
+        normal, pair = dose_losses(m, data, batch)
+        gn = torch.autograd.grad(normal, params, allow_unused=True)
+        gp = torch.autograd.grad(pair, params, allow_unused=True)
+        for group, ids in {"all": list(range(len(params))), **groups}.items():
+            n = torch.cat(
+                [
+                    (torch.zeros_like(params[i]) if gn[i] is None else gn[i]).flatten()
+                    for i in ids
+                ]
+            )
+            p = torch.cat(
+                [
+                    (torch.zeros_like(params[i]) if gp[i] is None else gp[i]).flatten()
+                    for i in ids
+                ]
+            )
+            ratio = float(n.norm() / (p.norm() + 1e-12))
+            rows.append(
+                dict(
+                    batch=k,
+                    group=group,
+                    normal_norm=float(n.norm()),
+                    pair_norm=float(p.norm()),
+                    cosine=float(F.cosine_similarity(n, p, dim=0)),
+                    ratio=ratio,
+                )
+            )
+            if group == "all":
+                ratios.append(ratio)
+    coefficient = float(np.median(ratios))
+    assert np.isfinite(coefficient) and coefficient > 0
+    table = pd.DataFrame(rows)
+    table["lambda_star"] = coefficient
+    table["effective_pair_normal_ratio"] = (
+        table.pair_norm * coefficient / table.normal_norm.clip(lower=1e-12)
+    )
+    table.to_csv(DOSE / "calibration_gradients.csv", index=False)
+    write(
+        path,
+        dict(
+            seed=SEED,
+            batches=batches,
+            rng=724901,
+            epsilon=1e-12,
+            lambda_star=coefficient,
+            ratios=ratios,
+            scale=data["scale"],
+            parent=m.identity,
+            pool=digest(OUT / "source_pool.pt"),
+            parameter_groups={n: dose_group(n) for n, _ in m.named_parameters()},
+            seconds=time.monotonic() - tic,
+        ),
+    )
+    print("frozen lambda", coefficient, flush=True)
+
+
+def dose_fit(arm):
+    assert arm in ("P", "C")
+    cfg = json.loads((DOSE / "calibration.json").read_text())
+    dst = DOSE / "models" / arm
+    if (dst / "receipt.json").exists():
+        return
+    dst.mkdir(parents=True, exist_ok=True)
+    data, m = pool(), Live()
+    initial = validation(m, data, "relation")
+    torch.save(m.state_dict(), dst / "initial.pt")
+    opt = torch.optim.AdamW(m.parameters(), lr=1e-4, weight_decay=1e-4)
+    rng, rp = np.random.default_rng(2058), np.random.default_rng(7811)
+    best, selected = float("inf"), 0
+    curve, trace = [], []
+    attempted, effective = 0, 0
+    tic = time.monotonic()
+    for step in range(961):
+        if step % 80 == 0:
+            v = validation(m, data, "relation")
+            objective = (
+                float(np.mean(v["pair"]))
+                if arm == "P"
+                else float(
+                    np.mean(v["normal"]) + cfg["lambda_star"] * np.mean(v["pair"])
+                )
+            )
+            excess = np.asarray(v["normal"]) - np.asarray(initial["normal"])
+            eligible = bool(np.mean(excess) <= 0.1 * data["scale"])
+            curve.append(
+                dict(
+                    step=step,
+                    **v,
+                    objective=objective,
+                    eligible=eligible,
+                    normal_excess=excess.tolist(),
+                    per_source_qualified=(excess <= 0.1 * data["scale"]).tolist(),
+                )
+            )
+            if (arm == "P" or eligible) and objective < best:
+                best, selected = objective, step
+                torch.save(m.state_dict(), dst / "selected.pt")
+            if step in (0, 880, 960):
+                torch.save(m.state_dict(), dst / f"step{step}.pt")
+            print(arm, step, v, "eligible", eligible, flush=True)
+        if step == 960:
+            break
+        batch = dose_batch(data, rng, rp)
+        lr = 1e-4 * min(1, (step + 1) / 80)
+        opt.param_groups[0]["lr"] = lr
+        if step in (0, 80, 480, 880):
+            torch.save(
+                dict(
+                    model=m.state_dict(),
+                    optimizer=opt.state_dict(),
+                    batch=batch,
+                    attempt=step + 1,
+                    arm=arm,
+                ),
+                dst / f"before{step + 1}.pt",
+            )
+        opt.zero_grad()
+        # Match the old B per-source backward accumulation and raw index streams.
+        values = []
+        for item, ix in zip(data["fit"], batch):
+            pl = pair_loss(m, item, ix["pair"], "relation", data["scale"])
+            if arm == "P":
+                loss = pl / 2
+                normal_value = np.nan
+            else:
+                nl = m(item["clean"][ix["normal"]]).mean()
+                loss = (nl + cfg["lambda_star"] * pl) / 2
+                normal_value = float(nl.detach())
+            loss.backward()
+            values.append((normal_value, float(pl.detach())))
+            ids = torch.tensor(ix["pair"], device="cuda")
+            attempted += len(ids)
+            effective += int(item["relation"][2][ids].sum())
+        norm = torch.nn.utils.clip_grad_norm_(
+            m.parameters(), 1, error_if_nonfinite=True
+        )
+        opt.step()
+        if step % 80 == 0:
+            trace.append(
+                dict(
+                    step=step + 1,
+                    lr=lr,
+                    unclipped_norm=float(norm),
+                    TEP_normal=values[0][0],
+                    HAI_normal=values[1][0],
+                    TEP_pair=values[0][1],
+                    HAI_pair=values[1][1],
+                )
+            )
+    torch.save(m.state_dict(), dst / "final.pt")
+    pd.DataFrame(trace).to_csv(dst / "trace.csv", index=False)
+    write(
+        dst / "receipt.json",
+        dict(
+            arm=arm,
+            seed=SEED,
+            selected=selected,
+            curve=curve,
+            steps=960,
+            parent=m.identity,
+            pool=digest(OUT / "source_pool.pt"),
+            lambda_star=cfg["lambda_star"],
+            normal_gradient=arm == "C",
+            attempted_pairs=attempted,
+            effective_pairs=effective,
+            selected_sha=digest(dst / "selected.pt"),
+            final_sha=digest(dst / "final.pt"),
+            seconds=time.monotonic() - tic,
+        ),
+    )
+
+
+def dose_states():
+    states = [("initial", None)]
+    states += [
+        (f"{a}_{s}", OUT / "models" / a / ("selected.pt" if s == 880 else "final.pt"))
+        for a in ("A", "B", "G")
+        for s in (880, 960)
+    ]
+    for a in ("P", "C"):
+        dst = DOSE / "models" / a
+        states += [(f"{a}_{s}", dst / f"step{s}.pt") for s in (880, 960)]
+        states.append((f"{a}_selected", dst / "selected.pt"))
+    return states
+
+
+def dose_model(path):
+    m = Live().eval()
+    if path is not None:
+        m.load_state_dict(torch.load(path, weights_only=True, map_location="cuda"))
+    return m
+
+
+@torch.no_grad()
+def dose_simple_panel(m, data):
+    v = validation(m, data, "relation")
+    return {
+        domain: dict(
+            normal=v["normal"][i], difference=v["difference"][i], pair=v["pair"][i]
+        )
+        for i, domain in enumerate(("TEP", "HAI"))
+    }
+
+
+def dose_interventions(arm):
+    data = pool()
+    cfg = json.loads((DOSE / "calibration.json").read_text())
+    rows, panel_rows = [], []
+    tic = time.monotonic()
+    for attempt in (1, 81, 481, 881):
+        state = torch.load(
+            DOSE / "models" / arm / f"before{attempt}.pt",
+            weights_only=False,
+            map_location="cuda",
+        )
+        base = dose_model(None)
+        base.load_state_dict(state["model"])
+        before = {n: p.detach().clone() for n, p in base.named_parameters()}
+        panel0 = dose_simple_panel(base, data)
+        gn, gp = dose_losses(base, data, state["batch"])
+        params = list(base.parameters())
+        ng = torch.autograd.grad(gn, params, allow_unused=True)
+        pg = torch.autograd.grad(gp, params, allow_unused=True)
+        displacements = {}
+        for label, coefficient in (
+            ("normal", 0.0),
+            ("old_dose", 0.1),
+            ("calibrated", cfg["lambda_star"]),
+        ):
+            m = dose_model(None)
+            m.load_state_dict(state["model"])
+            opt = torch.optim.AdamW(m.parameters(), lr=1e-4, weight_decay=1e-4)
+            opt.load_state_dict(copy.deepcopy(state["optimizer"]))
+            opt.zero_grad()
+            normal, pair = dose_losses(m, data, state["batch"])
+            (normal if coefficient == 0 else normal + coefficient * pair).backward()
+            preclip = float(
+                torch.nn.utils.clip_grad_norm_(
+                    m.parameters(), 1, error_if_nonfinite=True
+                )
+            )
+            opt.step()
+            delta = {n: p.detach() - before[n] for n, p in m.named_parameters()}
+            displacements[label] = delta
+            panel = dose_simple_panel(m, data)
+            for domain in panel:
+                panel_rows.append(
+                    dict(
+                        arm=arm,
+                        attempt=attempt,
+                        update=label,
+                        coefficient=coefficient,
+                        domain=domain,
+                        unclipped_norm=preclip,
+                        **{k + "_before": v for k, v in panel0[domain].items()},
+                        **{k + "_after": v for k, v in panel[domain].items()},
+                    )
+                )
+        groups = sorted({dose_group(n) for n in before})
+        for label, coefficient in (
+            ("old_dose", 0.1),
+            ("calibrated", cfg["lambda_star"]),
+        ):
+            for group in ["all"] + groups:
+                ids = [
+                    i
+                    for i, (n, _) in enumerate(base.named_parameters())
+                    if group == "all" or dose_group(n) == group
+                ]
+                nvec = torch.cat(
+                    [
+                        (
+                            torch.zeros_like(params[i]) if ng[i] is None else ng[i]
+                        ).flatten()
+                        for i in ids
+                    ]
+                )
+                pvec = torch.cat(
+                    [
+                        (
+                            torch.zeros_like(params[i]) if pg[i] is None else pg[i]
+                        ).flatten()
+                        for i in ids
+                    ]
+                )
+                names = [
+                    n for i, (n, _) in enumerate(base.named_parameters()) if i in ids
+                ]
+                u = torch.cat([displacements["normal"][n].flatten() for n in names])
+                v = torch.cat([displacements[label][n].flatten() for n in names])
+                rows.append(
+                    dict(
+                        arm=arm,
+                        attempt=attempt,
+                        update=label,
+                        group=group,
+                        coefficient=coefficient,
+                        normal_gradient_norm=float(nvec.norm()),
+                        pair_gradient_norm=float(pvec.norm()),
+                        gradient_cosine=float(F.cosine_similarity(nvec, pvec, dim=0)),
+                        normal_displacement=float(u.norm()),
+                        joint_displacement=float(v.norm()),
+                        displacement_difference=float((v - u).norm()),
+                        relative_update_difference=float(
+                            (v - u).norm() / u.norm().clamp_min(1e-12)
+                        ),
+                        update_cosine=float(F.cosine_similarity(u, v, dim=0)),
+                    )
+                )
+        # All clones are discarded; the recorded official state remains immutable.
+    pd.DataFrame(rows).to_csv(DOSE / f"interventions_{arm}.csv", index=False)
+    pd.DataFrame(panel_rows).to_csv(
+        DOSE / f"intervention_panels_{arm}.csv", index=False
+    )
+    write(
+        DOSE / f"intervention_receipt_{arm}.json",
+        dict(seconds=time.monotonic() - tic, attempts=[1, 81, 481, 881]),
+    )
+
+
+@torch.no_grad()
+def dose_measure(m, x, rc=None):
+    from .peer_state import SPLITS
+    from .joint_trajectory import LOG2PI
+
+    f, raw = features.__wrapped__(m.protected, x, True)
+    _, r, _, score = predictors(f, raw, m.flat, x.new_zeros(10), "peer")
+    p = raw[4]
+    z = f.split(SPLITS, -1)
+    tau, ld, lp = z[5], z[6], z[7][:, 0]
+    q = (r[..., None, :] @ p @ r[..., None])[..., 0, 0]
+    logjoint = lp - 0.5 * (q[..., None] * tau - ld + 8 * LOG2PI).sum(1)
+    torch.testing.assert_close(
+        -logjoint.logsumexp(-1) / (8 * x.size(-1)), score, rtol=1e-4, atol=2e-4
+    )
+    posterior = logjoint.softmax(-1)
+    inv_diag = torch.linalg.inv(p.double()).diagonal(dim1=-2, dim2=-1).mean(-1)
+    # Innovation covariance, not an asserted full conditional prediction variance.
+    variance = inv_diag * (lp.softmax(-1)[:, None] / tau).sum(-1)
+    precision = (ld / 8).exp().mul(lp.softmax(-1)[:, None]).sum(-1)
+    energy = (q[..., None] * tau * posterior[:, None]).sum(-1) / 8
+    vals = dict(
+        score=score,
+        mse=r.square().mean((1, 2)),
+        level_mse=r.mean(-1).square().mean(1),
+        shape_mse=r.var(-1, correction=0).mean(1),
+        innovation_variance=variance.mean(1),
+        geometric_precision=precision.mean(1),
+        largest_precision=precision.max(1).values,
+        posterior_energy=energy.mean(1),
+    )
+    if rc is not None:
+        from .peer_state_probe import scores
+
+        n = torch.arange(len(x), device=x.device)
+        local = (
+            -(lp[:, None] - 0.5 * (q[..., None] * tau - ld + 8 * LOG2PI)).logsumexp(-1)
+            / 8
+        )
+        cond = scores(f, raw, rc, m.flat, x.new_zeros(10 + m.flat.numel()), "peer")[
+            :, 0
+        ]
+        vals.update(
+            local_innovation_nll=local[n, rc],
+            local_conditional_nll=cond,
+            local_mse=r[n, rc].square().mean(-1),
+            local_residual_mean=r[n, rc].mean(-1),
+            local_variance=variance[n, rc],
+            local_energy=energy[n, rc],
+        )
+    return {k: v.cpu().numpy() for k, v in vals.items()}
+
+
+def dose_quantiles(x):
+    x = np.asarray(x)
+    assert len(x) and np.isfinite(x).all()
+    return dict(
+        mean=float(x.mean()),
+        median=float(np.median(x)),
+        q01=float(np.quantile(x, 0.01)),
+        q05=float(np.quantile(x, 0.05)),
+        q25=float(np.quantile(x, 0.25)),
+        q75=float(np.quantile(x, 0.75)),
+        q95=float(np.quantile(x, 0.95)),
+        q99=float(np.quantile(x, 0.99)),
+        minimum=float(x.min()),
+        maximum=float(x.max()),
+    )
+
+
+@torch.no_grad()
+def dose_source_eval(name):
+    from sklearn.metrics import roc_auc_score
+
+    paths = dict(dose_states())
+    dst = DOSE / "evaluation" / name
+    if (dst / "source_receipt.json").exists():
+        return
+    dst.mkdir(parents=True, exist_ok=True)
+    path = paths[name]
+    m = dose_model(path)
+    data = pool()
+    rows = []
+    banks = {}
+    tic = time.monotonic()
+    for role in ("fit", "select"):
+        for domain, item in zip(("TEP", "HAI"), data[role]):
+            # Entire original raw source pools. No extra sampling or teacher fitting.
+            normal = {}
+            for j in range(0, len(item["clean"]), 64):
+                out = dose_measure(m, item["clean"][j : j + 64])
+                for k, v in out.items():
+                    normal.setdefault(k, []).append(v)
+            normal = {k: np.concatenate(v) for k, v in normal.items()}
+            pr, di, mask = item["relation"]
+            ids = mask.nonzero().flatten()
+            output = [{}, {}]
+            for j in range(0, len(ids), 64):
+                ix = ids[j : j + 64]
+                # Edit identity is recovered only for explanatory local diagnostics.
+                rc = (di[ix] - pr[ix]).square().sum(1).argmax(-1)
+                for result, xx in zip(output, (pr[ix], di[ix])):
+                    for k, v in dose_measure(m, xx, rc).items():
+                        result.setdefault(k, []).append(v)
+            output = [{k: np.concatenate(v) for k, v in o.items()} for o in output]
+            a, b = output
+            difference = b["score"] - a["score"]
+            pair = float(
+                np.mean(data["scale"] * np.logaddexp(0, 1 - difference / data["scale"]))
+            )
+            row = dict(
+                state=name,
+                role=role,
+                domain=domain,
+                normal_n=len(normal["score"]),
+                pair_n=len(ids),
+                pair_loss=pair,
+                paired_win=float((difference > 0).mean()),
+                paired_tie=float((difference == 0).mean()),
+                system_auc=roc_auc_score(
+                    np.r_[np.zeros(len(ids)), np.ones(len(ids))],
+                    np.r_[a["score"], b["score"]],
+                ),
+            )
+            row.update(
+                {"difference_" + k: v for k, v in dose_quantiles(difference).items()}
+            )
+            for k, arr in normal.items():
+                row.update(
+                    {"normal_" + k + "_" + q: v for q, v in dose_quantiles(arr).items()}
+                )
+            for k in a:
+                for label, o in (("preserve", a), ("disrupt", b)):
+                    row[label + "_" + k + "_mean"] = float(o[k].mean())
+            rows.append(row)
+            for label, o in (("normal", normal), ("preserve", a), ("disrupt", b)):
+                banks.update(
+                    {
+                        domain + "_" + role + "_" + label + "_" + k: v
+                        for k, v in o.items()
+                    }
+                )
+    np.savez_compressed(dst / "source_scores.npz", **banks)
+    pd.DataFrame(rows).to_csv(dst / "source_validation.csv", index=False)
+    write(
+        dst / "source_receipt.json",
+        dict(
+            state=name,
+            weight=digest(path) if path else m.identity,
+            bank=digest(dst / "source_scores.npz"),
+            seconds=time.monotonic() - tic,
+        ),
+    )
+    print("source evaluated", name, flush=True)
+
+
+@torch.no_grad()
+def dose_mechanism(name):
+    from .anchored_probe import records
+    from .operating_probe import regime
+    from sklearn.metrics import roc_auc_score
+
+    dst = DOSE / "evaluation" / name
+    if (dst / "mechanism_receipt.json").exists():
+        return
+    dst.mkdir(parents=True, exist_ok=True)
+    path = dict(dose_states())[name]
+    m = dose_model(path)
+    rows, physical = [], []
+    tic = time.monotonic()
+    for bank, start, ps in (
+        ("archived", 680001, 721031),
+        ("resampled", 848021, 948031),
+        ("fresh", 1204064, 1240192),
+    ):
+        for lag, noise in [
+            (lag_value, n) for lag_value in (4, 8, 16) for n in (0.04, 0.4)
+        ] + [(8, 0.1)]:
+            platform = noise == 0.1
+            if platform:
+                plat, rc = regime(ps, 96)
+            vals = {}
+            for view in (
+                ("clean", "propagated", "violation")
+                if platform
+                else ("clean", "weak", "propagated", "delay")
+            ):
+                if platform:
+                    x = plat[view][:, -72:]
+                else:
+                    x, ids = records(start, 96, lag, noise, view)
+                    rc = ids[:, 4]
+                out = dose_measure(m, x, rc)
+                vals[view] = out
+                physical.append(
+                    dict(
+                        state=name,
+                        bank=bank,
+                        lag=lag,
+                        noise=noise,
+                        view=view,
+                        n=len(x),
+                        **{
+                            k + "_" + q: v
+                            for k, arr in out.items()
+                            for q, v in dose_quantiles(arr).items()
+                        },
+                    )
+                )
+            for pos, neg in (
+                (("violation", "propagated"), ("propagated", "clean"))
+                if platform
+                else (("weak", "clean"), ("delay", "propagated"))
+            ):
+                for stat in ("score", "local_innovation_nll", "local_conditional_nll"):
+                    a, b = vals[pos][stat], vals[neg][stat]
+                    delta = a - b
+                    rows.append(
+                        dict(
+                            state=name,
+                            bank=bank,
+                            lag=lag,
+                            noise=noise,
+                            stat=stat,
+                            contrast=pos + "-" + neg,
+                            n_per_view=len(a),
+                            auc=roc_auc_score(
+                                np.r_[np.ones(len(a)), np.zeros(len(b))], np.r_[a, b]
+                            ),
+                            paired_win=float((delta > 0).mean()),
+                            **{
+                                "difference_" + k: v
+                                for k, v in dose_quantiles(delta).items()
+                            },
+                        )
+                    )
+    pd.DataFrame(rows).to_csv(dst / "mechanism.csv", index=False)
+    pd.DataFrame(physical).to_csv(dst / "mechanism_physical.csv", index=False)
+    write(
+        dst / "mechanism_receipt.json",
+        dict(
+            state=name,
+            weight=digest(path) if path else m.identity,
+            seconds=time.monotonic() - tic,
+        ),
+    )
+    print("mechanism evaluated", name, flush=True)
+
+
+def dose_collect():
+    names = [name for name, _ in dose_states()]
+    for file in ("source_validation", "mechanism", "mechanism_physical"):
+        rows = [
+            pd.read_csv(DOSE / "evaluation" / name / (file + ".csv")) for name in names
+        ]
+        pd.concat(rows, ignore_index=True).to_csv(DOSE / (file + ".csv"), index=False)
+    local_rows = []
+    for name in names:
+        with np.load(DOSE / "evaluation" / name / "source_scores.npz") as bank:
+            for domain in ("TEP", "HAI"):
+                for role in ("fit", "select"):
+                    for stat in (
+                        "local_innovation_nll",
+                        "local_conditional_nll",
+                        "local_mse",
+                    ):
+                        pr = bank[domain + "_" + role + "_preserve_" + stat]
+                        di = bank[domain + "_" + role + "_disrupt_" + stat]
+                        from sklearn.metrics import roc_auc_score
+
+                        local_rows.append(
+                            dict(
+                                state=name,
+                                domain=domain,
+                                role=role,
+                                stat=stat,
+                                n=len(pr),
+                                paired_win=float((di > pr).mean()),
+                                auc=roc_auc_score(
+                                    np.r_[np.zeros(len(pr)), np.ones(len(di))],
+                                    np.r_[pr, di],
+                                ),
+                                **{
+                                    "difference_" + k: v
+                                    for k, v in dose_quantiles(di - pr).items()
+                                },
+                            )
+                        )
+    pd.DataFrame(local_rows).to_csv(DOSE / "local_pairs.csv", index=False)
+    curve = []
+    receipts = []
+    costs = []
+    for a in ("P", "C"):
+        dst = DOSE / "models" / a
+        j = json.loads((dst / "receipt.json").read_text())
+        receipts.append({k: v for k, v in j.items() if k != "curve"})
+        for row in j["curve"]:
+            for i, domain in enumerate(("TEP", "HAI")):
+                curve.append(
+                    dict(
+                        arm=a,
+                        domain=domain,
+                        selected=j["selected"],
+                        step=row["step"],
+                        normal=row["normal"][i],
+                        pair=row["pair"][i],
+                        difference=row["difference"][i],
+                        normal_excess=row["normal_excess"][i],
+                        qualified=row["per_source_qualified"][i],
+                        global_eligible=row["eligible"],
+                        objective=row["objective"],
+                    )
+                )
+        costs.append(dict(stage="fit_" + a, seconds=j["seconds"]))
+    pd.DataFrame(curve).to_csv(DOSE / "source_curves.csv", index=False)
+    pd.DataFrame(receipts).to_csv(DOSE / "source_manifest.csv", index=False)
+    for pattern in ("interventions", "intervention_panels"):
+        pd.concat(
+            [pd.read_csv(DOSE / (pattern + "_" + a + ".csv")) for a in ("P", "C")],
+            ignore_index=True,
+        ).to_csv(DOSE / (pattern + ".csv"), index=False)
+    for pattern in (
+        "calibration.json",
+        "intervention_receipt_*.json",
+        "evaluation/*/*_receipt.json",
+    ):
+        for path in DOSE.glob(pattern):
+            j = json.loads(path.read_text())
+            if "seconds" in j:
+                costs.append(
+                    dict(stage=str(path.relative_to(DOSE)), seconds=j["seconds"])
+                )
+    c = pd.DataFrame(costs)
+    c["A40_process_hours"] = c.seconds / 3600
+    c.to_csv(DOSE / "cost.csv", index=False)
+    print("P/C and all fixed-source diagnostics complete", flush=True)
+
+
 if __name__ == "__main__":
     import sys
 
     if len(sys.argv) == 1:
         check()
+    elif sys.argv[1] == "dose-source":
+        dose_source_eval(sys.argv[2])
+    elif sys.argv[1] == "dose-mechanism":
+        dose_mechanism(sys.argv[2])
+    elif sys.argv[1] == "dose-collect":
+        dose_collect()
+    elif sys.argv[1] == "dose-calibrate":
+        dose_calibrate()
+    elif sys.argv[1] == "dose-fit":
+        dose_fit(sys.argv[2])
+    elif sys.argv[1] == "dose-interventions":
+        dose_interventions(sys.argv[2])
     elif sys.argv[1] == "prepare":
         prepare()
     elif sys.argv[1] == "fit":

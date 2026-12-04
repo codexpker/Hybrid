@@ -1,0 +1,26 @@
+| arm   | update     | group             |   weighted_gradient_ratio |   relative_update_difference |   gradient_cosine |   update_cosine |   optimizer_states |
+|:------|:-----------|:------------------|--------------------------:|-----------------------------:|------------------:|----------------:|-------------------:|
+| C     | calibrated | all               |                  6.554223 |                     0.530501 |          0.003624 |        0.861930 |                  4 |
+| C     | calibrated | mean_response     |                  7.509660 |                     0.494991 |         -0.061070 |        0.874671 |                  4 |
+| C     | calibrated | normal_state      |                  4.177104 |                     0.465618 |         -0.031547 |        0.885828 |                  4 |
+| C     | calibrated | precision_mixture |                  5.485839 |                     0.618366 |         -0.356117 |        0.812795 |                  4 |
+| C     | calibrated | relation_read     |                  3.509906 |                     0.487090 |         -0.774134 |        0.874804 |                  4 |
+| C     | calibrated | time_frequency    |                  4.407087 |                     0.553701 |          0.170791 |        0.850336 |                  4 |
+| C     | old_dose   | all               |                  0.010980 |                     0.001762 |          0.003624 |        0.999999 |                  4 |
+| C     | old_dose   | mean_response     |                  0.012581 |                     0.001750 |         -0.061070 |        0.999999 |                  4 |
+| C     | old_dose   | normal_state      |                  0.006998 |                     0.001937 |         -0.031547 |        0.999999 |                  4 |
+| C     | old_dose   | precision_mixture |                  0.009190 |                     0.001674 |         -0.356117 |        0.999999 |                  4 |
+| C     | old_dose   | relation_read     |                  0.005880 |                     0.002228 |         -0.774134 |        0.999999 |                  4 |
+| C     | old_dose   | time_frequency    |                  0.007383 |                     0.001724 |          0.170791 |        0.999999 |                  4 |
+| P     | calibrated | all               |                  2.106653 |                     0.738922 |          0.015990 |        0.700127 |                  4 |
+| P     | calibrated | mean_response     |                  2.567620 |                     0.780706 |          0.125753 |        0.695220 |                  4 |
+| P     | calibrated | normal_state      |                  2.392928 |                     0.623225 |         -0.021113 |        0.806295 |                  4 |
+| P     | calibrated | precision_mixture |                  1.174088 |                     0.727023 |         -0.582884 |        0.609208 |                  4 |
+| P     | calibrated | relation_read     |                  1.173117 |                     0.729372 |         -0.587612 |        0.684967 |                  4 |
+| P     | calibrated | time_frequency    |                  1.515508 |                     0.716151 |          0.093239 |        0.711119 |                  4 |
+| P     | old_dose   | all               |                  0.003529 |                     0.001932 |          0.015990 |        0.999997 |                  4 |
+| P     | old_dose   | mean_response     |                  0.004301 |                     0.002010 |          0.125753 |        0.999997 |                  4 |
+| P     | old_dose   | normal_state      |                  0.004009 |                     0.002706 |         -0.021113 |        0.999995 |                  4 |
+| P     | old_dose   | precision_mixture |                  0.001967 |                     0.000454 |         -0.582884 |        1.000000 |                  4 |
+| P     | old_dose   | relation_read     |                  0.001965 |                     0.002216 |         -0.587612 |        0.999997 |                  4 |
+| P     | old_dose   | time_frequency    |                  0.002539 |                     0.001667 |          0.093239 |        0.999998 |                  4 |

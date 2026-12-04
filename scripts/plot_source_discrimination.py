@@ -43,3 +43,85 @@ ax[1].legend(title="Retained vs ordinary U", fontsize=8, title_fontsize=8)
 for a in ax:
     a.spines[["top", "right"]].set_visible(False)
 fig.savefig(D / "learning_effects.png", dpi=180)
+# Learning-dose supplement, with no new target result or deployed readout.
+dd = D / "dose"
+if (dd / "source_validation.csv").exists():
+    s = pd.read_csv(dd / "source_validation.csv")
+    states = ["initial", "A_880", "B_880", "P_880", "C_880"]
+    labels = ["Parent", "Normal A", "Old dose B", "Pair only P", "Calibrated C"]
+    fg, axes = plt.subplots(2, 2, figsize=(12, 8), layout="constrained")
+    ix = np.arange(len(states))
+    for domain, color in (("TEP", "#3366aa"), ("HAI", "#bb6633")):
+        for role, style in (("fit", "--"), ("select", "-")):
+            u = (
+                s[(s.domain == domain) & (s.role == role)]
+                .set_index("state")
+                .loc[states]
+            )
+            axes[0, 0].plot(
+                ix,
+                u.paired_win,
+                style,
+                marker="o",
+                color=color,
+                label=domain + " " + role.upper(),
+            )
+        n = (
+            s[(s.domain == domain) & (s.role == "select")]
+            .set_index("state")
+            .loc[states]
+        )
+        axes[0, 1].plot(ix, n.normal_score_mean, marker="o", color=color, label=domain)
+    axes[0, 0].set(
+        ylabel="Paired system-score win rate",
+        ylim=(0.5, 1),
+        title="Fixed source pairs: FIT and separate SELECT",
+    )
+    axes[0, 0].legend(fontsize=8)
+    axes[0, 1].set(
+        ylabel="Normal SELECT NLL (nats / dimension)",
+        title="Normal-modeling cost at matched step 880",
+    )
+    axes[0, 1].legend(fontsize=8)
+    for a in axes[0]:
+        a.set_xticks(ix, labels, rotation=18, ha="right")
+    z = pd.read_csv(dd / "interventions.csv")
+    z = z[(z.arm == "C") & (z.group == "all")]
+    for update, color in (("old_dose", "#777777"), ("calibrated", "#883399")):
+        u = z[z["update"] == update].sort_values("attempt")
+        axes[1, 0].plot(
+            u.attempt,
+            100 * u.relative_update_difference,
+            marker="o",
+            color=color,
+            label="0.1" if update == "old_dose" else "Frozen calibrated dose",
+        )
+    axes[1, 0].set(
+        yscale="log",
+        xlabel="Actual C optimizer state before attempt",
+        ylabel="Update difference / normal update (%)",
+        title="Same Adam moments and batches; cloned updates",
+    )
+    axes[1, 0].legend(fontsize=8)
+    m = pd.read_csv(dd / "mechanism.csv")
+    m = m[
+        (m.bank == "archived")
+        & (m.stat == "score")
+        & (m.contrast == "delay-propagated")
+    ]
+    for name, label in zip(states, labels):
+        u = m[m.state == name].sort_values(["lag", "noise"])
+        axes[1, 1].plot(np.arange(len(u)), u.auc, marker="o", label=label)
+    axes[1, 1].set_xticks(
+        np.arange(6), ["4/.04", "4/.4", "8/.04", "8/.4", "16/.04", "16/.4"]
+    )
+    axes[1, 1].set(
+        ylabel="System delay AUC",
+        xlabel="Physical lag / noise",
+        title="Original delay versus legal propagation",
+    )
+    axes[1, 1].axhline(0.5, color="gray", ls="--", lw=0.8)
+    axes[1, 1].legend(fontsize=7, ncol=2)
+    for a in axes.flat:
+        a.spines[["top", "right"]].set_visible(False)
+    fg.savefig(D / "dose_learning.png", dpi=180)

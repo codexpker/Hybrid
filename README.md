@@ -1,6 +1,6 @@
 # Hybrid TSAD 独立研究工程
 
-当前轮检验历史关系支持的源端判别学习及其在混合 U 中的保留。[方法与完整可微路径](docs/experiments/source_discrimination/METHOD.md) · [固定协议](docs/experiments/source_discrimination/PROTOCOL.md) · [完整核心结果](docs/experiments/source_discrimination/RESULTS.md) · [活跃研究稿](manuscript/next_generation_20261115/draft.md)。4c907711 保留为工作父模型，所有旧实验与权重身份继续独立保留。
+当前补充完成源判别学习的有效剂量与可学性检验，只新增 P/C 源训练，不新增 U/F。[补充结果与裁决](docs/experiments/source_discrimination/DOSE_RESULTS.md) · [原固定源学习／混合 U 结果](docs/experiments/source_discrimination/RESULTS.md) · [活跃研究稿](manuscript/next_generation_20261115/draft.md)。4c907711 保留为工作父模型，所有旧实验与权重身份独立保留。
 
 ## 2026-11-22 原生 LEFT 局部跨通道评分保持，源端前检完成
 
