@@ -1,6 +1,6 @@
 # Hybrid TSAD 独立研究工程
 
-当前补充完成源判别学习的有效剂量与可学性检验，只新增 P/C 源训练，不新增 U/F。[补充结果与裁决](docs/experiments/source_discrimination/DOSE_RESULTS.md) · [原固定源学习／混合 U 结果](docs/experiments/source_discrimination/RESULTS.md) · [活跃研究稿](manuscript/next_generation_20261115/draft.md)。4c907711 保留为工作父模型，所有旧实验与权重身份独立保留。
+当前已完成固定 C880 的真实公开检测、混合 U 与共享源续训 S。源端机制保持未转化为普遍 AP 增量，目标数据与保留任务作用按域区分。[完整结果](docs/experiments/source_discrimination/C880_RESULTS.md) · [方法与固定对照](docs/experiments/source_discrimination/C880_METHOD.md) · [活跃研究稿](manuscript/next_generation_20261115/draft.md)。工作父模型 4c907711、receiver_response_gap 及旧结果继续保留；本轮不新增 F、种子或坐标实验。
 
 ## 2026-11-22 原生 LEFT 局部跨通道评分保持，源端前检完成
 

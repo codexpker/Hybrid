@@ -1,0 +1,24 @@
+{
+  "launch_training_and_scoring_definitions_unchanged": [
+    "c880_model",
+    "c880_tasks",
+    "c880_array_hash",
+    "c880_prepare",
+    "c880_shared",
+    "c880_source_values",
+    "c880_terms",
+    "c880_target",
+    "c880_check",
+    "c880_train",
+    "c880_score",
+    "c880_reuse_z",
+    "c880_probe",
+    "c880_queue"
+  ],
+  "original_definition_changes": [
+    "GraphUpdate source-only signature, exact-state restoration and component tracing",
+    "dose_mechanism optional explicit model/output location for the identical diagnostic"
+  ],
+  "other_inherited_definitions_unchanged": 43,
+  "module_sha256": "cd524cc3e3b0ca33eba724680317fb4456729cb0b1bccdb98092fdc11b12d959"
+}

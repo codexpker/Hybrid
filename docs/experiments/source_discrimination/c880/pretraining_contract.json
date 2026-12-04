@@ -1,0 +1,32 @@
+{
+  "parent_commit": "8656942837b7208841cd6cff54a2138f56316f7b",
+  "C880": "a3b0e80ffe188450675fe4ba2eab8fcc345697dc2b9308a6c63cc67e6b15dd1f",
+  "lambda_star": 59.691667556762695,
+  "scale": 1.14815354347229,
+  "source_plan": "938df373b0572735a4be5f67fe0d3a6e08c6d1c2161f39fd10ff3a596177a333",
+  "training_endpoints": 61,
+  "U_endpoints": 60,
+  "source_only_endpoints": 1,
+  "steps_each": 2000,
+  "measured_training_process_hours_prediction": 1.3713976758273525,
+  "estimated_other_process_hours": 0.4,
+  "scoring_counts": {
+    "Z_public": 1225038,
+    "query_per_mode": 840797
+  },
+  "total_new_forward_scores": 3747429,
+  "code_sha256": "0972e07631446a67d580d1018fad102fa9aa54e6349bcdedc31304520135f448",
+  "fixed_optimizer_snapshots": {
+    "tasks": [
+      "PSM",
+      "SWAT",
+      "machine-2-3"
+    ],
+    "mode": "retain",
+    "attempts": [
+      1,
+      1001
+    ]
+  },
+  "timestamp_utc": "2026-12-04T11:38:05.021183+00:00"
+}

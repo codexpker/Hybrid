@@ -1,0 +1,42 @@
+\begin{tabular}{llllllrrlllrll}
+\toprule
+domain & name & AP & ROC\_AUC & VUS\_PR & VUS\_ROC & entities & training\_seeds & arm & training & availability & requested\_entities & archive\_arm & permission\_group \\
+\midrule
+PSM & Z & 0.383939 ± NA & 0.620418 ± NA & 0.424773 ± NA & 0.656871 ± NA & 1 & 1 & C880 & source high-dose relation learning; existing target scaler only & eight-point block end & 1 & C880 & shared source \\
+SMD & Z & 0.267321 ± NA & 0.806498 ± NA & 0.317250 ± NA & 0.867397 ± NA & 28 & 1 & C880 & source high-dose relation learning; existing target scaler only & eight-point block end & 28 & C880 & shared source \\
+SWaT & Z & 0.681337 ± NA & 0.810422 ± NA & 0.560556 ± NA & 0.714627 ± NA & 1 & 1 & C880 & source high-dose relation learning; existing target scaler only & eight-point block end & 1 & C880 & shared source \\
+PSM & Z & 0.436176 ± NA & 0.637246 ± NA & 0.477679 ± NA & 0.672376 ± NA & 1 & 1 & A & source normal continuation, target scaler only & eight-point block end & 1 & A & shared source \\
+PSM & Z & 0.436233 ± NA & 0.637258 ± NA & 0.477760 ± NA & 0.672359 ± NA & 1 & 1 & B & source normal + relation proxy labels, target scaler only & eight-point block end & 1 & B & shared source \\
+PSM & Z & 0.436193 ± NA & 0.637251 ± NA & 0.477698 ± NA & 0.672380 ± NA & 1 & 1 & G & source normal + generic proxy labels, target scaler only & eight-point block end & 1 & G & shared source \\
+SMD & Z & 0.274477 ± NA & 0.818567 ± NA & 0.327958 ± NA & 0.874824 ± NA & 28 & 1 & A & source normal continuation, target scaler only & eight-point block end & 28 & A & shared source \\
+SMD & Z & 0.274449 ± NA & 0.818553 ± NA & 0.327967 ± NA & 0.874817 ± NA & 28 & 1 & B & source normal + relation proxy labels, target scaler only & eight-point block end & 28 & B & shared source \\
+SMD & Z & 0.274503 ± NA & 0.818559 ± NA & 0.328039 ± NA & 0.874817 ± NA & 28 & 1 & G & source normal + generic proxy labels, target scaler only & eight-point block end & 28 & G & shared source \\
+SWaT & Z & 0.689437 ± NA & 0.809672 ± NA & 0.534304 ± NA & 0.694666 ± NA & 1 & 1 & A & source normal continuation, target scaler only & eight-point block end & 1 & A & shared source \\
+SWaT & Z & 0.689424 ± NA & 0.809670 ± NA & 0.534287 ± NA & 0.694665 ± NA & 1 & 1 & B & source normal + relation proxy labels, target scaler only & eight-point block end & 1 & B & shared source \\
+SWaT & Z & 0.689418 ± NA & 0.809672 ± NA & 0.534297 ± NA & 0.694667 ± NA & 1 & 1 & G & source normal + generic proxy labels, target scaler only & eight-point block end & 1 & G & shared source \\
+PSM & Z & 0.438602 ± NA & 0.646491 ± NA & 0.477901 ± NA & 0.678599 ± NA & 1 & 1 & working parent 2025 & archived source normal, target scaler only & eight-point block end & 1 & working parent 2025 & shared source \\
+SMD & Z & 0.271411 ± NA & 0.809459 ± NA & 0.324338 ± NA & 0.867394 ± NA & 28 & 1 & working parent 2025 & archived source normal, target scaler only & eight-point block end & 28 & working parent 2025 & shared source \\
+SWaT & Z & 0.694799 ± NA & 0.809872 ± NA & 0.544760 ± NA & 0.703331 ± NA & 1 & 1 & working parent 2025 & archived source normal, target scaler only & eight-point block end & 1 & working parent 2025 & shared source \\
+PSM & NA & 0.437276 ± 0.008436 & 0.646114 ± 0.006077 & 0.527617 ± 0.008656 & 0.695567 ± 0.006674 & 1 & 3 & CATCH & Target normal FIT and SELECT; FIT-only scaler & Offline W192; score available at window end & 1 & CATCH & target-normal train \\
+PSM & NA & 0.396643 ± NA & 0.604112 ± NA & 0.440513 ± NA & 0.651205 ± NA & 1 & 1 & DADA & Official checkpoint, target full normal training scaler only & Offline W100; score available at window end & 1 & DADA & external pretrained \\
+PSM & NA & 0.577412 ± NA & 0.775419 ± NA & 0.574606 ± NA & 0.784912 ± NA & 1 & 1 & LEFT & Target-normal FIT and SELECT with full normal-prefix scaler & Offline W192; score available at window end & 1 & LEFT & target-normal train \\
+PSM & NA & 0.439256 ± NA & 0.653728 ± NA & 0.448187 ± NA & 0.655545 ± NA & 1 & 1 & Level deviation & No learned parameters; uses TimeRadar's target-normal scaler & Per timestamp & 1 & Level deviation & normal-statistics \\
+PSM & NA & 0.534686 ± NA & 0.792039 ± NA & 0.529244 ± NA & 0.765728 ± NA & 1 & 1 & PCA & Target normal FIT-only scaler and PCA & Per timestamp & 1 & PCA & target-normal train \\
+PSM & NA & 0.303209 ± NA & 0.476468 ± NA & 0.349912 ± NA & 0.532348 ± NA & 1 & 1 & TimeRCD & Official checkpoint, target FIT-only scaler & Offline W5000; score available at actual window end & 1 & TimeRCD & external pretrained \\
+PSM & NA & 0.494071 ± NA & 0.714661 ± NA & 0.462378 ± NA & 0.654056 ± NA & 1 & 1 & TimeRadar (official pretrained) & Official pretrained TimeRadar, target normal scaler only & Causal at TimeRadar W100 endpoint & 1 & official & external pretrained \\
+SMD & NA & NA & NA & NA & NA & 0 & 0 & CATCH & Target normal FIT and SELECT; FIT-only scaler & Offline W192; score available at window end & 28 & CATCH & target-normal train \\
+SMD & NA & 0.415220 ± NA & 0.850334 ± NA & 0.475637 ± NA & 0.898659 ± NA & 28 & 1 & DADA & Official checkpoint, target full normal training scaler only & Offline W100; score available at window end & 28 & DADA & external pretrained \\
+SMD & NA & 0.499277 ± NA & 0.877592 ± NA & 0.542618 ± NA & 0.917325 ± NA & 28 & 1 & LEFT & Target-normal FIT and SELECT with full normal-prefix scaler & Offline W192; score available at window end & 28 & LEFT & target-normal train \\
+SMD & NA & 0.422062 ± NA & 0.789872 ± NA & 0.420655 ± NA & 0.854446 ± NA & 28 & 1 & Level deviation & No learned parameters; uses TimeRadar's target-normal scaler & Per timestamp & 28 & Level deviation & normal-statistics \\
+SMD & NA & NA & NA & NA & NA & 0 & 0 & PCA & Target normal FIT-only scaler and PCA & Per timestamp & 28 & PCA & target-normal train \\
+SMD & NA & 0.474035 ± NA & 0.859204 ± NA & 0.516894 ± NA & 0.909403 ± NA & 28 & 1 & TimeRCD & Official checkpoint, target FIT-only scaler & Offline W5000; score available at actual window end & 28 & TimeRCD & external pretrained \\
+SMD & NA & 0.445019 ± NA & 0.811898 ± NA & 0.467439 ± NA & 0.868794 ± NA & 28 & 1 & TimeRadar (official pretrained) & Official pretrained TimeRadar, target normal scaler only & Causal at TimeRadar W100 endpoint & 28 & official & external pretrained \\
+SWaT & NA & NA & NA & NA & NA & 0 & 0 & CATCH & Target normal FIT and SELECT; FIT-only scaler & Offline W192; score available at window end & 1 & CATCH & target-normal train \\
+SWaT & NA & 0.507774 ± NA & 0.799337 ± NA & 0.434901 ± NA & 0.764781 ± NA & 1 & 1 & DADA & Official checkpoint, target full normal training scaler only & Offline W100; score available at window end & 1 & DADA & external pretrained \\
+SWaT & NA & 0.543882 ± NA & 0.820670 ± NA & 0.534722 ± NA & 0.809097 ± NA & 1 & 1 & LEFT & Target-normal FIT and SELECT with full normal-prefix scaler & Offline W192; score available at window end & 1 & LEFT & target-normal train \\
+SWaT & NA & 0.744804 ± NA & 0.831599 ± NA & 0.464239 ± NA & 0.643780 ± NA & 1 & 1 & Level deviation & No learned parameters; uses TimeRadar's target-normal scaler & Per timestamp & 1 & Level deviation & normal-statistics \\
+SWaT & NA & NA & NA & NA & NA & 0 & 0 & PCA & Target normal FIT-only scaler and PCA & Per timestamp & 1 & PCA & target-normal train \\
+SWaT & NA & 0.217393 ± NA & 0.676516 ± NA & 0.208880 ± NA & 0.640861 ± NA & 1 & 1 & TimeRCD & Official checkpoint, target FIT-only scaler & Offline W5000; score available at actual window end & 1 & TimeRCD & external pretrained \\
+SWaT & NA & 0.734178 ± NA & 0.839639 ± NA & 0.475467 ± NA & 0.671378 ± NA & 1 & 1 & TimeRadar (official pretrained) & Official pretrained TimeRadar, target normal scaler only & Causal at TimeRadar W100 endpoint & 1 & official & external pretrained \\
+\bottomrule
+\end{tabular}

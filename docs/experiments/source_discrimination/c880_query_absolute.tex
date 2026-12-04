@@ -1,0 +1,30 @@
+\begin{tabular}{llllllrrll}
+\toprule
+domain & name & AP & ROC\_AUC & VUS\_PR & VUS\_ROC & entities & training\_seeds & arm & training \\
+\midrule
+PSM & S & 0.371497 ± NA & 0.633580 ± NA & 0.408874 ± NA & 0.669302 ± NA & 1 & 1 & C880 & source-only continuation from C880; no target training \\
+PSM & Z & 0.374193 ± NA & 0.637464 ± NA & 0.414844 ± NA & 0.675181 ± NA & 1 & 1 & C880 & source C880; target scaler only \\
+PSM & ordinary & 0.461671 ± NA & 0.669304 ± NA & 0.512963 ± NA & 0.706593 ± NA & 1 & 1 & C880 & mixed target FIT + normal source replay; full network \\
+PSM & retain & 0.454800 ± NA & 0.671019 ± NA & 0.506449 ± NA & 0.711288 ± NA & 1 & 1 & C880 & mixed target FIT + normal source replay + effective-dose source task; full network \\
+SMD & S & 0.267577 ± NA & 0.802131 ± NA & 0.299994 ± NA & 0.861531 ± NA & 28 & 1 & C880 & source-only continuation from C880; no target training \\
+SMD & Z & 0.304859 ± NA & 0.807999 ± NA & 0.348095 ± NA & 0.868336 ± NA & 28 & 1 & C880 & source C880; target scaler only \\
+SMD & ordinary & 0.303713 ± NA & 0.824849 ± NA & 0.350905 ± NA & 0.877860 ± NA & 28 & 1 & C880 & mixed target FIT + normal source replay; full network \\
+SMD & retain & 0.284154 ± NA & 0.820900 ± NA & 0.320201 ± NA & 0.874638 ± NA & 28 & 1 & C880 & mixed target FIT + normal source replay + effective-dose source task; full network \\
+SWaT & S & 0.764930 ± NA & 0.845879 ± NA & 0.711667 ± NA & 0.808994 ± NA & 1 & 1 & C880 & source-only continuation from C880; no target training \\
+SWaT & Z & 0.751408 ± NA & 0.845929 ± NA & 0.709781 ± NA & 0.811781 ± NA & 1 & 1 & C880 & source C880; target scaler only \\
+SWaT & ordinary & 0.754977 ± NA & 0.844514 ± NA & 0.679745 ± NA & 0.783526 ± NA & 1 & 1 & C880 & mixed target FIT + normal source replay; full network \\
+SWaT & retain & 0.759171 ± NA & 0.845165 ± NA & 0.687879 ± NA & 0.787023 ± NA & 1 & 1 & C880 & mixed target FIT + normal source replay + effective-dose source task; full network \\
+PSM & Z & 0.441627 ± NA & 0.658989 ± NA & 0.487675 ± NA & 0.696246 ± NA & 1 & 1 & normal A & normal source continuation; target scaler only \\
+PSM & ordinary & 0.462412 ± NA & 0.669598 ± NA & 0.513593 ± NA & 0.706818 ± NA & 1 & 1 & normal A & mixed target FIT + normal source replay; full network \\
+SMD & Z & 0.304912 ± NA & 0.815933 ± NA & 0.350647 ± NA & 0.872619 ± NA & 28 & 1 & normal A & normal source continuation; target scaler only \\
+SMD & ordinary & 0.305801 ± NA & 0.826201 ± NA & 0.352658 ± NA & 0.878774 ± NA & 28 & 1 & normal A & mixed target FIT + normal source replay; full network \\
+SWaT & Z & 0.758699 ± NA & 0.844419 ± NA & 0.665667 ± NA & 0.774436 ± NA & 1 & 1 & normal A & normal source continuation; target scaler only \\
+SWaT & ordinary & 0.755259 ± NA & 0.844637 ± NA & 0.681093 ± NA & 0.784314 ± NA & 1 & 1 & normal A & mixed target FIT + normal source replay; full network \\
+PSM & U & 0.455200 ± NA & 0.672402 ± NA & 0.498903 ± NA & 0.706951 ± NA & 1 & 1 & working parent 2025 & historical U with different update permissions; not matched \\
+PSM & Z & 0.439454 ± NA & 0.669725 ± NA & 0.483818 ± NA & 0.704497 ± NA & 1 & 1 & working parent 2025 & archived working source; target scaler only \\
+SMD & U & 0.308891 ± NA & 0.818729 ± NA & 0.355881 ± NA & 0.875513 ± NA & 28 & 1 & working parent 2025 & historical U with different update permissions; not matched \\
+SMD & Z & 0.312298 ± NA & 0.804298 ± NA & 0.357835 ± NA & 0.864993 ± NA & 28 & 1 & working parent 2025 & archived working source; target scaler only \\
+SWaT & U & 0.739341 ± NA & 0.841428 ± NA & 0.668149 ± NA & 0.772235 ± NA & 1 & 1 & working parent 2025 & historical U with different update permissions; not matched \\
+SWaT & Z & 0.762949 ± NA & 0.844711 ± NA & 0.682856 ± NA & 0.779506 ± NA & 1 & 1 & working parent 2025 & archived working source; target scaler only \\
+\bottomrule
+\end{tabular}

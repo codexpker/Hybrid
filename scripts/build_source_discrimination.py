@@ -9,7 +9,7 @@ OUT = ROOT / "docs/experiments/source_discrimination"
 M = ["AP", "ROC_AUC", "VUS_PR", "VUS_ROC"]
 
 
-def write(t, name):
+def write(t, name, *, explicit_na=False):
     t.to_csv(OUT / (name + ".csv"), index=False)
     u = t.copy()
     if all(m in u for m in M) and any(m + "_sd" in u for m in M):
@@ -17,7 +17,13 @@ def write(t, name):
             sd = m + "_sd"
             if sd in u:
                 u[m] = [
-                    f"{a:.6f} \u00b1 {b:.6f}" if pd.notna(b) else f"{a:.6f} \u00b1 NA"
+                    (
+                        "NA"
+                        if explicit_na and pd.isna(a)
+                        else f"{a:.6f} \u00b1 {b:.6f}"
+                        if pd.notna(b)
+                        else f"{a:.6f} \u00b1 NA"
+                    )
                     for a, b in zip(u[m], u[sd])
                 ]
         u = u.drop(columns=[m + "_sd" for m in M if m + "_sd" in u])
@@ -150,6 +156,244 @@ def dose_tables():
     write(u, "dose_mechanism_summary")
     # Preserve each lag and noise instead of replacing the strata by a macro number.
     write(m, "dose_mechanism_strata")
+
+
+def c880_tables():
+    d = OUT / "c880"
+    if not (d / "entity.csv").exists():
+        return
+    t = pd.read_csv(d / "entity.csv")
+    assert set(t.seed) == {2025} and t.task.nunique() == 30 and len(t) == 150
+    assert not t.duplicated(["task", "name", "panel"]).any()
+    t["domain"] = t.task.where(~t.task.str.startswith("machine-"), "SMD")
+
+    def macro(u):
+        g = u.groupby(["domain", "name"])[M].mean().reset_index()
+        g["entities"] = g.domain.map({"PSM": 1, "SWAT": 1, "SMD": 28})
+        g["training_seeds"] = 1
+        for m in M:
+            g[m + "_sd"] = np.nan
+        return g
+
+    pub = macro(t[t.panel == "public"])
+    pub["arm"] = "C880"
+    pub["training"] = "source high-dose relation learning; existing target scaler only"
+    pub["availability"] = "eight-point block end"
+    oldpub = pd.read_csv(OUT / "public_comparison.csv")
+    public = pd.concat([pub, oldpub], ignore_index=True, sort=False)
+    public["requested_entities"] = public.entities
+    public.loc[
+        public[M].isna().all(axis=1) & (public.training_seeds == 0), "entities"
+    ] = 0
+    public["archive_arm"] = public.arm
+    public["arm"] = public.arm.replace({"official": "TimeRadar (official pretrained)"})
+    public["permission_group"] = public.archive_arm.map(
+        {
+            "C880": "shared source",
+            "A": "shared source",
+            "B": "shared source",
+            "G": "shared source",
+            "working parent 2025": "shared source",
+            "official": "external pretrained",
+            "DADA": "external pretrained",
+            "TimeRCD": "external pretrained",
+            "LEFT": "target-normal train",
+            "CATCH": "target-normal train",
+            "PCA": "target-normal train",
+            "Level deviation": "normal-statistics",
+        }
+    )
+    write(public, "c880_public_comparison", explicit_na=True)
+    write(
+        public[
+            [
+                "domain",
+                "arm",
+                "permission_group",
+                *M,
+                *[m + "_sd" for m in M],
+                "entities",
+                "training_seeds",
+            ]
+        ],
+        "c880_public_table",
+        explicit_na=True,
+    )
+    write(
+        public[
+            ["arm", "archive_arm", "permission_group", "training", "availability"]
+        ].drop_duplicates(),
+        "c880_method_permissions",
+    )
+    q = t[t.panel == "query"].copy()
+    current = macro(q)
+    current["arm"] = "C880"
+    current["training"] = current.name.map(
+        {
+            "Z": "source C880; target scaler only",
+            "ordinary": "mixed target FIT + normal source replay; full network",
+            "retain": "mixed target FIT + normal source replay + effective-dose source task; full network",
+            "S": "source-only continuation from C880; no target training",
+        }
+    )
+    a = (
+        pd.read_csv(OUT / "entity.csv")
+        .query("variant=='A' and panel=='query' and name in ['Z','ordinary']")
+        .copy()
+    )
+    a["domain"] = a.task.where(~a.task.str.startswith("machine-"), "SMD")
+    ag = macro(a)
+    ag["arm"] = "normal A"
+    ag["training"] = ag.name.map(
+        {
+            "Z": "normal source continuation; target scaler only",
+            "ordinary": "mixed target FIT + normal source replay; full network",
+        }
+    )
+    parent = (
+        pd.read_csv(ROOT / "docs/experiments/protected_peer_state/entity.csv")
+        .query(
+            "variant=='protected_peer' and seed==2025 and panel=='query' and name in ['Z','U']"
+        )
+        .copy()
+    )
+    parent["domain"] = parent.task.where(~parent.task.str.startswith("machine-"), "SMD")
+    pg = macro(parent)
+    pg["arm"] = "working parent 2025"
+    pg["training"] = pg.name.map(
+        {
+            "Z": "archived working source; target scaler only",
+            "U": "historical U with different update permissions; not matched",
+        }
+    )
+    write(
+        pd.concat([current, ag, pg], ignore_index=True, sort=False),
+        "c880_query_absolute",
+    )
+    keys = ["task", "start", "stop", "positives"]
+    effects = []
+
+    def contrast(label, u, v, panel):
+        x = u[keys + M].merge(
+            v[keys + M], on=keys, suffixes=("_left", "_right"), validate="one_to_one"
+        )
+        assert len(x) == 30, (label, len(x))
+        out = x[keys].copy()
+        for m in M:
+            out[m] = x[m + "_left"] - x[m + "_right"]
+        out["contrast"] = label
+        out["panel"] = panel
+        out["domain"] = out.task.where(~out.task.str.startswith("machine-"), "SMD")
+        effects.append(out)
+
+    old_parent = pd.read_csv(
+        ROOT / "docs/experiments/protected_peer_state/entity.csv"
+    ).query("variant=='protected_peer' and seed==2025 and name=='Z'")
+    old_a = pd.read_csv(OUT / "entity.csv").query("variant=='A'")
+    for panel in ("public", "query"):
+        cz = t[(t.panel == panel) & (t.name == "Z")]
+        contrast(
+            "C Z minus working parent Z",
+            cz,
+            old_parent[old_parent.panel == panel],
+            panel,
+        )
+        contrast(
+            "C Z minus A Z",
+            cz,
+            old_a[(old_a.panel == panel) & (old_a.name == "Z")],
+            panel,
+        )
+    cz = q[q.name == "Z"]
+    co = q[q.name == "ordinary"]
+    cr = q[q.name == "retain"]
+    cs = q[q.name == "S"]
+    for label, u, v in [
+        ("C ordinary minus A ordinary", co, a[a.name == "ordinary"]),
+        ("C ordinary minus C Z", co, cz),
+        ("C retain minus C Z", cr, cz),
+        ("C retain minus C ordinary", cr, co),
+        ("S minus C Z", cs, cz),
+        ("C retain minus S", cr, cs),
+        ("C retain minus A ordinary", cr, a[a.name == "ordinary"]),
+        ("C retain minus working parent Z", cr, parent[parent.name == "Z"]),
+    ]:
+        contrast(label, u, v, "query")
+    e = pd.concat(effects, ignore_index=True)
+    write(e, "c880_paired_entity")
+    write(
+        e.groupby(["domain", "panel", "contrast"])[M].mean().reset_index(),
+        "c880_paired",
+    )
+    spread = []
+    for (panel, label), g in e[e.domain == "SMD"].groupby(["panel", "contrast"]):
+        v = g.AP
+        pos = v[v > 0].sort_values(ascending=False)
+        ab = v.abs().sort_values(ascending=False)
+        spread.append(
+            dict(
+                panel=panel,
+                contrast=label,
+                entities=len(v),
+                mean=v.mean(),
+                median=v.median(),
+                device_sd=v.std(ddof=1),
+                wins=int((v > 0).sum()),
+                ties=int((v == 0).sum()),
+                losses=int((v < 0).sum()),
+                positive_gain_top3_share=pos.head(3).sum() / pos.sum()
+                if len(pos)
+                else np.nan,
+                absolute_change_top3_share=ab.head(3).sum() / ab.sum()
+                if ab.sum() > 0
+                else np.nan,
+                best_device=g.loc[v.idxmax(), "task"],
+                best_device_difference=v.max(),
+                worst_device=g.loc[v.idxmin(), "task"],
+                worst_device_difference=v.min(),
+            )
+        )
+    write(pd.DataFrame(spread), "c880_smd_spread")
+    src = pd.read_csv(d / "source_validation.csv")
+    src["target_group"] = src.task.where(~src.task.str.startswith("machine-"), "SMD")
+    cols = [
+        "normal_score_mean",
+        "normal_score_q99",
+        "normal_mse_mean",
+        "normal_innovation_variance_mean",
+        "normal_geometric_precision_mean",
+        "paired_win",
+        "difference_mean",
+        "difference_median",
+    ]
+    sg = src.groupby(["target_group", "mode", "domain"])[cols].mean().reset_index()
+    sg["model_endpoints"] = sg.target_group.map(
+        {"shared": 1, "PSM": 1, "SWAT": 1, "SMD": 28}
+    )
+    sg["source_select_windows_per_endpoint"] = 128
+    write(sg, "c880_source_cost")
+    m = pd.read_csv(d / "mechanism.csv")
+    m["target_group"] = m.task.where(~m.task.str.startswith("machine-"), "SMD")
+    strata = (
+        m.groupby(["target_group", "mode", "bank", "lag", "noise", "stat", "contrast"])
+        .agg(auc=("auc", "mean"), model_endpoints=("auc", "size"))
+        .reset_index()
+    )
+    write(strata, "c880_mechanism_strata")
+    summary = (
+        strata.groupby(["target_group", "mode", "bank", "stat", "contrast"])
+        .agg(
+            auc=("auc", "mean"),
+            strata=("auc", "size"),
+            model_endpoints=("model_endpoints", "max"),
+        )
+        .reset_index()
+    )
+    write(summary, "c880_mechanism_summary")
+    # Keep per-task tail/event data in raw CSV; no threshold is fit here.
+    if (d / "optimizer_interventions.csv").exists():
+        z = pd.read_csv(d / "optimizer_interventions.csv")
+        write(z, "c880_optimizer_effect")
 
 
 def main():
@@ -315,6 +559,7 @@ def main():
         pd.concat([pub, external], ignore_index=True, sort=False), "public_comparison"
     )
     dose_tables()
+    c880_tables()
     print("all30 tasks, single development seed, complete matched tables")
 
 

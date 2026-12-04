@@ -451,35 +451,46 @@ def chosen(arm):
 
 
 class GraphUpdate:
-    def __init__(self, m, inputs, scale, retain, pair_weight=0.1):
+    def __init__(self, m, inputs, scale, retain, pair_weight=0.1, *, source_only=False):
         self.m = m
         self.inputs = [x.clone() for x in inputs]
         self.scale = scale
         self.retain = retain
         self.pair_weight = pair_weight
+        self.source_only = source_only
+        assert len(inputs) == (6 if source_only else 7 if retain else 3)
+        assert not source_only or retain
         self.rate = torch.tensor(1e-4, device="cuda")
         self.opt = torch.optim.AdamW(
             m.parameters(), lr=self.rate, weight_decay=1e-4, capturable=True
         )
         self.loss = m.flat.new_zeros(())
         self.preclip = m.flat.new_zeros(())
+        self.target_loss = m.flat.new_zeros(())
+        self.source_loss = m.flat.new_zeros(())
+        self.pair_loss = m.flat.new_zeros(())
         params = list(m.parameters())
 
         def step():
             self.opt.zero_grad(set_to_none=True)
-            loss = (
-                m(self.inputs[0]).mean()
-                + 0.5 * m(self.inputs[1]).mean()
-                + 0.5 * m(self.inputs[2]).mean()
-            )
+            if source_only:
+                target = self.target_loss.new_zeros(())
+                source1, source2 = m(self.inputs[0]).mean(), m(self.inputs[1]).mean()
+                loss = 0.5 * source1 + 0.5 * source2
+            else:
+                target = m(self.inputs[0]).mean()
+                source1, source2 = m(self.inputs[1]).mean(), m(self.inputs[2]).mean()
+                loss = target + 0.5 * source1 + 0.5 * source2
+            pair = self.pair_loss.new_zeros(())
             if retain:
-                loss = loss + (self.pair_weight / 2) * sum(
+                pair = 0.5 * sum(
                     scale
                     * F.softplus(
                         1 + (m(self.inputs[j]) - m(self.inputs[j + 1])) / scale
                     ).mean()
-                    for j in (3, 5)
+                    for j in ((2, 4) if source_only else (3, 5))
                 )
+                loss = loss + self.pair_weight * pair
             loss.backward()
             norm = (
                 torch.stack(
@@ -494,9 +505,12 @@ class GraphUpdate:
                     p.grad.mul_(factor)
             self.loss.copy_(loss.detach())
             self.preclip.copy_(norm.detach())
+            self.target_loss.copy_(target.detach())
+            self.source_loss.copy_((0.5 * source1 + 0.5 * source2).detach())
+            self.pair_loss.copy_(pair.detach())
             self.opt.step()
 
-        saved = {n: p.detach().clone() for n, p in m.named_parameters()}
+        saved = {n: p.detach().clone() for n, p in m.state_dict().items()}
         stream = torch.cuda.Stream()
         stream.wait_stream(torch.cuda.current_stream())
         with torch.cuda.stream(stream):
@@ -507,8 +521,7 @@ class GraphUpdate:
         with torch.cuda.graph(self.graph):
             step()
         with torch.no_grad():
-            for n, p in m.named_parameters():
-                p.copy_(saved[n])
+            m.load_state_dict(saved)
             for st in self.opt.state.values():
                 for v in st.values():
                     if isinstance(v, torch.Tensor):
@@ -1824,17 +1837,17 @@ def dose_source_eval(name):
 
 
 @torch.no_grad()
-def dose_mechanism(name):
+def dose_mechanism(name, *, model=None, directory=None, weight_identity=None):
     from .anchored_probe import records
     from .operating_probe import regime
     from sklearn.metrics import roc_auc_score
 
-    dst = DOSE / "evaluation" / name
+    dst = Path(directory) if directory is not None else DOSE / "evaluation" / name
     if (dst / "mechanism_receipt.json").exists():
         return
     dst.mkdir(parents=True, exist_ok=True)
-    path = dict(dose_states())[name]
-    m = dose_model(path)
+    path = dict(dose_states())[name] if model is None else None
+    m = dose_model(path) if model is None else model
     rows, physical = [], []
     tic = time.monotonic()
     for bank, start, ps in (
@@ -1909,7 +1922,11 @@ def dose_mechanism(name):
         dst / "mechanism_receipt.json",
         dict(
             state=name,
-            weight=digest(path) if path else m.identity,
+            weight=weight_identity
+            if weight_identity is not None
+            else digest(path)
+            if path
+            else m.identity,
             seconds=time.monotonic() - tic,
         ),
     )
@@ -2005,11 +2022,1077 @@ def dose_collect():
     print("P/C and all fixed-source diagnostics complete", flush=True)
 
 
+# Fixed C880 continuation: one shared source plan, two U objectives and source-only S.
+C880_RUN = OUT / "c880"
+C880_CHECKPOINT = DOSE / "models" / "C" / "selected.pt"
+C880_SHA = "a3b0e80ffe188450675fe4ba2eab8fcc345697dc2b9308a6c63cc67e6b15dd1f"
+C880_WEIGHT = 59.691667556762695
+C880_SCALE = 1.14815354347229
+
+
+def c880_model(path=None):
+    assert digest(C880_CHECKPOINT) == C880_SHA
+    m = dose_model(C880_CHECKPOINT if path is None else path)
+    assert sum(p.numel() for p in m.parameters() if p.requires_grad) == 7484
+    return m
+
+
+def c880_tasks():
+    tasks = sorted(
+        p.name
+        for p in (ROOT / "inputs").iterdir()
+        if p.name in ("PSM", "SWAT") or p.name.startswith("machine-")
+    )
+    assert len(tasks) == 30 and sum(t.startswith("machine-") for t in tasks) == 28
+    return tasks
+
+
+def c880_array_hash(x):
+    import hashlib
+
+    a = (
+        x.detach().cpu().contiguous().numpy()
+        if isinstance(x, torch.Tensor)
+        else np.ascontiguousarray(x)
+    )
+    return hashlib.sha256(a.tobytes()).hexdigest()
+
+
+def c880_prepare():
+    dst = C880_RUN / "shared_source_plan.pt"
+    if dst.exists():
+        return
+    C880_RUN.mkdir(parents=True, exist_ok=True)
+    tic = time.monotonic()
+    assert digest(C880_CHECKPOINT) == C880_SHA
+    cfg = json.loads((DOSE / "calibration.json").read_text())
+    data, sources = pool(), raw_replay()
+    assert cfg["lambda_star"] == C880_WEIGHT and data["scale"] == C880_SCALE
+    rng = np.random.default_rng(90127)
+    normal = np.stack(
+        [[rng.integers(len(x), size=8) for x in sources] for _ in range(2000)]
+    )
+    rp = np.random.default_rng(98131)
+    masks = [v["relation"][2].cpu() for v in data["fit"]]
+    pairs_ix = np.stack(
+        [rp.choice(mask.nonzero().flatten().numpy(), size=(2000, 4)) for mask in masks],
+        axis=1,
+    )
+    rates = np.array([1e-4 * min(1, (j + 1) / 200) for j in range(2000)])
+    torch.save(
+        dict(
+            banks=[s.cpu() for s in sources],
+            normal=normal,
+            pairs=pairs_ix,
+            masks=masks,
+            rates=rates,
+        ),
+        dst,
+    )
+    metadata = dict(
+        C880=C880_SHA,
+        lambda_star=C880_WEIGHT,
+        scale=C880_SCALE,
+        pool=digest(OUT / "source_pool.pt"),
+        shared_plan=digest(dst),
+        bank_hashes=[c880_array_hash(s) for s in sources],
+        mask_hashes=[c880_array_hash(m) for m in masks],
+        normal_indices=c880_array_hash(normal),
+        pair_indices=c880_array_hash(pairs_ix),
+        learning_rates=c880_array_hash(rates),
+        steps=2000,
+        normal_per_source_per_step=8,
+        pairs_per_source_per_step=4,
+        normal_seed=90127,
+        pair_seed=98131,
+        seconds=time.monotonic() - tic,
+    )
+    write(C880_RUN / "plan.json", metadata)
+    cols = {"step": np.arange(1, 2001), "lr": rates}
+    for d, domain in enumerate(("TEP", "HAI")):
+        cols.update({f"{domain}_normal_{j}": normal[:, d, j] for j in range(8)})
+        cols.update({f"{domain}_pair_{j}": pairs_ix[:, d, j] for j in range(4)})
+    pd.DataFrame(cols).to_csv(C880_RUN / "source_plan.csv", index=False)
+    print("shared plan sealed", metadata, flush=True)
+
+
+@lru_cache(1)
+def c880_shared():
+    meta = json.loads((C880_RUN / "plan.json").read_text())
+    assert meta["C880"] == C880_SHA and meta["lambda_star"] == C880_WEIGHT
+    assert digest(C880_RUN / "shared_source_plan.pt") == meta["shared_plan"]
+    assert digest(OUT / "source_pool.pt") == meta["pool"]
+    shared = torch.load(C880_RUN / "shared_source_plan.pt", weights_only=False)
+    data = pool()
+    for mask, item in zip(shared["masks"], data["fit"]):
+        assert torch.equal(mask, item["relation"][2].cpu())
+    shared["banks"] = [b.cuda() for b in shared["banks"]]
+    shared["normal"] = torch.tensor(shared["normal"], device="cuda")
+    shared["pairs"] = torch.tensor(shared["pairs"], device="cuda")
+    return shared, data, meta
+
+
+def c880_source_values(step, retain):
+    shared, data, _ = c880_shared()
+    out = [bank[shared["normal"][step, j]] for j, bank in enumerate(shared["banks"])]
+    if retain:
+        for j, item in enumerate(data["fit"]):
+            a, b, _ = item["relation"]
+            ids = shared["pairs"][step, j]
+            out.extend((a[ids], b[ids]))
+    return out
+
+
+def c880_terms(m, values, *, source_only):
+    offset = 0 if source_only else 1
+    target = m.flat.new_zeros(()) if source_only else m(values[0]).mean()
+    source = 0.5 * sum(m(values[offset + j]).mean() for j in (0, 1))
+    pair = m.flat.new_zeros(())
+    if len(values) > offset + 2:
+        pair = 0.5 * sum(
+            C880_SCALE
+            * F.softplus(1 + (m(values[j]) - m(values[j + 1])) / C880_SCALE).mean()
+            for j in (offset + 2, offset + 4)
+        )
+    return target, source, pair
+
+
+def c880_target(task):
+    from .target_response_run import windows
+
+    cfg = json.loads((ROOT / "inputs" / task / "identity.json").read_text())
+    assert digest(ROOT / "inputs" / task / "numeric.npy") == cfg["numeric"]
+    assert digest(ROOT / "inputs" / task / "plan.npz") == cfg["plan"]
+    with np.load(ROOT / "inputs" / task / "plan.npz") as z:
+        plan = z["u"].copy()
+    assert plan.shape == (2000, 16)
+    raw = torch.tensor(np.load(ROOT / "inputs" / task / "numeric.npy"), device="cuda")
+    ends, inverse = np.unique(plan - cfg["origin"], return_inverse=True)
+    target = windows(raw, ends)
+    return cfg, target, torch.tensor(inverse.reshape(plan.shape), device="cuda")
+
+
+def c880_check():
+    shared, _, meta = c880_shared()
+    _, target, indices = c880_target("PSM")
+    records = []
+    for mode in ("ordinary", "retain", "S"):
+        source_only = mode == "S"
+        retain = mode != "ordinary"
+        values = c880_source_values(0, retain)
+        if not source_only:
+            values = [target[indices[0]]] + values
+        m = c880_model()
+        saved = {n: v.detach().clone() for n, v in m.state_dict().items()}
+        eager = copy.deepcopy(m)
+        weight = C880_WEIGHT if retain else 0.0
+        graph = GraphUpdate(
+            m, values, C880_SCALE, retain, pair_weight=weight, source_only=source_only
+        )
+        assert all(torch.equal(v, saved[n]) for n, v in m.state_dict().items())
+        assert all(
+            not bool(v.any())
+            for st in graph.opt.state.values()
+            for v in st.values()
+            if isinstance(v, torch.Tensor)
+        )
+        opt = torch.optim.AdamW(eager.parameters(), lr=1e-4, weight_decay=1e-4)
+        terms = c880_terms(eager, values, source_only=source_only)
+        expected = float((terms[0] + terms[1] + weight * terms[2]).detach())
+        for j in range(3):
+            rate = float(shared["rates"][j])
+            opt.param_groups[0]["lr"] = rate
+            opt.zero_grad()
+            t, s, p = c880_terms(eager, values, source_only=source_only)
+            loss = t + s + weight * p
+            loss.backward()
+            norm = torch.nn.utils.clip_grad_norm_(
+                eager.parameters(), 1, error_if_nonfinite=True
+            )
+            opt.step()
+            graph.update(values, rate)
+            if j == 0:
+                first = dict(
+                    target=float(graph.target_loss),
+                    source=float(graph.source_loss),
+                    pair_unweighted=float(graph.pair_loss),
+                    lambda_star=weight,
+                    expected=expected,
+                    captured=float(graph.loss),
+                    eager_norm=float(norm),
+                    captured_norm=float(graph.preclip),
+                )
+                assert abs(first["captured"] - expected) < 2e-4
+                assert (
+                    abs(
+                        first["captured"]
+                        - (
+                            first["target"]
+                            + first["source"]
+                            + weight * first["pair_unweighted"]
+                        )
+                    )
+                    < 2e-4
+                )
+        delta = max(
+            float((p - q).abs().max())
+            for p, q in zip(m.parameters(), eager.parameters())
+        )
+        assert delta < 3e-5, (mode, delta)
+        torch.testing.assert_close(m(values[0]), eager(values[0]), rtol=1e-4, atol=2e-5)
+        tic = time.monotonic()
+        for _ in range(100):
+            graph.update(values, 1e-4)
+        torch.cuda.synchronize()
+        per_step = (time.monotonic() - tic) / 100
+        records.append(
+            dict(
+                mode=mode,
+                source_only=source_only,
+                target_forward=not source_only,
+                initial_restored_exactly=True,
+                adam_reset=True,
+                parameter_max_error=delta,
+                seconds_per_update=per_step,
+                **first,
+            )
+        )
+        del graph, m, eager, opt
+        import gc
+
+        gc.collect()
+        torch.cuda.empty_cache()
+    # The inherited receiver isolation is retained on the new starting checkpoint.
+    m = c880_model()
+    x = target[indices[0]][:4]
+    with torch.no_grad():
+        _, mu, _, raw = m(x, True)
+        errors = []
+        for c in (0, 3, x.size(-1) - 1):
+            altered = x.clone()
+            altered[:, 64:, c] += 13
+            _, mm, _, rr = m(altered, True)
+            errors.extend(
+                [
+                    float((mm[:, c] - mu[:, c]).abs().max()),
+                    float((rr[4][:, c] - raw[4][:, c]).abs().max()),
+                ]
+            )
+    assert max(errors) < 2e-5, errors
+    write(
+        C880_RUN / "check.json",
+        dict(
+            source=C880_SHA,
+            plan=meta["shared_plan"],
+            modes=records,
+            hidden_error=max(errors),
+            parameters=7484,
+        ),
+    )
+    print(records, flush=True)
+
+
+def c880_train(task, mode):
+    assert mode in ("ordinary", "retain", "S")
+    source_only = mode == "S"
+    assert (task is None) == source_only
+    dst = C880_RUN / "models" / ("shared_S" if source_only else task + "/" + mode)
+    if (dst / "trained.json").exists():
+        return
+    dst.mkdir(parents=True, exist_ok=True)
+    shared, _, meta = c880_shared()
+    m = c880_model()
+    if not source_only:
+        cfg, target, indices = c880_target(task)
+    else:
+        cfg = None
+    retain = mode != "ordinary"
+    weight = C880_WEIGHT if retain else 0.0
+
+    def values(step):
+        src = c880_source_values(step, retain)
+        return src if source_only else [target[indices[step]]] + src
+
+    initial = {n: v.detach().clone() for n, v in m.state_dict().items()}
+    tic = time.monotonic()
+    graph = GraphUpdate(
+        m, values(0), C880_SCALE, retain, pair_weight=weight, source_only=source_only
+    )
+    assert all(torch.equal(v, initial[n]) for n, v in m.state_dict().items())
+    assert all(
+        not bool(v.any())
+        for st in graph.opt.state.values()
+        for v in st.values()
+        if isinstance(v, torch.Tensor)
+    )
+    trace = []
+    for step in range(2000):
+        vv = values(step)
+        rate = float(shared["rates"][step])
+        if (
+            mode == "retain"
+            and task in ("PSM", "SWAT", "machine-2-3")
+            and step in (0, 1000)
+        ):
+            graph.rate.fill_(rate)
+            torch.save(
+                dict(
+                    model=m.state_dict(),
+                    optimizer=graph.opt.state_dict(),
+                    values=[v.cpu() for v in vv],
+                    attempt=step + 1,
+                    task=task,
+                    lr=rate,
+                    source_plan=meta["shared_plan"],
+                    lambda_star=weight,
+                ),
+                dst / f"before{step + 1}.pt",
+            )
+        graph.update(vv, rate)
+        if step % 100 == 0 or step == 1999:
+            rec = dict(
+                step=step + 1,
+                loss=float(graph.loss),
+                preclip=float(graph.preclip),
+                target=float(graph.target_loss),
+                source=float(graph.source_loss),
+                pair_unweighted=float(graph.pair_loss),
+                pair_weight=weight,
+                lr=rate,
+            )
+            assert all(
+                np.isfinite(rec[k])
+                for k in ("loss", "preclip", "target", "source", "pair_unweighted")
+            )
+            assert abs(
+                rec["loss"]
+                - (rec["target"] + rec["source"] + weight * rec["pair_unweighted"])
+            ) < max(2e-4, abs(rec["loss"]) * 2e-6)
+            trace.append(rec)
+            print(task or "shared", mode, step + 1, rec, flush=True)
+    torch.cuda.synchronize()
+    steps = {float(st["step"]) for st in graph.opt.state.values() if "step" in st}
+    assert steps == {2000.0}, steps
+    torch.save(m.state_dict(), dst / "final.pt")
+    write(
+        dst / "trained.json",
+        dict(
+            task=task,
+            mode=mode,
+            source=C880_SHA,
+            source_plan=meta["shared_plan"],
+            target_plan=None if source_only else cfg["plan"],
+            target_input=None if source_only else cfg["numeric"],
+            target_forward=not source_only,
+            pair_weight=weight,
+            scale=C880_SCALE,
+            steps=2000,
+            parameters=7484,
+            init_restored=True,
+            adam_fresh=True,
+            optimizer_steps=sorted(steps),
+            trace=trace,
+            sha=digest(dst / "final.pt"),
+            seconds=time.monotonic() - tic,
+        ),
+    )
+    del graph, m
+    import gc
+
+    gc.collect()
+    torch.cuda.empty_cache()
+
+
+@torch.no_grad()
+def c880_score(task):
+    from .target_response_run import windows
+
+    dst = C880_RUN / "scores" / task
+    if (dst / "receipt.json").exists():
+        return
+    dst.mkdir(parents=True, exist_ok=True)
+    assert (C880_RUN / "models/shared_S/trained.json").exists()
+    cfg = json.loads((ROOT / "inputs" / task / "identity.json").read_text())
+    assert digest(ROOT / "inputs" / task / "numeric.npy") == cfg["numeric"]
+    paths = {
+        mode: C880_RUN / "models" / task / mode / "final.pt"
+        for mode in ("ordinary", "retain")
+    }
+    paths["S"] = C880_RUN / "models/shared_S/final.pt"
+    models = {
+        "Z": c880_model(),
+        **{mode: c880_model(path) for mode, path in paths.items()},
+    }
+    raw = torch.tensor(np.load(ROOT / "inputs" / task / "numeric.npy"), device="cuda")
+    tic = time.monotonic()
+    scores = {}
+    lo = min(a for a, b in cfg["panels"].values())
+    hi = max(b for a, b in cfg["panels"].values())
+    for start in range(lo, hi, 160):
+        stop = min(start + 160, hi)
+        x = windows(raw, np.arange(start, stop) - cfg["origin"])
+        for mode, m in models.items():
+            panels = cfg["panels"] if mode == "Z" else {"query": cfg["panels"]["query"]}
+            if not any(max(a, start) < min(b, stop) for a, b in panels.values()):
+                continue
+            out = m(x).cpu().numpy()
+            assert np.isfinite(out).all()
+            for panel, (a, b) in panels.items():
+                if max(a, start) < min(b, stop):
+                    scores.setdefault(mode + "_" + panel, []).append(
+                        out[max(a, start) - start : min(b, stop) - start]
+                    )
+    arrays = {k: np.concatenate(v) for k, v in scores.items()}
+    for key, a in arrays.items():
+        panel = key.rsplit("_", 1)[1]
+        assert len(a) == cfg["panels"][panel][1] - cfg["panels"][panel][0]
+    p, q = cfg["panels"]["public"], cfg["panels"]["query"]
+    if p[0] <= q[0] and q[1] <= p[1]:
+        np.testing.assert_array_equal(
+            arrays["Z_query"], arrays["Z_public"][q[0] - p[0] : q[1] - p[0]]
+        )
+    np.savez_compressed(dst / "scores.npz", **arrays)
+    write(
+        dst / "receipt.json",
+        dict(
+            task=task,
+            variant="C880",
+            seed=2025,
+            input=cfg,
+            source=C880_SHA,
+            parent=models["Z"].identity,
+            weights={k: digest(v) for k, v in paths.items()},
+            shared_source_plan=json.loads((C880_RUN / "plan.json").read_text())[
+                "shared_plan"
+            ],
+            bank=digest(dst / "scores.npz"),
+            seconds=time.monotonic() - tic,
+        ),
+    )
+    print("score bank sealed", task, flush=True)
+    del models, raw
+    import gc
+
+    gc.collect()
+    torch.cuda.empty_cache()
+
+
+def c880_reuse_z():
+    import shutil
+
+    dst = C880_RUN / "diagnostics/shared/Z"
+    if (dst / "source_receipt.json").exists():
+        return
+    dst.mkdir(parents=True, exist_ok=True)
+    src = DOSE / "evaluation/C_880"
+    pd.read_csv(src / "source_validation.csv").query("role=='select'").to_csv(
+        dst / "source_validation.csv", index=False
+    )
+    for name in ("mechanism.csv", "mechanism_physical.csv"):
+        shutil.copy2(src / name, dst / name)
+    for name in ("source_receipt.json", "mechanism_receipt.json"):
+        write(
+            dst / name,
+            dict(
+                source=C880_SHA,
+                reused_from=str(src / name),
+                seconds=0.0,
+                no_new_forward=True,
+            ),
+        )
+
+
+@torch.no_grad()
+def c880_probe(task, mode):
+    from sklearn.metrics import roc_auc_score
+
+    dst = C880_RUN / "diagnostics" / task / mode
+    if (dst / "source_receipt.json").exists() and (
+        dst / "mechanism_receipt.json"
+    ).exists():
+        return
+    dst.mkdir(parents=True, exist_ok=True)
+    path = (
+        C880_RUN
+        / "models"
+        / ("shared_S" if mode == "S" else task + "/" + mode)
+        / "final.pt"
+    )
+    m = c880_model(path)
+    tic = time.monotonic()
+    rows = []
+    for domain, item in zip(("TEP", "HAI"), held_pool()):
+        clean = dose_measure(m, item["clean"])
+        a, b, mask = item["relation"]
+        ids = mask.nonzero().flatten()
+        rc = (b[ids] - a[ids]).square().sum(1).argmax(-1)
+        pr, di = dose_measure(m, a[ids], rc), dose_measure(m, b[ids], rc)
+        delta = di["score"] - pr["score"]
+        row = dict(
+            state=task + "_" + mode,
+            role="select",
+            domain=domain,
+            normal_n=len(item["clean"]),
+            pair_n=len(ids),
+            pair_loss=float(
+                (C880_SCALE * np.logaddexp(0, 1 - delta / C880_SCALE)).mean()
+            ),
+            paired_win=float((delta > 0).mean()),
+            system_auc=roc_auc_score(
+                np.r_[np.zeros(len(ids)), np.ones(len(ids))],
+                np.r_[pr["score"], di["score"]],
+            ),
+        )
+        row.update({"difference_" + k: v for k, v in dose_quantiles(delta).items()})
+        for k, arr in clean.items():
+            row.update(
+                {"normal_" + k + "_" + q: v for q, v in dose_quantiles(arr).items()}
+            )
+        rows.append(row)
+    pd.DataFrame(rows).to_csv(dst / "source_validation.csv", index=False)
+    write(
+        dst / "source_receipt.json",
+        dict(
+            task=task,
+            mode=mode,
+            source=C880_SHA,
+            weight=digest(path),
+            seconds=time.monotonic() - tic,
+        ),
+    )
+    dose_mechanism(
+        task + "_" + mode, model=m, directory=dst, weight_identity=digest(path)
+    )
+    del m
+    import gc
+
+    gc.collect()
+    torch.cuda.empty_cache()
+
+
+def c880_queue(j):
+    assert j in range(4)
+    if j == 3:
+        c880_train(None, "S")
+        c880_probe("shared", "S")
+        c880_reuse_z()
+    for task in c880_tasks()[j::4]:
+        c880_train(task, "ordinary")
+        c880_train(task, "retain")
+        while not (C880_RUN / "models/shared_S/trained.json").exists():
+            time.sleep(2)
+        c880_score(task)
+        for mode in ("ordinary", "retain"):
+            c880_probe(task, mode)
+        print("completed task", task, flush=True)
+
+
+def c880_distributions(path):
+    """Labels are opened only after the fixed numerical bank has been sealed."""
+    from .measure import labels
+    from scipy.stats import rankdata
+
+    if (path.parent / "distributions.csv").exists():
+        return
+    cfg = json.loads(path.read_text())
+    assert digest(path.parent / "scores.npz") == cfg["bank"]
+    y = np.asarray(labels(cfg["task"]), dtype=np.int64)
+    prefix = np.r_[0, np.cumsum(y)]
+    distribution, events = [], []
+    with np.load(path.parent / "scores.npz") as z:
+        for key in z.files:
+            mode, panel = key.rsplit("_", 1)
+            a, b = cfg["input"]["panels"][panel]
+            score = z[key]
+            ends = np.arange(a, b)
+            endpoint = y[a:b] > 0
+            block = (prefix[ends + 1] - prefix[ends - 7]) == 0
+            footprint = (prefix[ends + 1] - prefix[ends - 71]) == 0
+            groups = {
+                "all": np.ones(len(score), dtype=bool),
+                "event_endpoint": endpoint,
+                "normal_endpoint": ~endpoint,
+                "normal_current8": block,
+                "normal_footprint72": footprint,
+            }
+            rank = rankdata(score) / len(score)
+            for group, mask in groups.items():
+                if not mask.any():
+                    distribution.append(
+                        dict(task=cfg["task"], mode=mode, panel=panel, group=group, n=0)
+                    )
+                else:
+                    distribution.append(
+                        dict(
+                            task=cfg["task"],
+                            mode=mode,
+                            panel=panel,
+                            group=group,
+                            n=int(mask.sum()),
+                            rank_mean=float(rank[mask].mean()),
+                            **dose_quantiles(score[mask]),
+                        )
+                    )
+            starts = np.flatnonzero(np.diff(np.r_[0, y, 0]) == 1)
+            stops = np.flatnonzero(np.diff(np.r_[0, y, 0]) == -1)
+            for lo, hi in zip(starts, stops):
+                left, right = max(a, lo), min(b, hi)
+                if left >= right:
+                    continue
+                v = score[left - a : right - a]
+                r = rank[left - a : right - a]
+                events.append(
+                    dict(
+                        task=cfg["task"],
+                        mode=mode,
+                        panel=panel,
+                        event_start=int(lo),
+                        event_stop=int(hi),
+                        evaluated_start=int(left),
+                        evaluated_stop=int(right),
+                        complete_event=lo >= a and hi <= b,
+                        n=len(v),
+                        score_mean=float(v.mean()),
+                        score_median=float(np.median(v)),
+                        rank_mean=float(r.mean()),
+                        rank_q10=float(np.quantile(r, 0.1)),
+                        rank_q90=float(np.quantile(r, 0.9)),
+                    )
+                )
+    pd.DataFrame(distribution).to_csv(path.parent / "distributions.csv", index=False)
+    pd.DataFrame(events).to_csv(path.parent / "events.csv", index=False)
+
+
+def c880_labelwork(path):
+    from .revision_metrics import measure
+
+    measure(path)
+    c880_distributions(path)
+    return str(path)
+
+
+def c880_collect():
+    from concurrent.futures import ProcessPoolExecutor
+
+    tic = time.monotonic()
+    done = set()
+    pending = {}
+    expected = [C880_RUN / "scores" / task / "receipt.json" for task in c880_tasks()]
+    with ProcessPoolExecutor(max_workers=8) as ex:
+        while len(done) < 30:
+            for path in expected:
+                if path.exists() and path not in done and path not in pending:
+                    pending[path] = ex.submit(c880_labelwork, path)
+            for path in list(pending):
+                if pending[path].done():
+                    pending.pop(path).result()
+                    done.add(path)
+            if len(done) < 30:
+                print(
+                    "sealed/label-evaluated",
+                    sum(p.exists() for p in expected),
+                    len(done),
+                    flush=True,
+                )
+                time.sleep(10)
+    for file in ("metrics", "distributions", "events"):
+        pd.concat(
+            [pd.read_csv(p.parent / (file + ".csv")) for p in expected],
+            ignore_index=True,
+        ).to_csv(
+            C880_RUN / ("entity.csv" if file == "metrics" else file + ".csv"),
+            index=False,
+        )
+    while len(list((C880_RUN / "diagnostics").glob("*/*/mechanism_receipt.json"))) < 62:
+        time.sleep(5)
+    for file in ("source_validation", "mechanism", "mechanism_physical"):
+        rows = []
+        for path in sorted((C880_RUN / "diagnostics").glob("*/*/" + file + ".csv")):
+            u = pd.read_csv(path)
+            u["task"] = path.parent.parent.name
+            u["mode"] = path.parent.name
+            rows.append(u)
+        pd.concat(rows, ignore_index=True).to_csv(
+            C880_RUN / (file + ".csv"), index=False
+        )
+    manifests = []
+    traces = []
+    for path in (C880_RUN / "models").rglob("trained.json"):
+        r = json.loads(path.read_text())
+        manifests.append({k: v for k, v in r.items() if k != "trace"})
+        for row in r["trace"]:
+            traces.append(dict(task=r["task"] or "shared", mode=r["mode"], **row))
+    assert len(manifests) == 61 and all(
+        r["source"] == C880_SHA and r["steps"] == 2000 for r in manifests
+    )
+    pd.DataFrame(manifests).to_csv(C880_RUN / "training_manifest.csv", index=False)
+    pd.DataFrame(traces).to_csv(C880_RUN / "training_trace.csv", index=False)
+    rows = []
+    for path in expected:
+        r = json.loads(path.read_text())
+        rows.append(
+            dict(
+                task=r["task"],
+                source=r["source"],
+                input=r["input"]["numeric"],
+                target_plan=r["input"]["plan"],
+                source_plan=r["shared_source_plan"],
+                scores=r["bank"],
+                seconds=r["seconds"],
+                **r["weights"],
+            )
+        )
+    pd.DataFrame(rows).to_csv(C880_RUN / "identities.csv", index=False)
+    costs = []
+    for r in manifests:
+        costs.append(
+            dict(
+                stage="training",
+                task=r["task"] or "shared",
+                mode=r["mode"],
+                seconds=r["seconds"],
+            )
+        )
+    costs.extend(
+        dict(stage="target_scoring", task=r["task"], mode="all", seconds=r["seconds"])
+        for r in rows
+    )
+    for path in (C880_RUN / "diagnostics").glob("*/*/*_receipt.json"):
+        r = json.loads(path.read_text())
+        costs.append(
+            dict(
+                stage=path.name,
+                task=path.parent.parent.name,
+                mode=path.parent.name,
+                seconds=r["seconds"],
+            )
+        )
+    c = pd.DataFrame(costs)
+    c["A40_process_hours"] = c.seconds / 3600
+    c.to_csv(C880_RUN / "stage_cost.csv", index=False)
+    write(
+        C880_RUN / "collect_receipt.json",
+        dict(
+            cpu_collection_wall_seconds=time.monotonic() - tic,
+            source=C880_SHA,
+            U_endpoints=60,
+            S_endpoints=1,
+            banks=30,
+            metric_rows=150,
+            source_mechanism_endpoints=62,
+        ),
+    )
+    print("C880 fixed matrix collected", flush=True)
+
+
+def c880_counterfactuals():
+    tic = time.monotonic()
+    data = {"select": held_pool(), "scale": C880_SCALE}
+    rows, panels = [], []
+    for task in ("PSM", "SWAT", "machine-2-3"):
+        for attempt in (1, 1001):
+            path = C880_RUN / "models" / task / "retain" / f"before{attempt}.pt"
+            state = torch.load(path, weights_only=False, map_location="cuda")
+            assert state["lambda_star"] == C880_WEIGHT
+            assert {float(v["step"]) for v in state["optimizer"]["state"].values()} == {
+                attempt - 1.0
+            }
+            values = state["values"]
+            m = c880_model()
+            m.load_state_dict(state["model"])
+            params = list(m.parameters())
+            t, s, p = c880_terms(m, values, source_only=False)
+            gn = torch.autograd.grad(t + s, params, allow_unused=True)
+            gp = torch.autograd.grad(p, params, allow_unused=True)
+            before = {n: v.detach().clone() for n, v in m.named_parameters()}
+            baseline = dose_simple_panel(m, data)
+            updates = {}
+            for label, coefficient in (("ordinary", 0.0), ("retain", C880_WEIGHT)):
+                clone = c880_model()
+                clone.load_state_dict(state["model"])
+                opt = torch.optim.AdamW(
+                    clone.parameters(),
+                    lr=state["lr"],
+                    weight_decay=1e-4,
+                    capturable=True,
+                )
+                opt.load_state_dict(copy.deepcopy(state["optimizer"]))
+                opt.zero_grad()
+                a, b, c = c880_terms(
+                    clone, values if coefficient else values[:3], source_only=False
+                )
+                loss = a + b + coefficient * c
+                loss.backward()
+                norm = torch.nn.utils.clip_grad_norm_(
+                    clone.parameters(), 1, error_if_nonfinite=True
+                )
+                opt.step()
+                updates[label] = {
+                    n: v.detach() - before[n] for n, v in clone.named_parameters()
+                }
+                after = dose_simple_panel(clone, data)
+                for domain in after:
+                    panels.append(
+                        dict(
+                            task=task,
+                            attempt=attempt,
+                            update=label,
+                            domain=domain,
+                            loss=float(loss.detach()),
+                            unclipped_norm=float(norm),
+                            **{k + "_before": v for k, v in baseline[domain].items()},
+                            **{k + "_after": v for k, v in after[domain].items()},
+                        )
+                    )
+            for group in ["all"] + sorted({dose_group(n) for n in before}):
+                ids = [
+                    i
+                    for i, (n, _) in enumerate(m.named_parameters())
+                    if group == "all" or dose_group(n) == group
+                ]
+                names = [n for i, (n, _) in enumerate(m.named_parameters()) if i in ids]
+                nvec = torch.cat(
+                    [
+                        (
+                            torch.zeros_like(params[i]) if gn[i] is None else gn[i]
+                        ).flatten()
+                        for i in ids
+                    ]
+                )
+                pvec = torch.cat(
+                    [
+                        (
+                            torch.zeros_like(params[i]) if gp[i] is None else gp[i]
+                        ).flatten()
+                        for i in ids
+                    ]
+                )
+                u = torch.cat([updates["ordinary"][n].flatten() for n in names])
+                v = torch.cat([updates["retain"][n].flatten() for n in names])
+                rows.append(
+                    dict(
+                        task=task,
+                        attempt=attempt,
+                        group=group,
+                        lambda_star=C880_WEIGHT,
+                        normal_target_plus_source_norm=float(nvec.norm()),
+                        source_pair_norm=float(pvec.norm()),
+                        gradient_cosine=float(F.cosine_similarity(nvec, pvec, dim=0)),
+                        weighted_gradient_ratio=float(
+                            C880_WEIGHT * pvec.norm() / nvec.norm().clamp_min(1e-12)
+                        ),
+                        ordinary_update=float(u.norm()),
+                        retained_update=float(v.norm()),
+                        update_difference=float((v - u).norm()),
+                        relative_update_difference=float(
+                            (v - u).norm() / u.norm().clamp_min(1e-12)
+                        ),
+                        update_cosine=float(F.cosine_similarity(u, v, dim=0)),
+                    )
+                )
+            del m, clone, opt
+    pd.DataFrame(rows).to_csv(C880_RUN / "optimizer_interventions.csv", index=False)
+    pd.DataFrame(panels).to_csv(
+        C880_RUN / "optimizer_functional_effects.csv", index=False
+    )
+    write(
+        C880_RUN / "optimizer_intervention_receipt.json",
+        dict(
+            seconds=time.monotonic() - tic,
+            tasks=["PSM", "SWAT", "machine-2-3"],
+            attempts=[1, 1001],
+            diagnostic_clones_not_written_back=True,
+        ),
+    )
+
+
+def c880_watch():
+    """Linux worker process-time accounting, distinct from nested stage timings."""
+    import os
+
+    ticks = os.sysconf("SC_CLK_TCK")
+    workers = json.loads((C880_RUN / "worker_pids.json").read_text())
+    starts = {}
+    for key, pid in workers.items():
+        text = Path(f"/proc/{pid}/stat").read_text()
+        starts[key] = int(text[text.rfind(")") + 2 :].split()[19]) / ticks
+    rows = []
+    while starts:
+        for key in list(starts):
+            pid = workers[key]
+            p = Path(f"/proc/{pid}/stat")
+            terminal = not p.exists()
+            if not terminal:
+                text = p.read_text()
+                terminal = text[text.rfind(")") + 2 :].split()[0] == "Z"
+            if terminal:
+                seconds = time.clock_gettime(time.CLOCK_BOOTTIME) - starts.pop(key)
+                rows.append(
+                    dict(
+                        worker=int(key),
+                        process_seconds=seconds,
+                        A40_process_hours=seconds / 3600,
+                        endpoint_detection_uncertainty_seconds=1,
+                    )
+                )
+        if starts:
+            time.sleep(1)
+    pd.DataFrame(rows).sort_values("worker").to_csv(
+        C880_RUN / "worker_cost.csv", index=False
+    )
+    print("all queue worker lifetimes recorded", flush=True)
+
+
+def c880_verify():
+    tic = time.monotonic()
+    meta = json.loads((C880_RUN / "plan.json").read_text())
+    assert digest(C880_CHECKPOINT) == C880_SHA
+    assert digest(C880_RUN / "shared_source_plan.pt") == meta["shared_plan"]
+    shared = torch.load(C880_RUN / "shared_source_plan.pt", weights_only=False)
+    assert c880_array_hash(shared["normal"]) == meta["normal_indices"]
+    assert c880_array_hash(shared["pairs"]) == meta["pair_indices"]
+    assert c880_array_hash(shared["rates"]) == meta["learning_rates"]
+    for j in range(2):
+        assert c880_array_hash(shared["banks"][j]) == meta["bank_hashes"][j]
+        assert c880_array_hash(shared["masks"][j]) == meta["mask_hashes"][j]
+        assert bool(shared["masks"][j][shared["pairs"][:, j]].all())
+    paths = list((C880_RUN / "models").rglob("trained.json"))
+    assert len(paths) == 61
+    for path in paths:
+        r = json.loads(path.read_text())
+        assert r["source"] == C880_SHA and r["source_plan"] == meta["shared_plan"]
+        assert r["steps"] == 2000 and r["optimizer_steps"] == [2000.0]
+        assert r["init_restored"] and r["adam_fresh"] and r["parameters"] == 7484
+        assert digest(path.parent / "final.pt") == r["sha"]
+        assert r["trace"][0]["step"] == 1 and r["trace"][-1]["step"] == 2000
+        assert r["pair_weight"] == (0.0 if r["mode"] == "ordinary" else C880_WEIGHT)
+        if r["mode"] == "S":
+            assert (
+                r["task"] is None
+                and r["target_input"] is None
+                and r["target_plan"] is None
+            )
+            assert not r["target_forward"] and all(v["target"] == 0 for v in r["trace"])
+        else:
+            cfg = json.loads(
+                (ROOT / "inputs" / r["task"] / "identity.json").read_text()
+            )
+            assert (
+                r["target_plan"] == cfg["plan"] and r["target_input"] == cfg["numeric"]
+            )
+        for v in r["trace"]:
+            assert abs(
+                v["loss"]
+                - v["target"]
+                - v["source"]
+                - r["pair_weight"] * v["pair_unweighted"]
+            ) < max(2e-4, abs(v["loss"]) * 2e-6)
+    banks = list((C880_RUN / "scores").glob("*/receipt.json"))
+    assert len(banks) == 30
+    for path in banks:
+        r = json.loads(path.read_text())
+        assert r["source"] == C880_SHA
+        assert digest(path.parent / "scores.npz") == r["bank"]
+        assert r["shared_source_plan"] == meta["shared_plan"]
+        for mode in ("ordinary", "retain", "S"):
+            ckpt = (
+                C880_RUN
+                / "models"
+                / ("shared_S" if mode == "S" else r["task"] + "/" + mode)
+                / "final.pt"
+            )
+            assert digest(ckpt) == r["weights"][mode]
+    # One actual archived A first-batch witness checks strict replay comparability.
+    cfg, target, ids = c880_target("PSM")
+    values = [target[ids[0]]] + c880_source_values(0, False)
+    old = chosen("A")
+    with torch.no_grad():
+        nt, ns, _ = c880_terms(old, values, source_only=False)
+        actual = float(nt + ns)
+    archived = json.loads((OUT / "banks/PSM/A_ordinary/trained.json").read_text())[
+        "trace"
+    ][0]["loss"]
+    assert abs(actual - archived) < 2e-5, (actual, archived)
+    hidden = []
+    for task in ("PSM", "SWAT", "machine-2-3"):
+        _, target, ids = c880_target(task)
+        x = target[ids[0]][:4]
+        for mode in ("ordinary", "retain"):
+            m = c880_model(C880_RUN / "models" / task / mode / "final.pt")
+            with torch.no_grad():
+                _, mu, _, raw = m(x, True)
+                for c in (0, 3, x.size(-1) - 1):
+                    v = x.clone()
+                    v[:, 64:, c] += 7
+                    _, mm, _, rr = m(v, True)
+                    error = max(
+                        float((mu[:, c] - mm[:, c]).abs().max()),
+                        float((raw[4][:, c] - rr[4][:, c]).abs().max()),
+                    )
+                    assert error < 2e-5
+                    hidden.append(dict(task=task, mode=mode, receiver=c, error=error))
+    t = pd.read_csv(C880_RUN / "entity.csv")
+    assert len(t) == 150 and t.task.nunique() == 30 and t.check.max() < 1e-10
+    oldmeta = pd.read_csv(OUT / "adaptation_manifest.csv")
+    assert len(oldmeta) == 180
+    for _, r in oldmeta.iterrows():
+        actual = json.loads(
+            (
+                OUT / "banks" / r.task / (r.arm + "_" + r["mode"]) / "trained.json"
+            ).read_text()
+        )
+        assert actual["sha"] == r.sha and actual["steps"] == 2000
+    write(
+        C880_RUN / "verification.json",
+        dict(
+            source=C880_SHA,
+            new_U=60,
+            new_S=1,
+            sealed_banks=30,
+            unchanged_archived_U=180,
+            common_source_plan=meta["shared_plan"],
+            archived_A_first_loss_error=abs(float(nt + ns) - archived),
+            independent_AP_ROC_max_error=float(t.check.max()),
+            hidden_truth_checks=hidden,
+            S_target_forward=False,
+            VUS="unchanged inherited pinned implementation",
+            seconds=time.monotonic() - tic,
+        ),
+    )
+    print(
+        "C880 identity, formulas, axes, updates and all numerical banks verified",
+        flush=True,
+    )
+
+
 if __name__ == "__main__":
     import sys
 
     if len(sys.argv) == 1:
         check()
+    elif sys.argv[1] == "c880-verify":
+        c880_verify()
+    elif sys.argv[1] == "c880-collect":
+        c880_collect()
+    elif sys.argv[1] == "c880-counterfactuals":
+        c880_counterfactuals()
+    elif sys.argv[1] == "c880-watch":
+        c880_watch()
+    elif sys.argv[1] == "c880-queue":
+        c880_queue(int(sys.argv[2]))
+    elif sys.argv[1] == "c880-score":
+        c880_score(sys.argv[2])
+    elif sys.argv[1] == "c880-probe":
+        c880_probe(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "c880-prepare":
+        c880_prepare()
+    elif sys.argv[1] == "c880-check":
+        c880_check()
+    elif sys.argv[1] == "c880-train":
+        c880_train(
+            None if sys.argv[2] == "S" else sys.argv[2],
+            "S" if sys.argv[2] == "S" else sys.argv[3],
+        )
     elif sys.argv[1] == "dose-source":
         dose_source_eval(sys.argv[2])
     elif sys.argv[1] == "dose-mechanism":

@@ -53,3 +53,7 @@ A change in source paired loss or gradient is insufficient. The test requires ad
 ## Source-only learning-dose supplement
 
 A subsequent, bounded P/C intervention tests the original objective's learnability and actual optimizer strength. It changes no model or score and does not reinterpret the old weak-dose experiment as a high-dose comparison. [Supplement mathematics](DOSE_METHOD.md) · [Results and normal-risk caveats](DOSE_RESULTS.md)
+
+## Fixed C880 target and source-only continuation
+
+The same score and full network are used for C880 Z, ordinary U, retained U and one shared S. The source-only control removes N_T without renormalizing N_S or the fixed pair term. [Full continuation contract](C880_METHOD.md) · [Real and mechanism results](C880_RESULTS.md)

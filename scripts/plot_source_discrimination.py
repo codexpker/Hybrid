@@ -125,3 +125,77 @@ if (dd / "source_validation.csv").exists():
     for a in axes.flat:
         a.spines[["top", "right"]].set_visible(False)
     fg.savefig(D / "dose_learning.png", dpi=180)
+# Same C880 and QUERY axes; source-only S is not relabeled as target adaptation.
+cd = D / "c880"
+if (cd / "entity.csv").exists():
+    c = pd.read_csv(cd / "entity.csv")
+    c["domain"] = c.task.where(~c.task.str.startswith("machine-"), "SMD")
+    q = c[c.panel == "query"].groupby(["domain", "name"]).AP.mean()
+    fg, axes = plt.subplots(1, 3, figsize=(13, 4.5), layout="constrained")
+    colors = ["#666666", "#3377aa", "#aa3377", "#cc8833"]
+    for ax, domain in zip(axes, ["PSM", "SWAT", "SMD"]):
+        values = [q.loc[domain, n] for n in ("Z", "ordinary", "retain", "S")]
+        ax.bar(np.arange(4), values, color=colors)
+        ax.set_xticks(
+            np.arange(4),
+            ["C Z", "Ordinary U", "Retained U", "Source S"],
+            rotation=22,
+            ha="right",
+        )
+        ax.set(
+            title={"SWAT": "SWaT", "SMD": "SMD (all 28)"}.get(domain, domain),
+            ylabel="QUERY AP",
+            ylim=(0, 1),
+        )
+        for j, v in enumerate(values):
+            ax.text(j, v + 0.014, f"{v:.4f}", ha="center", fontsize=9)
+        ax.spines[["top", "right"]].set_visible(False)
+    fg.suptitle("One fixed source checkpoint and seed; S has no target training")
+    fg.savefig(D / "c880_query.png", dpi=180)
+    pairs = pd.read_csv(D / "c880_paired_entity.csv")
+    s = pairs[(pairs.domain == "SMD") & (pairs.panel == "query")]
+    fg, ax = plt.subplots(figsize=(12, 4.5), layout="constrained")
+    for label, mark in [
+        ("C retain minus C Z", "o"),
+        ("C retain minus C ordinary", "x"),
+        ("C retain minus S", "+"),
+    ]:
+        z = s[s.contrast == label].sort_values("task")
+        ax.plot(np.arange(28), z.AP, marker=mark, lw=0.9, label=label)
+    ax.axhline(0, color="gray", ls="--", lw=0.8)
+    ax.set_xticks(
+        np.arange(28), z.task.str.replace("machine-", ""), rotation=90, fontsize=8
+    )
+    ax.set(
+        ylabel="Paired QUERY AP difference",
+        xlabel="Every SMD machine; not independent training seeds",
+    )
+    ax.legend(fontsize=8)
+    ax.spines[["top", "right"]].set_visible(False)
+    fg.savefig(D / "c880_smd_pairs.png", dpi=180)
+    mech = pd.read_csv(D / "c880_mechanism_summary.csv")
+    mech = mech[
+        (mech.bank == "archived")
+        & (mech.stat == "score")
+        & (mech.contrast == "delay-propagated")
+    ]
+    fg, ax = plt.subplots(figsize=(9, 4.5), layout="constrained")
+    base = mech[(mech.target_group == "shared")].set_index("mode").auc
+    x = np.arange(3)
+    for j, mode in enumerate(("ordinary", "retain")):
+        y = [
+            mech[(mech.target_group == dom) & (mech["mode"] == mode)].auc.iloc[0]
+            for dom in ("PSM", "SWAT", "SMD")
+        ]
+        ax.bar(x + (j - 0.5) * 0.28, y, 0.28, label=mode + " U", color=colors[j + 1])
+    ax.axhline(base["Z"], color=colors[0], ls="--", label="C Z, shared source")
+    ax.axhline(base["S"], color=colors[3], ls=":", label="S, measured once")
+    ax.set(
+        xticks=x,
+        xticklabels=["PSM-adapted", "SWaT-adapted", "SMD-adapted (28)"],
+        ylabel="Original-bank system delay AUC",
+        ylim=(0, 1),
+    )
+    ax.legend(fontsize=8)
+    ax.spines[["top", "right"]].set_visible(False)
+    fg.savefig(D / "c880_mechanism.png", dpi=180)

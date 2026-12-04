@@ -1,0 +1,37 @@
+domain,name,AP,ROC_AUC,VUS_PR,VUS_ROC,entities,training_seeds,AP_sd,ROC_AUC_sd,VUS_PR_sd,VUS_ROC_sd,arm,training,availability,requested_entities,archive_arm,permission_group
+PSM,Z,0.3839392124506751,0.6204177587725915,0.4247727335507737,0.6568708855331724,1,1,,,,,C880,source high-dose relation learning; existing target scaler only,eight-point block end,1,C880,shared source
+SMD,Z,0.26732072081810315,0.806497650452996,0.31725010326306297,0.8673970567384224,28,1,,,,,C880,source high-dose relation learning; existing target scaler only,eight-point block end,28,C880,shared source
+SWAT,Z,0.681337335073116,0.8104223483265034,0.5605563005587906,0.7146270792345774,1,1,,,,,C880,source high-dose relation learning; existing target scaler only,eight-point block end,1,C880,shared source
+PSM,Z,0.4361763222143183,0.6372458092095215,0.4776788599098969,0.6723758310745245,1,1,,,,,A,"source normal continuation, target scaler only",eight-point block end,1,A,shared source
+PSM,Z,0.4362333852663571,0.6372575431551623,0.4777603403248285,0.6723594606148254,1,1,,,,,B,"source normal + relation proxy labels, target scaler only",eight-point block end,1,B,shared source
+PSM,Z,0.4361934887547213,0.637250756007766,0.4776979569500563,0.6723795102077653,1,1,,,,,G,"source normal + generic proxy labels, target scaler only",eight-point block end,1,G,shared source
+SMD,Z,0.2744768858164094,0.8185670347317727,0.3279583925716952,0.8748242340754248,28,1,,,,,A,"source normal continuation, target scaler only",eight-point block end,28,A,shared source
+SMD,Z,0.2744490132620578,0.8185531788855285,0.3279668997066456,0.874817390945782,28,1,,,,,B,"source normal + relation proxy labels, target scaler only",eight-point block end,28,B,shared source
+SMD,Z,0.2745034775445887,0.8185592754015418,0.328038731223238,0.8748173256008324,28,1,,,,,G,"source normal + generic proxy labels, target scaler only",eight-point block end,28,G,shared source
+SWAT,Z,0.6894368638472685,0.8096716908209852,0.5343042159224054,0.6946664476718866,1,1,,,,,A,"source normal continuation, target scaler only",eight-point block end,1,A,shared source
+SWAT,Z,0.6894239477259628,0.8096702371047932,0.5342868267373037,0.6946645338018954,1,1,,,,,B,"source normal + relation proxy labels, target scaler only",eight-point block end,1,B,shared source
+SWAT,Z,0.6894181335513744,0.8096717561661879,0.5342974227120153,0.6946669965394586,1,1,,,,,G,"source normal + generic proxy labels, target scaler only",eight-point block end,1,G,shared source
+PSM,Z,0.4386018333727602,0.646491426231296,0.4779005800208216,0.6785985791510238,1,1,,,,,working parent 2025,"archived source normal, target scaler only",eight-point block end,1,working parent 2025,shared source
+SMD,Z,0.2714113032950208,0.8094587924926876,0.3243380388203519,0.8673938023016646,28,1,,,,,working parent 2025,"archived source normal, target scaler only",eight-point block end,28,working parent 2025,shared source
+SWAT,Z,0.6947990889145383,0.8098720313490195,0.5447604555680378,0.7033311725106196,1,1,,,,,working parent 2025,"archived source normal, target scaler only",eight-point block end,1,working parent 2025,shared source
+PSM,,0.4372760801763727,0.6461137507480457,0.5276171250837164,0.6955665389615152,1,3,0.0084359914425982,0.0060767693750123,0.0086564519810483,0.0066736129479559,CATCH,Target normal FIT and SELECT; FIT-only scaler,Offline W192; score available at window end,1,CATCH,target-normal train
+PSM,,0.3966426109111979,0.6041119865181984,0.440512768134347,0.6512052625710136,1,1,,,,,DADA,"Official checkpoint, target full normal training scaler only",Offline W100; score available at window end,1,DADA,external pretrained
+PSM,,0.5774118560432544,0.7754187671908939,0.5746057998542804,0.7849115534570855,1,1,,,,,LEFT,Target-normal FIT and SELECT with full normal-prefix scaler,Offline W192; score available at window end,1,LEFT,target-normal train
+PSM,,0.4392557846258382,0.6537281242777129,0.448186567780637,0.6555454883275319,1,1,,,,,Level deviation,No learned parameters; uses TimeRadar's target-normal scaler,Per timestamp,1,Level deviation,normal-statistics
+PSM,,0.534685930842544,0.7920388227949632,0.5292436973523394,0.7657284906475266,1,1,,,,,PCA,Target normal FIT-only scaler and PCA,Per timestamp,1,PCA,target-normal train
+PSM,,0.3032091780245623,0.476467991648434,0.3499124116585045,0.5323484767392148,1,1,,,,,TimeRCD,"Official checkpoint, target FIT-only scaler",Offline W5000; score available at actual window end,1,TimeRCD,external pretrained
+PSM,,0.4940705151834776,0.7146606787099439,0.4623783857921453,0.6540560213520267,1,1,,,,,TimeRadar (official pretrained),"Official pretrained TimeRadar, target normal scaler only",Causal at TimeRadar W100 endpoint,1,official,external pretrained
+SMD,,,,,,0,0,,,,,CATCH,Target normal FIT and SELECT; FIT-only scaler,Offline W192; score available at window end,28,CATCH,target-normal train
+SMD,,0.4152196157272916,0.850333926360782,0.4756372071994552,0.8986589110002187,28,1,,,,,DADA,"Official checkpoint, target full normal training scaler only",Offline W100; score available at window end,28,DADA,external pretrained
+SMD,,0.4992769728821037,0.8775922227706451,0.542618329571319,0.917324829083567,28,1,,,,,LEFT,Target-normal FIT and SELECT with full normal-prefix scaler,Offline W192; score available at window end,28,LEFT,target-normal train
+SMD,,0.422062154694578,0.789871555489358,0.4206552485315156,0.8544457729780872,28,1,,,,,Level deviation,No learned parameters; uses TimeRadar's target-normal scaler,Per timestamp,28,Level deviation,normal-statistics
+SMD,,,,,,0,0,,,,,PCA,Target normal FIT-only scaler and PCA,Per timestamp,28,PCA,target-normal train
+SMD,,0.4740350729930971,0.8592036067030472,0.5168943926788411,0.9094030453415332,28,1,,,,,TimeRCD,"Official checkpoint, target FIT-only scaler",Offline W5000; score available at actual window end,28,TimeRCD,external pretrained
+SMD,,0.4450193955823184,0.8118980310585212,0.4674394734893553,0.8687939619366578,28,1,,,,,TimeRadar (official pretrained),"Official pretrained TimeRadar, target normal scaler only",Causal at TimeRadar W100 endpoint,28,official,external pretrained
+SWAT,,,,,,0,0,,,,,CATCH,Target normal FIT and SELECT; FIT-only scaler,Offline W192; score available at window end,1,CATCH,target-normal train
+SWAT,,0.5077739493656271,0.7993366206881545,0.4349010254038749,0.7647806685974375,1,1,,,,,DADA,"Official checkpoint, target full normal training scaler only",Offline W100; score available at window end,1,DADA,external pretrained
+SWAT,,0.5438815746092021,0.8206702247620887,0.5347221011793893,0.8090966737393136,1,1,,,,,LEFT,Target-normal FIT and SELECT with full normal-prefix scaler,Offline W192; score available at window end,1,LEFT,target-normal train
+SWAT,,0.7448043188708093,0.8315988921319855,0.464239405302472,0.643780064181934,1,1,,,,,Level deviation,No learned parameters; uses TimeRadar's target-normal scaler,Per timestamp,1,Level deviation,normal-statistics
+SWAT,,,,,,0,0,,,,,PCA,Target normal FIT-only scaler and PCA,Per timestamp,1,PCA,target-normal train
+SWAT,,0.2173932203308024,0.67651585044712,0.2088800162118148,0.6408610219385739,1,1,,,,,TimeRCD,"Official checkpoint, target FIT-only scaler",Offline W5000; score available at actual window end,1,TimeRCD,external pretrained
+SWAT,,0.7341782302742839,0.8396390990314524,0.475466863328892,0.671378163513329,1,1,,,,,TimeRadar (official pretrained),"Official pretrained TimeRadar, target normal scaler only",Causal at TimeRadar W100 endpoint,1,official,external pretrained

@@ -61,3 +61,7 @@ The current result supports a working end-to-end learning implementation and a c
 ## Subsequent source-only dose supplement
 
 The once-calibrated P/C supplement shows that the old .1-dose conclusion does not establish task unlearnability. Stronger supervision improves within-background source pair ordering and largely retains the working parent's delay ability, with explicit normal-risk costs and weak cross-background ranking. No new target Z/U/F is inferred or executed. The fixed A/B/G/U numbers and conclusions above remain unchanged. [Complete supplement and decision](DOSE_RESULTS.md) · [Fixed mathematical intervention](DOSE_METHOD.md)
+
+## Subsequent fixed C880 real-data continuation
+
+The completed C880 Z/U/S package finds no general public AP gain from the stronger source endpoint. Retained U partly preserves controlled delay capability, but its real effects differ by domain; the shared S control separates target-likelihood benefit from source-only continuation. All earlier fixed-dose and P/C numbers above remain unchanged. [Complete same-version comparison](C880_RESULTS.md) · [Matched objective and source-only control](C880_METHOD.md)

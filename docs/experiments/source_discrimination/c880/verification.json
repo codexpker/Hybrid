@@ -1,0 +1,127 @@
+{
+  "source": "a3b0e80ffe188450675fe4ba2eab8fcc345697dc2b9308a6c63cc67e6b15dd1f",
+  "new_U": 60,
+  "new_S": 1,
+  "sealed_banks": 30,
+  "unchanged_archived_U": 180,
+  "common_source_plan": "938df373b0572735a4be5f67fe0d3a6e08c6d1c2161f39fd10ff3a596177a333",
+  "archived_A_first_loss_error": 0.0,
+  "independent_AP_ROC_max_error": 3.3306690738754696e-16,
+  "hidden_truth_checks": [
+    {
+      "task": "PSM",
+      "mode": "ordinary",
+      "receiver": 0,
+      "error": 2.384185791015625e-07
+    },
+    {
+      "task": "PSM",
+      "mode": "ordinary",
+      "receiver": 3,
+      "error": 2.086162567138672e-07
+    },
+    {
+      "task": "PSM",
+      "mode": "ordinary",
+      "receiver": 24,
+      "error": 4.76837158203125e-07
+    },
+    {
+      "task": "PSM",
+      "mode": "retain",
+      "receiver": 0,
+      "error": 2.980232238769531e-07
+    },
+    {
+      "task": "PSM",
+      "mode": "retain",
+      "receiver": 3,
+      "error": 2.384185791015625e-07
+    },
+    {
+      "task": "PSM",
+      "mode": "retain",
+      "receiver": 24,
+      "error": 4.470348358154297e-07
+    },
+    {
+      "task": "SWAT",
+      "mode": "ordinary",
+      "receiver": 0,
+      "error": 2.384185791015625e-07
+    },
+    {
+      "task": "SWAT",
+      "mode": "ordinary",
+      "receiver": 3,
+      "error": 2.384185791015625e-07
+    },
+    {
+      "task": "SWAT",
+      "mode": "ordinary",
+      "receiver": 30,
+      "error": 2.384185791015625e-07
+    },
+    {
+      "task": "SWAT",
+      "mode": "retain",
+      "receiver": 0,
+      "error": 4.172325134277344e-07
+    },
+    {
+      "task": "SWAT",
+      "mode": "retain",
+      "receiver": 3,
+      "error": 2.384185791015625e-07
+    },
+    {
+      "task": "SWAT",
+      "mode": "retain",
+      "receiver": 30,
+      "error": 2.384185791015625e-07
+    },
+    {
+      "task": "machine-2-3",
+      "mode": "ordinary",
+      "receiver": 0,
+      "error": 3.5762786865234375e-07
+    },
+    {
+      "task": "machine-2-3",
+      "mode": "ordinary",
+      "receiver": 3,
+      "error": 2.384185791015625e-07
+    },
+    {
+      "task": "machine-2-3",
+      "mode": "ordinary",
+      "receiver": 37,
+      "error": 2.384185791015625e-07
+    },
+    {
+      "task": "machine-2-3",
+      "mode": "retain",
+      "receiver": 0,
+      "error": 3.2782554626464844e-07
+    },
+    {
+      "task": "machine-2-3",
+      "mode": "retain",
+      "receiver": 3,
+      "error": 2.3096799850463867e-07
+    },
+    {
+      "task": "machine-2-3",
+      "mode": "retain",
+      "receiver": 37,
+      "error": 2.2724270820617676e-07
+    }
+  ],
+  "S_target_forward": false,
+  "VUS": "unchanged inherited pinned implementation",
+  "seconds": 3.5678346380591393,
+  "legal_72_point_bounds_all30": true,
+  "Z_overlap_exact_all30": true,
+  "counterfactual_loss_vs_formal_trace_max_error": 0.0,
+  "counterfactual_norm_vs_formal_trace_max_error": 1.9073486328125e-06
+}
