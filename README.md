@@ -1,6 +1,6 @@
 # Hybrid TSAD 独立研究工程
 
-当前方法从其他变量的严格过去学习接收变量的正常水平，并在原有联合轨迹似然中检验这种信息的检测价值。[模型与权限](docs/experiments/protected_peer_state/METHOD.md) · [三组实验](docs/experiments/protected_peer_state/RESULTS.md) · [研究稿](manuscript/next_generation_20261115/draft.md)
+当前研究检验正常传播创新能否保留八点弱变化和额外延迟的可辨别信息。[检测链定位](docs/experiments/structured_innovation/DETECTION_CHAIN.md) · [完整方法](docs/experiments/structured_innovation/METHOD.md) · [三组结果](docs/experiments/structured_innovation/RESULTS.md) · [活跃研究稿](manuscript/next_generation_20261115/draft.md)
 
 ## 2026-11-22 原生 LEFT 局部跨通道评分保持，源端前检完成
 

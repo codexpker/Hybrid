@@ -115,6 +115,7 @@ def update(
     *,
     source_pack=None,
     readout=score,
+    rank_readout=None,
     parameters=3,
     regularizer=None,
     path=None,
@@ -157,7 +158,8 @@ def update(
         for j, bank in enumerate(banks):
             loss = loss + 0.5 * readout(bank[slots[j + 1]], w).mean()
         if mode == "F":
-            diff = readout(f[slots[3]], w) - readout(f[slots[4]], w)
+            rank = readout if rank_readout is None else rank_readout
+            diff = rank(f[slots[3]], w) - rank(f[slots[4]], w)
             loss = loss + (F.softplus(1 - diff / scale) * weights).sum() / weights.sum()
         grad = torch.autograd.grad(loss, w)[0]
         with torch.no_grad():

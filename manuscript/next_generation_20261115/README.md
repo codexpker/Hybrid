@@ -1,6 +1,6 @@
-# Learning a protected normal level from peer histories for multivariate anomaly detection
+# Detecting short structured departures from normal multivariate propagation
 
-[Active manuscript](draft.md) · [Model and permissions](../../docs/experiments/protected_peer_state/METHOD.md) · [Three experiment groups](../../docs/experiments/protected_peer_state/RESULTS.md) · [Reproduction](../../docs/experiments/protected_peer_state/REPRODUCTION.md). The [preceding target adaptation manuscript](draft_protected_target_response.md) and [normal NLL manuscript](draft_protected_nll_calibration.md) retain their archived identities.
+[Active manuscript](draft.md) · [Diagnostic and mathematical contract](../../docs/experiments/structured_innovation/METHOD.md) · [Three experiment groups](../../docs/experiments/structured_innovation/RESULTS.md) · [Reproduction](../../docs/experiments/structured_innovation/REPRODUCTION.md). The [protected peer-state manuscript](draft_protected_peer_state.md) retains its previous source model, score and transfer results.
 
 ## Archived history-conditioned TimeRadar
 
