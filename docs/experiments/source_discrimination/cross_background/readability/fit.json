@@ -1,0 +1,30 @@
+{
+  "parameters_per_head": 833,
+  "steps": 2000,
+  "shared_initial_state": true,
+  "optimizer": "fresh AdamW lr.003 wd0 clip1 no warmup",
+  "source_plan": "a01a836057ba9518ec7d6889788885513e4c781b5ebc8063b33e5b90a6c28473",
+  "features": "83fc589c0523ebad03fe974b4ec1b9bcb748f99758e6511d75d15fb74f54110f",
+  "normalizer": "1baf0223bc8604f5fb0a6182a0624600f0759025ffe863a7bca01707abcf5e23",
+  "normalizer_roles": [
+    "fit"
+  ],
+  "selected_step": 2000,
+  "SELECT_used_for_fitting": false,
+  "frozen_cache_has_gradient": false,
+  "updates": [
+    {
+      "head": "A",
+      "parameter_displacement": 7.045515297918397
+    },
+    {
+      "head": "B",
+      "parameter_displacement": 2.1355049118184506
+    },
+    {
+      "head": "C",
+      "parameter_displacement": 3.07888156781818
+    }
+  ],
+  "seconds": 24.08898036321625
+}

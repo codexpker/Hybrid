@@ -1,0 +1,12 @@
+{
+  "reference": "e9760556b79d43433298b73b62304934cf406afe",
+  "working_parent": "4c90771178e0356c37d1bd1854e8dcb9191a6b0f",
+  "normalization": "CRLF -> LF",
+  "implementation": {
+    "src/hybrid_tsad/native_fraction/source_discrimination.py": "a21936a44ca42fe93faffc5e4d170bb281e54047908a8c9ccc9d9fa872b0ca2d",
+    "src/hybrid_tsad/native_fraction/cross_background.py": "765d9f8e2cf5b4e0d90effdbb78a453e5532ce99d33807b4225dbd4e986b1f0f",
+    "scripts/build_source_discrimination.py": "e769601298e57241b096dfbda4e9e0fd60b8b0ad654b7645f6153e68a0d10959",
+    "scripts/plot_source_discrimination.py": "e65666596783b3d89a2ef3a2046a04e900e12cecaa5f78f692b5eba9542545bb"
+  },
+  "scope": "Frozen source features and diagnostic heads only; no source backbone, target model or main score updated."
+}

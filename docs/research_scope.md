@@ -7,6 +7,7 @@
 | 12 月 2–3 日 | 端点接收变量条件检测、正常源学习及开发验证 | 12 月 2 日完成。固定正常水平约束与杠杆保护，验证接收变量真值隔离、正常条件均值和不确定性。[定义](experiments/receiver_conditional/METHOD.md) |
 | 12 月 4 日 | 历史关系支持的源判别学习与混合适配 | 已完成完整可微学习及全部目标的固定核心比较。普通 U 在 PSM 改善自身 Z，额外关系监督与保留项未形成有意义的增量。[整组结果](experiments/source_discrimination/RESULTS.md) |
 | 12 月 5 日 | 跨背景检测对象与目标时间配对学习 | 12 月 4 日提前完成：单一 logit、R/G 源训练、三域公共 Z、双域 U/S 与机制检查。真实 Z 明显弱于工作父；PSM 的 R-U 有局部目标贡献，SWaT 未超过 S。固定开发包已结束，不自动加搜索。[整组结果](experiments/source_discrimination/cross_background/RESULTS.md) |
+| 12 月 5 日前 | 冻结表示的关系可读性研发定位 | 12 月 4 日完成：R 的已知位置头有有限信号，未知位置读出仍弱；小样本拟合成功不代表泛化。结束 R 的后置读出抢救，下一版仅优先处理关系读取到逐变量融合接口。本项不启动下一轮训练。[一页结论](experiments/source_discrimination/cross_background/readability/CONCLUSION.md) |
 | 12 月 4–6 日 | 固定 C880 的真实 Z/U 与共享源续训 S | 12 月 4 日完整完成。C 的公共 AP 未建立源增量；PSM 有目标学习收益但普通 U 的 AP 更高；SWaT 保留 U 的 AP 增量可由 S 解释；SMD 保留 U 低于自身 Z 和普通 U。延迟保持有局部证据，弱变化与稳定综合检测优势仍未成立。本轮按固定范围结束。[整组判断](experiments/source_discrimination/C880_RESULTS.md) |
 | 12 月 9–10 日 | 冻结证据与研究正文 | 综合同权限配对、合法平台反例及弱变化功效，按实测证据复核主张。[正文](../manuscript/next_generation_20261115/draft.md) |
 | 12 月 11 日 | 导师审阅 | 原定节点保留。 |

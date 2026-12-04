@@ -9,6 +9,50 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 D = Path(__file__).resolve().parents[1] / "docs/experiments/source_discrimination"
+
+
+def readability_figures():
+    out=D/"cross_background/readability"
+    t=pd.read_csv(out/"comparison.csv")
+    decomp=pd.read_csv(out/"decomposition.csv")
+    fig,axes=plt.subplots(1,3,figsize=(15,4.5),layout="constrained")
+    colors={"fit":"#2a7899","select":"#bd6936"}
+    for ax,source in zip(axes[:2],("TEP","HAI")):
+        q=t[t.source==source]
+        for j,role in enumerate(("fit","select")):
+            v=q[q.role==role].set_index("readout")
+            ax.bar(np.arange(3)+(j-.5)*.3,[v.loc[k,"AUC"] for k in ("A","B","C")],.3,label=role.upper(),color=colors[role])
+        v=q[q.role=="select"].set_index("readout")
+        ax.axhline(v.loc["R_original_system","AUC"],ls="--",color="gray",lw=1,label="Original R system SELECT")
+        ax.axhline(.5,ls=":",color="black",lw=.8)
+        ax.set(title=source,xticks=range(3),xticklabels=["A: known receiver","B: original pool","C: unknown receiver"],
+               ylabel="Preserve/disrupt ROC-AUC",ylim=(0,1))
+        ax.tick_params(axis="x",rotation=16,labelsize=8)
+        ax.spines[["top","right"]].set_visible(False)
+        ax.legend(fontsize=8)
+    ax=axes[2]
+    for j,source in enumerate(("TEP","HAI")):
+        q=decomp[(decomp.source==source)&(decomp.role=="select")].set_index("measure")
+        ax.bar(np.array([0,1])+(j-.5)*.32,
+               [q.loc[k,"mean"] for k in ("receiver_contribution_difference","other_variables_contribution_difference")],
+               .32,label=source,color=colors[("fit","select")[j]])
+        ax.plot(2+(j-.5)*.32,q.loc["system_score_difference","mean"],marker="D",color=colors[("fit","select")[j]])
+    ax.axhline(0,color="gray",lw=.8)
+    ax.set(xticks=[0,1,2],xticklabels=["Receiver","Other variables","System total"],
+           title="Original R contribution decomposition",ylabel="Mean disrupt minus preserve logit")
+    ax.tick_params(axis="x",rotation=16,labelsize=8)
+    ax.ticklabel_format(axis="y",style="sci",scilimits=(-2,2))
+    ax.spines[["top","right"]].set_visible(False)
+    ax.legend(fontsize=8)
+    fig.suptitle("Frozen R; A uses oracle location, B/C do not. SELECT is readout-unfitted, historically exposed.")
+    fig.savefig(out/"readability.png",dpi=180)
+    plt.close(fig)
+
+if "--readability" in __import__("sys").argv:
+    readability_figures()
+    raise SystemExit(0)
+
+
 t = pd.read_csv(D / "table1_public.csv")
 p = pd.read_csv(D / "paired_entity.csv")
 fig, ax = plt.subplots(1, 2, figsize=(12, 4.5), layout="constrained")

@@ -3599,6 +3599,386 @@ def cross_collect():
     print("COLLECTED",len(allmetrics),flush=True)
 
 
+
+# Frozen representation readout diagnostic; never a deployed method branch.
+READABILITY = CROSS / "readability"
+
+
+@torch.no_grad()
+def readability_extract():
+    """Export R's uncompressed variable features; only diagnostic A gets edit identity."""
+    import hashlib
+    import gc
+    READABILITY.mkdir(parents=True, exist_ok=True)
+    source_paths = {a: CROSS / "models" / a / "source/selected.pt" for a in ("R", "G")}
+    identities = {a: digest(p) for a, p in source_paths.items()}
+    identities["pool"] = digest(CROSS / "pool.pt")
+    prepared = json.loads((CROSS / "prepared.json").read_text())
+    assert identities["pool"] == prepared["pool"]
+    if (READABILITY / "extraction.json").exists():
+        old = json.loads((READABILITY / "extraction.json").read_text())
+        assert old["identities"] == identities
+        assert digest(READABILITY / "features.pt") == old["features"]
+        return
+    tic = time.monotonic()
+    models = {a: cross_model(p).eval().requires_grad_(False) for a, p in source_paths.items()}
+    teacher = Live().eval().requires_grad_(False)
+    assert teacher.identity == models["R"].parent_identity
+    for a, step in (("R", 880), ("G", 960)):
+        assert torch.load(source_paths[a], weights_only=False)["step"] == step
+    data = cross_data()
+    output = {}
+    audits = []
+    decompositions = []
+    errors = []
+    from scipy.stats import rankdata
+    for role in ("fit", "select"):
+        output[role] = []
+        for domain, item in zip(("TEP", "HAI"), data[role]):
+            change = (item["preserve"] - item["R"]).abs().sum(1)
+            assert ((change > 1e-8).sum(-1) == 1).all()
+            receiver = change.argmax(-1)
+            n = len(receiver)
+            current = dict(receiver=receiver.cpu(), original_ids=item["original_ids"].cpu(), views={})
+            current["background"] = [
+                hashlib.sha256(v.tobytes()).hexdigest()
+                for v in item["clean"].cpu().numpy()
+            ]
+            senders, gains, preserve_error, disrupt_error = [], [], [], []
+            for start in range(0, n, 64):
+                stop = min(start + 64, n)
+                x = item["clean"][start:stop]
+                _, _, _, raw = teacher(x, True)
+                rc = receiver[start:stop]
+                ii = torch.arange(stop-start, device="cuda")
+                sender = raw[2][ii, rc]
+                gain = raw[3][ii, rc]
+                senders.append(sender.cpu())
+                gains.append(gain.cpu())
+                assert (sender != rc).all()
+                for view, dst in (("preserve", preserve_error), ("R", disrupt_error)):
+                    delta = (item[view][start:stop] - x)[:, 64:]
+                    innovation = delta - raw[3][:, None] * F.pad(
+                        delta[:, :4].gather(-1, raw[2][:, None].expand(-1, 4, -1)),
+                        (0, 0, 4, 0))
+                    dst.append(innovation[ii, :, rc].cpu())
+            current["sender"] = torch.cat(senders)
+            current["gain"] = torch.cat(gains)
+            ep, ed = torch.cat(preserve_error), torch.cat(disrupt_error)
+            # Errors include only float32 addition/rounding in the cached edits.
+            max_error = float(ep.abs().max())
+            broken = ed.square().sum(-1)
+            assert max_error < 5e-5 and (broken > 1e-10).all()
+            audits.append(dict(role=role, source=domain, n=n,
+                preserve_innovation_max=max_error,
+                disrupt_innovation_energy_median=float(broken.median()),
+                teacher_gain_abs_median=float(current["gain"].abs().median()),
+                duplicate_clean_windows=n-len(set(current["background"])),
+                receiver_from_unique_difference=True,
+                current_teacher_coefficients_from72=True))
+            for view in ("clean", "preserve", "R", "G"):
+                records = {k: [] for k in ("feature", "local", "weight", "contribution", "pooled", "score", "G_score", "parent_score")}
+                for start in range(0, n, 64):
+                    x = item[view][start:start+64]
+                    values = models["R"](x, True)
+                    pooled = (values["weight"][..., None] * values["feature"]).sum(1)
+                    err = float((values["contribution"].sum(-1) - values["score"]).abs().max())
+                    err2 = float((models["R"].head(pooled).squeeze(-1)-values["score"]).abs().max())
+                    errors.append((err, err2))
+                    values["pooled"] = pooled
+                    for k in ("feature", "local", "weight", "contribution", "pooled", "score"):
+                        records[k].append(values[k].cpu())
+                    records["G_score"].append(models["G"](x).cpu())
+                    records["parent_score"].append(teacher(x).cpu())
+                current["views"][view] = {k: torch.cat(v) for k, v in records.items()}
+            pr, di = (current["views"][v] for v in ("preserve", "R"))
+            ix = torch.arange(n)
+            rc = current["receiver"]
+            measures = dict(
+                receiver_local_difference=di["local"][ix, rc]-pr["local"][ix, rc],
+                receiver_pool_weight_difference=di["weight"][ix, rc]-pr["weight"][ix, rc],
+                receiver_contribution_difference=di["contribution"][ix, rc]-pr["contribution"][ix, rc],
+                system_score_difference=di["score"]-pr["score"],
+                preserve_receiver_weight=pr["weight"][ix, rc],
+                disrupt_receiver_weight=di["weight"][ix, rc],
+                preserve_receiver_contribution=pr["contribution"][ix, rc],
+                disrupt_receiver_contribution=di["contribution"][ix, rc],
+            )
+            measures["other_variables_contribution_difference"] = (
+                measures["system_score_difference"]-measures["receiver_contribution_difference"])
+            for name, v in (("preserve", pr), ("disrupt", di)):
+                rank = torch.from_numpy(np.stack([rankdata(-a, method="average") for a in v["contribution"].numpy()]))
+                measures[name+"_receiver_contribution_rank"] = rank[ix, rc].float()
+                measures[name+"_other_contribution"] = v["score"]-v["contribution"][ix, rc]
+            for name, val in measures.items():
+                z = val.numpy()
+                decompositions.append(dict(source=domain, role=role, measure=name, n=n,
+                    mean=float(z.mean()), median=float(np.median(z)),
+                    q05=float(np.quantile(z, .05)), q95=float(np.quantile(z, .95))))
+            output[role].append(current)
+    assert max(x[0] for x in errors) == 0
+    assert max(x[1] for x in errors) < 2e-5
+    torch.save(output, READABILITY / "features.pt")
+    pd.DataFrame(decompositions).to_csv(READABILITY / "decomposition.csv", index=False)
+    pd.DataFrame(audits).to_csv(READABILITY / "teacher_audit.csv", index=False)
+    write(READABILITY / "extraction.json", dict(identities=identities,
+        parent=teacher.identity, features=digest(READABILITY / "features.pt"),
+        maximum_contribution_sum_error=max(x[0] for x in errors),
+        maximum_head_pooled_error=max(x[1] for x in errors),
+        R_frozen_parameters=sum(p.numel() for p in models["R"].parameters()),
+        all_R_parameters_frozen=not any(p.requires_grad for p in models["R"].parameters()),
+        seconds=time.monotonic()-tic, peak_bytes=torch.cuda.max_memory_allocated(),
+        source_only=True, no_public_or_query_forward=True))
+    print("Frozen source features and original contributions exported", flush=True)
+    del models, teacher, data
+    gc.collect()
+    torch.cuda.empty_cache()
+
+
+class ReadabilityHead(nn.Module):
+    """One identical 833-parameter MLP, with only C's fixed symmetric reduction."""
+    def __init__(self, kind):
+        super().__init__()
+        assert kind in ("A", "B", "C")
+        self.kind = kind
+        self.net = nn.Sequential(nn.Linear(24, 32), nn.GELU(), nn.Linear(32, 1))
+
+    def forward(self, x):
+        local = self.net(x).squeeze(-1)
+        if self.kind == "C":
+            return torch.logsumexp(local, -1) - np.log(x.size(1))
+        return local
+
+
+def readability_inputs(item, view, kind, mean, scale):
+    r = item["views"][view]
+    if kind == "A":
+        x = r["feature"][torch.arange(len(item["receiver"])), item["receiver"]]
+    elif kind == "B":
+        x = r["pooled"]
+    else:
+        x = r["feature"]
+    return ((x - mean) / scale).cuda()
+
+
+def readability_fit():
+    if (READABILITY / "fit.json").exists():
+        return
+    tic = time.monotonic()
+    cache = torch.load(READABILITY / "features.pt", weights_only=False)
+    pieces = [a["views"][v]["feature"] for a in cache["fit"] for v in ("preserve", "R")]
+    mean = sum(x.mean((0, 1)) for x in pieces) / 4
+    variance = sum(x.square().mean((0, 1)) for x in pieces) / 4 - mean.square()
+    scale = (variance.clamp_min(0) + 1e-6).sqrt()
+    torch.save(dict(mean=mean, scale=scale), READABILITY / "normalizer.pt")
+    rng = np.random.default_rng(640205)
+    plan = [rng.integers(len(item["receiver"]), size=(2000, 32)) for item in cache["fit"]]
+    np.savez_compressed(READABILITY / "fit_plan.npz", **{str(i): a for i, a in enumerate(plan)})
+    rows = []
+    init_states = []
+    updates = []
+    for kind in ("A", "B", "C"):
+        inputs = [{v: readability_inputs(item, v, kind, mean, scale) for v in ("preserve", "R")} for item in cache["fit"]]
+        torch.manual_seed(2025)
+        head = ReadabilityHead(kind).cuda()
+        initial = {k: v.detach().cpu().clone() for k, v in head.state_dict().items()}
+        init_states.append(initial)
+        assert sum(p.numel() for p in head.parameters()) == 833
+        opt = torch.optim.AdamW(head.parameters(), lr=.003, weight_decay=0)
+        assert sum(p.numel() for g in opt.param_groups for p in g["params"]) == 833
+        for step in range(2000):
+            opt.zero_grad(set_to_none=True)
+            loss = 0
+            for d in range(2):
+                ids = torch.as_tensor(plan[d][step], device="cuda")
+                x = torch.cat((inputs[d]["preserve"][ids], inputs[d]["R"][ids]))
+                score = head(x)
+                loss = loss + .5 * (F.softplus(score[:32]).mean() + F.softplus(-score[32:]).mean())
+            assert torch.isfinite(loss)
+            loss.backward()
+            grad = torch.nn.utils.clip_grad_norm_(head.parameters(), 1)
+            assert torch.isfinite(grad)
+            opt.step()
+            if step == 0 or (step+1) % 200 == 0:
+                rows.append(dict(head=kind, step=step+1, FIT_batch_loss=float(loss.detach()), gradient=float(grad)))
+        torch.save(dict(state=head.state_dict(), kind=kind, parameters=833, steps=2000),
+                   READABILITY / ("head_"+kind+".pt"))
+        change = sum((v.cpu()-initial[k]).square().sum().item() for k,v in head.state_dict().items())**.5
+        updates.append(dict(head=kind, parameter_displacement=change))
+        assert change > 0
+        del inputs, head, opt
+        torch.cuda.empty_cache()
+    assert all(torch.equal(init_states[0][k], s[k]) for s in init_states[1:] for k in s)
+    pd.DataFrame(rows).to_csv(READABILITY / "fit_curve.csv", index=False)
+    write(READABILITY / "fit.json", dict(parameters_per_head=833, steps=2000,
+        shared_initial_state=True, optimizer="fresh AdamW lr.003 wd0 clip1 no warmup",
+        source_plan=digest(READABILITY / "fit_plan.npz"),
+        features=digest(READABILITY / "features.pt"), normalizer=digest(READABILITY / "normalizer.pt"),
+        normalizer_roles=["fit"], selected_step=2000, SELECT_used_for_fitting=False,
+        frozen_cache_has_gradient=False, updates=updates, seconds=time.monotonic()-tic))
+    print("Three fixed heads fitted without SELECT", flush=True)
+
+
+def readability_statistics(preserve, disrupt, backgrounds):
+    from sklearn.metrics import roc_auc_score
+    pr, di = np.asarray(preserve), np.asarray(disrupt)
+    n = len(pr)
+    auc = float(roc_auc_score(np.r_[np.zeros(n), np.ones(n)], np.r_[pr, di]))
+    same_credit = 0.
+    same_count = 0
+    groups = {}
+    for i, key in enumerate(backgrounds):
+        groups.setdefault(key, []).append(i)
+    for ids in groups.values():
+        a, b = di[ids, None], pr[None, ids]
+        same_credit += float(((a > b) + .5 * (a == b)).sum())
+        same_count += len(ids)**2
+    cross = (auc*n*n-same_credit)/(n*n-same_count) if n*n > same_count else np.nan
+    diff = di-pr
+    return dict(n_pairs=n, unique_backgrounds=len(groups), AUC=auc,
+        cross_background_AUC=cross, cross_background_comparisons=n*n-same_count,
+        paired_win=float((diff>0).mean()), paired_tie=float((diff==0).mean()),
+        difference_mean=float(diff.mean()), difference_median=float(np.median(diff)),
+        difference_q05=float(np.quantile(diff,.05)), difference_q95=float(np.quantile(diff,.95)))
+
+
+@torch.no_grad()
+def readability_evaluate():
+    if (READABILITY / "evaluation.json").exists():
+        receipt = json.loads((READABILITY / "evaluation.json").read_text())
+        assert all(digest(READABILITY / ("head_"+k+".pt")) == sha
+                   for k,sha in receipt["head_checkpoints"].items())
+        assert digest(READABILITY/"diagnostic_scores.pt") == receipt["scores"]
+        print("Reused sealed diagnostic scores; SELECT not reopened",flush=True)
+        return
+    tic = time.monotonic()
+    cache = torch.load(READABILITY / "features.pt", weights_only=False)
+    norm = torch.load(READABILITY / "normalizer.pt", weights_only=False)
+    heads = {}
+    for kind in ("A","B","C"):
+        d = torch.load(READABILITY / ("head_"+kind+".pt"), weights_only=False)
+        h = ReadabilityHead(kind).cuda()
+        h.load_state_dict(d["state"])
+        heads[kind] = h.eval().requires_grad_(False)
+    rows, distributions = [], []
+    sealed = {}
+    identity_errors = []
+    for role in ("fit", "select"):
+        sealed[role] = []
+        for source, item in zip(("TEP","HAI"), cache[role]):
+            n = len(item["receiver"])
+            methods = {}
+            for view, values in item["views"].items():
+                ii = torch.arange(n)
+                methods.setdefault("R_original_local_known", {})[view] = values["local"][ii,item["receiver"]].numpy()
+                methods.setdefault("R_original_system", {})[view] = values["score"].numpy()
+                methods.setdefault("G_archived_system", {})[view] = values["G_score"].numpy()
+                methods.setdefault("parent4c_NLL_system", {})[view] = values["parent_score"].numpy()
+            for kind, head in heads.items():
+                for view in ("clean","preserve","R","G"):
+                    x = readability_inputs(item,view,kind,norm["mean"],norm["scale"])
+                    score = torch.cat([head(x[j:j+128]) for j in range(0,n,128)]).cpu().numpy()
+                    methods.setdefault(kind,{})[view] = score
+                if kind in ("B","C"):
+                    modified = {**item, "receiver": torch.roll(item["receiver"],1)}
+                    alt = readability_inputs(modified,"preserve",kind,norm["mean"],norm["scale"])
+                    original = readability_inputs(item,"preserve",kind,norm["mean"],norm["scale"])
+                    error = float((alt-original).abs().max())
+                    identity_errors.append(error)
+                    assert error == 0
+            for name, sc in methods.items():
+                known = name in ("A","R_original_local_known")
+                rows.append(dict(source=source,role=role,readout=name,
+                    location="known receiver; diagnostic only" if known else "unknown receiver",
+                    parameters=833 if name in heads else np.nan,
+                    **readability_statistics(sc["preserve"],sc["R"],item["background"])))
+                for view, val in sc.items():
+                    distributions.append(dict(source=source,role=role,readout=name,
+                        view={"R":"disrupt","G":"ordinary"}.get(view,view),n=len(val),
+                        **dose_quantiles(val)))
+            sealed[role].append(dict(scores=methods, original_ids=item["original_ids"],
+                                     background=item["background"]))
+    # Numerical scores are sealed before interpretation; they do not change source heads.
+    torch.save(sealed, READABILITY / "diagnostic_scores.pt")
+    pd.DataFrame(rows).to_csv(READABILITY / "comparison.csv", index=False)
+    pd.DataFrame(distributions).to_csv(READABILITY / "distributions.csv", index=False)
+    write(READABILITY / "evaluation.json", dict(one_final_evaluation=True,
+        head_checkpoints={k:digest(READABILITY/("head_"+k+".pt")) for k in heads},
+        scores=digest(READABILITY/"diagnostic_scores.pt"),receiver_identity_input_error=max(identity_errors),
+        source_only=True,seconds=time.monotonic()-tic,SELECT_has_historical_representation_selection_exposure=True))
+    print("Frozen readout FIT/SELECT evaluation completed", flush=True)
+
+
+
+def readability_control():
+    """Optional predeclared A-only fitting control; never evaluated on SELECT."""
+    if (READABILITY/"optimization_control.json").exists():
+        return
+    tic=time.monotonic()
+    cache=torch.load(READABILITY/"features.pt",weights_only=False)
+    norm=torch.load(READABILITY/"normalizer.pt",weights_only=False)
+    plan=np.load(READABILITY/"fit_plan.npz")
+    inputs=[]; backgrounds=[]
+    for d,item in enumerate(cache["fit"]):
+        ids=torch.as_tensor(plan[str(d)][0,:16])
+        inputs.append({v:readability_inputs(item,v,"A",norm["mean"],norm["scale"])[ids.cuda()]
+                       for v in ("preserve","R")})
+        backgrounds.append([item["background"][i] for i in ids.tolist()])
+    torch.manual_seed(2025)
+    head=ReadabilityHead("A").cuda()
+    opt=torch.optim.AdamW(head.parameters(),lr=.003,weight_decay=0)
+    for step in range(2000):
+        opt.zero_grad(set_to_none=True)
+        loss=0
+        for item in inputs:
+            a,b=head(item["preserve"]),head(item["R"])
+            loss=loss+.5*(F.softplus(a).mean()+F.softplus(-b).mean())
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(head.parameters(),1,error_if_nonfinite=True)
+        opt.step()
+    rows=[]
+    with torch.no_grad():
+        for d,(source,item) in enumerate(zip(("TEP","HAI"),inputs)):
+            a,b=(head(item[v]).cpu().numpy() for v in ("preserve","R"))
+            rows.append(dict(source=source,scope="same FIT examples only; optimization control",
+                 readout="A",steps=2000,classification_loss=float(np.logaddexp(0,a).mean()+np.logaddexp(0,-b).mean()),
+                 **readability_statistics(a,b,backgrounds[d])))
+    pd.DataFrame(rows).to_csv(READABILITY/"optimization_control.csv",index=False)
+    torch.save(head.state_dict(),READABILITY/"optimization_control.pt")
+    write(READABILITY/"optimization_control.json",dict(seconds=time.monotonic()-tic,
+         only_FIT_same_examples=True,parameters=833,steps=2000,same_optimizer=True,
+         indices="first16 entries of each source in first fixed FIT batch",
+         no_refit_of_A_B_C=True,SELECT_never_evaluated=True))
+    print("A-only small-sample optimization control completed",flush=True)
+
+
+def readability_feature_audit():
+    cache=torch.load(READABILITY/"features.pt",weights_only=False)
+    rows=[]
+    for d,source in enumerate(("TEP","HAI")):
+        fit_backgrounds=set(cache["fit"][d]["background"])
+        for role in ("fit","select"):
+            item=cache[role][d]
+            ii=torch.arange(len(item["receiver"]));rc=item["receiver"]
+            a,b=(item["views"][v]["feature"][ii,rc] for v in ("preserve","R"))
+            local=(a-b).norm(dim=-1)
+            pooled=(item["views"]["preserve"]["pooled"]-item["views"]["R"]["pooled"]).norm(dim=-1)
+            rows.append(dict(source=source,role=role,n=len(ii),
+                local_feature_difference_median=float(local.median()),
+                local_feature_difference_q95=float(torch.quantile(local,.95)),
+                pooled_feature_difference_median=float(pooled.median()),
+                exact_same_receiver_features=int((local==0).sum()),
+                exact_same_pooled_features=int((pooled==0).sum()),
+                clean_content_seen_in_FIT=sum(b in fit_backgrounds for b in item["background"]) if role=="select" else np.nan,
+                clean_unique_intersection_with_FIT=len(set(item["background"])&fit_backgrounds) if role=="select" else np.nan))
+    pd.DataFrame(rows).to_csv(READABILITY/"feature_audit.csv",index=False)
+    print("Feature and duplicate-background audit completed",flush=True)
+
+def readability_run():
+    readability_extract()
+    readability_fit()
+    readability_evaluate()
+
 if __name__ == "__main__":
     import sys
 
@@ -3614,6 +3994,11 @@ if __name__ == "__main__":
         cross_score(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "cross-probe":
         cross_probe(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv)>4 else None)
+    elif sys.argv[1] == "cross-readability-control":
+        readability_control()
+        readability_feature_audit()
+    elif sys.argv[1] == "cross-readability":
+        readability_run()
     elif sys.argv[1] == "cross-posthoc":
         cross_posthoc()
     elif sys.argv[1] == "cross-verify":

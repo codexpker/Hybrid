@@ -467,6 +467,27 @@ def cross_tables():
             scope.append(dict(domain=domain,comparison=mode,status="executed" if done else "not executed this version",entities=(28 if domain=="SMD" else 1) if done else 0,training_seeds=1 if done else 0))
     emit(pd.DataFrame(scope),"scope")
 
+
+def readability_tables():
+    d=OUT/"cross_background/readability"
+    if not (d/"comparison.csv").exists():
+        raise FileNotFoundError("Run frozen readability diagnostic and copy its numerical CSV first")
+    def emit(t,name):
+        t.to_csv(d/(name+".csv"),index=False)
+        shown=t.fillna("NA")
+        (d/(name+".md")).write_text(shown.to_markdown(index=False,floatfmt=".6f")+"\n",encoding="utf-8")
+        (d/(name+".tex")).write_text(t.to_latex(index=False,float_format="%.6f",escape=True,na_rep="NA"),encoding="utf-8")
+    t=pd.read_csv(d/"comparison.csv")
+    columns=["source","role","readout","location","n_pairs","unique_backgrounds","AUC",
+             "cross_background_AUC","paired_win","paired_tie","difference_mean","difference_median",
+             "difference_q05","difference_q95"]
+    emit(t[columns],"table_readability")
+    emit(pd.read_csv(d/"decomposition.csv"),"table_decomposition")
+    emit(pd.read_csv(d/"distributions.csv"),"table_distributions")
+    if (d/"optimization_control.csv").exists():
+        emit(pd.read_csv(d/"optimization_control.csv"),"table_optimization_control")
+    print("Frozen readout comparison and contribution tables rebuilt; no target inference")
+
 def main():
     t = pd.read_csv(OUT / "entity.csv")
     assert set(t.seed) == {2025} and t.task.nunique() == 30
@@ -636,4 +657,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--readability" in sys.argv:
+        readability_tables()
+    else:
+        main()
