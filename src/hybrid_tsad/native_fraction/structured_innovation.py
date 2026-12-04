@@ -54,8 +54,8 @@ def history_edge(h):
 
 
 @torch.no_grad()
-def pack(net, flat, x, *, details=False, no_edge=False):
-    f, raw = features(net, x, True)
+def pack(net, flat, x, *, details=False, no_edge=False, parent_features=None):
+    f, raw = features(net, x, True) if parent_features is None else parent_features
     b, center, oldidx, g, P, ep, D, y = raw
     _, old, off, _ = predictors(f, raw, flat, x.new_zeros(10), "peer")
     z = f.split(SPLITS, -1)

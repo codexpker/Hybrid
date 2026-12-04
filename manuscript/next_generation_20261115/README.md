@@ -1,6 +1,6 @@
 # Detecting short structured departures from normal multivariate propagation
 
-[Active manuscript](draft.md) · [Diagnostic and mathematical contract](../../docs/experiments/structured_innovation/METHOD.md) · [Three experiment groups](../../docs/experiments/structured_innovation/RESULTS.md) · [Reproduction](../../docs/experiments/structured_innovation/REPRODUCTION.md). The [protected peer-state manuscript](draft_protected_peer_state.md) retains its previous source model, score and transfer results.
+[Active manuscript](draft.md) · [Consistency revision](../../docs/experiments/propagation_consistency/METHOD.md) · [Same-weight attribution and results](../../docs/experiments/propagation_consistency/RESULTS.md) · [Reproduction](../../docs/experiments/propagation_consistency/REPRODUCTION.md). The [previous innovation draft](draft_structured_innovation.md) and [protected peer-state draft](draft_protected_peer_state.md) retain their original model and evidence identities.
 
 ## Archived history-conditioned TimeRadar
 

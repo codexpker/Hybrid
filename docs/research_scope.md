@@ -5,9 +5,9 @@
 | 节点 | 当前研究任务 | 实际进度 |
 |---|---|---|
 | 12 月 2–3 日 | 端点接收变量条件检测、正常源学习及开发验证 | 12 月 2 日完成。固定正常水平约束与杠杆保护，验证接收变量真值隔离、正常条件均值和不确定性。[定义](experiments/receiver_conditional/METHOD.md) |
-| 12 月 4 日 | 定位微弱变化与滞后响应的检测链 | 已完成同一记录上的理想／网络分布与联合 NLL／方向检验四格归因。实现经过历史验证的传播创新及有界方向证据。[数学合同](experiments/structured_innovation/METHOD.md) |
-| 12 月 5 日 | 正常源学习与匹配机制核验 | 12 月 4 日提前完成三种坐标及父关系对照的匹配训练，保留原强度、正常平台和新抽样。[机制与归因](experiments/structured_innovation/RESULTS.md) |
-| 12 月 6–8 日 | 同一版本的公开、迁移与必要消融 | 12 月 4 日提前完成。SMD 公共与 U 覆盖 28 台，F 及同轴对照覆盖 10 台。普通重放相对自身 Z 的三个域平均 AP 均下降。[三组结果及边界](experiments/structured_innovation/RESULTS.md) |
+| 12 月 4 日 | 传播参照、残差与检测操作的一致性整合 | 接续 a72c478，保留 4c907711 为工作父模型。补齐原父分布／新读出的真实同权归因，修复完整预测验证与零截距替换的失配。[本轮合同](experiments/propagation_consistency/METHOD.md) |
+| 12 月 5 日 | 一致性修订的正常学习与机制验证 | 12 月 4 日提前完成。三源种子的完整残差增量使用原正常 NLL 训练并完成原银行与新抽样；弱变化接近随机，合法平台反例仍在。[结果](experiments/propagation_consistency/RESULTS.md) |
+| 12 月 6–8 日 | 同版公开、迁移与必要消融 | 12 月 4 日完成 PSM、SWaT、SMD28 的源 Z 和逐机配对。新增增量未超过纯读出对照的跨域 AP，按本轮条件不启动新 U/F。保留工作父模型及全部既有适配资产。[整组判断](experiments/propagation_consistency/RESULTS.md) |
 | 12 月 9–10 日 | 冻结证据与研究正文 | 综合同权限配对、合法平台反例及弱变化功效，按实测证据复核主张。[正文](../manuscript/next_generation_20261115/draft.md) |
 | 12 月 11 日 | 导师审阅 | 原定节点保留。 |
 | 12 月 12 日 | 阶段总结 | 按实测贡献判断方法成熟度。 |

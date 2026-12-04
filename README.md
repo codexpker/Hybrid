@@ -1,6 +1,6 @@
 # Hybrid TSAD 独立研究工程
 
-当前研究检验正常传播创新能否保留八点弱变化和额外延迟的可辨别信息。[检测链定位](docs/experiments/structured_innovation/DETECTION_CHAIN.md) · [完整方法](docs/experiments/structured_innovation/METHOD.md) · [三组结果](docs/experiments/structured_innovation/RESULTS.md) · [活跃研究稿](manuscript/next_generation_20261115/draft.md)
+当前轮检验传播参照、完整残差与检测操作的一致性。[精确父分布同权归因](docs/experiments/propagation_consistency/READOUT_ATTRIBUTION.md) · [整合定义](docs/experiments/propagation_consistency/METHOD.md) · [机制与真实检测](docs/experiments/propagation_consistency/RESULTS.md) · [活跃研究稿](manuscript/next_generation_20261115/draft.md)。4c907711 保留为工作父模型，a72c478 及全部旧证据独立保留。
 
 ## 2026-11-22 原生 LEFT 局部跨通道评分保持，源端前检完成
 

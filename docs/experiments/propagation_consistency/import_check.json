@@ -1,0 +1,12 @@
+{
+  "clean_process": true,
+  "formal_entry_command": "python -m hybrid_tsad.native_fraction.structured_fit --check-imports",
+  "fit_path": "src/hybrid_tsad/native_fraction/structured_fit.py",
+  "output": "results/structured_innovation",
+  "innovation_exports_OUT": false,
+  "files": {
+    "structured_fit.py": "3bcdcced04b503f5a9e326900100300a8b08836fee9f9ef6da3fdab9a115ce59",
+    "structured_innovation.py": "492c84e896b794c25d99a8aa99386c6a8c037dfc99686613afb0ddbcb02cfcf8",
+    "propagation_consistency.py": "73d821ea20da924edb301139a5e87ffbebbb979ec81236c6b5dc4e3ff0d85b6a"
+  }
+}

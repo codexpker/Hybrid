@@ -6,7 +6,8 @@ import numpy as np
 import pandas as pd
 import torch
 from sklearn.metrics import roc_auc_score
-from .structured_innovation import OUT, ARMS, PARS, pack, evaluate
+from .structure_chain import OUT
+from .structured_innovation import ARMS, PARS, pack, evaluate
 from .joint_trajectory import SEEDS
 from .joint_fit import cycles
 from .train import normal_groups, batches, digest, write
@@ -172,6 +173,9 @@ def core(arm, seed, *, fresh=False):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--check-imports"]:
+        print("structured_fit imports OK, output root =", OUT)
+        raise SystemExit(0)
     j = int(sys.argv[1])
     arm = ARMS[j]
     for seed in SEEDS:
