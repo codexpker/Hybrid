@@ -1,0 +1,8 @@
+stage,task,arm,mode,loss_error,gradient_error
+source_select,TEP+HAI,A,Z,0.0,
+source_select,TEP+HAI,B,Z,0.0,
+source_select,TEP+HAI,G,Z,0.0,
+first_U_step,PSM,A,ordinary,0.0,0.0
+first_U_step,PSM,B,retain,0.0,0.0
+first_U_step,SWAT,G,retain,0.0,0.0
+first_U_step,machine-2-3,B,retain,0.0,0.0

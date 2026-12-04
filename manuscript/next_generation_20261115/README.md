@@ -1,6 +1,6 @@
 # Detecting short structured departures from normal multivariate propagation
 
-[Active manuscript](draft.md) · [Consistency revision](../../docs/experiments/propagation_consistency/METHOD.md) · [Same-weight attribution and results](../../docs/experiments/propagation_consistency/RESULTS.md) · [Reproduction](../../docs/experiments/propagation_consistency/REPRODUCTION.md). The [previous innovation draft](draft_structured_innovation.md) and [protected peer-state draft](draft_protected_peer_state.md) retain their original model and evidence identities.
+[Active manuscript](draft.md) · [Live normal-density learning](../../docs/experiments/source_discrimination/METHOD.md) · [Source and mixed-learning results](../../docs/experiments/source_discrimination/RESULTS.md) · [Reproduction](../../docs/experiments/source_discrimination/REPRODUCTION.md). The [propagation-consistency draft](draft_propagation_consistency.md), [innovation draft](draft_structured_innovation.md) and [protected parent draft](draft_protected_peer_state.md) retain their original model and result identities.
 
 ## Archived history-conditioned TimeRadar
 

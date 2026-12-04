@@ -1,0 +1,10 @@
+stage,arm,updates,normal_windows,pairs,extra_scored_windows,mode,target_windows,normal_source_windows
+source,A,960,30720.0,0,0,,,
+source,B,960,30720.0,7407,14814,,,
+source,G,960,30720.0,7680,15360,,,
+per_target_U,A,2000,,0,0,ordinary,32000.0,32000.0
+per_target_U,A,2000,,16000,32000,retain,32000.0,32000.0
+per_target_U,B,2000,,0,0,ordinary,32000.0,32000.0
+per_target_U,B,2000,,16000,32000,retain,32000.0,32000.0
+per_target_U,G,2000,,0,0,ordinary,32000.0,32000.0
+per_target_U,G,2000,,16000,32000,retain,32000.0,32000.0

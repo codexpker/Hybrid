@@ -1,56 +1,68 @@
-# Detecting short structured departures from normal multivariate propagation
+# Learning propagation-sensitive joint normal scores for multivariate anomaly detection
 
-## Problem and measured failure
+## Research question
 
-Weak changes and disrupted response timing can leave little marginal amplitude evidence. A detector needs a normal propagation reference, a residual that preserves the relevant difference and a test that retains it when the affected channel is unknown. The protected receiver model is the working baseline. Its successor replaced some predictions with an absolute sender response selected by centered historical validation. This replacement lost public detection ability even though a directional test partly recovered the successor's own weak likelihood ranking.
+Weak multivariate departures and disrupted response timing can be hard to distinguish in the original observations. A detector needs representations of normal temporal behavior and inter-variable responses, together with a score whose learning encourages useful abnormality discrimination. We study the same normal joint density under source-only use and mixed target adaptation. This round tests whether history-supported source proxy discrimination adds a capability that ordinary normal learning lacks, and whether continuing that task during target learning preserves useful detection. The method-paper objective and the three experimental groups remain the research framework.
 
-We isolate these operations using the exact protected source distribution and frozen mean/precision interventions. Then we test one consistent residual increment. This study retains the original method-paper question of time-frequency and multivariate temporal discrimination. It currently provides a tested design with limited positive evidence and unresolved combined detection value.
+## Model and provenance
 
-## Information and inherited representation
+The backbone is the project's native multivariate fractional model. TimeRadar motivates adaptive fractional coordinates, while historical and multiscale context and source replay draw on the earlier research assets. This implementation does not invoke official TimeRadar, TimesFM or complete LEFT as three combined models. It reuses their compatible comparison assets with their original identities.
 
-Each source seed uses the same normal TEP and HAI pool. History-conditioned multivariate encoding and fractional precision directions are inherited from the protected parent. Their source weights and existing response paths are held fixed during this revision. Prior time, Fourier and adaptive-direction controls retain their own identities. The new experiment cannot assign its effects to a newly learned FRFT representation.
+The existing protected receiver encodes multiscale centered history, retains peer level information, reads receiver-conditioned relations and defines a strictly delayed structural prediction. Fractional order, patch encoding, attention, normal reference, receiver relation, response, decoder, precision and mixture parameters now participate in actual differentiation. There is one shared source model per arm and seed across variable counts. This development run uses seed 2025 and the normal TEP and HAI sources.
 
-The complete eight-point block Y is evaluated at its end. The new increment requires 144 points, including three historical 64→8 parent forecasts. Each source window stays within one record and one data role. Public and isolated QUERY axes remain separate. The warmup already available on these fixed target panels is checked against the extra footprint. Target labels enter only post-seal metrics and interpretation.
+## Normal density and fixed deployment score
 
-## Frozen distribution attribution
-
-At zero new correction and without replacement edges, reconstruct the exact parent's normalized joint NLL. It includes physical precision, all determinants and a shared mixture prior. Compare its normal NLL and the bounded local alternative readout on the same target points. Separately intervene on the previous propagation rule with its learned mean blocks, precision blocks or both. The intervened weights are fixed. No domain chooses the best intervention as its method.
-
-The four-cell observed-block perturbation diagnostic and the deployed structural-innovation alternative are different statistical objects. An observed shift propagates into downstream residuals. A structural-innovation shift instead changes one coordinate in the normal structural equation. We preserve this distinction when interpreting conditional or known-location evidence. [Frozen attribution and numerical equivalence](../../docs/experiments/propagation_consistency/READOUT_ATTRIBUTION.md)
-
-## A complete-prediction residual increment
-
-Let r⁰ be the innovation of the entire protected parent predictor. For a receiver c and a distinct sender j at lag l∈{4,8,16}, define the physical increment vⱼ(i)=xⱼ(i−l)−xⱼ(i−l−8). Both observations share the same physical reference, and a persistent sender level contributes zero incremental response after its transition. The protected receiver level remains in r⁰.
-
-For the 144-point input, the parent predicts the blocks ending at 71, 103, 135 and 143 from each block's actual 64-point history. Fit a zero-intercept coefficient to the first two historical residual blocks and validate r⁰−kv on the third. All validation responses precede the current block. Historical contexts overlap; the response sets are disjoint. Require an uncentered complete-MSE improvement with the fixed multiplicity penalty, and retain no increment otherwise. There is no free receiver intercept.
-
-The deployed innovation is r=r⁰−kv, followed by a bounded source-learned response correction and a precision fit to that same residual. The additional relation uses positive physical lags, so the full structural map r=A(H)Y−m(H) is triangular in time with determinant 1. With shared normal mode k, the model is
+For history H and the subsequent eight-point multivariate block Y, the inherited structural innovation is rθ=Aθ(H)Y−mθ(H). Positive physical delay makes A triangular with unit determinant. The mixture is
 \[
-p_N(Y\mid H)=\sum_k\pi_k(H)\,
-\mathcal N\!\left(r;0,\operatorname{blockdiag}_c P_{kc}(H)^{-1}\right).
+p_\theta(Y\mid H)=\sum_k\pi_{\theta k}(H)
+\mathcal N\!\left(r_\theta;0,
+\operatorname{blockdiag}_c P_{\theta kc}(H)^{-1}\right).
 \]
-The normal objective uses the exact shared-mode logsumexp and complete determinant. It is a normalized trajectory distribution. The current hidden receiver block influences neither prediction parameters, historical selection nor precision. [Implementation and complete contract](../../docs/experiments/propagation_consistency/METHOD.md)
+The deployed score is the original Sθ=−log pθ/(8C), with complete precision determinants and exact shared-mode logsumexp. All blocks are scored when the current eight observations have arrived. Current receiver truth does not determine its normal prediction, precision or history selection. There is no added classification head, direction readout or score fusion.
 
-## Detection and normal learning
+The implementation bypasses the previous no-gradient feature-cache wrapper on the live path and registers the real networks in the optimizer. Raw inputs are cached, with all learned features and precision recomputed on every update. A zero-response norm required a defined subgradient to make backward finite. This repair preserves the parent forward within numerical tolerance, verified on normal sources and sampled points from every target's public and QUERY panels. [Complete mathematics and implementation scope](../../docs/experiments/source_discrimination/METHOD.md)
 
-Keep the predetermined constant/ramp alternatives on structural innovations. Their displacement sign is integrated. Compute local mixture density ratios and transform them by equal-prior logistic odds, then average over receivers. Each channel contributes at most 1/C. This bounded statistic has no claimed system posterior or target false-positive guarantee.
+## A normal-source relationship task
 
-Source learning retains ordinary normal joint NLL, balanced source sampling, 960 update attempts and earliest minimum SOURCE SELECT among 80-step checks. The direct level-correction slots are inactive. Selection reads no target labels or synthetic anomaly labels. The source objective remains a matched normal-learning control, with no added ranking term.
+A frozen copy of the working parent proposes a lag 4 sender/receiver relation. Its complete predictive increment must improve uncentered risk on three earlier complete forecasts, with real separated input footprints. This validates a conditional model reference; it does not identify physical causality from observational data.
 
-The working model's existing U/F, normal-support and initialization comparisons stay archived. An adaptation matrix for this revision requires evidence that its complete source/reference operation is useful against the actual parent and the pure-readout control. The decision and all fixed target results are recorded below. They do not reuse another version's Z/U/F chain.
+Keep the scoring history fixed. Introduce a two-point driver edit and propagate all permitted responses through the teacher's triangular structural map. Move only the selected response to obtain the broken pair. Driver, amplitude, energy, support length and boundary handling match. The preserving perturbation leaves the selected structural residual unchanged. The driver event can itself be abnormal, so this view is called a relation-preserving proxy. Real source observations alone anchor normal likelihood.
 
-## Detection evidence and limits
+A generic amplitude-edit task under the same network, normal windows and optimizer controls for ordinary auxiliary supervision. Source training and evaluation of mechanisms use different records and random streams. A reversed-phase source countercheck tests an absolute-position shortcut after configuration lock. [Proxy construction and checks](../../docs/experiments/source_discrimination/PROTOCOL.md)
 
-Public and isolated results, four metrics, paired seed differences and all 28 SMD machines are supplied from full-precision CSV. The known-site mechanism diagnostic is separately marked. Three training seeds provide sample SDs over seed-level means; variation among devices is a different quantity. Real targets and the historical mechanism banks have development exposure. A new draw under the same synthetic assumptions is a sampling repeat.
+## Source and mixed learning
 
-The integrated public AP is .35997/.71719/.13526 on PSM/SWaT/SMD28, compared with .35861/.72742/.17744 for the exact parent under the same bounded score and .45841/.69188/.25245 for the working parent NLL. On SMD, 24 of 28 machines lose AP relative to pure parent/readout. SWaT VUS-PR and VUS-ROC improve relative to that readout, while AP decreases. This tradeoff is preserved without switching scores by domain. The full normal-risk-validated increment does not warrant another U/F matrix. Existing adapted detectors retain their own source and score identities. [Public comparisons](../../docs/experiments/propagation_consistency/public_comparison.md) · [Paired differences](../../docs/experiments/propagation_consistency/candidate_paired.md)
+A minimizes genuine normal source NLL. B adds 0.1 times
+\[
+L_{\rm pair}=a\,\mathbb E\operatorname{softplus}
+\left(1+\frac{S_\theta(X_p)-S_\theta(X_d)}{a}\right),
+\]
+where a is fixed from initial normal-source scores. G replaces relationship pairs with generic editing. Initialize all three from the exact working parent and match normal batches, trainable parameters,960 update attempts and source selection rights. Added proxy presentations and cost are recorded.
 
-The prior zero-intercept replacement caused a large likelihood-ranking loss before its mean/precision corrections were fitted. On HAI normal SELECT, its learned response gain mainly compensated level error. The consistent increment restores complete-prediction validation and avoids that free-level approximation. On the original mechanism bank, its system delay AUC is 0.6748 against 0.6571 for the exact parent with the same bounded test; weak AUC is 0.5084 against 0.5075. The difference remains small on the fresh draw. Legal platforms still rank well above clean, so the mechanism evidence does not establish discrimination of normal operating changes. [Complete results and adaptation decision](../../docs/experiments/propagation_consistency/RESULTS.md)
+Z is each selected source model. Ordinary U minimizes mixed-target likelihood plus normal-source replay. Retained-task U adds the same source pair objective and shares all parameter permissions and 2000 target/source exposures. The likelihood can absorb anomalous observations. Source-task replay is a tested regularizer, with no assumed contamination-identification guarantee. The four A/B source-objective × ordinary/retained cases and both generic controls run completely without a Z promotion gate. All target checkpoints are final endpoints. [Training, source selection and permissions](../../docs/experiments/source_discrimination/PROTOCOL.md)
 
-![Matched distribution, readout and normal-learning effects](../../docs/experiments/propagation_consistency/consistency.png)
+## Public detection
 
-## Reproduction and scientific scope
+Public AP is .436176/.689437/.274477 for A on PSM/SWaT/SMD, .436233/.689424/.274449 for B, and .436193/.689418/.274503 for G. The source-pair-specific differences are tiny. The correct parent-seed reference is .438602/.694799/.271411, so normal continuation has a small SMD gain and costs AP on the other domains. External methods retain distinct normal-training and preprocessing permissions. No stronger target-normal method is treated as a strictly matched Z baseline. [Public four-metric table](../../docs/experiments/source_discrimination/public_comparison.md)
 
-All published tables are generated from sealed per-task CSV, with machine averaging inside seed and sample SD across seeds. Weight-based scoring requires the author-held protected parents, normal statistics, lawful inputs and fixed plans. Source training and target inference have runnable entry points. A clean-process import check repairs the missing output-path symbol in the earlier submitted entry point. This repair does not invalidate archived numerical evidence. [Reproduction](../../docs/experiments/propagation_consistency/REPRODUCTION.md)
+## Mixed adaptation
 
-The remaining method question is whether a consistent propagation residual and detection operation can retain short weak evidence while accepting legitimate responses on real targets. Restoring a known prediction-consistency requirement establishes an implementable statistical model. Its usefulness must be judged by the complete detector and necessary counterexamples. The working protected parent and receiver_response_gap keep their independently supported results.
+Ordinary U changes A's QUERY AP from .441627 to .462412 on PSM, .758699 to .755259 on SWaT, and .304912 to .305801 over all 28 SMD devices. Relative to its own ordinary U, B's retained-task AP changes by −.000049/+.000040/+.000037. B retained versus G retained changes by −.000034/+.000034/−.000002. The source-objective × retention interactions are close to zero. These descriptive small effects do not establish equivalence or a stable advantage.
+
+SMD has 14 wins and 14 losses for B retained versus ordinary, with median difference −.0000014. B retained versus generic retained wins on eight and loses on 20. All devices and all four measures remain in the tables. This is one source training seed; device dispersion does not estimate training-seed uncertainty. [QUERY absolute results](../../docs/experiments/source_discrimination/table2_query.md) · [Paired contrasts](../../docs/experiments/source_discrimination/paired.md) · [All-device effects](../../docs/experiments/source_discrimination/smd_spread.md)
+
+## Mechanism and interpretation
+
+Normal-only source learning already increases proxy paired score differences. B adds only about .00011/.00013 on TEP/HAI, with unchanged paired win rates. The source unpaired system ranking remains near chance and generic supervision is comparable. In the original delay bank, the working parent seed has system AUC .667553. Source A/B/G descend to .51246/.51262/.51244. Thus this experiment has not established a source discrimination gain that is subsequently lost only during U. Extra source supervision does not repair the source-stage loss of that controlled ability.
+
+The original eight-point 0.35σ weak task remains near chance. Normal platform and persistent violation checks retain all channels and original intensity. Every historical controlled draw has development exposure. Its reuse under changed weights requires new forwards, which are performed here. The earlier fresh label denotes a prior archived draw under the same simulator assumptions. [Mechanism table and strata](../../docs/experiments/source_discrimination/table3_mechanism.md) · [Matched parent reference](../../docs/experiments/source_discrimination/parent_mechanism_summary.md)
+
+![Absolute source detection and every-device retention effect](../../docs/experiments/source_discrimination/learning_effects.png)
+
+## Scope of the result
+
+The controlled experiment establishes a working complete differentiable normal-density learner and an honest test of one history-supported proxy and its retention. It does not establish a useful additional source discrimination capability, a source-task replay advantage over ordinary learning, or the weak-change and delay goals of the full method.
+
+We therefore do not expand this configuration into further seeds, event F or independent representation-coordinate matrices. Their claims remain pending. F eligibility stays at the original ten SMD machines and the two other tasks, and no old F score is relabeled as a result of this version. The independent contributions of FRFT, representation training and source initialization need their actual matched controls before being claimed. The research remains a method-paper program, with the protected working parent and all prior evidence retained.
+
+All real targets and archived mechanism banks have development exposure. No unseen-domain confirmation is asserted. Raw data and weights remain under their original access conditions. Tables rebuild from full-precision sealed CSV, while weight-based scoring and complete training require the author-held inputs, source pools and plans. [Results and evidence limits](../../docs/experiments/source_discrimination/RESULTS.md) · [Reproduction](../../docs/experiments/source_discrimination/REPRODUCTION.md)

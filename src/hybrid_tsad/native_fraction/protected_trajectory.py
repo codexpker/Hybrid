@@ -84,7 +84,7 @@ class Protected:
             [
                 logdet / 8,
                 (0.01 + h.var(-1, correction=0)).log() / 2,
-                delta.square().mean(-1).sqrt().log1p(),
+                torch.linalg.vector_norm(delta, dim=-1).div(math.sqrt(8)).log1p(),
                 g.asinh(),
             ],
             -1,
