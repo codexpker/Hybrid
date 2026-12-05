@@ -16,6 +16,13 @@ def collect():
         with ProcessPoolExecutor(max_workers=8) as pool:
             list(pool.map(measure,pending))
     tables=[];ids=[]
+    qualification=[]
+    for task in tasks():
+        t=Target(task)
+        qualification.append(dict(task=task,eligible=t.identity["eligible"],
+                                  support=json.dumps(t.f_qualification)))
+    (ROOT/"published").mkdir(parents=True,exist_ok=True)
+    pd.DataFrame(qualification).to_csv(ROOT/"published"/"qualification.csv",index=False)
     for p in paths:
         cfg=json.loads(p.read_text());t=pd.read_csv(p.parent/"metrics.csv")
         t["arm"]=p.parents[2].name;t["stage"]=p.parent.name
@@ -89,6 +96,12 @@ def collect():
         counts[key]=counts.get(key,0)+1
     scope=[dict(kind=k[0],mode=k[1],status=k[2],count=v) for k,v in counts.items()]
     pd.DataFrame(scope).to_csv(pub/"scope.csv",index=False)
+    completed=[]
+    for p in (ROOT/"queue").glob("*.completed.json"):
+        record=json.loads(p.read_text());record["job"]=p.name.removesuffix(".completed.json")
+        completed.append(record)
+    if completed:
+        pd.DataFrame(completed).to_csv(pub/"compute.csv",index=False)
     write(pub/"status.json",dict(source_phases_done=len(source),adaptations_done=len(adapt),
           sealed_banks=len(paths),measured_banks=len(paths),mechanisms=len(mechanisms),
           scientific_effect="not inferred from completeness",development_exposure=True))

@@ -49,9 +49,9 @@ def build(root):
               else "normal support + source replay" if vals[2]=="normal_support" else "normal TEP+HAI")
         summary.append(row)
     sm=pd.DataFrame(summary);emit(sm,"summary")
-    emit(sm[(sm.panel=="public") & (sm.cohort=="all_available")],"table1_public")
+    emit(sm[(sm.panel=="public") & (sm.cohort=="all_available") & sm.arm.isin(["base","full"]) & sm.stage.isin(["Z","N","scratch_N"])],"table1_public")
     emit(sm[(sm.panel=="query") & sm.arm.isin(["base","full"])],"table2_target")
-    emit(sm[(sm.panel=="public") & (sm.cohort=="all_available")],"table3_structure")
+    emit(sm[(sm.panel=="public") & (sm.cohort=="all_available") & sm.stage.str.startswith("Z")],"table3_structure")
     pairs=[]
     comparisons=[("full","U","full","Z"),("full","U","full","S"),("full","U","base","U"),
                  ("base","U","base","Z"),("base","U","base","S"),

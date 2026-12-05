@@ -153,5 +153,3 @@ class PatchMixerContrastEncoder(nn.Module):
 
         return PatchTSMixerEncoderOutput(last_hidden_state=last_hidden_state,
                                          hidden_states=hidden_states)
-
-

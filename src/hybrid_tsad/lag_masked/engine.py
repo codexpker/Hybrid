@@ -43,11 +43,12 @@ def train_source(seed,arm,stage="source",micro=4):
     if (dst/"done.json").exists():return
     configure(seed);src=Source()
     initial=MaskedDetector(arm).cuda()
-    parent=None
+    parent=None;parent_step=0
     if stage!="warm":
         parent=model_path(seed,"base","warm")/"selected.pt"
         if not parent.exists():raise FileNotFoundError(parent)
-        base,_=load(parent)
+        base,parent_config=load(parent)
+        parent_step=parent_config["step"]
         result=initial.load_state_dict(base.state_dict(),strict=False)
         assert not result.unexpected_keys
         assert all(k.startswith("read.") for k in result.missing_keys)
@@ -100,7 +101,8 @@ def train_source(seed,arm,stage="source",micro=4):
     selected=torch.load(dst/"selected.pt",map_location="cpu",weights_only=False)
     write(dst/"done.json",dict(seed=seed,arm=arm,stage=stage,steps=4000,
           selected=selected["step"],selected_sha=digest(dst/"selected.pt"),
-          plan=sha,parent=str(parent),seconds=time.perf_counter()-start,
+          plan=sha,parent=str(parent),parent_selected_step=parent_step,
+          selected_composed_step=parent_step+selected["step"],seconds=time.perf_counter()-start,
           parameters=sum(p.numel() for p in m.parameters())))
 
 def fit_batch(m,x,coefficient,micro=4):
@@ -226,18 +228,20 @@ def score_target(seed,arm,stage,task,batch=16,intervention=None):
           model_path(seed,arm,stage,None if stage=="S" else task)/"final.pt")
     m,_=load(path);m.eval();out={};start=time.perf_counter()
     # Union public/QUERY numeric footprints. Includes QUERY tails cropped out of public axis.
-    lo=min(x[0] for x in target.panels.values());hi=max(x[1] for x in target.panels.values())
+    score_panels=(target.panels if stage in ("Z","N","scratch_N") else
+                  {"query":target.panels["query"]})
+    lo=min(x[0] for x in score_panels.values());hi=max(x[1] for x in score_panels.values())
     whole=np.empty(hi-lo,dtype="float32")
     with torch.inference_mode():
         for e in range(lo,hi,batch):
             ends=np.arange(e,min(e+batch,hi))
             whole[e-lo:e-lo+len(ends)]=m.score(target.get(ends),**intervention).cpu().numpy()
     assert np.isfinite(whole).all()
-    for panel,(a,b) in target.panels.items():
+    for panel,(a,b) in score_panels.items():
         out[f"{stage}_{panel}"]=whole[a-lo:b-lo]
     dst.mkdir(parents=True,exist_ok=True);np.savez_compressed(dst/"scores.npz",**out)
     write(dst/"receipt.json",dict(task=task,seed=seed,variant="lag_masked_"+arm+"_"+name,
-          parent=digest(path),bank=digest(dst/"scores.npz"),input=dict(target.identity,panels=target.panels),
+          parent=digest(path),bank=digest(dst/"scores.npz"),input=dict(target.identity,panels=score_panels),
           checkpoint=str(path),intervention=intervention,support_qualification=target.f_qualification,seconds=time.perf_counter()-start,
           window=192,available="window endpoint only",mask_pairs=5))
     print(json.dumps(dict(scored=task,arm=arm,stage=stage,seconds=time.perf_counter()-start)),flush=True)
