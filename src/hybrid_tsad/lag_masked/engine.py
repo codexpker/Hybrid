@@ -157,7 +157,7 @@ def train_target(seed,arm,mode,task=None,micro=4):
             with torch.no_grad():
                 m.eval()
                 for d in range(2):
-                    rows=src.panel("fit",d,64)
+                    rows=src.panel("fit",d,128)
                     for j in range(0,len(rows),micro):
                         z=rows[j:j+micro];x=torch.as_tensor(src.windows(d,[r[0] for r in z],[r[1] for r in z]),device="cuda")
                         vals.extend(m.score(x).cpu().tolist())

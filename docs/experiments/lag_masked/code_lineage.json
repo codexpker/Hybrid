@@ -1,0 +1,47 @@
+{
+  "first_implementation": "92426aa34ac40be50831fa14c5c9c792cdbb9a0d",
+  "target_math_contract_before_any_adaptation": "ff164c2c3455fe9ed1cc6e591afb8f18568f7cb6",
+  "core_files": {
+    "model.py": {
+      "initial_byte_sha256": "84a8ff4237a80b1b20e6328d771046cbe2c00ba141af2eb04fddc715d138fc81",
+      "current_LF_sha256": "84a8ff4237a80b1b20e6328d771046cbe2c00ba141af2eb04fddc715d138fc81",
+      "ast_sha256": "0705697e6ee9b6bf8351462540d7a249a45e0ca6667086a4ce5069c234da19db",
+      "same_ast_as_initial_implementation": true
+    },
+    "vendor/__init__.py": {
+      "initial_byte_sha256": "6f7c54fdb677dd3a6d8a27a234109b2b27fdec33f0278eee2e3160ee1aa0bc01",
+      "current_LF_sha256": "6f7c54fdb677dd3a6d8a27a234109b2b27fdec33f0278eee2e3160ee1aa0bc01",
+      "ast_sha256": "9a75eab4bb1b74ce05d11a4851f8a6e9076481b2f9995ccfcc3e29f506045d3f",
+      "same_ast_as_initial_implementation": true
+    },
+    "vendor/config.py": {
+      "initial_byte_sha256": "d6e935d35a8aa1305644345e695d0eec9c23b58639cb46e6403d80f451736068",
+      "current_LF_sha256": "d6e935d35a8aa1305644345e695d0eec9c23b58639cb46e6403d80f451736068",
+      "ast_sha256": "90aee662b08d04567df5d734877fb73c77293517f142b42394977f4939f3e1ce",
+      "same_ast_as_initial_implementation": true
+    },
+    "vendor/contrast.py": {
+      "initial_byte_sha256": "6214b6ca7ab7c87669ef4a0bc6ff74f06dbaec01c23f57c692df145b9e37b7a0",
+      "current_LF_sha256": "c82b4cbb3a08be9e5bcff0debb02dc489f149d185400baaf9776551d831b8c17",
+      "ast_sha256": "40531081335588d5d5111e160b24e6b8c1fe721e08769863364c76651a2b4cb8",
+      "same_ast_as_initial_implementation": true
+    },
+    "vendor/mixer.py": {
+      "initial_byte_sha256": "a822cc902369279a1e0f416fdaef52eac6f7b083cadc640834855c0289f53bbc",
+      "current_LF_sha256": "a822cc902369279a1e0f416fdaef52eac6f7b083cadc640834855c0289f53bbc",
+      "ast_sha256": "0221845b232320586c8c8514dae44dc7f5a526deac0d94ba4b6cad2ed7f0595a",
+      "same_ast_as_initial_implementation": true
+    },
+    "vendor/utility.py": {
+      "initial_byte_sha256": "fe4985443a8b259fac7ad65985da5799d8b30a3dbad46ae0e53852f511f44c89",
+      "current_LF_sha256": "fe4985443a8b259fac7ad65985da5799d8b30a3dbad46ae0e53852f511f44c89",
+      "ast_sha256": "28594a9f880570ff4d41a0893d241fb7f0d0fefdc917cda39b46298892f8cb4f",
+      "same_ast_as_initial_implementation": true
+    }
+  },
+  "engine_unchanged_since_target_contract": false,
+  "note": "Model/vendor computation AST is unchanged from the first implementation. Broad package hashes include scheduler, reporting and metadata; historical hashes remain as executed. The only later target-engine change matches random F calibration panels to source-initialized F. All other losses, model operations, source/target exposures and checkpoint policies are unchanged.",
+  "only_engine_change_since_target_contract": "random F source-calibration panel64->128 to match source-initialized F; all losses, updates and other modes unchanged",
+  "other_mode_math_unchanged": true,
+  "current_engine_LF_sha256": "b34e259b0607769a9d22d6f80677f4a4ffa01675038a1ad11fce32ea821bb417"
+}

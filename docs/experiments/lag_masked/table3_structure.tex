@@ -1,3 +1,4 @@
+% In-progress development snapshot. Metrics use raw [0,1] units. Sample SD is across available complete training-seed results, not devices; one seed has NA SD. Exact seeds, permissions and device denominators remain in the CSV and companion statistics table. Use explicitly matched pair tables for differences.  All structural/readout rows use seed2025 only, matching the trained ablations.  
 \begin{tabular}{lllllll}
 \toprule
 Dataset & Method & Setting & AP & ROC-AUC & VUS-PR & VUS-ROC \\
@@ -12,12 +13,13 @@ SMD & Fixed time coordinate & Z & 0.441454 \(\pm\) NA & 0.857986 \(\pm\) NA & 0.
 SMD & Fixed Fourier coordinate & Z & 0.435970 \(\pm\) NA & 0.856733 \(\pm\) NA & 0.502079 \(\pm\) NA & 0.900450 \(\pm\) NA \\
 SMD & MMA shared baseline (project protocol) & Z & 0.449978 \(\pm\) NA & 0.838207 \(\pm\) NA & 0.483116 \(\pm\) NA & 0.894891 \(\pm\) NA \\
 SMD & Lag-aligned fractional masked & Z & 0.450010 \(\pm\) NA & 0.859823 \(\pm\) NA & 0.511119 \(\pm\) NA & 0.901674 \(\pm\) NA \\
-SMD & Zero-lag read & Z & NA & NA & NA & NA \\
+SMD & Zero-lag read & Z & 0.468498 \(\pm\) NA & 0.850252 \(\pm\) NA & 0.494887 \(\pm\) NA & 0.891422 \(\pm\) NA \\
 SMD & Self-variable read & Z & 0.457443 \(\pm\) NA & 0.842849 \(\pm\) NA & 0.499409 \(\pm\) NA & 0.898815 \(\pm\) NA \\
 SWaT & Fixed time coordinate & Z & 0.714276 \(\pm\) NA & 0.827712 \(\pm\) NA & 0.557633 \(\pm\) NA & 0.755695 \(\pm\) NA \\
 SWaT & Fixed Fourier coordinate & Z & 0.701425 \(\pm\) NA & 0.823846 \(\pm\) NA & 0.489496 \(\pm\) NA & 0.708702 \(\pm\) NA \\
 SWaT & MMA shared baseline (project protocol) & Z & 0.718508 \(\pm\) NA & 0.816313 \(\pm\) NA & 0.517796 \(\pm\) NA & 0.706551 \(\pm\) NA \\
 SWaT & Lag-aligned fractional masked & Z & 0.708789 \(\pm\) NA & 0.823162 \(\pm\) NA & 0.471154 \(\pm\) NA & 0.682610 \(\pm\) NA \\
+SWaT & Zero-lag read & Z & 0.716504 \(\pm\) NA & 0.824133 \(\pm\) NA & 0.496717 \(\pm\) NA & 0.686096 \(\pm\) NA \\
 SWaT & Self-variable read & Z & 0.716718 \(\pm\) NA & 0.821906 \(\pm\) NA & 0.564032 \(\pm\) NA & 0.752825 \(\pm\) NA \\
 \bottomrule
 \end{tabular}

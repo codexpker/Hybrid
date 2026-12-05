@@ -54,3 +54,31 @@ F/正常支持续训/随机初始化F均独立开始，沿原240步支持计划�
 Self control detail: only self-variable candidates are permitted, and its alpha context uses that variable's own visible encoder state rather than the cross-variable mean. Thus peer information cannot return through order selection. Within a self read all candidates still use the same coordinate. The zero-lag control removes only explicit lag candidates; the original complete temporal Mixer is retained.
 
 W192 support qualification: see [SUPPORT_W192.md](SUPPORT_W192.md). Normal-copy sampling is adjusted within the SAME512 labeled points so the entire reconstructed192-point window is normal. Ranking event/negative endpoints and weights are preserved. Numeric history availability alone is not a normal label.
+
+
+## 学习阶段与数据权限速查
+
+| 使用方式 | 初始化 | 实际输入与训练目标 | 更新范围 | 停止/选权 |
+|---|---|---|---|---|
+| 源学习 | 基础网络随机初态；匹配扩展来自同一源选中基础 | 真实正常TEP+HAI，重构+原生patch对比 | 完整网络 | 两源正常SELECT总目标最低，平局最早 |
+| Z | 对应源选中点 | 仅前向评价 | 无 | 固定源端选权 |
+| U | 独立从自身Z | 混合无标签U-FIT+等系数正常源重放 | 完整网络 | 固定2000步末点 |
+| S | 独立从自身Z | 同U的源索引、随机流和系数，删除目标项 | 完整网络 | 固定2000步末点 |
+| N | 自身Z或同结构随机初态 | 已知正常目标FIT+正常源重放 | 完整网络 | 固定2000步末点；正常SELECT只诊断 |
+| 正常支持续训 | 独立从自身Z | 原正常支持与源重放 | 完整网络 | 固定240步末点 |
+| F | 独立从自身Z | 相同正常目标+事件的最终部署分数排序 | 完整网络 | 固定240步末点 |
+| 去项目源初始化F | 同结构随机网络 | 相同支持、源重放及自身正常源FIT排序尺度 | 完整网络 | 固定240步末点 |
+
+所有使用方式都按同一五组遮挡及窗末score评价，QUERY不进行先更新后评分。Z仍继承原有合法目标正常scaler统计，不能称为不含任何目标正常信息。随机F保留源正常统计和重放权限，并非完全无源信息；其排序尺度与源初始化F使用同一128/域的正常FIT面板。早期面板数不匹配的随机F单独归档，正式对照重新训练。
+
+内部“基础4000步→匹配扩展4000步”是源阶段的工程与对照安排；论文的两阶段指源学习→目标U或F，不把二者混为新的两阶段贡献。
+
+## 思想、代码与待验证作用
+
+| 来源 | 本版实际操作 | 需要本版证据支持的作用 |
+|---|---|---|
+| MMA固定官方实现 | 完整common_channel编码器、共享重构头、互补遮挡及原生patch对比 | 新操作相对完整基础是否增加实际检测能力 |
+| 自适应分数阶坐标思想；torch-frft数值实现 | 可见编码决定共同alpha；原时间lag切片后做dFRFT | 相对真实训练的时域/Fourier，以及同权源均值alpha是否有增量 |
+| 项目的历史/变量交互经验 | 同视图receiver查询在频带内读取sender×lag候选 | 相对仅自身、仅零lag和K/V错配是否有可归因的系统证据 |
+
+本版没有调用官方TimesFM、完整LEFT或TimeRadar编解码器、CDL、十副本及V。先前权重和结果保留原身份。坐标旋转本身不增加信息；正常源学习、梯度可达、代码完整和源拟合下降均不能代替检测贡献。

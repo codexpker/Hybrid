@@ -10,11 +10,14 @@ def source_plot(root):
     import matplotlib.pyplot as plt
     if (root/"source_curves.csv").exists():
         c=pd.read_csv(root/"source_curves.csv")
-        fig,ax=plt.subplots(figsize=(7,4))
-        for (sd,a,st),g in c.groupby(["seed","arm","stage"]):
-            ax.plot(g.step,g["select"],label=f"{a}/{sd}/{st}",alpha=.8)
-        ax.set(xlabel="Source update",ylabel="Normal SOURCE SELECT objective")
-        ax.legend(fontsize=6,ncol=2);fig.tight_layout();fig.savefig(root/"source_learning.png",dpi=180);plt.close(fig)
+        fig,axes=plt.subplots(2,1,figsize=(8,7))
+        for ax,stage in zip(axes,["warm","source"]):
+            for (sd,a),g in c[c.stage.eq(stage)].groupby(["seed","arm"]):
+                ax.plot(g.step,g["select"],label=f"{a}, seed{sd}",alpha=.85)
+            ax.set(xlabel="Updates within this phase",ylabel="Normal SOURCE SELECT objective",
+                   title="Initial shared MMA learning" if stage=="warm" else "Matched extensions from each selected base")
+            ax.legend(fontsize=7,ncol=2)
+        fig.tight_layout();fig.savefig(root/"source_learning.png",dpi=180);plt.close(fig)
 
 def result_plots(root):
     import matplotlib;matplotlib.use("Agg")
@@ -43,7 +46,13 @@ def result_plots(root):
         for bank,g in u.groupby("bank"):
             x=g.pivot_table(index=["family","comparison","lag","noise"],columns="arm",values="AUC").reindex(columns=arms)
             fig,ax=plt.subplots(figsize=(8,max(4,.29*len(x))))
-            im=ax.imshow(x.to_numpy(),vmin=.4,vmax=.8,cmap="viridis",aspect="auto")
+            im=ax.imshow(x.to_numpy(),vmin=0,vmax=1,cmap="viridis",aspect="auto")
+            for row in range(len(x)):
+                for col in range(len(arms)):
+                    value=x.iloc[row,col]
+                    if pd.notna(value):
+                        ax.text(col,row,f"{value:.3f}",ha="center",va="center",fontsize=7,
+                                color="white" if value<.55 else "black")
             ax.set_xticks(range(len(arms)),arms,rotation=25,ha="right")
             ax.set_yticks(range(len(x)),[f"{f}: {a} / lag{b} / noise{c}" for f,a,b,c in x.index],fontsize=8)
             ax.set_title("System AUC, seed2025: "+bank,fontsize=10)
@@ -65,11 +74,22 @@ def build(root):
             if "cohort" in text:text["cohort"]=text.cohort.replace({"all_available":"All targets","F_eligible":"F-qualified"})
             text=text.rename(columns={"domain":"Dataset","model":"Method","mode":"Setting","cohort":"Cohort",
                                       "ROC_AUC":"ROC-AUC","VUS_PR":"VUS-PR","VUS_ROC":"VUS-ROC"})
-        (root/(name+".md")).write_text(text.fillna("NA").to_markdown(index=False,floatfmt=".6f")+"\n",encoding="utf-8")
+        caption=""
+        if name in ("table1_public","table2_target","table3_structure","table3_mechanism_summary"):
+            pending=(root/"scope.csv").exists() and pd.read_csv(root/"scope.csv").status.ne("completed").any()
+            caption=("In-progress development snapshot. " if pending else "Frozen computed results. ")
+            caption+=("Metrics use raw [0,1] units. Sample SD is across available complete training-seed results, not devices; one seed has NA SD. "
+                      "Exact seeds, permissions and device denominators remain in the CSV and companion statistics table. "
+                      "Use explicitly matched pair tables for differences.\n\n")
+            if name=="table3_structure":caption+="All structural/readout rows use seed2025 only, matching the trained ablations.\n\n"
+        (root/(name+".md")).write_text(caption+text.fillna("NA").to_markdown(index=False,floatfmt=".6f")+"\n",encoding="utf-8")
         latex=text.to_latex(index=False,escape=True,na_rep="NA",float_format="%.6f")
+        if caption:latex="% "+caption.replace("\n"," ")+"\n"+latex
         latex=latex.replace("\u00b1",r"\(\pm\)")
         (root/(name+".tex")).write_text(latex,encoding="utf-8")
     if (root/"scope.csv").exists():emit(pd.read_csv(root/"scope.csv"),"execution_scope")
+    if (root/"archived_rank_panel64.csv").exists():
+        emit(pd.read_csv(root/"archived_rank_panel64.csv"),"archived_rank_panel64")
     source_plot(root)
     if not (root/"entity.csv").exists():return
     e=pd.read_csv(root/"entity.csv");e["domain"]=e.task.where(~e.task.str.startswith("machine-"),"SMD")
@@ -117,7 +137,14 @@ def build(root):
         ((sm.cohort.eq("all_available") & sm.stage.isin(["Z","U","S","N","scratch_N"])) |
          (sm.cohort.eq("F_eligible") & sm.stage.isin(["Z","U","normal_support","F","scratch_F"])))]
     emit(target_rows,"table2_target",["domain","model","mode","cohort",*M])
-    emit(sm[(sm.panel=="public") & (sm.cohort=="all_available") & sm.stage.str.startswith("Z")],"table3_structure",["domain","model","mode",*M])
+    structure=macro[(macro.panel=="public") & macro.cohort.eq("all_available") &
+                    macro.stage.str.startswith("Z") & macro.seed.eq(2025)].copy()
+    structure["model"]=structure.arm.map(titles)
+    structure["mode"]=structure.stage.map(dict(zip(sm.stage,sm["mode"])))
+    structure["training_seeds"]=structure.complete.astype(int)
+    structure["complete_seeds"]=np.where(structure.complete,"2025","")
+    for m in M:structure[m+"_sd"]=np.nan
+    emit(structure,"table3_structure",["domain","model","mode",*M])
     emit(sm[["domain","model","mode","panel","cohort","entities","expected_entities","training_seeds","complete_seeds","training"]],"table_statistics_notes")
     pairs=[]
     comparisons=[("full","U","full","Z"),("full","U","full","S"),("full","U","base","U"),
@@ -235,6 +262,25 @@ def build(root):
             assert g.conditions.nunique()==1
             rows.append(row)
         emit(pd.DataFrame(rows),"table3_mechanism_summary")
+        ixkeys=["bank","family","lag","noise","comparison","unit","seed","endpoint"]
+        contrasts=[("full","Z","base","Z")]
+        contrasts += [(a,"Z","full","Z") for a in ("alpha0","alpha1","self","lag0")]
+        contrasts += [("full",stage,"full","Z") for stage in ("Z_alpha_override","Z_break_kv")]
+        for a in ("base","full"):
+            contrasts += [(a,"S",a,"Z")]
+            for task in ("PSM","SWAT"):
+                contrasts += [(a,"U_"+task,a,"Z"),(a,"U_"+task,a,"S"),
+                              (a,"F_"+task,a,"normal_support_"+task),
+                              (a,"F_"+task,a,"scratch_F_"+task)]
+        effects=[]
+        for la,ls,ra,rs in contrasts:
+            left=mech[mech.arm.eq(la)&mech.stage.eq(ls)].set_index(ixkeys)
+            right=mech[mech.arm.eq(ra)&mech.stage.eq(rs)].set_index(ixkeys)
+            ix=left.index.intersection(right.index)
+            if not len(ix):continue
+            u=(left.loc[ix,["AUC","paired_mean","win"]]-right.loc[ix,["AUC","paired_mean","win"]]).reset_index()
+            u["contrast"]=f"{la}/{ls} - {ra}/{rs}";effects.append(u)
+        if effects:emit(pd.concat(effects,ignore_index=True),"mechanism_paired_effects")
     result_plots(root)
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--root",type=Path,default=Path(__file__).resolve().parents[1]/"docs/experiments/lag_masked")

@@ -1,20 +1,40 @@
+% In-progress development snapshot. Metrics use raw [0,1] units. Sample SD is across available complete training-seed results, not devices; one seed has NA SD. Exact seeds, permissions and device denominators remain in the CSV and companion statistics table. Use explicitly matched pair tables for differences.  
 \begin{tabular}{llllllll}
 \toprule
 Dataset & Method & Setting & Cohort & AP & ROC-AUC & VUS-PR & VUS-ROC \\
 \midrule
+PSM & MMA shared baseline (project protocol) & Event F & F-qualified & 0.532271 \(\pm\) NA & 0.753360 \(\pm\) NA & 0.574710 \(\pm\) NA & 0.786858 \(\pm\) NA \\
+PSM & MMA shared baseline (project protocol) & S: source continuation & All targets & 0.438215 \(\pm\) NA & 0.647862 \(\pm\) NA & 0.479298 \(\pm\) NA & 0.688252 \(\pm\) NA \\
 PSM & MMA shared baseline (project protocol) & U: ordinary replay & F-qualified & 0.430475 \(\pm\) NA & 0.658152 \(\pm\) NA & 0.468050 \(\pm\) NA & 0.698312 \(\pm\) NA \\
 PSM & MMA shared baseline (project protocol) & U: ordinary replay & All targets & 0.430475 \(\pm\) NA & 0.658152 \(\pm\) NA & 0.468050 \(\pm\) NA & 0.698312 \(\pm\) NA \\
-PSM & MMA shared baseline (project protocol) & Z & F-qualified & 0.442883 \(\pm\) NA & 0.650996 \(\pm\) NA & 0.485070 \(\pm\) NA & 0.691592 \(\pm\) NA \\
-PSM & MMA shared baseline (project protocol) & Z & All targets & 0.442883 \(\pm\) NA & 0.650996 \(\pm\) NA & 0.485070 \(\pm\) NA & 0.691592 \(\pm\) NA \\
+PSM & MMA shared baseline (project protocol) & Z & F-qualified & 0.446197 \(\pm\) 0.004687 & 0.653026 \(\pm\) 0.002871 & 0.487162 \(\pm\) 0.002957 & 0.692956 \(\pm\) 0.001929 \\
+PSM & MMA shared baseline (project protocol) & Z & All targets & 0.446197 \(\pm\) 0.004687 & 0.653026 \(\pm\) 0.002871 & 0.487162 \(\pm\) 0.002957 & 0.692956 \(\pm\) 0.001929 \\
+PSM & MMA shared baseline (project protocol) & Normal support & F-qualified & 0.446503 \(\pm\) NA & 0.663397 \(\pm\) NA & 0.485279 \(\pm\) NA & 0.703224 \(\pm\) NA \\
+PSM & MMA shared baseline (project protocol) & Random-initialization F & F-qualified & 0.446802 \(\pm\) NA & 0.688538 \(\pm\) NA & 0.461268 \(\pm\) NA & 0.695231 \(\pm\) NA \\
+PSM & Lag-aligned fractional masked & Event F & F-qualified & 0.556048 \(\pm\) NA & 0.749164 \(\pm\) NA & 0.600260 \(\pm\) NA & 0.786544 \(\pm\) NA \\
+PSM & Lag-aligned fractional masked & S: source continuation & All targets & 0.472485 \(\pm\) NA & 0.682389 \(\pm\) NA & 0.523179 \(\pm\) NA & 0.723665 \(\pm\) NA \\
+PSM & Lag-aligned fractional masked & U: ordinary replay & F-qualified & 0.439178 \(\pm\) NA & 0.679218 \(\pm\) NA & 0.495153 \(\pm\) NA & 0.723926 \(\pm\) NA \\
+PSM & Lag-aligned fractional masked & U: ordinary replay & All targets & 0.439178 \(\pm\) NA & 0.679218 \(\pm\) NA & 0.495153 \(\pm\) NA & 0.723926 \(\pm\) NA \\
 PSM & Lag-aligned fractional masked & Z & F-qualified & 0.492155 \(\pm\) NA & 0.693766 \(\pm\) NA & 0.543324 \(\pm\) NA & 0.734622 \(\pm\) NA \\
 PSM & Lag-aligned fractional masked & Z & All targets & 0.492155 \(\pm\) NA & 0.693766 \(\pm\) NA & 0.543324 \(\pm\) NA & 0.734622 \(\pm\) NA \\
+PSM & Lag-aligned fractional masked & Normal support & F-qualified & 0.489356 \(\pm\) NA & 0.688439 \(\pm\) NA & 0.536408 \(\pm\) NA & 0.729237 \(\pm\) NA \\
 SMD & MMA shared baseline (project protocol) & Z & F-qualified & 0.538777 \(\pm\) NA & 0.830473 \(\pm\) NA & 0.530168 \(\pm\) NA & 0.890674 \(\pm\) NA \\
 SMD & MMA shared baseline (project protocol) & Z & All targets & 0.493827 \(\pm\) NA & 0.839975 \(\pm\) NA & 0.524035 \(\pm\) NA & 0.898293 \(\pm\) NA \\
 SMD & Lag-aligned fractional masked & Z & F-qualified & 0.531212 \(\pm\) NA & 0.810791 \(\pm\) NA & 0.556568 \(\pm\) NA & 0.850169 \(\pm\) NA \\
 SMD & Lag-aligned fractional masked & Z & All targets & 0.486674 \(\pm\) NA & 0.848981 \(\pm\) NA & 0.553610 \(\pm\) NA & 0.892842 \(\pm\) NA \\
-SWaT & MMA shared baseline (project protocol) & Z & F-qualified & 0.785739 \(\pm\) NA & 0.851423 \(\pm\) NA & 0.653322 \(\pm\) NA & 0.793882 \(\pm\) NA \\
-SWaT & MMA shared baseline (project protocol) & Z & All targets & 0.785739 \(\pm\) NA & 0.851423 \(\pm\) NA & 0.653322 \(\pm\) NA & 0.793882 \(\pm\) NA \\
+SWaT & MMA shared baseline (project protocol) & Event F & F-qualified & 0.772671 \(\pm\) NA & 0.826284 \(\pm\) NA & 0.555000 \(\pm\) NA & 0.693077 \(\pm\) NA \\
+SWaT & MMA shared baseline (project protocol) & S: source continuation & All targets & 0.783712 \(\pm\) NA & 0.848138 \(\pm\) NA & 0.651818 \(\pm\) NA & 0.791731 \(\pm\) NA \\
+SWaT & MMA shared baseline (project protocol) & U: ordinary replay & F-qualified & 0.781954 \(\pm\) NA & 0.846188 \(\pm\) NA & 0.648854 \(\pm\) NA & 0.781983 \(\pm\) NA \\
+SWaT & MMA shared baseline (project protocol) & U: ordinary replay & All targets & 0.781954 \(\pm\) NA & 0.846188 \(\pm\) NA & 0.648854 \(\pm\) NA & 0.781983 \(\pm\) NA \\
+SWaT & MMA shared baseline (project protocol) & Z & F-qualified & 0.785147 \(\pm\) 0.000837 & 0.849757 \(\pm\) 0.002357 & 0.650219 \(\pm\) 0.004389 & 0.789976 \(\pm\) 0.005523 \\
+SWaT & MMA shared baseline (project protocol) & Z & All targets & 0.785147 \(\pm\) 0.000837 & 0.849757 \(\pm\) 0.002357 & 0.650219 \(\pm\) 0.004389 & 0.789976 \(\pm\) 0.005523 \\
+SWaT & MMA shared baseline (project protocol) & Normal support & F-qualified & 0.785756 \(\pm\) NA & 0.848394 \(\pm\) NA & 0.650721 \(\pm\) NA & 0.780777 \(\pm\) NA \\
+SWaT & Lag-aligned fractional masked & Event F & F-qualified & 0.654437 \(\pm\) NA & 0.837100 \(\pm\) NA & 0.537765 \(\pm\) NA & 0.738250 \(\pm\) NA \\
+SWaT & Lag-aligned fractional masked & S: source continuation & All targets & 0.777205 \(\pm\) NA & 0.863297 \(\pm\) NA & 0.601624 \(\pm\) NA & 0.757147 \(\pm\) NA \\
+SWaT & Lag-aligned fractional masked & U: ordinary replay & F-qualified & 0.633724 \(\pm\) NA & 0.856716 \(\pm\) NA & 0.592506 \(\pm\) NA & 0.809710 \(\pm\) NA \\
+SWaT & Lag-aligned fractional masked & U: ordinary replay & All targets & 0.633724 \(\pm\) NA & 0.856716 \(\pm\) NA & 0.592506 \(\pm\) NA & 0.809710 \(\pm\) NA \\
 SWaT & Lag-aligned fractional masked & Z & F-qualified & 0.777798 \(\pm\) NA & 0.860809 \(\pm\) NA & 0.613766 \(\pm\) NA & 0.760726 \(\pm\) NA \\
 SWaT & Lag-aligned fractional masked & Z & All targets & 0.777798 \(\pm\) NA & 0.860809 \(\pm\) NA & 0.613766 \(\pm\) NA & 0.760726 \(\pm\) NA \\
+SWaT & Lag-aligned fractional masked & Normal support & F-qualified & 0.778899 \(\pm\) NA & 0.862936 \(\pm\) NA & 0.597120 \(\pm\) NA & 0.759253 \(\pm\) NA \\
 \bottomrule
 \end{tabular}

@@ -1,0 +1,45 @@
+{
+  "epoch": 1796473826.5968306,
+  "reason": "match normal SOURCE FIT calibration panel; no target-result selection",
+  "old_nominal_per_domain": 64,
+  "new_nominal_per_domain": 128,
+  "moves": [
+    {
+      "original": "results/lag_masked_v1/mechanisms/2025/base/scratch_F_PSM",
+      "archived": "results/lag_masked_v1/archives/scratch_panel64_20261205/mechanisms/2025/base/scratch_F_PSM",
+      "job": "mechanism_2025_base_scratch_F_PSM"
+    },
+    {
+      "original": "results/lag_masked_v1/mechanisms/2025/full/scratch_F_PSM",
+      "archived": "results/lag_masked_v1/archives/scratch_panel64_20261205/mechanisms/2025/full/scratch_F_PSM",
+      "job": "mechanism_2025_full_scratch_F_PSM"
+    },
+    {
+      "original": "results/lag_masked_v1/models/2025/base/scratch_F_PSM",
+      "archived": "results/lag_masked_v1/archives/scratch_panel64_20261205/models/2025/base/scratch_F_PSM",
+      "job": "fit_2025_base_scratch_F_PSM"
+    },
+    {
+      "original": "results/lag_masked_v1/banks/2025/base/PSM/scratch_F",
+      "archived": "results/lag_masked_v1/archives/scratch_panel64_20261205/banks/2025/base/PSM/scratch_F",
+      "job": "score_2025_base_scratch_F_PSM"
+    },
+    {
+      "original": "results/lag_masked_v1/models/2025/full/scratch_F_PSM",
+      "archived": "results/lag_masked_v1/archives/scratch_panel64_20261205/models/2025/full/scratch_F_PSM",
+      "job": "fit_2025_full_scratch_F_PSM"
+    },
+    {
+      "original": "results/lag_masked_v1/banks/2025/full/PSM/scratch_F",
+      "archived": "results/lag_masked_v1/archives/scratch_panel64_20261205/banks/2025/full/PSM/scratch_F",
+      "job": "score_2025_full_scratch_F_PSM"
+    },
+    {
+      "original": "results/lag_masked_v1/models/2025/base/scratch_F_SWAT",
+      "archived": "results/lag_masked_v1/archives/scratch_panel64_20261205/models/2025/base/scratch_F_SWAT",
+      "job": "fit_2025_base_scratch_F_SWAT"
+    }
+  ],
+  "old_weights_and_banks_deleted": false,
+  "other_models_or_scores_modified": false
+}

@@ -26,8 +26,11 @@ def evidence(m,x,batch=16,**kwargs):
         local.append(ll.cpu().numpy())
     return np.concatenate(system),np.concatenate(local)
 
-def run(seed,arm,stage="Z",task=None):
-    dst=ROOT/"mechanisms"/str(seed)/arm/(stage if task is None else stage+"_"+task)
+def run(seed,arm,stage="Z",task=None,intervention=None):
+    intervention=intervention or {}
+    name=(stage if task is None else stage+"_"+task)
+    if intervention:name+="_"+next(iter(intervention))
+    dst=ROOT/"mechanisms"/str(seed)/arm/name
     if (dst/"receipt.json").exists():return
     path=(model_path(seed,arm)/"selected.pt" if stage=="Z" else
           model_path(seed,arm,stage,None if stage=="S" else task)/"final.pt")
@@ -44,7 +47,7 @@ def run(seed,arm,stage="Z",task=None):
                     records=[generate(first+i,lag,noise,edit,n=generated_length) for i in range(96)]
                     x=torch.as_tensor(np.stack([a[0][-192:] for a in records]),device="cuda")
                     ids=np.asarray([a[2] for a in records])
-                    sys,loc=evidence(m,x)
+                    sys,loc=evidence(m,x,**intervention)
                     result[edit]=(sys,loc[np.arange(len(x)),ids])
                     scores[f"{bank}_{lag}_{noise}_{edit}_system"]=sys
                     scores[f"{bank}_{lag}_{noise}_{edit}_variables"]=loc
@@ -58,7 +61,7 @@ def run(seed,arm,stage="Z",task=None):
         bank_data,ids=regime(platform_seed,96)
         result={}
         for edit,x in bank_data.items():
-            sy,lo=evidence(m,x)
+            sy,lo=evidence(m,x,**intervention)
             result[edit]=(sy,lo[np.arange(len(x)),ids.cpu().numpy()])
             scores[f"{bank}_platform_{edit}_system"]=sy
             scores[f"{bank}_platform_{edit}_variables"]=lo
@@ -71,7 +74,7 @@ def run(seed,arm,stage="Z",task=None):
                     win=float(np.mean(a>b)),endpoint=191))
     dst.mkdir(parents=True,exist_ok=True)
     pd.DataFrame(rows).to_csv(dst/"metrics.csv",index=False);np.savez_compressed(dst/"scores.npz",**scores)
-    write(dst/"receipt.json",dict(seed=seed,arm=arm,stage=stage,task=task,checkpoint=digest(path),
+    write(dst/"receipt.json",dict(seed=seed,arm=arm,stage=stage,task=task,intervention=intervention,checkpoint=digest(path),
          scores=digest(dst/"scores.npz"),footprint=192,endpoint=191,
          earlier_endpoint120="NA: insufficient W192 input; old results archived",
          development_exposure=True,known_identity_used_in_deployment=False))

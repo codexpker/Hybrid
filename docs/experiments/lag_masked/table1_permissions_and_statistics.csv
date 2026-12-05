@@ -1,9 +1,9 @@
 domain,model,mode,entities,expected_entities,training_seeds,training,availability
-PSM,MMA shared baseline (project protocol),Z,1,1,1,normal TEP+HAI,Causal at W192 endpoint
+PSM,MMA shared baseline (project protocol),Z,1,1,2,normal TEP+HAI,Causal at W192 endpoint
 PSM,Lag-aligned fractional masked,Z,1,1,1,normal TEP+HAI,Causal at W192 endpoint
 SMD,MMA shared baseline (project protocol),Z,28,28,1,normal TEP+HAI,Causal at W192 endpoint
 SMD,Lag-aligned fractional masked,Z,28,28,1,normal TEP+HAI,Causal at W192 endpoint
-SWAT,MMA shared baseline (project protocol),Z,1,1,1,normal TEP+HAI,Causal at W192 endpoint
+SWAT,MMA shared baseline (project protocol),Z,1,1,2,normal TEP+HAI,Causal at W192 endpoint
 SWAT,Lag-aligned fractional masked,Z,1,1,1,normal TEP+HAI,Causal at W192 endpoint
 PSM,4c working reference,Archived reference,1,1,3,TEP+HAI normal source; inherited target scaler,original 72-point model endpoint
 PSM,CATCH,Archived reference,1,1,3,Target normal FIT and SELECT; FIT-only scaler,Offline W192; score available at window end

@@ -68,3 +68,31 @@ Scheduling receipt (2026-12-05): a bounded claim deferral interleaved the first 
 The subsequent priority reload preserved the identical job-ID-to-definition mapping (2109 entries). An all-worker idle wait timed out after604.75 seconds because a long SWaT score was still active; it removed all temporary claims and did not interrupt that score. Three workers were then stopped individually only when idle and restarted with the revised priority. This maintenance waiting is overhead, excluded from completed-job compute totals; those totals must not be described as complete allocated process time. All three seed-specific adaptation replay plans were materialized before subsequent concurrent use. Atomic schedule publication prevents a cold worker from reading a partially written ZIP; it does not change any existing plan.
 
 Cost reporting separates completed-job seconds from each worker-slot elapsed envelope (including idle/reload gaps). The envelope is a conservative reservation measure, not exact process billing. CPU collection wall time is appended separately; main-process CPU time does not include metric subprocesses or calls before instrumentation. Mechanism compact tables first average the declared lag/noise strata within each model seed; their dispersion is across model seeds only. Every original stratum remains in the full CSV, and platform versus response records are explicitly distinguished.
+
+code_lineage.json separates broad package fingerprints from unchanged model computations: model/vendor AST matches the original implementation, and the target engine matches the contract committed before any adaptation. Broad hashes are retained as executed rather than overwritten. footprint_W192.csv checks all30 U/QUERY raw footprints are disjoint and public windows are numerically available; source-normal labels are not inferred from earlier numeric context. Standalone source-mean calibration and the two fixed mechanism interventions are in auxiliary_compute.csv; do not count them as additional source training. Early check/profiler launch overhead was not fully metered and is not silently represented by completed-job totals.
+
+Read-only mechanism controls can be rebuilt with the following Python calls (same selected source weights and fixed banks):
+
+~~~python
+from hybrid_tsad.lag_masked.mechanism import run
+from hybrid_tsad.lag_masked.queue import source_mean
+run(2025, "full", intervention={"alpha_override": source_mean(2025)})
+run(2025, "full", intervention={"break_kv": True})
+~~~
+
+The structural paper table uses seed2025 for every row, including its base/full references, matching the first-seed trained ablations. The main public and adaptation tables summarize only complete device cohorts per seed; their explicitly paired CSVs avoid comparing different available seed sets during execution.
+
+F initialization-control correction: source-initialized F calibrated MAD on Source.panel(FIT,128/domain), while the first two random-initialization F runs used64/domain. Both used legal source FIT, but their finite calibration panels were not identical. Random F is now fixed to the SAME128/domain panel (248 actual windows:120 TEP+128 HAI), chosen to match the already frozen source-initialization rule, not target performance. The two panel64 endpoints, banks and mechanisms are retained under the private archive with relocation metadata and separate public archived metrics. Their formal counterparts are retrained240 steps; old weights are not relabeled by rescoring. Other objectives, source scales, weights, preprocessing and modes are unchanged.
+
+Metadata clarification: the raw engine receipt key target_labels_read was misnamed; it was intended to mean QUERY labels. F explicitly uses event/normal support, and N uses known-normal FIT. Original receipts are retained. The published adaptation ledger preserves that raw bit as legacy_target_labels_read_field and separately states QUERY exclusion, normal-target permission, and event-support usage. This reporting correction changes no objective, weight or score. Fixed F qualification metadata may be inspected by the common input binding; it does not alter U indices, losses or weights.
+
+
+Optional CPU finalization is part of this fixed run, not another experiment:
+
+~~~sh
+python -m hybrid_tsad.lag_masked.finalize --builder scripts/build_lag_masked.py
+~~~
+
+It waits for all declared outputs and all four worker-completion markers, serializes sealed-bank collection with filelock, and builds CSV/Markdown/LaTeX/plots. It never launches training or selects another candidate. delivery_ready.json means computed artifacts exist; it expressly does not judge method validity. An expired watch interval cancels no GPU job. The current author workspace uses a copied builder at tmp/lag_masked_build.py.
+
+Role-level W192 check: the canonical input preparation delegates to local_evidence_target.roles, which already asserts every U endpoint minus611 is at or after its U-role start, and the endpoint is before its role stop. Therefore each complete192-point U reconstruction target is a subset of an already authorized612-point U footprint, not new supervision outside U-FIT. The retained common QUERY starts also came from those larger-footprint bindings. The numerical/disjointness CSV complements this role argument. F normal labels are different: only the annotated512 block is certified normal, so its full192 reconstruction targets require the separate support resampling already documented.

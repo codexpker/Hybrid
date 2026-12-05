@@ -7,16 +7,32 @@ PSM,alpha1,Z,Z,public,F_eligible,1,1,1,2025,0.4568520880876729,,0.65020903634337
 PSM,alpha1,Z,Z,public,all_available,1,1,1,2025,0.4568520880876729,,0.6502090363433788,,0.5067067553887934,,0.6945023703182397,,normal TEP+HAI,Fixed Fourier coordinate,Z
 PSM,alpha1,Z,Z,query,F_eligible,1,1,1,2025,0.4717463998724255,,0.6922645663757372,,0.5202884130987996,,0.7325373924301247,,normal TEP+HAI,Fixed Fourier coordinate,Z
 PSM,alpha1,Z,Z,query,all_available,1,1,1,2025,0.4717463998724255,,0.6922645663757372,,0.5202884130987996,,0.7325373924301247,,normal TEP+HAI,Fixed Fourier coordinate,Z
+PSM,base,F,F,query,F_eligible,1,1,1,2025,0.5322711793863357,,0.7533600876054568,,0.5747103606645745,,0.7868576775259127,,normal support + event + source replay,MMA shared baseline (project protocol),Event F
+PSM,base,F,F,query,all_available,1,1,1,2025,0.5322711793863357,,0.7533600876054568,,0.5747103606645745,,0.7868576775259127,,normal support + event + source replay,MMA shared baseline (project protocol),Event F
+PSM,base,S,S,query,F_eligible,1,1,1,2025,0.4382148946135351,,0.6478619753957044,,0.4792975307339949,,0.6882521285559591,,normal source continuation,MMA shared baseline (project protocol),S: source continuation
+PSM,base,S,S,query,all_available,1,1,1,2025,0.4382148946135351,,0.6478619753957044,,0.4792975307339949,,0.6882521285559591,,normal source continuation,MMA shared baseline (project protocol),S: source continuation
 PSM,base,U,U,query,F_eligible,1,1,1,2025,0.430475253758404,,0.6581522225970801,,0.4680495070165267,,0.6983117229784888,,mixed target + normal source replay,MMA shared baseline (project protocol),U: ordinary replay
 PSM,base,U,U,query,all_available,1,1,1,2025,0.430475253758404,,0.6581522225970801,,0.4680495070165267,,0.6983117229784888,,mixed target + normal source replay,MMA shared baseline (project protocol),U: ordinary replay
-PSM,base,Z,Z,public,F_eligible,1,1,1,2025,0.4416867234260619,,0.6147165926315845,,0.4820327137822305,,0.6573824995893849,,normal TEP+HAI,MMA shared baseline (project protocol),Z
-PSM,base,Z,Z,public,all_available,1,1,1,2025,0.4416867234260619,,0.6147165926315845,,0.4820327137822305,,0.6573824995893849,,normal TEP+HAI,MMA shared baseline (project protocol),Z
-PSM,base,Z,Z,query,F_eligible,1,1,1,2025,0.4428827264838061,,0.6509960319597017,,0.4850703983052417,,0.6915921310924842,,normal TEP+HAI,MMA shared baseline (project protocol),Z
-PSM,base,Z,Z,query,all_available,1,1,1,2025,0.4428827264838061,,0.6509960319597017,,0.4850703983052417,,0.6915921310924842,,normal TEP+HAI,MMA shared baseline (project protocol),Z
+PSM,base,Z,Z,public,F_eligible,1,1,2,"2025,2026",0.443364473269539,0.0023726965829145735,0.616284264475818,0.002217022783465314,0.4834911921611498,0.0020625999038955184,0.6587979998089109,0.0020018196079956375,normal TEP+HAI,MMA shared baseline (project protocol),Z
+PSM,base,Z,Z,public,all_available,1,1,2,"2025,2026",0.443364473269539,0.0023726965829145735,0.616284264475818,0.002217022783465314,0.4834911921611498,0.0020625999038955184,0.6587979998089109,0.0020018196079956375,normal TEP+HAI,MMA shared baseline (project protocol),Z
+PSM,base,Z,Z,query,F_eligible,1,1,2,"2025,2026",0.4461968171970771,0.004686832033642558,0.6530263846402773,0.002871352297270673,0.4871615455671138,0.0029573288186588395,0.6929562827895179,0.0019292018310793945,normal TEP+HAI,MMA shared baseline (project protocol),Z
+PSM,base,Z,Z,query,all_available,1,1,2,"2025,2026",0.4461968171970771,0.004686832033642558,0.6530263846402773,0.002871352297270673,0.4871615455671138,0.0029573288186588395,0.6929562827895179,0.0019292018310793945,normal TEP+HAI,MMA shared baseline (project protocol),Z
+PSM,base,normal_support,normal_support,query,F_eligible,1,1,1,2025,0.4465032035716464,,0.6633965703931555,,0.4852792894016304,,0.703223677667486,,normal support + source replay,MMA shared baseline (project protocol),Normal support
+PSM,base,normal_support,normal_support,query,all_available,1,1,1,2025,0.4465032035716464,,0.6633965703931555,,0.4852792894016304,,0.703223677667486,,normal support + source replay,MMA shared baseline (project protocol),Normal support
+PSM,base,scratch_F,scratch_F,query,F_eligible,1,1,1,2025,0.4468021941065233,,0.688537767789449,,0.4612684001963448,,0.6952307823414933,,normal support + event + source replay,MMA shared baseline (project protocol),Random-initialization F
+PSM,base,scratch_F,scratch_F,query,all_available,1,1,1,2025,0.4468021941065233,,0.688537767789449,,0.4612684001963448,,0.6952307823414933,,normal support + event + source replay,MMA shared baseline (project protocol),Random-initialization F
+PSM,full,F,F,query,F_eligible,1,1,1,2025,0.5560480228122825,,0.7491644919644553,,0.6002601892220317,,0.7865438672281959,,normal support + event + source replay,Lag-aligned fractional masked,Event F
+PSM,full,F,F,query,all_available,1,1,1,2025,0.5560480228122825,,0.7491644919644553,,0.6002601892220317,,0.7865438672281959,,normal support + event + source replay,Lag-aligned fractional masked,Event F
+PSM,full,S,S,query,F_eligible,1,1,1,2025,0.4724849368931451,,0.6823893025398299,,0.5231789563305751,,0.723665393484654,,normal source continuation,Lag-aligned fractional masked,S: source continuation
+PSM,full,S,S,query,all_available,1,1,1,2025,0.4724849368931451,,0.6823893025398299,,0.5231789563305751,,0.723665393484654,,normal source continuation,Lag-aligned fractional masked,S: source continuation
+PSM,full,U,U,query,F_eligible,1,1,1,2025,0.4391777426328693,,0.6792182691632239,,0.4951525618656733,,0.7239256738830392,,mixed target + normal source replay,Lag-aligned fractional masked,U: ordinary replay
+PSM,full,U,U,query,all_available,1,1,1,2025,0.4391777426328693,,0.6792182691632239,,0.4951525618656733,,0.7239256738830392,,mixed target + normal source replay,Lag-aligned fractional masked,U: ordinary replay
 PSM,full,Z,Z,public,F_eligible,1,1,1,2025,0.4712722473196903,,0.6457608334970003,,0.5223159283076285,,0.690910842293991,,normal TEP+HAI,Lag-aligned fractional masked,Z
 PSM,full,Z,Z,public,all_available,1,1,1,2025,0.4712722473196903,,0.6457608334970003,,0.5223159283076285,,0.690910842293991,,normal TEP+HAI,Lag-aligned fractional masked,Z
 PSM,full,Z,Z,query,F_eligible,1,1,1,2025,0.492154833023084,,0.6937657107366013,,0.5433244445973211,,0.734622063157679,,normal TEP+HAI,Lag-aligned fractional masked,Z
 PSM,full,Z,Z,query,all_available,1,1,1,2025,0.492154833023084,,0.6937657107366013,,0.5433244445973211,,0.734622063157679,,normal TEP+HAI,Lag-aligned fractional masked,Z
+PSM,full,normal_support,normal_support,query,F_eligible,1,1,1,2025,0.4893559027020446,,0.6884389109396594,,0.536408150062331,,0.7292374057273777,,normal support + source replay,Lag-aligned fractional masked,Normal support
+PSM,full,normal_support,normal_support,query,all_available,1,1,1,2025,0.4893559027020446,,0.6884389109396594,,0.536408150062331,,0.7292374057273777,,normal support + source replay,Lag-aligned fractional masked,Normal support
 PSM,lag0,Z,Z,public,F_eligible,1,1,1,2025,0.4551837594427835,,0.6446360253953297,,0.4963999680481784,,0.6866858982239545,,normal TEP+HAI,Zero-lag read,Z
 PSM,lag0,Z,Z,public,all_available,1,1,1,2025,0.4551837594427835,,0.6446360253953297,,0.4963999680481784,,0.6866858982239545,,normal TEP+HAI,Zero-lag read,Z
 PSM,lag0,Z,Z,query,F_eligible,1,1,1,2025,0.4704370263251362,,0.692644140554578,,0.5093240491486629,,0.7295127118090337,,normal TEP+HAI,Zero-lag read,Z
@@ -41,10 +57,10 @@ SMD,full,Z,Z,public,F_eligible,10,10,1,2025,0.4794090957126295,,0.82066057081384
 SMD,full,Z,Z,public,all_available,28,28,1,2025,0.4500103088033235,,0.859822837775208,,0.5111187143775054,,0.9016739764979562,,normal TEP+HAI,Lag-aligned fractional masked,Z
 SMD,full,Z,Z,query,F_eligible,10,10,1,2025,0.5312119277279731,,0.8107909635029399,,0.5565675361399015,,0.8501690002588909,,normal TEP+HAI,Lag-aligned fractional masked,Z
 SMD,full,Z,Z,query,all_available,28,28,1,2025,0.4866741027875632,,0.8489805728193861,,0.5536098859457989,,0.8928418486855885,,normal TEP+HAI,Lag-aligned fractional masked,Z
-SMD,lag0,Z,Z,public,F_eligible,10,0,0,,,,,,,,,,normal TEP+HAI,Zero-lag read,Z
-SMD,lag0,Z,Z,public,all_available,28,0,0,,,,,,,,,,normal TEP+HAI,Zero-lag read,Z
-SMD,lag0,Z,Z,query,F_eligible,10,0,0,,,,,,,,,,normal TEP+HAI,Zero-lag read,Z
-SMD,lag0,Z,Z,query,all_available,28,0,0,,,,,,,,,,normal TEP+HAI,Zero-lag read,Z
+SMD,lag0,Z,Z,public,F_eligible,10,10,1,2025,0.4889467252370722,,0.8238781427236507,,0.46391836457582986,,0.8547473897228197,,normal TEP+HAI,Zero-lag read,Z
+SMD,lag0,Z,Z,public,all_available,28,28,1,2025,0.46849764948534534,,0.8502520199883994,,0.4948869135186286,,0.8914217262704488,,normal TEP+HAI,Zero-lag read,Z
+SMD,lag0,Z,Z,query,F_eligible,10,10,1,2025,0.5366886519416655,,0.8195463005955087,,0.5225917884440268,,0.8549147941571006,,normal TEP+HAI,Zero-lag read,Z
+SMD,lag0,Z,Z,query,all_available,28,28,1,2025,0.4993445097409254,,0.8395293765497868,,0.5278603475200552,,0.882731571327243,,normal TEP+HAI,Zero-lag read,Z
 SMD,self,Z,Z,public,F_eligible,10,10,1,2025,0.46348297514839637,,0.8133793122802302,,0.48318579378102183,,0.8710283645260741,,normal TEP+HAI,Self-variable read,Z
 SMD,self,Z,Z,public,all_available,28,28,1,2025,0.4574427921555161,,0.8428492192469603,,0.49940863906607735,,0.8988147968608529,,normal TEP+HAI,Self-variable read,Z
 SMD,self,Z,Z,query,F_eligible,10,10,1,2025,0.5562475685413169,,0.8350044757798869,,0.546277875573532,,0.8950965982126599,,normal TEP+HAI,Self-variable read,Z
@@ -57,14 +73,34 @@ SWAT,alpha1,Z,Z,public,F_eligible,1,1,1,2025,0.7014252209795927,,0.8238459438805
 SWAT,alpha1,Z,Z,public,all_available,1,1,1,2025,0.7014252209795927,,0.8238459438805849,,0.4894957882170672,,0.7087019056366111,,normal TEP+HAI,Fixed Fourier coordinate,Z
 SWAT,alpha1,Z,Z,query,F_eligible,1,1,1,2025,0.7674305499114898,,0.8581269203587383,,0.615518002661431,,0.7686506616407227,,normal TEP+HAI,Fixed Fourier coordinate,Z
 SWAT,alpha1,Z,Z,query,all_available,1,1,1,2025,0.7674305499114898,,0.8581269203587383,,0.615518002661431,,0.7686506616407227,,normal TEP+HAI,Fixed Fourier coordinate,Z
-SWAT,base,Z,Z,public,F_eligible,1,1,1,2025,0.7185077562946837,,0.8163130702228847,,0.5177957839138176,,0.7065507317177858,,normal TEP+HAI,MMA shared baseline (project protocol),Z
-SWAT,base,Z,Z,public,all_available,1,1,1,2025,0.7185077562946837,,0.8163130702228847,,0.5177957839138176,,0.7065507317177858,,normal TEP+HAI,MMA shared baseline (project protocol),Z
-SWAT,base,Z,Z,query,F_eligible,1,1,1,2025,0.7857388100354882,,0.8514233603816963,,0.6533224747967903,,0.7938815454508602,,normal TEP+HAI,MMA shared baseline (project protocol),Z
-SWAT,base,Z,Z,query,all_available,1,1,1,2025,0.7857388100354882,,0.8514233603816963,,0.6533224747967903,,0.7938815454508602,,normal TEP+HAI,MMA shared baseline (project protocol),Z
+SWAT,base,F,F,query,F_eligible,1,1,1,2025,0.7726707087622671,,0.8262844047713416,,0.5550004619995806,,0.6930773923361737,,normal support + event + source replay,MMA shared baseline (project protocol),Event F
+SWAT,base,F,F,query,all_available,1,1,1,2025,0.7726707087622671,,0.8262844047713416,,0.5550004619995806,,0.6930773923361737,,normal support + event + source replay,MMA shared baseline (project protocol),Event F
+SWAT,base,S,S,query,F_eligible,1,1,1,2025,0.7837122397712013,,0.8481384820904656,,0.6518184117655762,,0.7917313515091895,,normal source continuation,MMA shared baseline (project protocol),S: source continuation
+SWAT,base,S,S,query,all_available,1,1,1,2025,0.7837122397712013,,0.8481384820904656,,0.6518184117655762,,0.7917313515091895,,normal source continuation,MMA shared baseline (project protocol),S: source continuation
+SWAT,base,U,U,query,F_eligible,1,1,1,2025,0.7819544298308331,,0.8461883588190252,,0.648854260873955,,0.7819833583554305,,mixed target + normal source replay,MMA shared baseline (project protocol),U: ordinary replay
+SWAT,base,U,U,query,all_available,1,1,1,2025,0.7819544298308331,,0.8461883588190252,,0.648854260873955,,0.7819833583554305,,mixed target + normal source replay,MMA shared baseline (project protocol),U: ordinary replay
+SWAT,base,Z,Z,public,F_eligible,1,1,2,"2025,2026",0.7179772714528616,0.0007502188579380167,0.8154253643418767,0.0012554056963197994,0.5147482016357274,0.004309932190122991,0.705677306090404,0.0012352103679675657,normal TEP+HAI,MMA shared baseline (project protocol),Z
+SWAT,base,Z,Z,public,all_available,1,1,2,"2025,2026",0.7179772714528616,0.0007502188579380167,0.8154253643418767,0.0012554056963197994,0.5147482016357274,0.004309932190122991,0.705677306090404,0.0012352103679675657,normal TEP+HAI,MMA shared baseline (project protocol),Z
+SWAT,base,Z,Z,query,F_eligible,1,1,2,"2025,2026",0.7851466350286467,0.000837461925973551,0.8497565995173514,0.002357155819589286,0.6502190668271854,0.004388881640191919,0.789975844093778,0.005523495829764701,normal TEP+HAI,MMA shared baseline (project protocol),Z
+SWAT,base,Z,Z,query,all_available,1,1,2,"2025,2026",0.7851466350286467,0.000837461925973551,0.8497565995173514,0.002357155819589286,0.6502190668271854,0.004388881640191919,0.789975844093778,0.005523495829764701,normal TEP+HAI,MMA shared baseline (project protocol),Z
+SWAT,base,normal_support,normal_support,query,F_eligible,1,1,1,2025,0.7857560989340453,,0.8483936235620368,,0.6507207128527878,,0.7807766762543368,,normal support + source replay,MMA shared baseline (project protocol),Normal support
+SWAT,base,normal_support,normal_support,query,all_available,1,1,1,2025,0.7857560989340453,,0.8483936235620368,,0.6507207128527878,,0.7807766762543368,,normal support + source replay,MMA shared baseline (project protocol),Normal support
+SWAT,full,F,F,query,F_eligible,1,1,1,2025,0.6544369906574456,,0.8371003630001563,,0.5377649267806675,,0.7382497721844374,,normal support + event + source replay,Lag-aligned fractional masked,Event F
+SWAT,full,F,F,query,all_available,1,1,1,2025,0.6544369906574456,,0.8371003630001563,,0.5377649267806675,,0.7382497721844374,,normal support + event + source replay,Lag-aligned fractional masked,Event F
+SWAT,full,S,S,query,F_eligible,1,1,1,2025,0.7772045131990073,,0.8632974793097868,,0.6016237815583222,,0.75714708262362,,normal source continuation,Lag-aligned fractional masked,S: source continuation
+SWAT,full,S,S,query,all_available,1,1,1,2025,0.7772045131990073,,0.8632974793097868,,0.6016237815583222,,0.75714708262362,,normal source continuation,Lag-aligned fractional masked,S: source continuation
+SWAT,full,U,U,query,F_eligible,1,1,1,2025,0.6337240263428153,,0.8567164477773599,,0.5925059524310515,,0.809709626107482,,mixed target + normal source replay,Lag-aligned fractional masked,U: ordinary replay
+SWAT,full,U,U,query,all_available,1,1,1,2025,0.6337240263428153,,0.8567164477773599,,0.5925059524310515,,0.809709626107482,,mixed target + normal source replay,Lag-aligned fractional masked,U: ordinary replay
 SWAT,full,Z,Z,public,F_eligible,1,1,1,2025,0.708789498440045,,0.8231619279505858,,0.4711542289160079,,0.6826097746625515,,normal TEP+HAI,Lag-aligned fractional masked,Z
 SWAT,full,Z,Z,public,all_available,1,1,1,2025,0.708789498440045,,0.8231619279505858,,0.4711542289160079,,0.6826097746625515,,normal TEP+HAI,Lag-aligned fractional masked,Z
 SWAT,full,Z,Z,query,F_eligible,1,1,1,2025,0.7777979914362908,,0.8608090800997148,,0.6137664254148059,,0.7607255170363899,,normal TEP+HAI,Lag-aligned fractional masked,Z
 SWAT,full,Z,Z,query,all_available,1,1,1,2025,0.7777979914362908,,0.8608090800997148,,0.6137664254148059,,0.7607255170363899,,normal TEP+HAI,Lag-aligned fractional masked,Z
+SWAT,full,normal_support,normal_support,query,F_eligible,1,1,1,2025,0.7788989510943247,,0.8629362134932232,,0.5971198910264168,,0.7592533557745058,,normal support + source replay,Lag-aligned fractional masked,Normal support
+SWAT,full,normal_support,normal_support,query,all_available,1,1,1,2025,0.7788989510943247,,0.8629362134932232,,0.5971198910264168,,0.7592533557745058,,normal support + source replay,Lag-aligned fractional masked,Normal support
+SWAT,lag0,Z,Z,public,F_eligible,1,1,1,2025,0.7165042711819108,,0.8241329915079523,,0.4967170568193693,,0.6860958805130647,,normal TEP+HAI,Zero-lag read,Z
+SWAT,lag0,Z,Z,public,all_available,1,1,1,2025,0.7165042711819108,,0.8241329915079523,,0.4967170568193693,,0.6860958805130647,,normal TEP+HAI,Zero-lag read,Z
+SWAT,lag0,Z,Z,query,F_eligible,1,1,1,2025,0.7851658968259317,,0.8642453653232091,,0.638612456487027,,0.7700454016246832,,normal TEP+HAI,Zero-lag read,Z
+SWAT,lag0,Z,Z,query,all_available,1,1,1,2025,0.7851658968259317,,0.8642453653232091,,0.638612456487027,,0.7700454016246832,,normal TEP+HAI,Zero-lag read,Z
 SWAT,self,Z,Z,public,F_eligible,1,1,1,2025,0.7167180224159145,,0.8219060736921942,,0.5640320609545509,,0.7528246797870015,,normal TEP+HAI,Self-variable read,Z
 SWAT,self,Z,Z,public,all_available,1,1,1,2025,0.7167180224159145,,0.8219060736921942,,0.5640320609545509,,0.7528246797870015,,normal TEP+HAI,Self-variable read,Z
 SWAT,self,Z,Z,query,F_eligible,1,1,1,2025,0.7824200339406745,,0.8559995248659364,,0.6730401954451901,,0.811865074068962,,normal TEP+HAI,Self-variable read,Z

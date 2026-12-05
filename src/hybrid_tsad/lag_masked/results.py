@@ -9,9 +9,23 @@ from .data import ROOT,Target,tasks,write,digest
 M=["AP","ROC_AUC","VUS_PR","VUS_ROC"]
 
 def collect():
+    # Serialize label-side CPU collection; no model or score bank is modified.
+    from filelock import FileLock,Timeout
+    ROOT.mkdir(parents=True,exist_ok=True)
+    try:
+        with FileLock(str(ROOT/"collect.lock"),timeout=0):
+            _collect()
+        return True
+    except Timeout:
+        print(json.dumps(dict(collect_busy=True)),flush=True)
+        return False
+
+def _collect():
     collect_start=time.perf_counter();collect_cpu=time.process_time()
     from ..native_fraction.revision_metrics import measure
     paths=sorted(ROOT.glob("banks/*/*/*/*/receipt.json"))
+    correcting_rank_panel=(ROOT/"rank_panel_repair_pending.json").exists()
+    if correcting_rank_panel:paths=[p for p in paths if p.parent.name!="scratch_F"]
     pending=[p for p in paths if not (p.parent/"metrics.csv").exists()]
     if pending:
         with ProcessPoolExecutor(max_workers=8) as pool:
@@ -41,11 +55,20 @@ def collect():
             curves.append(dict(seed=int(p.parents[2].name),arm=p.parents[1].name,stage=p.parent.name,**row))
     for p in ROOT.glob("models/*/*/*/done.json"):
         v=json.loads(p.read_text());v["path"]=str(p)
+        if "target_labels_read" in v:
+            # Historical key meant QUERY, but F/N intentionally use their declared labels.
+            # Preserve that receipt field verbatim under an explicit legacy name.
+            v["legacy_target_labels_read_field"]=v.pop("target_labels_read")
+            v["query_labels_used_for_training"]=False
+            v["normal_target_training_labels_used"]=v.get("mode") in ("N","scratch_N","F","normal_support","scratch_F")
+            v["event_support_labels_used"]=v.get("mode") in ("F","scratch_F")
+        if correcting_rank_panel and v.get("mode")=="scratch_F":continue
         (source if "selected" in v else adapt).append(v)
     for name,rows in (("source_curves",curves),("source_models",source),("adapted_models",adapt)):
         if rows:pd.DataFrame(rows).to_csv(pub/(name+".csv"),index=False)
     mechanisms=[]
     for p in ROOT.glob("mechanisms/*/*/*/metrics.csv"):
+        if correcting_rank_panel and p.parent.name.startswith("scratch_F"):continue
         t=pd.read_csv(p);t["seed"]=int(p.parents[2].name);t["arm"]=p.parents[1].name;t["stage"]=p.parent.name
         receipt=json.loads((p.parent/"receipt.json").read_text())
         t["adaptation_task"]=receipt.get("task") or "shared"
@@ -96,7 +119,8 @@ def collect():
     counts={}
     for j in manifest:
         lock=ROOT/"queue"/(j["id"]+".lock")
-        if Path(j["output"]).exists():state="completed"
+        if correcting_rank_panel and j.get("mode",j.get("stage"))=="scratch_F":state="correction_pending"
+        elif Path(j["output"]).exists():state="completed"
         elif (ROOT/"queue"/(j["id"]+".failed.json")).exists():state="failed"
         elif lock.exists():
             try:
@@ -108,10 +132,18 @@ def collect():
         key=(j["kind"],j.get("mode",j.get("stage")),state)
         counts[key]=counts.get(key,0)+1
     scope=[dict(kind=k[0],mode=k[1],status=k[2],count=v) for k,v in counts.items()]
+    auxiliary_mechanisms=sum(bool(json.loads(p.read_text()).get("intervention"))
+                             for p in ROOT.glob("mechanisms/*/*/*/receipt.json"))
+    if auxiliary_mechanisms:
+        scope.append(dict(kind="mechanism_readout_control",mode="Z",status="completed",count=auxiliary_mechanisms))
     pd.DataFrame(scope).to_csv(pub/"scope.csv",index=False)
     completed=[]
-    for p in (ROOT/"queue").glob("*.completed.json"):
-        record=json.loads(p.read_text());record["job"]=p.name.removesuffix(".completed.json")
+    completion_paths=list((ROOT/"queue").glob("*.completed.json"))+list((ROOT/"archives").glob("*/queue/*.completed.json"))
+    for p in completion_paths:
+        record=json.loads(p.read_text())
+        archived=p.parent!=ROOT/"queue"
+        record["job"]=("archived_calibration/" if archived else "")+p.name.removesuffix(".completed.json")
+        record["archived_implementation_correction"]=archived
         record["finished_epoch"]=p.stat().st_mtime
         record["started_epoch"]=record["finished_epoch"]-record["seconds"]
         completed.append(record)
@@ -127,6 +159,11 @@ def collect():
                              reserved_slot_envelope_hours=(end-g.started_epoch.min())/3600,
                              envelope_definition="first job start to observation/completion; includes idle/reload gaps, not exact billed process time"))
         pd.DataFrame(cost).to_csv(pub/"cost_summary.csv",index=False)
+    aux=[]
+    for p in ROOT.glob("*_cost.json"):
+        v=json.loads(p.read_text())
+        if "seconds" in v:aux.append(dict(operation=p.stem,seconds=v["seconds"],process_hours=v["seconds"]/3600))
+    if aux:pd.DataFrame(aux).to_csv(pub/"auxiliary_compute.csv",index=False)
     write(pub/"status.json",dict(source_phases_done=len(source),adaptations_done=len(adapt),
           sealed_banks=len(paths),measured_banks=len(paths),mechanisms=len(mechanisms),
           scientific_effect="not inferred from completeness",development_exposure=True))
