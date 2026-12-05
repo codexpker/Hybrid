@@ -2,13 +2,34 @@
 \toprule
 contrast & domain & panel & expected\_entities & training\_seeds & entities & AP & ROC\_AUC & VUS\_PR & VUS\_ROC \\
 \midrule
-alpha0/Z - full/Z & SMD & public & 28 & 0 & 0 & NA & NA & NA & NA \\
-alpha0/Z - full/Z & SMD & query & 28 & 0 & 0 & NA & NA & NA & NA \\
+alpha0/Z - full/Z & PSM & public & 1 & 1 & 1 & -0.026163 \(\pm\) NA & 0.000068 \(\pm\) NA & -0.027658 \(\pm\) NA & 0.000115 \(\pm\) NA \\
+alpha0/Z - full/Z & PSM & query & 1 & 1 & 1 & -0.035322 \(\pm\) NA & -0.007289 \(\pm\) NA & -0.039940 \(\pm\) NA & -0.007222 \(\pm\) NA \\
+alpha0/Z - full/Z & SMD & public & 28 & 1 & 28 & -0.008557 \(\pm\) NA & -0.001837 \(\pm\) NA & -0.013234 \(\pm\) NA & -0.006639 \(\pm\) NA \\
+alpha0/Z - full/Z & SMD & query & 28 & 1 & 28 & -0.000472 \(\pm\) NA & -0.013257 \(\pm\) NA & -0.002844 \(\pm\) NA & -0.009922 \(\pm\) NA \\
+alpha0/Z - full/Z & SWaT & public & 1 & 1 & 1 & 0.005486 \(\pm\) NA & 0.004550 \(\pm\) NA & 0.086478 \(\pm\) NA & 0.073085 \(\pm\) NA \\
+alpha0/Z - full/Z & SWaT & query & 1 & 1 & 1 & 0.003043 \(\pm\) NA & 0.000561 \(\pm\) NA & 0.060740 \(\pm\) NA & 0.052720 \(\pm\) NA \\
+alpha1/Z - full/Z & PSM & public & 1 & 1 & 1 & -0.014420 \(\pm\) NA & 0.004448 \(\pm\) NA & -0.015609 \(\pm\) NA & 0.003592 \(\pm\) NA \\
+alpha1/Z - full/Z & PSM & query & 1 & 1 & 1 & -0.020408 \(\pm\) NA & -0.001501 \(\pm\) NA & -0.023036 \(\pm\) NA & -0.002085 \(\pm\) NA \\
+alpha1/Z - full/Z & SMD & public & 28 & 1 & 28 & -0.014040 \(\pm\) NA & -0.003090 \(\pm\) NA & -0.009039 \(\pm\) NA & -0.001224 \(\pm\) NA \\
+alpha1/Z - full/Z & SMD & query & 28 & 1 & 28 & -0.008257 \(\pm\) NA & -0.002854 \(\pm\) NA & -0.008772 \(\pm\) NA & -0.000390 \(\pm\) NA \\
+alpha1/Z - full/Z & SWaT & public & 1 & 1 & 1 & -0.007364 \(\pm\) NA & 0.000684 \(\pm\) NA & 0.018342 \(\pm\) NA & 0.026092 \(\pm\) NA \\
+alpha1/Z - full/Z & SWaT & query & 1 & 1 & 1 & -0.010367 \(\pm\) NA & -0.002682 \(\pm\) NA & 0.001752 \(\pm\) NA & 0.007925 \(\pm\) NA \\
+base/U - base/Z & PSM & query & 1 & 1 & 1 & -0.012407 \(\pm\) NA & 0.007156 \(\pm\) NA & -0.017021 \(\pm\) NA & 0.006720 \(\pm\) NA \\
 full/Z - base/Z & PSM & public & 1 & 1 & 1 & 0.029586 \(\pm\) NA & 0.031044 \(\pm\) NA & 0.040283 \(\pm\) NA & 0.033528 \(\pm\) NA \\
 full/Z - base/Z & PSM & query & 1 & 1 & 1 & 0.049272 \(\pm\) NA & 0.042770 \(\pm\) NA & 0.058254 \(\pm\) NA & 0.043030 \(\pm\) NA \\
 full/Z - base/Z & SMD & public & 28 & 1 & 28 & 0.000032 \(\pm\) NA & 0.021616 \(\pm\) NA & 0.028003 \(\pm\) NA & 0.006782 \(\pm\) NA \\
 full/Z - base/Z & SMD & query & 28 & 1 & 28 & -0.007153 \(\pm\) NA & 0.009005 \(\pm\) NA & 0.029575 \(\pm\) NA & -0.005451 \(\pm\) NA \\
 full/Z - base/Z & SWaT & public & 1 & 1 & 1 & -0.009718 \(\pm\) NA & 0.006849 \(\pm\) NA & -0.046642 \(\pm\) NA & -0.023941 \(\pm\) NA \\
 full/Z - base/Z & SWaT & query & 1 & 1 & 1 & -0.007941 \(\pm\) NA & 0.009386 \(\pm\) NA & -0.039556 \(\pm\) NA & -0.033156 \(\pm\) NA \\
+lag0/Z - full/Z & PSM & public & 1 & 1 & 1 & -0.016088 \(\pm\) NA & -0.001125 \(\pm\) NA & -0.025916 \(\pm\) NA & -0.004225 \(\pm\) NA \\
+lag0/Z - full/Z & PSM & query & 1 & 1 & 1 & -0.021718 \(\pm\) NA & -0.001122 \(\pm\) NA & -0.034000 \(\pm\) NA & -0.005109 \(\pm\) NA \\
+lag0/Z - full/Z & SMD & public & 28 & 0 & 0 & NA & NA & NA & NA \\
+lag0/Z - full/Z & SMD & query & 28 & 0 & 0 & NA & NA & NA & NA \\
+self/Z - full/Z & PSM & public & 1 & 1 & 1 & -0.051932 \(\pm\) NA & -0.043759 \(\pm\) NA & -0.061249 \(\pm\) NA & -0.044890 \(\pm\) NA \\
+self/Z - full/Z & PSM & query & 1 & 1 & 1 & -0.075648 \(\pm\) NA & -0.058882 \(\pm\) NA & -0.084304 \(\pm\) NA & -0.057801 \(\pm\) NA \\
+self/Z - full/Z & SMD & public & 28 & 1 & 28 & 0.007432 \(\pm\) NA & -0.016974 \(\pm\) NA & -0.011710 \(\pm\) NA & -0.002859 \(\pm\) NA \\
+self/Z - full/Z & SMD & query & 28 & 1 & 28 & 0.018107 \(\pm\) NA & -0.003518 \(\pm\) NA & -0.013315 \(\pm\) NA & 0.009892 \(\pm\) NA \\
+self/Z - full/Z & SWaT & public & 1 & 1 & 1 & 0.007929 \(\pm\) NA & -0.001256 \(\pm\) NA & 0.092878 \(\pm\) NA & 0.070215 \(\pm\) NA \\
+self/Z - full/Z & SWaT & query & 1 & 1 & 1 & 0.004622 \(\pm\) NA & -0.004810 \(\pm\) NA & 0.059274 \(\pm\) NA & 0.051140 \(\pm\) NA \\
 \bottomrule
 \end{tabular}

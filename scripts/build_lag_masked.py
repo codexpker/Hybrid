@@ -16,6 +16,40 @@ def source_plot(root):
         ax.set(xlabel="Source update",ylabel="Normal SOURCE SELECT objective")
         ax.legend(fontsize=6,ncol=2);fig.tight_layout();fig.savefig(root/"source_learning.png",dpi=180);plt.close(fig)
 
+def result_plots(root):
+    import matplotlib;matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    if (root/"paired_entity.csv").exists():
+        p=pd.read_csv(root/"paired_entity.csv")
+        u=p[p.contrast.eq("full/Z - base/Z") & p.task.str.startswith("machine-")]
+        fig,axes=plt.subplots(2,1,figsize=(11,6),sharex=True)
+        devices=sorted(u.task.unique())
+        for ax,panel in zip(axes,["public","query"]):
+            frame=u[u.panel.eq(panel)]
+            complete=frame.groupby("seed").task.nunique()
+            complete=complete[complete.eq(28)].index
+            g=frame[frame.seed.isin(complete)].groupby("task").AP.mean().reindex(devices)*100
+            ax.bar(range(len(g)),g,color=["#168078" if v>=0 else "#bc6548" for v in g])
+            ax.axhline(0,color="black",lw=.7)
+            ax.set(ylabel="AP difference (pp)",title=panel.upper()+f"; candidate minus baseline; n={len(complete)} complete paired seed(s)")
+        axes[-1].set_xticks(range(len(devices)),[x.replace("machine-","") for x in devices],rotation=90)
+        axes[-1].set_xlabel("SMD device; every available device retained")
+        fig.tight_layout();fig.savefig(root/"smd_public_query.png",dpi=180);plt.close(fig)
+    if (root/"mechanism.csv").exists():
+        t=pd.read_csv(root/"mechanism.csv")
+        if "family" not in t:t["family"]=np.where(t.noise.eq(.1),"platform","response")
+        u=t[t.seed.eq(2025)&t.stage.eq("Z")&t.unit.eq("system")]
+        arms=["base","full","alpha0","alpha1","self","lag0"]
+        for bank,g in u.groupby("bank"):
+            x=g.pivot_table(index=["family","comparison","lag","noise"],columns="arm",values="AUC").reindex(columns=arms)
+            fig,ax=plt.subplots(figsize=(8,max(4,.29*len(x))))
+            im=ax.imshow(x.to_numpy(),vmin=.4,vmax=.8,cmap="viridis",aspect="auto")
+            ax.set_xticks(range(len(arms)),arms,rotation=25,ha="right")
+            ax.set_yticks(range(len(x)),[f"{f}: {a} / lag{b} / noise{c}" for f,a,b,c in x.index],fontsize=8)
+            ax.set_title("System AUC, seed2025: "+bank,fontsize=10)
+            fig.colorbar(im,ax=ax,label="AUC (not false-positive rate)")
+            fig.tight_layout();fig.savefig(root/("mechanism_"+bank+".png"),dpi=180);plt.close(fig)
+
 def build(root):
     root=Path(root);root.mkdir(parents=True,exist_ok=True)
     def emit(t,name,columns=None):
@@ -188,7 +222,20 @@ def build(root):
         emit(combined[["domain","model","mode","entities","expected_entities","training_seeds","training","availability"]],
              "table1_permissions_and_statistics")
     if (root/"mechanism.csv").exists():
-        emit(pd.read_csv(root/"mechanism.csv"),"table3_mechanism")
+        mech=pd.read_csv(root/"mechanism.csv")
+        emit(mech,"table3_mechanism")  # Full lag/noise strata remain available.
+        if "family" not in mech:mech["family"]=np.where(mech.noise.eq(.1),"platform","response")
+        keys=["bank","arm","stage","family","unit","comparison"]
+        per_seed=mech.groupby(keys+["seed"],dropna=False).agg(
+            AUC=("AUC","mean"),conditions=("AUC","size")).reset_index()
+        rows=[]
+        for vals,g in per_seed.groupby(keys,dropna=False):
+            row=dict(zip(keys,vals),AUC=g.AUC.mean(),AUC_seed_sd=g.AUC.std(ddof=1),
+                     training_seeds=g.seed.nunique(),conditions_per_seed=int(g.conditions.iloc[0]))
+            assert g.conditions.nunique()==1
+            rows.append(row)
+        emit(pd.DataFrame(rows),"table3_mechanism_summary")
+    result_plots(root)
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--root",type=Path,default=Path(__file__).resolve().parents[1]/"docs/experiments/lag_masked")
     build(p.parse_args().root)

@@ -53,7 +53,12 @@ class Source:
                     at=ids==j
                     ends[at]=rng.integers(W-1,len(r),size=int(at.sum()))
                 arr[f"id{domain}"]=ids;arr[f"end{domain}"]=ends
-            path.parent.mkdir(parents=True,exist_ok=True);np.savez_compressed(path,**arr)
+            path.parent.mkdir(parents=True,exist_ok=True)
+            tmp=path.with_name(path.name+f".{os.getpid()}.tmp.npz")
+            np.savez_compressed(tmp,**arr)
+            # Concurrent cold workers must never observe a partly written schedule.
+            # np.savez arrays/ZIP metadata are deterministic for this fixed stream.
+            os.replace(tmp,path)
         return dict(np.load(path)),digest(path)
     def panel(self,role,domain,count=256):
         records=self.groups[role][domain]

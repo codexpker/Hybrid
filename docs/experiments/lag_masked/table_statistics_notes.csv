@@ -1,4 +1,14 @@
 domain,model,mode,panel,cohort,entities,expected_entities,training_seeds,complete_seeds,training
+PSM,Fixed time coordinate,Z,public,F_eligible,1,1,1,2025,normal TEP+HAI
+PSM,Fixed time coordinate,Z,public,all_available,1,1,1,2025,normal TEP+HAI
+PSM,Fixed time coordinate,Z,query,F_eligible,1,1,1,2025,normal TEP+HAI
+PSM,Fixed time coordinate,Z,query,all_available,1,1,1,2025,normal TEP+HAI
+PSM,Fixed Fourier coordinate,Z,public,F_eligible,1,1,1,2025,normal TEP+HAI
+PSM,Fixed Fourier coordinate,Z,public,all_available,1,1,1,2025,normal TEP+HAI
+PSM,Fixed Fourier coordinate,Z,query,F_eligible,1,1,1,2025,normal TEP+HAI
+PSM,Fixed Fourier coordinate,Z,query,all_available,1,1,1,2025,normal TEP+HAI
+PSM,MMA shared baseline (project protocol),U: ordinary replay,query,F_eligible,1,1,1,2025,mixed target + normal source replay
+PSM,MMA shared baseline (project protocol),U: ordinary replay,query,all_available,1,1,1,2025,mixed target + normal source replay
 PSM,MMA shared baseline (project protocol),Z,public,F_eligible,1,1,1,2025,normal TEP+HAI
 PSM,MMA shared baseline (project protocol),Z,public,all_available,1,1,1,2025,normal TEP+HAI
 PSM,MMA shared baseline (project protocol),Z,query,F_eligible,1,1,1,2025,normal TEP+HAI
@@ -7,8 +17,22 @@ PSM,Lag-aligned fractional masked,Z,public,F_eligible,1,1,1,2025,normal TEP+HAI
 PSM,Lag-aligned fractional masked,Z,public,all_available,1,1,1,2025,normal TEP+HAI
 PSM,Lag-aligned fractional masked,Z,query,F_eligible,1,1,1,2025,normal TEP+HAI
 PSM,Lag-aligned fractional masked,Z,query,all_available,1,1,1,2025,normal TEP+HAI
-SMD,Fixed time coordinate,Z,public,all_available,0,28,0,,normal TEP+HAI
-SMD,Fixed time coordinate,Z,query,all_available,0,28,0,,normal TEP+HAI
+PSM,Zero-lag read,Z,public,F_eligible,1,1,1,2025,normal TEP+HAI
+PSM,Zero-lag read,Z,public,all_available,1,1,1,2025,normal TEP+HAI
+PSM,Zero-lag read,Z,query,F_eligible,1,1,1,2025,normal TEP+HAI
+PSM,Zero-lag read,Z,query,all_available,1,1,1,2025,normal TEP+HAI
+PSM,Self-variable read,Z,public,F_eligible,1,1,1,2025,normal TEP+HAI
+PSM,Self-variable read,Z,public,all_available,1,1,1,2025,normal TEP+HAI
+PSM,Self-variable read,Z,query,F_eligible,1,1,1,2025,normal TEP+HAI
+PSM,Self-variable read,Z,query,all_available,1,1,1,2025,normal TEP+HAI
+SMD,Fixed time coordinate,Z,public,F_eligible,10,10,1,2025,normal TEP+HAI
+SMD,Fixed time coordinate,Z,public,all_available,28,28,1,2025,normal TEP+HAI
+SMD,Fixed time coordinate,Z,query,F_eligible,10,10,1,2025,normal TEP+HAI
+SMD,Fixed time coordinate,Z,query,all_available,28,28,1,2025,normal TEP+HAI
+SMD,Fixed Fourier coordinate,Z,public,F_eligible,10,10,1,2025,normal TEP+HAI
+SMD,Fixed Fourier coordinate,Z,public,all_available,28,28,1,2025,normal TEP+HAI
+SMD,Fixed Fourier coordinate,Z,query,F_eligible,10,10,1,2025,normal TEP+HAI
+SMD,Fixed Fourier coordinate,Z,query,all_available,28,28,1,2025,normal TEP+HAI
 SMD,MMA shared baseline (project protocol),Z,public,F_eligible,10,10,1,2025,normal TEP+HAI
 SMD,MMA shared baseline (project protocol),Z,public,all_available,28,28,1,2025,normal TEP+HAI
 SMD,MMA shared baseline (project protocol),Z,query,F_eligible,10,10,1,2025,normal TEP+HAI
@@ -17,6 +41,22 @@ SMD,Lag-aligned fractional masked,Z,public,F_eligible,10,10,1,2025,normal TEP+HA
 SMD,Lag-aligned fractional masked,Z,public,all_available,28,28,1,2025,normal TEP+HAI
 SMD,Lag-aligned fractional masked,Z,query,F_eligible,10,10,1,2025,normal TEP+HAI
 SMD,Lag-aligned fractional masked,Z,query,all_available,28,28,1,2025,normal TEP+HAI
+SMD,Zero-lag read,Z,public,F_eligible,0,10,0,,normal TEP+HAI
+SMD,Zero-lag read,Z,public,all_available,0,28,0,,normal TEP+HAI
+SMD,Zero-lag read,Z,query,F_eligible,0,10,0,,normal TEP+HAI
+SMD,Zero-lag read,Z,query,all_available,0,28,0,,normal TEP+HAI
+SMD,Self-variable read,Z,public,F_eligible,10,10,1,2025,normal TEP+HAI
+SMD,Self-variable read,Z,public,all_available,28,28,1,2025,normal TEP+HAI
+SMD,Self-variable read,Z,query,F_eligible,10,10,1,2025,normal TEP+HAI
+SMD,Self-variable read,Z,query,all_available,28,28,1,2025,normal TEP+HAI
+SWAT,Fixed time coordinate,Z,public,F_eligible,1,1,1,2025,normal TEP+HAI
+SWAT,Fixed time coordinate,Z,public,all_available,1,1,1,2025,normal TEP+HAI
+SWAT,Fixed time coordinate,Z,query,F_eligible,1,1,1,2025,normal TEP+HAI
+SWAT,Fixed time coordinate,Z,query,all_available,1,1,1,2025,normal TEP+HAI
+SWAT,Fixed Fourier coordinate,Z,public,F_eligible,1,1,1,2025,normal TEP+HAI
+SWAT,Fixed Fourier coordinate,Z,public,all_available,1,1,1,2025,normal TEP+HAI
+SWAT,Fixed Fourier coordinate,Z,query,F_eligible,1,1,1,2025,normal TEP+HAI
+SWAT,Fixed Fourier coordinate,Z,query,all_available,1,1,1,2025,normal TEP+HAI
 SWAT,MMA shared baseline (project protocol),Z,public,F_eligible,1,1,1,2025,normal TEP+HAI
 SWAT,MMA shared baseline (project protocol),Z,public,all_available,1,1,1,2025,normal TEP+HAI
 SWAT,MMA shared baseline (project protocol),Z,query,F_eligible,1,1,1,2025,normal TEP+HAI
@@ -25,3 +65,7 @@ SWAT,Lag-aligned fractional masked,Z,public,F_eligible,1,1,1,2025,normal TEP+HAI
 SWAT,Lag-aligned fractional masked,Z,public,all_available,1,1,1,2025,normal TEP+HAI
 SWAT,Lag-aligned fractional masked,Z,query,F_eligible,1,1,1,2025,normal TEP+HAI
 SWAT,Lag-aligned fractional masked,Z,query,all_available,1,1,1,2025,normal TEP+HAI
+SWAT,Self-variable read,Z,public,F_eligible,1,1,1,2025,normal TEP+HAI
+SWAT,Self-variable read,Z,public,all_available,1,1,1,2025,normal TEP+HAI
+SWAT,Self-variable read,Z,query,F_eligible,1,1,1,2025,normal TEP+HAI
+SWAT,Self-variable read,Z,query,all_available,1,1,1,2025,normal TEP+HAI

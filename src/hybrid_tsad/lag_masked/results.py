@@ -1,5 +1,5 @@
 """Read only sealed score banks. No labels are available to the training package."""
-import json
+import json,time
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
@@ -9,6 +9,7 @@ from .data import ROOT,Target,tasks,write,digest
 M=["AP","ROC_AUC","VUS_PR","VUS_ROC"]
 
 def collect():
+    collect_start=time.perf_counter();collect_cpu=time.process_time()
     from ..native_fraction.revision_metrics import measure
     paths=sorted(ROOT.glob("banks/*/*/*/*/receipt.json"))
     pending=[p for p in paths if not (p.parent/"metrics.csv").exists()]
@@ -46,6 +47,11 @@ def collect():
     mechanisms=[]
     for p in ROOT.glob("mechanisms/*/*/*/metrics.csv"):
         t=pd.read_csv(p);t["seed"]=int(p.parents[2].name);t["arm"]=p.parents[1].name;t["stage"]=p.parent.name
+        receipt=json.loads((p.parent/"receipt.json").read_text())
+        t["adaptation_task"]=receipt.get("task") or "shared"
+        t["mode"]=receipt["stage"]
+        # These are the two fixed generator families, not label-selected subgroups.
+        t["family"]=np.where(t.noise.eq(.1),"platform","response")
         mechanisms.append(t)
     if mechanisms:pd.concat(mechanisms,ignore_index=True).to_csv(pub/"mechanism.csv",index=False)
     # Parent source banks and external rows are reused only after exact axis & truth-denominator checks.
@@ -93,8 +99,11 @@ def collect():
         if Path(j["output"]).exists():state="completed"
         elif (ROOT/"queue"/(j["id"]+".failed.json")).exists():state="failed"
         elif lock.exists():
-            claim=json.loads(lock.read_text())
-            state="phase_wait" if any(k.startswith("guard_for_") for k in claim) else "running"
+            try:
+                claim=json.loads(lock.read_text())
+                state="phase_wait" if any(k=="guard_for" or k.startswith("guard_for_") for k in claim) else "running"
+            except (FileNotFoundError,json.JSONDecodeError):
+                state="claim_transition"
         else:state="pending"
         key=(j["kind"],j.get("mode",j.get("stage")),state)
         counts[key]=counts.get(key,0)+1
@@ -103,10 +112,26 @@ def collect():
     completed=[]
     for p in (ROOT/"queue").glob("*.completed.json"):
         record=json.loads(p.read_text());record["job"]=p.name.removesuffix(".completed.json")
+        record["finished_epoch"]=p.stat().st_mtime
+        record["started_epoch"]=record["finished_epoch"]-record["seconds"]
         completed.append(record)
     if completed:
-        pd.DataFrame(completed).to_csv(pub/"compute.csv",index=False)
+        timing=pd.DataFrame(completed)
+        timing.to_csv(pub/"compute.csv",index=False)
+        now=time.time();cost=[]
+        for worker,g in timing.groupby("worker"):
+            end_file=ROOT/"queue"/f"worker{int(worker)}_done.json"
+            end=json.loads(end_file.read_text())["time"] if end_file.exists() else now
+            cost.append(dict(worker=int(worker),completed_jobs=len(g),
+                             completed_job_hours=g.seconds.sum()/3600,
+                             reserved_slot_envelope_hours=(end-g.started_epoch.min())/3600,
+                             envelope_definition="first job start to observation/completion; includes idle/reload gaps, not exact billed process time"))
+        pd.DataFrame(cost).to_csv(pub/"cost_summary.csv",index=False)
     write(pub/"status.json",dict(source_phases_done=len(source),adaptations_done=len(adapt),
           sealed_banks=len(paths),measured_banks=len(paths),mechanisms=len(mechanisms),
           scientific_effect="not inferred from completeness",development_exposure=True))
+    with (ROOT/"collect_runtime.jsonl").open("a") as f:
+        f.write(json.dumps(dict(epoch=time.time(),wall_seconds=time.perf_counter()-collect_start,
+                                main_cpu_seconds=time.process_time()-collect_cpu,
+                                note="CPU metric children and pre-instrumentation calls are not included in main CPU time"))+"\n")
     print(json.dumps(dict(sealed_banks=len(paths),new_metrics=len(pending),source_phases=len(source))),flush=True)

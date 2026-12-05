@@ -2,6 +2,16 @@
 \toprule
 domain & model & mode & panel & cohort & entities & expected\_entities & training\_seeds & complete\_seeds & training \\
 \midrule
+PSM & Fixed time coordinate & Z & public & F\_eligible & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+PSM & Fixed time coordinate & Z & public & all\_available & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+PSM & Fixed time coordinate & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+PSM & Fixed time coordinate & Z & query & all\_available & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+PSM & Fixed Fourier coordinate & Z & public & F\_eligible & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+PSM & Fixed Fourier coordinate & Z & public & all\_available & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+PSM & Fixed Fourier coordinate & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+PSM & Fixed Fourier coordinate & Z & query & all\_available & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+PSM & MMA shared baseline (project protocol) & U: ordinary replay & query & F\_eligible & 1 & 1 & 1 & 2025 & mixed target + normal source replay \\
+PSM & MMA shared baseline (project protocol) & U: ordinary replay & query & all\_available & 1 & 1 & 1 & 2025 & mixed target + normal source replay \\
 PSM & MMA shared baseline (project protocol) & Z & public & F\_eligible & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
 PSM & MMA shared baseline (project protocol) & Z & public & all\_available & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
 PSM & MMA shared baseline (project protocol) & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
@@ -10,8 +20,22 @@ PSM & Lag-aligned fractional masked & Z & public & F\_eligible & 1 & 1 & 1 & 202
 PSM & Lag-aligned fractional masked & Z & public & all\_available & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
 PSM & Lag-aligned fractional masked & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
 PSM & Lag-aligned fractional masked & Z & query & all\_available & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
-SMD & Fixed time coordinate & Z & public & all\_available & 0 & 28 & 0 &  & normal TEP+HAI \\
-SMD & Fixed time coordinate & Z & query & all\_available & 0 & 28 & 0 &  & normal TEP+HAI \\
+PSM & Zero-lag read & Z & public & F\_eligible & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+PSM & Zero-lag read & Z & public & all\_available & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+PSM & Zero-lag read & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+PSM & Zero-lag read & Z & query & all\_available & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+PSM & Self-variable read & Z & public & F\_eligible & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+PSM & Self-variable read & Z & public & all\_available & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+PSM & Self-variable read & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+PSM & Self-variable read & Z & query & all\_available & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+SMD & Fixed time coordinate & Z & public & F\_eligible & 10 & 10 & 1 & 2025 & normal TEP+HAI \\
+SMD & Fixed time coordinate & Z & public & all\_available & 28 & 28 & 1 & 2025 & normal TEP+HAI \\
+SMD & Fixed time coordinate & Z & query & F\_eligible & 10 & 10 & 1 & 2025 & normal TEP+HAI \\
+SMD & Fixed time coordinate & Z & query & all\_available & 28 & 28 & 1 & 2025 & normal TEP+HAI \\
+SMD & Fixed Fourier coordinate & Z & public & F\_eligible & 10 & 10 & 1 & 2025 & normal TEP+HAI \\
+SMD & Fixed Fourier coordinate & Z & public & all\_available & 28 & 28 & 1 & 2025 & normal TEP+HAI \\
+SMD & Fixed Fourier coordinate & Z & query & F\_eligible & 10 & 10 & 1 & 2025 & normal TEP+HAI \\
+SMD & Fixed Fourier coordinate & Z & query & all\_available & 28 & 28 & 1 & 2025 & normal TEP+HAI \\
 SMD & MMA shared baseline (project protocol) & Z & public & F\_eligible & 10 & 10 & 1 & 2025 & normal TEP+HAI \\
 SMD & MMA shared baseline (project protocol) & Z & public & all\_available & 28 & 28 & 1 & 2025 & normal TEP+HAI \\
 SMD & MMA shared baseline (project protocol) & Z & query & F\_eligible & 10 & 10 & 1 & 2025 & normal TEP+HAI \\
@@ -20,6 +44,22 @@ SMD & Lag-aligned fractional masked & Z & public & F\_eligible & 10 & 10 & 1 & 2
 SMD & Lag-aligned fractional masked & Z & public & all\_available & 28 & 28 & 1 & 2025 & normal TEP+HAI \\
 SMD & Lag-aligned fractional masked & Z & query & F\_eligible & 10 & 10 & 1 & 2025 & normal TEP+HAI \\
 SMD & Lag-aligned fractional masked & Z & query & all\_available & 28 & 28 & 1 & 2025 & normal TEP+HAI \\
+SMD & Zero-lag read & Z & public & F\_eligible & 0 & 10 & 0 &  & normal TEP+HAI \\
+SMD & Zero-lag read & Z & public & all\_available & 0 & 28 & 0 &  & normal TEP+HAI \\
+SMD & Zero-lag read & Z & query & F\_eligible & 0 & 10 & 0 &  & normal TEP+HAI \\
+SMD & Zero-lag read & Z & query & all\_available & 0 & 28 & 0 &  & normal TEP+HAI \\
+SMD & Self-variable read & Z & public & F\_eligible & 10 & 10 & 1 & 2025 & normal TEP+HAI \\
+SMD & Self-variable read & Z & public & all\_available & 28 & 28 & 1 & 2025 & normal TEP+HAI \\
+SMD & Self-variable read & Z & query & F\_eligible & 10 & 10 & 1 & 2025 & normal TEP+HAI \\
+SMD & Self-variable read & Z & query & all\_available & 28 & 28 & 1 & 2025 & normal TEP+HAI \\
+SWaT & Fixed time coordinate & Z & public & F\_eligible & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+SWaT & Fixed time coordinate & Z & public & all\_available & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+SWaT & Fixed time coordinate & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+SWaT & Fixed time coordinate & Z & query & all\_available & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+SWaT & Fixed Fourier coordinate & Z & public & F\_eligible & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+SWaT & Fixed Fourier coordinate & Z & public & all\_available & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+SWaT & Fixed Fourier coordinate & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+SWaT & Fixed Fourier coordinate & Z & query & all\_available & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
 SWaT & MMA shared baseline (project protocol) & Z & public & F\_eligible & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
 SWaT & MMA shared baseline (project protocol) & Z & public & all\_available & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
 SWaT & MMA shared baseline (project protocol) & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
@@ -28,5 +68,9 @@ SWaT & Lag-aligned fractional masked & Z & public & F\_eligible & 1 & 1 & 1 & 20
 SWaT & Lag-aligned fractional masked & Z & public & all\_available & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
 SWaT & Lag-aligned fractional masked & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
 SWaT & Lag-aligned fractional masked & Z & query & all\_available & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+SWaT & Self-variable read & Z & public & F\_eligible & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+SWaT & Self-variable read & Z & public & all\_available & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+SWaT & Self-variable read & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
+SWaT & Self-variable read & Z & query & all\_available & 1 & 1 & 1 & 2025 & normal TEP+HAI \\
 \bottomrule
 \end{tabular}

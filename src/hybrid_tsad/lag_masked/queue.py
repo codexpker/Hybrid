@@ -63,11 +63,23 @@ def jobs():
             check=model_path(job["seed"],job["arm"])/"selected_check.json"
             job["need"].append(str(check))
     def priority(j):
-        if j["kind"]=="source":return 0
-        if j["kind"] in ("selected_check","mechanism"):return 1
-        if j["kind"]=="score_control" or j.get("stage")=="Z":return 2
-        if j.get("mode",j.get("stage")) in ("N","scratch_N"):return 5
-        return 3 if j["seed"]==2025 else 4
+        # Readiness is never conditional on AP/AUC. Bring paired development-domain
+        # learning forward, then complete every declared device and repeat.
+        if j["kind"]=="source":return (0,)
+        if j["kind"] in ("selected_check","mechanism"):return (1,)
+        mode=j.get("mode",j.get("stage"))
+        if mode in ("N","scratch_N"):return (6,j["seed"],all_tasks.index(j["task"]))
+        if j["seed"]==2025:
+            if j["kind"]=="adapt" and mode=="S":return (2,-1)
+            if mode!="Z" and j.get("task") in ("PSM","SWAT"):
+                return (2,all_tasks.index(j["task"]),{"U":0,"S":1,"F":2,"normal_support":3,"scratch_F":4}[mode],
+                        0 if j["arm"]=="base" else 1,0 if j["kind"]=="adapt" else 1)
+            if j["kind"]=="score_control" or mode=="Z":return (3,)
+            return (4,all_tasks.index(j["task"]),{"U":0,"S":1,"F":2,"normal_support":3,"scratch_F":4}[mode],
+                    0 if j["arm"]=="base" else 1,0 if j["kind"]=="adapt" else 1)
+        # Same complete endpoint set at the two matched repetition seeds.
+        return (5,j["seed"],all_tasks.index(j["task"]) if j.get("task") else -1,
+                0 if mode=="Z" else 1)
     return sorted(result,key=priority)
 
 def source_mean(seed=2025):

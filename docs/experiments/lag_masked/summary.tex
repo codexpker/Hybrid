@@ -2,6 +2,16 @@
 \toprule
 domain & arm & stage & name & panel & cohort & expected\_entities & entities & training\_seeds & complete\_seeds & AP & ROC\_AUC & VUS\_PR & VUS\_ROC & training & model & mode \\
 \midrule
+PSM & alpha0 & Z & Z & public & F\_eligible & 1 & 1 & 1 & 2025 & 0.445109 \(\pm\) NA & 0.645828 \(\pm\) NA & 0.494658 \(\pm\) NA & 0.691026 \(\pm\) NA & normal TEP+HAI & Fixed time coordinate & Z \\
+PSM & alpha0 & Z & Z & public & all\_available & 1 & 1 & 1 & 2025 & 0.445109 \(\pm\) NA & 0.645828 \(\pm\) NA & 0.494658 \(\pm\) NA & 0.691026 \(\pm\) NA & normal TEP+HAI & Fixed time coordinate & Z \\
+PSM & alpha0 & Z & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & 0.456832 \(\pm\) NA & 0.686477 \(\pm\) NA & 0.503384 \(\pm\) NA & 0.727400 \(\pm\) NA & normal TEP+HAI & Fixed time coordinate & Z \\
+PSM & alpha0 & Z & Z & query & all\_available & 1 & 1 & 1 & 2025 & 0.456832 \(\pm\) NA & 0.686477 \(\pm\) NA & 0.503384 \(\pm\) NA & 0.727400 \(\pm\) NA & normal TEP+HAI & Fixed time coordinate & Z \\
+PSM & alpha1 & Z & Z & public & F\_eligible & 1 & 1 & 1 & 2025 & 0.456852 \(\pm\) NA & 0.650209 \(\pm\) NA & 0.506707 \(\pm\) NA & 0.694502 \(\pm\) NA & normal TEP+HAI & Fixed Fourier coordinate & Z \\
+PSM & alpha1 & Z & Z & public & all\_available & 1 & 1 & 1 & 2025 & 0.456852 \(\pm\) NA & 0.650209 \(\pm\) NA & 0.506707 \(\pm\) NA & 0.694502 \(\pm\) NA & normal TEP+HAI & Fixed Fourier coordinate & Z \\
+PSM & alpha1 & Z & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & 0.471746 \(\pm\) NA & 0.692265 \(\pm\) NA & 0.520288 \(\pm\) NA & 0.732537 \(\pm\) NA & normal TEP+HAI & Fixed Fourier coordinate & Z \\
+PSM & alpha1 & Z & Z & query & all\_available & 1 & 1 & 1 & 2025 & 0.471746 \(\pm\) NA & 0.692265 \(\pm\) NA & 0.520288 \(\pm\) NA & 0.732537 \(\pm\) NA & normal TEP+HAI & Fixed Fourier coordinate & Z \\
+PSM & base & U & U & query & F\_eligible & 1 & 1 & 1 & 2025 & 0.430475 \(\pm\) NA & 0.658152 \(\pm\) NA & 0.468050 \(\pm\) NA & 0.698312 \(\pm\) NA & mixed target + normal source replay & MMA shared baseline (project protocol) & U: ordinary replay \\
+PSM & base & U & U & query & all\_available & 1 & 1 & 1 & 2025 & 0.430475 \(\pm\) NA & 0.658152 \(\pm\) NA & 0.468050 \(\pm\) NA & 0.698312 \(\pm\) NA & mixed target + normal source replay & MMA shared baseline (project protocol) & U: ordinary replay \\
 PSM & base & Z & Z & public & F\_eligible & 1 & 1 & 1 & 2025 & 0.441687 \(\pm\) NA & 0.614717 \(\pm\) NA & 0.482033 \(\pm\) NA & 0.657382 \(\pm\) NA & normal TEP+HAI & MMA shared baseline (project protocol) & Z \\
 PSM & base & Z & Z & public & all\_available & 1 & 1 & 1 & 2025 & 0.441687 \(\pm\) NA & 0.614717 \(\pm\) NA & 0.482033 \(\pm\) NA & 0.657382 \(\pm\) NA & normal TEP+HAI & MMA shared baseline (project protocol) & Z \\
 PSM & base & Z & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & 0.442883 \(\pm\) NA & 0.650996 \(\pm\) NA & 0.485070 \(\pm\) NA & 0.691592 \(\pm\) NA & normal TEP+HAI & MMA shared baseline (project protocol) & Z \\
@@ -10,8 +20,22 @@ PSM & full & Z & Z & public & F\_eligible & 1 & 1 & 1 & 2025 & 0.471272 \(\pm\) 
 PSM & full & Z & Z & public & all\_available & 1 & 1 & 1 & 2025 & 0.471272 \(\pm\) NA & 0.645761 \(\pm\) NA & 0.522316 \(\pm\) NA & 0.690911 \(\pm\) NA & normal TEP+HAI & Lag-aligned fractional masked & Z \\
 PSM & full & Z & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & 0.492155 \(\pm\) NA & 0.693766 \(\pm\) NA & 0.543324 \(\pm\) NA & 0.734622 \(\pm\) NA & normal TEP+HAI & Lag-aligned fractional masked & Z \\
 PSM & full & Z & Z & query & all\_available & 1 & 1 & 1 & 2025 & 0.492155 \(\pm\) NA & 0.693766 \(\pm\) NA & 0.543324 \(\pm\) NA & 0.734622 \(\pm\) NA & normal TEP+HAI & Lag-aligned fractional masked & Z \\
-SMD & alpha0 & Z & Z & public & all\_available & 28 & 0 & 0 &  & NA & NA & NA & NA & normal TEP+HAI & Fixed time coordinate & Z \\
-SMD & alpha0 & Z & Z & query & all\_available & 28 & 0 & 0 &  & NA & NA & NA & NA & normal TEP+HAI & Fixed time coordinate & Z \\
+PSM & lag0 & Z & Z & public & F\_eligible & 1 & 1 & 1 & 2025 & 0.455184 \(\pm\) NA & 0.644636 \(\pm\) NA & 0.496400 \(\pm\) NA & 0.686686 \(\pm\) NA & normal TEP+HAI & Zero-lag read & Z \\
+PSM & lag0 & Z & Z & public & all\_available & 1 & 1 & 1 & 2025 & 0.455184 \(\pm\) NA & 0.644636 \(\pm\) NA & 0.496400 \(\pm\) NA & 0.686686 \(\pm\) NA & normal TEP+HAI & Zero-lag read & Z \\
+PSM & lag0 & Z & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & 0.470437 \(\pm\) NA & 0.692644 \(\pm\) NA & 0.509324 \(\pm\) NA & 0.729513 \(\pm\) NA & normal TEP+HAI & Zero-lag read & Z \\
+PSM & lag0 & Z & Z & query & all\_available & 1 & 1 & 1 & 2025 & 0.470437 \(\pm\) NA & 0.692644 \(\pm\) NA & 0.509324 \(\pm\) NA & 0.729513 \(\pm\) NA & normal TEP+HAI & Zero-lag read & Z \\
+PSM & self & Z & Z & public & F\_eligible & 1 & 1 & 1 & 2025 & 0.419340 \(\pm\) NA & 0.602002 \(\pm\) NA & 0.461067 \(\pm\) NA & 0.646021 \(\pm\) NA & normal TEP+HAI & Self-variable read & Z \\
+PSM & self & Z & Z & public & all\_available & 1 & 1 & 1 & 2025 & 0.419340 \(\pm\) NA & 0.602002 \(\pm\) NA & 0.461067 \(\pm\) NA & 0.646021 \(\pm\) NA & normal TEP+HAI & Self-variable read & Z \\
+PSM & self & Z & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & 0.416507 \(\pm\) NA & 0.634883 \(\pm\) NA & 0.459020 \(\pm\) NA & 0.676821 \(\pm\) NA & normal TEP+HAI & Self-variable read & Z \\
+PSM & self & Z & Z & query & all\_available & 1 & 1 & 1 & 2025 & 0.416507 \(\pm\) NA & 0.634883 \(\pm\) NA & 0.459020 \(\pm\) NA & 0.676821 \(\pm\) NA & normal TEP+HAI & Self-variable read & Z \\
+SMD & alpha0 & Z & Z & public & F\_eligible & 10 & 10 & 1 & 2025 & 0.473538 \(\pm\) NA & 0.824896 \(\pm\) NA & 0.464570 \(\pm\) NA & 0.844723 \(\pm\) NA & normal TEP+HAI & Fixed time coordinate & Z \\
+SMD & alpha0 & Z & Z & public & all\_available & 28 & 28 & 1 & 2025 & 0.441454 \(\pm\) NA & 0.857986 \(\pm\) NA & 0.497885 \(\pm\) NA & 0.895035 \(\pm\) NA & normal TEP+HAI & Fixed time coordinate & Z \\
+SMD & alpha0 & Z & Z & query & F\_eligible & 10 & 10 & 1 & 2025 & 0.543078 \(\pm\) NA & 0.784507 \(\pm\) NA & 0.561118 \(\pm\) NA & 0.832737 \(\pm\) NA & normal TEP+HAI & Fixed time coordinate & Z \\
+SMD & alpha0 & Z & Z & query & all\_available & 28 & 28 & 1 & 2025 & 0.486202 \(\pm\) NA & 0.835724 \(\pm\) NA & 0.550766 \(\pm\) NA & 0.882919 \(\pm\) NA & normal TEP+HAI & Fixed time coordinate & Z \\
+SMD & alpha1 & Z & Z & public & F\_eligible & 10 & 10 & 1 & 2025 & 0.468037 \(\pm\) NA & 0.829169 \(\pm\) NA & 0.473688 \(\pm\) NA & 0.865024 \(\pm\) NA & normal TEP+HAI & Fixed Fourier coordinate & Z \\
+SMD & alpha1 & Z & Z & public & all\_available & 28 & 28 & 1 & 2025 & 0.435970 \(\pm\) NA & 0.856733 \(\pm\) NA & 0.502079 \(\pm\) NA & 0.900450 \(\pm\) NA & normal TEP+HAI & Fixed Fourier coordinate & Z \\
+SMD & alpha1 & Z & Z & query & F\_eligible & 10 & 10 & 1 & 2025 & 0.535438 \(\pm\) NA & 0.820259 \(\pm\) NA & 0.551039 \(\pm\) NA & 0.862803 \(\pm\) NA & normal TEP+HAI & Fixed Fourier coordinate & Z \\
+SMD & alpha1 & Z & Z & query & all\_available & 28 & 28 & 1 & 2025 & 0.478417 \(\pm\) NA & 0.846127 \(\pm\) NA & 0.544838 \(\pm\) NA & 0.892452 \(\pm\) NA & normal TEP+HAI & Fixed Fourier coordinate & Z \\
 SMD & base & Z & Z & public & F\_eligible & 10 & 10 & 1 & 2025 & 0.452407 \(\pm\) NA & 0.809960 \(\pm\) NA & 0.466002 \(\pm\) NA & 0.867289 \(\pm\) NA & normal TEP+HAI & MMA shared baseline (project protocol) & Z \\
 SMD & base & Z & Z & public & all\_available & 28 & 28 & 1 & 2025 & 0.449978 \(\pm\) NA & 0.838207 \(\pm\) NA & 0.483116 \(\pm\) NA & 0.894891 \(\pm\) NA & normal TEP+HAI & MMA shared baseline (project protocol) & Z \\
 SMD & base & Z & Z & query & F\_eligible & 10 & 10 & 1 & 2025 & 0.538777 \(\pm\) NA & 0.830473 \(\pm\) NA & 0.530168 \(\pm\) NA & 0.890674 \(\pm\) NA & normal TEP+HAI & MMA shared baseline (project protocol) & Z \\
@@ -20,6 +44,22 @@ SMD & full & Z & Z & public & F\_eligible & 10 & 10 & 1 & 2025 & 0.479409 \(\pm\
 SMD & full & Z & Z & public & all\_available & 28 & 28 & 1 & 2025 & 0.450010 \(\pm\) NA & 0.859823 \(\pm\) NA & 0.511119 \(\pm\) NA & 0.901674 \(\pm\) NA & normal TEP+HAI & Lag-aligned fractional masked & Z \\
 SMD & full & Z & Z & query & F\_eligible & 10 & 10 & 1 & 2025 & 0.531212 \(\pm\) NA & 0.810791 \(\pm\) NA & 0.556568 \(\pm\) NA & 0.850169 \(\pm\) NA & normal TEP+HAI & Lag-aligned fractional masked & Z \\
 SMD & full & Z & Z & query & all\_available & 28 & 28 & 1 & 2025 & 0.486674 \(\pm\) NA & 0.848981 \(\pm\) NA & 0.553610 \(\pm\) NA & 0.892842 \(\pm\) NA & normal TEP+HAI & Lag-aligned fractional masked & Z \\
+SMD & lag0 & Z & Z & public & F\_eligible & 10 & 0 & 0 &  & NA & NA & NA & NA & normal TEP+HAI & Zero-lag read & Z \\
+SMD & lag0 & Z & Z & public & all\_available & 28 & 0 & 0 &  & NA & NA & NA & NA & normal TEP+HAI & Zero-lag read & Z \\
+SMD & lag0 & Z & Z & query & F\_eligible & 10 & 0 & 0 &  & NA & NA & NA & NA & normal TEP+HAI & Zero-lag read & Z \\
+SMD & lag0 & Z & Z & query & all\_available & 28 & 0 & 0 &  & NA & NA & NA & NA & normal TEP+HAI & Zero-lag read & Z \\
+SMD & self & Z & Z & public & F\_eligible & 10 & 10 & 1 & 2025 & 0.463483 \(\pm\) NA & 0.813379 \(\pm\) NA & 0.483186 \(\pm\) NA & 0.871028 \(\pm\) NA & normal TEP+HAI & Self-variable read & Z \\
+SMD & self & Z & Z & public & all\_available & 28 & 28 & 1 & 2025 & 0.457443 \(\pm\) NA & 0.842849 \(\pm\) NA & 0.499409 \(\pm\) NA & 0.898815 \(\pm\) NA & normal TEP+HAI & Self-variable read & Z \\
+SMD & self & Z & Z & query & F\_eligible & 10 & 10 & 1 & 2025 & 0.556248 \(\pm\) NA & 0.835004 \(\pm\) NA & 0.546278 \(\pm\) NA & 0.895097 \(\pm\) NA & normal TEP+HAI & Self-variable read & Z \\
+SMD & self & Z & Z & query & all\_available & 28 & 28 & 1 & 2025 & 0.504781 \(\pm\) NA & 0.845463 \(\pm\) NA & 0.540294 \(\pm\) NA & 0.902734 \(\pm\) NA & normal TEP+HAI & Self-variable read & Z \\
+SWaT & alpha0 & Z & Z & public & F\_eligible & 1 & 1 & 1 & 2025 & 0.714276 \(\pm\) NA & 0.827712 \(\pm\) NA & 0.557633 \(\pm\) NA & 0.755695 \(\pm\) NA & normal TEP+HAI & Fixed time coordinate & Z \\
+SWaT & alpha0 & Z & Z & public & all\_available & 1 & 1 & 1 & 2025 & 0.714276 \(\pm\) NA & 0.827712 \(\pm\) NA & 0.557633 \(\pm\) NA & 0.755695 \(\pm\) NA & normal TEP+HAI & Fixed time coordinate & Z \\
+SWaT & alpha0 & Z & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & 0.780841 \(\pm\) NA & 0.861370 \(\pm\) NA & 0.674507 \(\pm\) NA & 0.813446 \(\pm\) NA & normal TEP+HAI & Fixed time coordinate & Z \\
+SWaT & alpha0 & Z & Z & query & all\_available & 1 & 1 & 1 & 2025 & 0.780841 \(\pm\) NA & 0.861370 \(\pm\) NA & 0.674507 \(\pm\) NA & 0.813446 \(\pm\) NA & normal TEP+HAI & Fixed time coordinate & Z \\
+SWaT & alpha1 & Z & Z & public & F\_eligible & 1 & 1 & 1 & 2025 & 0.701425 \(\pm\) NA & 0.823846 \(\pm\) NA & 0.489496 \(\pm\) NA & 0.708702 \(\pm\) NA & normal TEP+HAI & Fixed Fourier coordinate & Z \\
+SWaT & alpha1 & Z & Z & public & all\_available & 1 & 1 & 1 & 2025 & 0.701425 \(\pm\) NA & 0.823846 \(\pm\) NA & 0.489496 \(\pm\) NA & 0.708702 \(\pm\) NA & normal TEP+HAI & Fixed Fourier coordinate & Z \\
+SWaT & alpha1 & Z & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & 0.767431 \(\pm\) NA & 0.858127 \(\pm\) NA & 0.615518 \(\pm\) NA & 0.768651 \(\pm\) NA & normal TEP+HAI & Fixed Fourier coordinate & Z \\
+SWaT & alpha1 & Z & Z & query & all\_available & 1 & 1 & 1 & 2025 & 0.767431 \(\pm\) NA & 0.858127 \(\pm\) NA & 0.615518 \(\pm\) NA & 0.768651 \(\pm\) NA & normal TEP+HAI & Fixed Fourier coordinate & Z \\
 SWaT & base & Z & Z & public & F\_eligible & 1 & 1 & 1 & 2025 & 0.718508 \(\pm\) NA & 0.816313 \(\pm\) NA & 0.517796 \(\pm\) NA & 0.706551 \(\pm\) NA & normal TEP+HAI & MMA shared baseline (project protocol) & Z \\
 SWaT & base & Z & Z & public & all\_available & 1 & 1 & 1 & 2025 & 0.718508 \(\pm\) NA & 0.816313 \(\pm\) NA & 0.517796 \(\pm\) NA & 0.706551 \(\pm\) NA & normal TEP+HAI & MMA shared baseline (project protocol) & Z \\
 SWaT & base & Z & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & 0.785739 \(\pm\) NA & 0.851423 \(\pm\) NA & 0.653322 \(\pm\) NA & 0.793882 \(\pm\) NA & normal TEP+HAI & MMA shared baseline (project protocol) & Z \\
@@ -28,5 +68,9 @@ SWaT & full & Z & Z & public & F\_eligible & 1 & 1 & 1 & 2025 & 0.708789 \(\pm\)
 SWaT & full & Z & Z & public & all\_available & 1 & 1 & 1 & 2025 & 0.708789 \(\pm\) NA & 0.823162 \(\pm\) NA & 0.471154 \(\pm\) NA & 0.682610 \(\pm\) NA & normal TEP+HAI & Lag-aligned fractional masked & Z \\
 SWaT & full & Z & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & 0.777798 \(\pm\) NA & 0.860809 \(\pm\) NA & 0.613766 \(\pm\) NA & 0.760726 \(\pm\) NA & normal TEP+HAI & Lag-aligned fractional masked & Z \\
 SWaT & full & Z & Z & query & all\_available & 1 & 1 & 1 & 2025 & 0.777798 \(\pm\) NA & 0.860809 \(\pm\) NA & 0.613766 \(\pm\) NA & 0.760726 \(\pm\) NA & normal TEP+HAI & Lag-aligned fractional masked & Z \\
+SWaT & self & Z & Z & public & F\_eligible & 1 & 1 & 1 & 2025 & 0.716718 \(\pm\) NA & 0.821906 \(\pm\) NA & 0.564032 \(\pm\) NA & 0.752825 \(\pm\) NA & normal TEP+HAI & Self-variable read & Z \\
+SWaT & self & Z & Z & public & all\_available & 1 & 1 & 1 & 2025 & 0.716718 \(\pm\) NA & 0.821906 \(\pm\) NA & 0.564032 \(\pm\) NA & 0.752825 \(\pm\) NA & normal TEP+HAI & Self-variable read & Z \\
+SWaT & self & Z & Z & query & F\_eligible & 1 & 1 & 1 & 2025 & 0.782420 \(\pm\) NA & 0.856000 \(\pm\) NA & 0.673040 \(\pm\) NA & 0.811865 \(\pm\) NA & normal TEP+HAI & Self-variable read & Z \\
+SWaT & self & Z & Z & query & all\_available & 1 & 1 & 1 & 2025 & 0.782420 \(\pm\) NA & 0.856000 \(\pm\) NA & 0.673040 \(\pm\) NA & 0.811865 \(\pm\) NA & normal TEP+HAI & Self-variable read & Z \\
 \bottomrule
 \end{tabular}

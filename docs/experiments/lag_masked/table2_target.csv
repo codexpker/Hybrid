@@ -1,4 +1,6 @@
 domain,arm,stage,name,panel,cohort,expected_entities,entities,training_seeds,complete_seeds,AP,AP_sd,ROC_AUC,ROC_AUC_sd,VUS_PR,VUS_PR_sd,VUS_ROC,VUS_ROC_sd,training,model,mode
+PSM,base,U,U,query,F_eligible,1,1,1,2025,0.430475253758404,,0.6581522225970801,,0.4680495070165267,,0.6983117229784888,,mixed target + normal source replay,MMA shared baseline (project protocol),U: ordinary replay
+PSM,base,U,U,query,all_available,1,1,1,2025,0.430475253758404,,0.6581522225970801,,0.4680495070165267,,0.6983117229784888,,mixed target + normal source replay,MMA shared baseline (project protocol),U: ordinary replay
 PSM,base,Z,Z,query,F_eligible,1,1,1,2025,0.4428827264838061,,0.6509960319597017,,0.4850703983052417,,0.6915921310924842,,normal TEP+HAI,MMA shared baseline (project protocol),Z
 PSM,base,Z,Z,query,all_available,1,1,1,2025,0.4428827264838061,,0.6509960319597017,,0.4850703983052417,,0.6915921310924842,,normal TEP+HAI,MMA shared baseline (project protocol),Z
 PSM,full,Z,Z,query,F_eligible,1,1,1,2025,0.492154833023084,,0.6937657107366013,,0.5433244445973211,,0.734622063157679,,normal TEP+HAI,Lag-aligned fractional masked,Z
