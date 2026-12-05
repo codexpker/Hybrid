@@ -1,13 +1,17 @@
 kind,mode,status,count
-source,warm,running,3
-source,source,pending,10
-mechanism,Z,pending,10
+source,warm,completed,3
+source,source,completed,10
+selected_check,,completed,10
+mechanism,Z,completed,10
 mechanism,S,pending,2
 mechanism,U,pending,4
 mechanism,F,pending,4
 mechanism,normal_support,pending,4
 mechanism,scratch_F,pending,4
-score,Z,pending,300
+score,Z,completed,63
+score,Z,running,4
+score,Z,pending,233
+score_control,Z,pending,60
 adapt,S,pending,6
 score,S,pending,180
 adapt,U,pending,180
@@ -22,4 +26,3 @@ adapt,N,pending,180
 score,N,pending,180
 adapt,scratch_N,pending,180
 score,scratch_N,pending,180
-score_control,Z,pending,60

@@ -32,7 +32,9 @@ def build(root):
             text=text.rename(columns={"domain":"Dataset","model":"Method","mode":"Setting","cohort":"Cohort",
                                       "ROC_AUC":"ROC-AUC","VUS_PR":"VUS-PR","VUS_ROC":"VUS-ROC"})
         (root/(name+".md")).write_text(text.fillna("NA").to_markdown(index=False,floatfmt=".6f")+"\n",encoding="utf-8")
-        (root/(name+".tex")).write_text(text.to_latex(index=False,escape=True,na_rep="NA",float_format="%.6f"),encoding="utf-8")
+        latex=text.to_latex(index=False,escape=True,na_rep="NA",float_format="%.6f")
+        latex=latex.replace("\u00b1",r"\(\pm\)")
+        (root/(name+".tex")).write_text(latex,encoding="utf-8")
     if (root/"scope.csv").exists():emit(pd.read_csv(root/"scope.csv"),"execution_scope")
     source_plot(root)
     if not (root/"entity.csv").exists():return

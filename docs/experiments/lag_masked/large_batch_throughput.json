@@ -1,0 +1,56 @@
+[
+  {
+    "task": "PSM",
+    "batch": 64,
+    "seconds_per_endpoint": 0.003069463801997093,
+    "peak_memory": 514267136
+  },
+  {
+    "task": "PSM",
+    "batch": 256,
+    "seconds_per_endpoint": 0.002922860567802369,
+    "peak_memory": 2017906688
+  },
+  {
+    "task": "PSM",
+    "batch": 512,
+    "seconds_per_endpoint": 0.0029136299035599222,
+    "peak_memory": 4014889984
+  },
+  {
+    "task": "SWAT",
+    "batch": 64,
+    "seconds_per_endpoint": 0.003985997735677908,
+    "peak_memory": 4014889984
+  },
+  {
+    "task": "SWAT",
+    "batch": 256,
+    "seconds_per_endpoint": 0.0037864060480690873,
+    "peak_memory": 4014889984
+  },
+  {
+    "task": "SWAT",
+    "batch": 512,
+    "seconds_per_endpoint": 0.003725458601669137,
+    "peak_memory": 5390457344
+  },
+  {
+    "task": "machine-1-1",
+    "batch": 64,
+    "seconds_per_endpoint": 0.004955844281842777,
+    "peak_memory": 5390457344
+  },
+  {
+    "task": "machine-1-1",
+    "batch": 256,
+    "seconds_per_endpoint": 0.00468096344169074,
+    "peak_memory": 5390457344
+  },
+  {
+    "task": "machine-1-1",
+    "batch": 512,
+    "seconds_per_endpoint": 0.004675055001219637,
+    "peak_memory": 7196677632
+  }
+]

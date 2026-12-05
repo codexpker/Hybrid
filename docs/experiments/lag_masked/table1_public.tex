@@ -1,0 +1,32 @@
+\begin{tabular}{llllllll}
+\toprule
+Dataset & Method & Setting & permission & AP & ROC-AUC & VUS-PR & VUS-ROC \\
+\midrule
+PSM & MMA shared baseline (project protocol) & Z & Normal source + target scaler & 0.441687 \(\pm\) NA & 0.614717 \(\pm\) NA & 0.482033 \(\pm\) NA & 0.657382 \(\pm\) NA \\
+PSM & Lag-aligned fractional masked & Z & Normal source + target scaler & 0.471272 \(\pm\) NA & 0.645761 \(\pm\) NA & 0.522316 \(\pm\) NA & 0.690911 \(\pm\) NA \\
+SMD & MMA shared baseline (project protocol) & Z & Normal source + target scaler & 0.449978 \(\pm\) NA & 0.838207 \(\pm\) NA & 0.483116 \(\pm\) NA & 0.894891 \(\pm\) NA \\
+SMD & Lag-aligned fractional masked & Z & Normal source + target scaler & 0.450010 \(\pm\) NA & 0.859823 \(\pm\) NA & 0.511119 \(\pm\) NA & 0.901674 \(\pm\) NA \\
+SWaT & MMA shared baseline (project protocol) & Z & Normal source + target scaler & 0.718508 \(\pm\) NA & 0.816313 \(\pm\) NA & 0.517796 \(\pm\) NA & 0.706551 \(\pm\) NA \\
+SWaT & Lag-aligned fractional masked & Z & Normal source + target scaler & 0.708789 \(\pm\) NA & 0.823162 \(\pm\) NA & 0.471154 \(\pm\) NA & 0.682610 \(\pm\) NA \\
+PSM & 4c working reference & Archived reference & Normal source + target scaler & 0.458411 \(\pm\) 0.017277 & 0.655512 \(\pm\) 0.007822 & 0.493876 \(\pm\) 0.013934 & 0.684474 \(\pm\) 0.005458 \\
+PSM & CATCH & Archived reference & Target normal training & 0.437276 \(\pm\) 0.008436 & 0.646114 \(\pm\) 0.006077 & 0.527617 \(\pm\) 0.008656 & 0.695567 \(\pm\) 0.006674 \\
+PSM & DADA & Archived reference & Official pretrained + target scaler & 0.396643 \(\pm\) NA & 0.604112 \(\pm\) NA & 0.440513 \(\pm\) NA & 0.651205 \(\pm\) NA \\
+PSM & LEFT & Archived reference & Target normal training & 0.577412 \(\pm\) NA & 0.775419 \(\pm\) NA & 0.574606 \(\pm\) NA & 0.784912 \(\pm\) NA \\
+PSM & Level deviation & Archived reference & Target normal statistics & 0.439256 \(\pm\) NA & 0.653728 \(\pm\) NA & 0.448187 \(\pm\) NA & 0.655545 \(\pm\) NA \\
+PSM & PCA & Archived reference & Target normal training & 0.534686 \(\pm\) NA & 0.792039 \(\pm\) NA & 0.529244 \(\pm\) NA & 0.765728 \(\pm\) NA \\
+PSM & TimeRCD & Archived reference & Official pretrained + target scaler & 0.303209 \(\pm\) NA & 0.476468 \(\pm\) NA & 0.349912 \(\pm\) NA & 0.532348 \(\pm\) NA \\
+PSM & TimeRadar (official pretrained) & Archived reference & Official pretrained + target scaler & 0.494071 \(\pm\) NA & 0.714661 \(\pm\) NA & 0.462378 \(\pm\) NA & 0.654056 \(\pm\) NA \\
+SMD & 4c working reference & Archived reference & Normal source + target scaler & 0.252454 \(\pm\) 0.017094 & 0.799513 \(\pm\) 0.009363 & 0.303018 \(\pm\) 0.019069 & 0.857742 \(\pm\) 0.009033 \\
+SMD & DADA & Archived reference & Official pretrained + target scaler & 0.415220 \(\pm\) NA & 0.850334 \(\pm\) NA & 0.475637 \(\pm\) NA & 0.898659 \(\pm\) NA \\
+SMD & LEFT & Archived reference & Target normal training & 0.499277 \(\pm\) NA & 0.877592 \(\pm\) NA & 0.542618 \(\pm\) NA & 0.917325 \(\pm\) NA \\
+SMD & Level deviation & Archived reference & Target normal statistics & 0.422062 \(\pm\) NA & 0.789872 \(\pm\) NA & 0.420655 \(\pm\) NA & 0.854446 \(\pm\) NA \\
+SMD & TimeRCD & Archived reference & Official pretrained + target scaler & 0.474035 \(\pm\) NA & 0.859204 \(\pm\) NA & 0.516894 \(\pm\) NA & 0.909403 \(\pm\) NA \\
+SMD & TimeRadar (official pretrained) & Archived reference & Official pretrained + target scaler & 0.445019 \(\pm\) NA & 0.811898 \(\pm\) NA & 0.467439 \(\pm\) NA & 0.868794 \(\pm\) NA \\
+SWaT & 4c working reference & Archived reference & Normal source + target scaler & 0.691880 \(\pm\) 0.002585 & 0.809369 \(\pm\) 0.000500 & 0.548734 \(\pm\) 0.008604 & 0.703238 \(\pm\) 0.002533 \\
+SWaT & DADA & Archived reference & Official pretrained + target scaler & 0.507774 \(\pm\) NA & 0.799337 \(\pm\) NA & 0.434901 \(\pm\) NA & 0.764781 \(\pm\) NA \\
+SWaT & LEFT & Archived reference & Target normal training & 0.543882 \(\pm\) NA & 0.820670 \(\pm\) NA & 0.534722 \(\pm\) NA & 0.809097 \(\pm\) NA \\
+SWaT & Level deviation & Archived reference & Target normal statistics & 0.744804 \(\pm\) NA & 0.831599 \(\pm\) NA & 0.464239 \(\pm\) NA & 0.643780 \(\pm\) NA \\
+SWaT & TimeRCD & Archived reference & Official pretrained + target scaler & 0.217393 \(\pm\) NA & 0.676516 \(\pm\) NA & 0.208880 \(\pm\) NA & 0.640861 \(\pm\) NA \\
+SWaT & TimeRadar (official pretrained) & Archived reference & Official pretrained + target scaler & 0.734178 \(\pm\) NA & 0.839639 \(\pm\) NA & 0.475467 \(\pm\) NA & 0.671378 \(\pm\) NA \\
+\bottomrule
+\end{tabular}

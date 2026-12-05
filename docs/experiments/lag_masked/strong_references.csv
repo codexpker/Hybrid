@@ -1,0 +1,23 @@
+domain,arm,entities,AP,ROC_AUC,VUS_PR,VUS_ROC,training,availability
+PSM,4c working reference,1,0.4584107465916795,0.6555116065968427,0.49387596637614983,0.6844735392437086,TEP+HAI normal source; inherited target scaler,original 72-point model endpoint
+PSM,CATCH_0,1,0.4469045882163832,0.6523068011386359,0.5365073510296628,0.7014996564400297,Target normal FIT and SELECT; FIT-only scaler,Offline W192; score available at window end
+PSM,CATCH_1,1,0.4311832228902286,0.6401603529301446,0.519215110182124,0.68834137745624,Target normal FIT and SELECT; FIT-only scaler,Offline W192; score available at window end
+PSM,CATCH_2,1,0.4337404294225065,0.6458740981753563,0.5271289140393621,0.6968585829882757,Target normal FIT and SELECT; FIT-only scaler,Offline W192; score available at window end
+PSM,DADA,1,0.3966426109111979,0.6041119865181984,0.440512768134347,0.6512052625710136,"Official checkpoint, target full normal training scaler only",Offline W100; score available at window end
+PSM,LEFT,1,0.5774118560432544,0.7754187671908939,0.5746057998542804,0.7849115534570855,Target-normal FIT and SELECT with full normal-prefix scaler,Offline W192; score available at window end
+PSM,Level deviation,1,0.4392557846258382,0.6537281242777129,0.448186567780637,0.6555454883275319,No learned parameters; uses TimeRadar's target-normal scaler,Per timestamp
+PSM,PCA,1,0.534685930842544,0.7920388227949632,0.5292436973523394,0.7657284906475266,Target normal FIT-only scaler and PCA,Per timestamp
+PSM,TimeRCD,1,0.3032091780245623,0.476467991648434,0.3499124116585045,0.5323484767392148,"Official checkpoint, target FIT-only scaler",Offline W5000; score available at actual window end
+PSM,official,1,0.4940705151834776,0.7146606787099439,0.4623783857921453,0.6540560213520267,"Official pretrained TimeRadar, target normal scaler only",Causal at TimeRadar W100 endpoint
+SMD,4c working reference,28,0.25245384268988175,0.7995125134226435,0.30301811307154153,0.857742311550985,TEP+HAI normal source; inherited target scaler,original 72-point model endpoint
+SMD,DADA,28,0.41521961572729155,0.8503339263607821,0.4756372071994552,0.8986589110002187,"Official checkpoint, target full normal training scaler only",Offline W100; score available at window end
+SMD,LEFT,28,0.49927697288210376,0.8775922227706452,0.542618329571319,0.917324829083567,Target-normal FIT and SELECT with full normal-prefix scaler,Offline W192; score available at window end
+SMD,Level deviation,28,0.422062154694578,0.789871555489358,0.4206552485315157,0.8544457729780872,No learned parameters; uses TimeRadar's target-normal scaler,Per timestamp
+SMD,TimeRCD,28,0.47403507299309716,0.8592036067030472,0.5168943926788411,0.9094030453415334,"Official checkpoint, target FIT-only scaler",Offline W5000; score available at actual window end
+SMD,official,28,0.44501939558231857,0.8118980310585212,0.46743947348935533,0.8687939619366578,"Official pretrained TimeRadar, target normal scaler only",Causal at TimeRadar W100 endpoint
+SWAT,4c working reference,1,0.6918795453134718,0.8093691685820416,0.5487340135617024,0.7032378879349724,TEP+HAI normal source; inherited target scaler,original 72-point model endpoint
+SWAT,DADA,1,0.5077739493656271,0.7993366206881545,0.4349010254038749,0.7647806685974375,"Official checkpoint, target full normal training scaler only",Offline W100; score available at window end
+SWAT,LEFT,1,0.5438815746092021,0.8206702247620887,0.5347221011793893,0.8090966737393136,Target-normal FIT and SELECT with full normal-prefix scaler,Offline W192; score available at window end
+SWAT,Level deviation,1,0.7448043188708093,0.8315988921319855,0.464239405302472,0.643780064181934,No learned parameters; uses TimeRadar's target-normal scaler,Per timestamp
+SWAT,TimeRCD,1,0.2173932203308024,0.67651585044712,0.2088800162118148,0.6408610219385739,"Official checkpoint, target FIT-only scaler",Offline W5000; score available at actual window end
+SWAT,official,1,0.7341782302742839,0.8396390990314524,0.475466863328892,0.671378163513329,"Official pretrained TimeRadar, target normal scaler only",Causal at TimeRadar W100 endpoint

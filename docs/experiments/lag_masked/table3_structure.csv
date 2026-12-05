@@ -1,0 +1,8 @@
+domain,arm,stage,name,panel,cohort,expected_entities,entities,training_seeds,complete_seeds,AP,AP_sd,ROC_AUC,ROC_AUC_sd,VUS_PR,VUS_PR_sd,VUS_ROC,VUS_ROC_sd,training,model,mode
+PSM,base,Z,Z,public,all_available,1,1,1,2025,0.4416867234260619,,0.6147165926315845,,0.4820327137822305,,0.6573824995893849,,normal TEP+HAI,MMA shared baseline (project protocol),Z
+PSM,full,Z,Z,public,all_available,1,1,1,2025,0.4712722473196903,,0.6457608334970003,,0.5223159283076285,,0.690910842293991,,normal TEP+HAI,Lag-aligned fractional masked,Z
+SMD,alpha0,Z,Z,public,all_available,28,0,0,,,,,,,,,,normal TEP+HAI,Fixed time coordinate,Z
+SMD,base,Z,Z,public,all_available,28,28,1,2025,0.4499782820286428,,0.8382071655762336,,0.48311590337494864,,0.8948914955566166,,normal TEP+HAI,MMA shared baseline (project protocol),Z
+SMD,full,Z,Z,public,all_available,28,28,1,2025,0.4500103088033235,,0.859822837775208,,0.5111187143775054,,0.9016739764979562,,normal TEP+HAI,Lag-aligned fractional masked,Z
+SWAT,base,Z,Z,public,all_available,1,1,1,2025,0.7185077562946837,,0.8163130702228847,,0.5177957839138176,,0.7065507317177858,,normal TEP+HAI,MMA shared baseline (project protocol),Z
+SWAT,full,Z,Z,public,all_available,1,1,1,2025,0.708789498440045,,0.8231619279505858,,0.4711542289160079,,0.6826097746625515,,normal TEP+HAI,Lag-aligned fractional masked,Z

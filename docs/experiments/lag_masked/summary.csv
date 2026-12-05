@@ -1,0 +1,27 @@
+domain,arm,stage,name,panel,cohort,expected_entities,entities,training_seeds,complete_seeds,AP,AP_sd,ROC_AUC,ROC_AUC_sd,VUS_PR,VUS_PR_sd,VUS_ROC,VUS_ROC_sd,training,model,mode
+PSM,base,Z,Z,public,F_eligible,1,1,1,2025,0.4416867234260619,,0.6147165926315845,,0.4820327137822305,,0.6573824995893849,,normal TEP+HAI,MMA shared baseline (project protocol),Z
+PSM,base,Z,Z,public,all_available,1,1,1,2025,0.4416867234260619,,0.6147165926315845,,0.4820327137822305,,0.6573824995893849,,normal TEP+HAI,MMA shared baseline (project protocol),Z
+PSM,base,Z,Z,query,F_eligible,1,1,1,2025,0.4428827264838061,,0.6509960319597017,,0.4850703983052417,,0.6915921310924842,,normal TEP+HAI,MMA shared baseline (project protocol),Z
+PSM,base,Z,Z,query,all_available,1,1,1,2025,0.4428827264838061,,0.6509960319597017,,0.4850703983052417,,0.6915921310924842,,normal TEP+HAI,MMA shared baseline (project protocol),Z
+PSM,full,Z,Z,public,F_eligible,1,1,1,2025,0.4712722473196903,,0.6457608334970003,,0.5223159283076285,,0.690910842293991,,normal TEP+HAI,Lag-aligned fractional masked,Z
+PSM,full,Z,Z,public,all_available,1,1,1,2025,0.4712722473196903,,0.6457608334970003,,0.5223159283076285,,0.690910842293991,,normal TEP+HAI,Lag-aligned fractional masked,Z
+PSM,full,Z,Z,query,F_eligible,1,1,1,2025,0.492154833023084,,0.6937657107366013,,0.5433244445973211,,0.734622063157679,,normal TEP+HAI,Lag-aligned fractional masked,Z
+PSM,full,Z,Z,query,all_available,1,1,1,2025,0.492154833023084,,0.6937657107366013,,0.5433244445973211,,0.734622063157679,,normal TEP+HAI,Lag-aligned fractional masked,Z
+SMD,alpha0,Z,Z,public,all_available,28,0,0,,,,,,,,,,normal TEP+HAI,Fixed time coordinate,Z
+SMD,alpha0,Z,Z,query,all_available,28,0,0,,,,,,,,,,normal TEP+HAI,Fixed time coordinate,Z
+SMD,base,Z,Z,public,F_eligible,10,10,1,2025,0.4524067963742283,,0.8099598625307595,,0.4660023291326961,,0.8672892561972615,,normal TEP+HAI,MMA shared baseline (project protocol),Z
+SMD,base,Z,Z,public,all_available,28,28,1,2025,0.4499782820286428,,0.8382071655762336,,0.48311590337494864,,0.8948914955566166,,normal TEP+HAI,MMA shared baseline (project protocol),Z
+SMD,base,Z,Z,query,F_eligible,10,10,1,2025,0.5387768541137695,,0.8304728063608936,,0.5301684126450394,,0.8906738049364117,,normal TEP+HAI,MMA shared baseline (project protocol),Z
+SMD,base,Z,Z,query,all_available,28,28,1,2025,0.493827460116282,,0.8399754787787111,,0.5240346181445553,,0.8982933376695839,,normal TEP+HAI,MMA shared baseline (project protocol),Z
+SMD,full,Z,Z,public,F_eligible,10,10,1,2025,0.4794090957126295,,0.8206605708138432,,0.47936199189089646,,0.8549009396636281,,normal TEP+HAI,Lag-aligned fractional masked,Z
+SMD,full,Z,Z,public,all_available,28,28,1,2025,0.4500103088033235,,0.859822837775208,,0.5111187143775054,,0.9016739764979562,,normal TEP+HAI,Lag-aligned fractional masked,Z
+SMD,full,Z,Z,query,F_eligible,10,10,1,2025,0.5312119277279731,,0.8107909635029399,,0.5565675361399015,,0.8501690002588909,,normal TEP+HAI,Lag-aligned fractional masked,Z
+SMD,full,Z,Z,query,all_available,28,28,1,2025,0.4866741027875632,,0.8489805728193861,,0.5536098859457989,,0.8928418486855885,,normal TEP+HAI,Lag-aligned fractional masked,Z
+SWAT,base,Z,Z,public,F_eligible,1,1,1,2025,0.7185077562946837,,0.8163130702228847,,0.5177957839138176,,0.7065507317177858,,normal TEP+HAI,MMA shared baseline (project protocol),Z
+SWAT,base,Z,Z,public,all_available,1,1,1,2025,0.7185077562946837,,0.8163130702228847,,0.5177957839138176,,0.7065507317177858,,normal TEP+HAI,MMA shared baseline (project protocol),Z
+SWAT,base,Z,Z,query,F_eligible,1,1,1,2025,0.7857388100354882,,0.8514233603816963,,0.6533224747967903,,0.7938815454508602,,normal TEP+HAI,MMA shared baseline (project protocol),Z
+SWAT,base,Z,Z,query,all_available,1,1,1,2025,0.7857388100354882,,0.8514233603816963,,0.6533224747967903,,0.7938815454508602,,normal TEP+HAI,MMA shared baseline (project protocol),Z
+SWAT,full,Z,Z,public,F_eligible,1,1,1,2025,0.708789498440045,,0.8231619279505858,,0.4711542289160079,,0.6826097746625515,,normal TEP+HAI,Lag-aligned fractional masked,Z
+SWAT,full,Z,Z,public,all_available,1,1,1,2025,0.708789498440045,,0.8231619279505858,,0.4711542289160079,,0.6826097746625515,,normal TEP+HAI,Lag-aligned fractional masked,Z
+SWAT,full,Z,Z,query,F_eligible,1,1,1,2025,0.7777979914362908,,0.8608090800997148,,0.6137664254148059,,0.7607255170363899,,normal TEP+HAI,Lag-aligned fractional masked,Z
+SWAT,full,Z,Z,query,all_available,1,1,1,2025,0.7777979914362908,,0.8608090800997148,,0.6137664254148059,,0.7607255170363899,,normal TEP+HAI,Lag-aligned fractional masked,Z

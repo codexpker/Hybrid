@@ -1,0 +1,28 @@
+\begin{tabular}{llrrrrrll}
+\toprule
+domain & arm & entities & AP & ROC\_AUC & VUS\_PR & VUS\_ROC & training & availability \\
+\midrule
+PSM & 4c working reference & 1 & 0.458411 & 0.655512 & 0.493876 & 0.684474 & TEP+HAI normal source; inherited target scaler & original 72-point model endpoint \\
+PSM & CATCH\_0 & 1 & 0.446905 & 0.652307 & 0.536507 & 0.701500 & Target normal FIT and SELECT; FIT-only scaler & Offline W192; score available at window end \\
+PSM & CATCH\_1 & 1 & 0.431183 & 0.640160 & 0.519215 & 0.688341 & Target normal FIT and SELECT; FIT-only scaler & Offline W192; score available at window end \\
+PSM & CATCH\_2 & 1 & 0.433740 & 0.645874 & 0.527129 & 0.696859 & Target normal FIT and SELECT; FIT-only scaler & Offline W192; score available at window end \\
+PSM & DADA & 1 & 0.396643 & 0.604112 & 0.440513 & 0.651205 & Official checkpoint, target full normal training scaler only & Offline W100; score available at window end \\
+PSM & LEFT & 1 & 0.577412 & 0.775419 & 0.574606 & 0.784912 & Target-normal FIT and SELECT with full normal-prefix scaler & Offline W192; score available at window end \\
+PSM & Level deviation & 1 & 0.439256 & 0.653728 & 0.448187 & 0.655545 & No learned parameters; uses TimeRadar's target-normal scaler & Per timestamp \\
+PSM & PCA & 1 & 0.534686 & 0.792039 & 0.529244 & 0.765728 & Target normal FIT-only scaler and PCA & Per timestamp \\
+PSM & TimeRCD & 1 & 0.303209 & 0.476468 & 0.349912 & 0.532348 & Official checkpoint, target FIT-only scaler & Offline W5000; score available at actual window end \\
+PSM & official & 1 & 0.494071 & 0.714661 & 0.462378 & 0.654056 & Official pretrained TimeRadar, target normal scaler only & Causal at TimeRadar W100 endpoint \\
+SMD & 4c working reference & 28 & 0.252454 & 0.799513 & 0.303018 & 0.857742 & TEP+HAI normal source; inherited target scaler & original 72-point model endpoint \\
+SMD & DADA & 28 & 0.415220 & 0.850334 & 0.475637 & 0.898659 & Official checkpoint, target full normal training scaler only & Offline W100; score available at window end \\
+SMD & LEFT & 28 & 0.499277 & 0.877592 & 0.542618 & 0.917325 & Target-normal FIT and SELECT with full normal-prefix scaler & Offline W192; score available at window end \\
+SMD & Level deviation & 28 & 0.422062 & 0.789872 & 0.420655 & 0.854446 & No learned parameters; uses TimeRadar's target-normal scaler & Per timestamp \\
+SMD & TimeRCD & 28 & 0.474035 & 0.859204 & 0.516894 & 0.909403 & Official checkpoint, target FIT-only scaler & Offline W5000; score available at actual window end \\
+SMD & official & 28 & 0.445019 & 0.811898 & 0.467439 & 0.868794 & Official pretrained TimeRadar, target normal scaler only & Causal at TimeRadar W100 endpoint \\
+SWaT & 4c working reference & 1 & 0.691880 & 0.809369 & 0.548734 & 0.703238 & TEP+HAI normal source; inherited target scaler & original 72-point model endpoint \\
+SWaT & DADA & 1 & 0.507774 & 0.799337 & 0.434901 & 0.764781 & Official checkpoint, target full normal training scaler only & Offline W100; score available at window end \\
+SWaT & LEFT & 1 & 0.543882 & 0.820670 & 0.534722 & 0.809097 & Target-normal FIT and SELECT with full normal-prefix scaler & Offline W192; score available at window end \\
+SWaT & Level deviation & 1 & 0.744804 & 0.831599 & 0.464239 & 0.643780 & No learned parameters; uses TimeRadar's target-normal scaler & Per timestamp \\
+SWaT & TimeRCD & 1 & 0.217393 & 0.676516 & 0.208880 & 0.640861 & Official checkpoint, target FIT-only scaler & Offline W5000; score available at actual window end \\
+SWaT & official & 1 & 0.734178 & 0.839639 & 0.475467 & 0.671378 & Official pretrained TimeRadar, target normal scaler only & Causal at TimeRadar W100 endpoint \\
+\bottomrule
+\end{tabular}
