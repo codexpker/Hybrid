@@ -234,11 +234,11 @@
 | machine-2-3  |   2027 | full  | F              | False      | NA: original support qualification insufficient | NA                 | NA                 | NA                 | NA                 |
 | machine-2-3  |   2027 | full  | normal_support | False      | NA: original support qualification insufficient | NA                 | NA                 | NA                 | NA                 |
 | machine-2-3  |   2027 | full  | scratch_F      | False      | NA: original support qualification insufficient | NA                 | NA                 | NA                 | NA                 |
-| machine-2-4  |   2025 | base  | F              | True       | pending                                         | NA                 | NA                 | NA                 | NA                 |
-| machine-2-4  |   2025 | base  | normal_support | True       | pending                                         | NA                 | NA                 | NA                 | NA                 |
-| machine-2-4  |   2025 | base  | scratch_F      | True       | pending                                         | NA                 | NA                 | NA                 | NA                 |
-| machine-2-4  |   2025 | full  | F              | True       | pending                                         | NA                 | NA                 | NA                 | NA                 |
-| machine-2-4  |   2025 | full  | normal_support | True       | pending                                         | NA                 | NA                 | NA                 | NA                 |
+| machine-2-4  |   2025 | base  | F              | True       | sealed                                          | 0.5740664119455683 | 0.9072005328693384 | 0.5798893473038779 | 0.9254407588792752 |
+| machine-2-4  |   2025 | base  | normal_support | True       | sealed                                          | 0.441114508575599  | 0.769242482736121  | 0.480154263798385  | 0.8497113337273315 |
+| machine-2-4  |   2025 | base  | scratch_F      | True       | sealed                                          | 0.6484636768864981 | 0.9251595889293674 | 0.658558104253769  | 0.9404196939915648 |
+| machine-2-4  |   2025 | full  | F              | True       | sealed                                          | 0.672622887422526  | 0.9230062530585612 | 0.6751630589223014 | 0.9385440899045946 |
+| machine-2-4  |   2025 | full  | normal_support | True       | sealed                                          | 0.4914408591376125 | 0.7886718775488011 | 0.5332153265497448 | 0.8648854368927633 |
 | machine-2-4  |   2025 | full  | scratch_F      | True       | pending                                         | NA                 | NA                 | NA                 | NA                 |
 | machine-2-4  |   2026 | base  | F              | True       | pending                                         | NA                 | NA                 | NA                 | NA                 |
 | machine-2-4  |   2026 | base  | normal_support | True       | pending                                         | NA                 | NA                 | NA                 | NA                 |
