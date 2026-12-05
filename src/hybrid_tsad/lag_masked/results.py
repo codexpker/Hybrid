@@ -89,9 +89,13 @@ def collect():
     manifest=jobs()
     counts={}
     for j in manifest:
-        state="completed" if Path(j["output"]).exists() else (
-            "failed" if (ROOT/"queue"/(j["id"]+".failed.json")).exists() else
-            "running" if (ROOT/"queue"/(j["id"]+".lock")).exists() else "pending")
+        lock=ROOT/"queue"/(j["id"]+".lock")
+        if Path(j["output"]).exists():state="completed"
+        elif (ROOT/"queue"/(j["id"]+".failed.json")).exists():state="failed"
+        elif lock.exists():
+            claim=json.loads(lock.read_text())
+            state="phase_wait" if any(k.startswith("guard_for_") for k in claim) else "running"
+        else:state="pending"
         key=(j["kind"],j.get("mode",j.get("stage")),state)
         counts[key]=counts.get(key,0)+1
     scope=[dict(kind=k[0],mode=k[1],status=k[2],count=v) for k,v in counts.items()]

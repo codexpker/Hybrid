@@ -4,20 +4,29 @@
   "files": {
     "config.py": {
       "upstream": "config/patchDetectorConfig.py",
-      "upstream_sha256": "0ac82591897d93c93bdeff3e290f03fefe9b9ad33e22a904ad17d49f739a8f26"
+      "checkout_bytes_sha256": "0ac82591897d93c93bdeff3e290f03fefe9b9ad33e22a904ad17d49f739a8f26",
+      "upstream_sha256": "d6e935d35a8aa1305644345e695d0eec9c23b58639cb46e6403d80f451736068",
+      "git_blob": "da8b2abfa757776c793e544db1bd7273ea1e7b86"
     },
     "utility.py": {
       "upstream": "model/utility.py",
-      "upstream_sha256": "fc3bdd5a617018019e470346891907c6c710770092477647be05b36616e06b66"
+      "checkout_bytes_sha256": "fc3bdd5a617018019e470346891907c6c710770092477647be05b36616e06b66",
+      "upstream_sha256": "c5902d4b4dc21dd5d89464a557caf9b83778da61432e36fae29977d315a15115",
+      "git_blob": "e1926de9f949e98580083f51d54032734bc5bfed"
     },
     "mixer.py": {
       "upstream": "model/PatchTSMixerLayer.py",
-      "upstream_sha256": "e8b273ca0131c4051063f4f8483218286baf2295dbe869d82ce11813279c4250"
+      "checkout_bytes_sha256": "e8b273ca0131c4051063f4f8483218286baf2295dbe869d82ce11813279c4250",
+      "upstream_sha256": "6ea0538646191cea4e2d61123c82cf48fa1ddf431492b1931569385b0c622125",
+      "git_blob": "e7da188f98971530cc237aa00b320267fca23640"
     },
     "contrast.py": {
       "upstream": "model/PatchContrastLayer.py",
-      "upstream_sha256": "a1c54785fb0212be3c0c880a08f52eeac7cceb3fff66f8d9baf7705a728aa399",
-      "extraction": "contrastive_loss and complete contrast encoder classes; unused Transformation/demo/visualization imports omitted"
+      "extraction": "contrastive_loss and complete contrast encoder classes; unused Transformation/demo/visualization imports omitted",
+      "checkout_bytes_sha256": "a1c54785fb0212be3c0c880a08f52eeac7cceb3fff66f8d9baf7705a728aa399",
+      "upstream_sha256": "7effd1677d2eeae276a316adb653820f2eaf26a3380156ccff313dacab16ab76",
+      "git_blob": "02a757afed2ba8e628bd81d27add432281eb8a37"
     }
-  }
+  },
+  "hash_convention": "upstream_sha256 hashes canonical Git blob bytes; checkout_bytes_sha256 records the Windows inspected copy (CRLF may differ)."
 }

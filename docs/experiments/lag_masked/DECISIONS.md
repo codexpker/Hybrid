@@ -19,3 +19,5 @@ These are fixed routine choices needed to make the user's single design runnable
 - No learned weights, dense raw observations, private raw documents or intermediate full-network feature banks enter Git.
 
 - Target and each source domain use separate deterministic per-step RNG resets for training masks/dropout. Deleting the target term inS therefore preserves source data indices AND source stochastic forward plans, not only batch counts. This was fixed before any adaptation started.
+
+- AdamW uses its explicit actual defaults beta=(0.9,0.999), eps=1e-8 for all modes, alongside the declared learning rates, weight decay1e-4 and clip1. This does not inherit historical TimeRadar Adam settings.

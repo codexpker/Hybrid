@@ -24,7 +24,7 @@ def build(root):
         if "domain" in text:text["domain"]=text.domain.replace({"SWAT":"SWaT"})
         for m in M:
             if m in text and m+"_sd" in text:
-                text[m]=[f"{a:.6f} ± {b:.6f}" if pd.notna(b) else f"{a:.6f} ± NA" for a,b in zip(text[m],text[m+"_sd"])]
+                text[m]=["NA" if pd.isna(a) else f"{a:.6f} \u00b1 {b:.6f}" if pd.notna(b) else f"{a:.6f} \u00b1 NA" for a,b in zip(text[m],text[m+"_sd"])]
         text=text.drop(columns=[m+"_sd" for m in M if m+"_sd" in text])
         if columns is not None:
             text=text[[k for k in columns if k in text]]
@@ -153,6 +153,38 @@ def build(root):
             rows.append(dict(domain=d,arm=a,entities=nn,**{m:g[m].mean() for m in M},
                              training=g.training.iloc[0],availability=g.availability.iloc[0]))
         emit(pd.DataFrame(rows),"strong_references")
+        # Aggregate devices BEFORE archived model repeats, retaining true repeat semantics.
+        r["ref_model"]=r.arm.str.replace(r"CATCH_\d+$","CATCH",regex=True)
+        r["repeat"]=r.seed.fillna(0) if "seed" in r else 0
+        catch=r.arm.str.startswith("CATCH_")
+        r.loc[catch,"repeat"]=r.loc[catch,"arm"].str.rsplit("_",n=1).str[-1].astype(int)
+        pubrows=[]
+        for (domain,model),g in r[r.panel.eq("public")].groupby(["domain","ref_model"]):
+            expected=28 if domain=="SMD" else 1
+            byseed=[]
+            for repeat,z in g.groupby("repeat"):
+                if z.task.nunique()==expected:byseed.append(z[M].mean())
+            values=pd.DataFrame(byseed,columns=M)
+            row=dict(domain=domain,arm=model,model={"official":"TimeRadar (official pretrained)"}.get(model,model),
+                     stage="Z",mode="Archived reference",entities=expected if len(values) else 0,
+                     expected_entities=expected,training_seeds=len(values),
+                     training=g.training.iloc[0],availability=g.availability.iloc[0])
+            for m in M:row[m]=values[m].mean();row[m+"_sd"]=values[m].std(ddof=1)
+            pubrows.append(row)
+        refs=pd.DataFrame(pubrows);emit(refs,"reference_summary")
+        new=sm[(sm.panel=="public") & sm.cohort.eq("all_available") & sm.arm.isin(["base","full"]) & sm.stage.isin(["Z","N","scratch_N"])].copy()
+        new["availability"]="Causal at W192 endpoint"
+        combined=pd.concat([new,refs],ignore_index=True,sort=False)
+        def permission(row):
+            if row["stage"] in ("N","scratch_N"):return "Target normal + source replay"
+            if row["arm"] in ("base","full","4c working reference"):return "Normal source + target scaler"
+            if row["arm"] in ("official","DADA","TimeRCD"):return "Official pretrained + target scaler"
+            if row["arm"]=="Level deviation":return "Target normal statistics"
+            return "Target normal training"
+        combined["permission"]=combined.apply(permission,axis=1)
+        emit(combined,"table1_public",["domain","model","mode","permission",*M])
+        emit(combined[["domain","model","mode","entities","expected_entities","training_seeds","training","availability"]],
+             "table1_permissions_and_statistics")
     if (root/"mechanism.csv").exists():
         emit(pd.read_csv(root/"mechanism.csv"),"table3_mechanism")
 if __name__=="__main__":
