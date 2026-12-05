@@ -1,21 +1,28 @@
 {
-  "epoch": 1796481946.1346679,
-  "remaining_jobs": 1638,
+  "epoch": 1796491698.1492243,
+  "planned_jobs": 2109,
+  "completed_jobs": 674,
+  "remaining_jobs": 1435,
   "remaining_adaptation_endpoints": {
-    "scratch_F": 61,
-    "U": 152,
-    "F": 60,
-    "normal_support": 60,
-    "S": 4,
+    "scratch_F": 45,
+    "U": 116,
+    "F": 44,
+    "normal_support": 44,
+    "S": 2,
     "N": 180,
     "scratch_N": 180
   },
-  "projected_remaining_process_hours": 103.47871026833852,
-  "four_card_ideal_hours": 25.86967756708463,
+  "projected_remaining_process_hours": 98.23561095201302,
+  "four_card_ideal_hours": 24.558902738003255,
+  "remaining_process_hours_by_kind": {
+    "score": 17.712664257354195,
+    "adapt": 80.52294669465883
+  },
+  "unmeasured_jobs": [],
   "low_high_throughput_scenarios": [
-    82.78296821467082,
-    139.696258862257
+    78.58848876161042,
+    132.61807478521757
   ],
   "scenarios_not_statistical_confidence_intervals": true,
-  "assumptions": "Observed median by job kind/mode/arm; N and scratch_N use U timing until measured. Full durations include in-flight jobs; target and channel differences plus CPU publishing and final tail idle are not modeled."
+  "assumptions": "Matched job kind/mode/arm/task medians where observed, then pooled medians. N/scratch_N fall back to N or U training; their public scoring falls back to Z. Full durations include in-flight jobs. CPU publishing, channel/domain variation and final tail idle are not modeled."
 }

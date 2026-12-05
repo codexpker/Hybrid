@@ -1,5 +1,7 @@
 """Read only sealed score banks. No labels are available to the training package."""
 import json,time
+from collections import defaultdict,Counter
+from statistics import median
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
@@ -27,6 +29,38 @@ def collect():
     except Timeout:
         print(json.dumps(dict(collect_busy=True)),flush=True)
         return False
+
+def remaining_projection(manifest,completed):
+    """Read-only scheduling estimate; never consult labels, metrics or losses."""
+    lookup={j["id"]:j for j in manifest}
+    timings=defaultdict(list)
+    for record in completed:
+        j=lookup.get(record["job"])
+        if j is None:continue  # Superseded implementation repairs are costs, not timing matches.
+        kind=j["kind"];mode=j.get("mode",j.get("stage"));arm=j["arm"];task=j.get("task")
+        # A source job's task=None key occurs twice; count each duration once.
+        for key in set(((kind,mode,arm,task),(kind,mode,arm,None),(kind,None,arm,None),(kind,None,None,None))):
+            timings[key].append(record["seconds"])
+    remaining=[j for j in manifest if not Path(j["output"]).exists()]
+    totals=defaultdict(float);unmeasured=[]
+    for j in remaining:
+        kind=j["kind"];mode=j.get("mode",j.get("stage"));arm=j["arm"];task=j.get("task")
+        modes=[mode]
+        if kind=="adapt" and mode in ("N","scratch_N"):modes += ["N","U"]
+        if kind=="score" and mode in ("N","scratch_N"):modes += ["Z"]
+        keys=[(kind,m,arm,task) for m in dict.fromkeys(modes)]
+        keys += [(kind,m,arm,None) for m in dict.fromkeys(modes)]
+        keys += [(kind,None,arm,None),(kind,None,None,None)]
+        samples=next((timings[k] for k in keys if timings[k]),None)
+        if samples:totals[kind]+=median(samples)/3600
+        else:unmeasured.append(j["id"])
+    hours=sum(totals.values())
+    return dict(epoch=time.time(),planned_jobs=len(manifest),completed_jobs=len(manifest)-len(remaining),
+        remaining_jobs=len(remaining),remaining_adaptation_endpoints=dict(Counter(j["mode"] for j in remaining if j["kind"]=="adapt")),
+        projected_remaining_process_hours=hours,four_card_ideal_hours=hours/4,
+        remaining_process_hours_by_kind=dict(totals),unmeasured_jobs=unmeasured,
+        low_high_throughput_scenarios=[hours*.8,hours*1.35],scenarios_not_statistical_confidence_intervals=True,
+        assumptions="Matched job kind/mode/arm/task medians where observed, then pooled medians. N/scratch_N fall back to N or U training; their public scoring falls back to Z. Full durations include in-flight jobs. CPU publishing, channel/domain variation and final tail idle are not modeled.")
 
 def _collect():
     collect_start=time.perf_counter();collect_cpu=time.process_time()
@@ -125,7 +159,7 @@ def _collect():
     if references:pd.DataFrame(references).to_csv(pub/"references.csv",index=False)
     from .queue import jobs
     manifest=jobs()
-    counts={}
+    counts={};progress=[]
     for j in manifest:
         lock=ROOT/"queue"/(j["id"]+".lock")
         if correcting_rank_panel and j.get("mode",j.get("stage"))=="scratch_F":state="correction_pending"
@@ -140,12 +174,16 @@ def _collect():
         else:state="pending"
         key=(j["kind"],j.get("mode",j.get("stage")),state)
         counts[key]=counts.get(key,0)+1
+        progress.append(dict(seed=j["seed"],arm=j["arm"],kind=key[0],mode=key[1],status=state))
     scope=[dict(kind=k[0],mode=k[1],status=k[2],count=v) for k,v in counts.items()]
     auxiliary_mechanisms=sum(bool(json.loads(p.read_text()).get("intervention"))
                              for p in ROOT.glob("mechanisms/*/*/*/receipt.json"))
     if auxiliary_mechanisms:
         scope.append(dict(kind="mechanism_readout_control",mode="Z",status="completed",count=auxiliary_mechanisms))
     pd.DataFrame(scope).to_csv(pub/"scope.csv",index=False)
+    endpoint=pd.DataFrame(progress).groupby(["seed","arm","kind","mode"],dropna=False).status.value_counts().unstack(fill_value=0)
+    endpoint["planned"]=endpoint.sum(axis=1)
+    endpoint.reset_index().to_csv(pub/"endpoint_progress.csv",index=False)
     completed=[]
     completion_paths=list((ROOT/"queue").glob("*.completed.json"))+list((ROOT/"archives").glob("*/queue/*.completed.json"))
     for p in completion_paths:
@@ -168,12 +206,13 @@ def _collect():
                              reserved_slot_envelope_hours=(end-g.started_epoch.min())/3600,
                              envelope_definition="first job start to observation/completion; includes idle/reload gaps, not exact billed process time"))
         pd.DataFrame(cost).to_csv(pub/"cost_summary.csv",index=False)
+    write(pub/"remaining_projection.json",remaining_projection(manifest,completed))
     aux=[]
     for p in ROOT.glob("*_cost.json"):
         v=json.loads(p.read_text())
         if "seconds" in v:aux.append(dict(operation=p.stem,seconds=v["seconds"],process_hours=v["seconds"]/3600))
     if aux:pd.DataFrame(aux).to_csv(pub/"auxiliary_compute.csv",index=False)
-    write(pub/"status.json",dict(source_phases_done=len(source),adaptations_done=len(adapt),
+    write(pub/"status.json",dict(as_of_epoch=time.time(),source_phases_done=len(source),adaptations_done=len(adapt),
           sealed_banks=len(paths),measured_banks=len(paths),mechanisms=len(mechanisms),
           scientific_effect="not inferred from completeness",development_exposure=True))
     with (ROOT/"collect_runtime.jsonl").open("a") as f:

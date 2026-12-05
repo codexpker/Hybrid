@@ -21,3 +21,7 @@ These are fixed routine choices needed to make the user's single design runnable
 - Target and each source domain use separate deterministic per-step RNG resets for training masks/dropout. Deleting the target term inS therefore preserves source data indices AND source stochastic forward plans, not only batch counts. This was fixed before any adaptation started.
 
 - AdamW uses its explicit actual defaults beta=(0.9,0.999), eps=1e-8 for all modes, alongside the declared learning rates, weight decay1e-4 and clip1. This does not inherit historical TimeRadar Adam settings.
+
+## 2026-12-06: reporting-only maintenance
+
+The fixed2109-job matrix is unchanged. Result collection now exports planned/completed/running counts by seed, arm and job type, and an actual-duration forecast that never reads labels, metrics or losses. N and scratch-N use measured N/U timing until their own measurements exist; forecasts explicitly retain that uncertainty. The builder additionally emits same-axis N−Z, N−U, N−scratch-N and full-N−base-N differences when those endpoints become available. These are permission-separated descriptive comparisons, not rules for choosing U. No model, input, optimizer, mask, score or training endpoint was changed or restarted. Existing metric and reconstruction checks were reused.

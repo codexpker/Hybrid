@@ -96,6 +96,7 @@ def build(root):
         latex=latex.replace("\u00b1",r"\(\pm\)")
         (root/(name+".tex")).write_text(latex,encoding="utf-8")
     if (root/"scope.csv").exists():emit(read_csv(root/"scope.csv"),"execution_scope")
+    if (root/"endpoint_progress.csv").exists():emit(read_csv(root/"endpoint_progress.csv"),"endpoint_progress")
     if (root/"archived_rank_panel64.csv").exists():
         emit(read_csv(root/"archived_rank_panel64.csv"),"archived_rank_panel64")
     source_plot(root)
@@ -163,7 +164,12 @@ def build(root):
                  ("base","F","base","Z"),("base","normal_support","base","Z"),
                  ("full","Z","base","Z"),("alpha0","Z","full","Z"),("alpha1","Z","full","Z"),
                  ("self","Z","full","Z"),("lag0","Z","full","Z"),
-                 ("full","Z_alpha_override","full","Z"),("full","Z_break_kv","full","Z")]
+                 ("full","Z_alpha_override","full","Z"),("full","Z_break_kv","full","Z"),
+                 # Descriptive permission contrasts, never a way to select U from N.
+                 ("full","N","full","Z"),("full","N","full","U"),
+                 ("full","N","full","scratch_N"),("base","N","base","Z"),
+                 ("base","N","base","U"),("base","N","base","scratch_N"),
+                 ("full","N","base","N")]
     for la,ls,ra,rs in comparisons:
         a=e[(e.arm==la)&(e.stage==ls)].set_index(["task","seed","panel","start","stop"])
         b=e[(e.arm==ra)&(e.stage==rs)].set_index(["task","seed","panel","start","stop"])

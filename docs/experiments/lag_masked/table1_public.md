@@ -3,11 +3,11 @@ In-progress development snapshot. Metrics use raw [0,1] units. Sample SD is acro
 | Dataset   | Method                                 | Setting            | permission                          | AP                  | ROC-AUC             | VUS-PR              | VUS-ROC             |
 |:----------|:---------------------------------------|:-------------------|:------------------------------------|:--------------------|:--------------------|:--------------------|:--------------------|
 | PSM       | MMA shared baseline (project protocol) | Z                  | Normal source + target scaler       | 0.443364 ± 0.002373 | 0.616284 ± 0.002217 | 0.483491 ± 0.002063 | 0.658798 ± 0.002002 |
-| PSM       | Lag-aligned fractional masked          | Z                  | Normal source + target scaler       | 0.471272 ± NA       | 0.645761 ± NA       | 0.522316 ± NA       | 0.690911 ± NA       |
+| PSM       | Lag-aligned fractional masked          | Z                  | Normal source + target scaler       | 0.462511 ± 0.012391 | 0.636016 ± 0.013782 | 0.511043 ± 0.015943 | 0.680667 ± 0.014488 |
 | SMD       | MMA shared baseline (project protocol) | Z                  | Normal source + target scaler       | 0.449978 ± NA       | 0.838207 ± NA       | 0.483116 ± NA       | 0.894891 ± NA       |
 | SMD       | Lag-aligned fractional masked          | Z                  | Normal source + target scaler       | 0.450010 ± NA       | 0.859823 ± NA       | 0.511119 ± NA       | 0.901674 ± NA       |
 | SWaT      | MMA shared baseline (project protocol) | Z                  | Normal source + target scaler       | 0.717977 ± 0.000750 | 0.815425 ± 0.001255 | 0.514748 ± 0.004310 | 0.705677 ± 0.001235 |
-| SWaT      | Lag-aligned fractional masked          | Z                  | Normal source + target scaler       | 0.708789 ± NA       | 0.823162 ± NA       | 0.471154 ± NA       | 0.682610 ± NA       |
+| SWaT      | Lag-aligned fractional masked          | Z                  | Normal source + target scaler       | 0.721864 ± 0.018491 | 0.824705 ± 0.002182 | 0.477989 ± 0.009666 | 0.680975 ± 0.002312 |
 | PSM       | 4c working reference                   | Archived reference | Normal source + target scaler       | 0.458411 ± 0.017277 | 0.655512 ± 0.007822 | 0.493876 ± 0.013934 | 0.684474 ± 0.005458 |
 | PSM       | CATCH                                  | Archived reference | Target normal training              | 0.437276 ± 0.008436 | 0.646114 ± 0.006077 | 0.527617 ± 0.008656 | 0.695567 ± 0.006674 |
 | PSM       | DADA                                   | Archived reference | Official pretrained + target scaler | 0.396643 ± NA       | 0.604112 ± NA       | 0.440513 ± NA       | 0.651205 ± NA       |
