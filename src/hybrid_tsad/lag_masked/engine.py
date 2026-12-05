@@ -1,11 +1,17 @@
 """One full-network fitting and streaming scoring API for source and Z/U/N/F."""
-import csv,json,time,math,os
+import csv,json,time,math,os,hashlib
 from pathlib import Path
 import numpy as np
 import torch
 from torch.nn import functional as F
 from .model import MaskedDetector,mask_pair,evaluation_masks
 from .data import ROOT,Source,Target,write,digest,gather
+
+# Captured at process import, before any later deployment can change disk files.
+_CODE_FILES=sorted(Path(__file__).parent.rglob("*.py"))
+CODE_SHA=hashlib.sha256(b"".join(
+    str(p.relative_to(Path(__file__).parent)).replace(chr(92),"/").encode()+b"\0"+
+    p.read_bytes().replace(b"\r\n",b"\n") for p in _CODE_FILES)).hexdigest()
 
 def configure(seed):
     torch.set_num_threads(1)
@@ -17,8 +23,10 @@ def model_path(seed,arm,stage="source",task=None):
 
 def save(path,m,opt,step,**meta):
     path.parent.mkdir(parents=True,exist_ok=True)
+    tmp=path.with_name(path.name+".tmp")
     torch.save(dict(model=m.state_dict(),optimizer=opt.state_dict() if opt else None,
-                    step=step,arm=m.arm,**meta),path)
+                    step=step,arm=m.arm,code=CODE_SHA,**meta),tmp)
+    os.replace(tmp,path)
 
 def load(path):
     z=torch.load(path,map_location="cpu",weights_only=False)
@@ -39,6 +47,8 @@ def source_loss(model,src,panel,domain,micro=4):
     a=np.asarray(vals);return (a[:,0,None]*a[:,1:]).sum(0)/a[:,0].sum()
 
 def train_source(seed,arm,stage="source",micro=4):
+    if stage not in ("warm","source") or (stage=="warm" and arm!="base"):
+        raise ValueError((arm,stage))
     dst=model_path(seed,arm,stage)
     if (dst/"done.json").exists():return
     configure(seed);src=Source()
@@ -133,11 +143,14 @@ def train_target(seed,arm,mode,task=None,micro=4):
     dst=model_path(seed,arm,mode,task)
     if (dst/"done.json").exists():return
     configure(seed+44000);src=Source()
+    if mode not in ("U","S","N","scratch_N","F","normal_support","scratch_F"):
+        raise ValueError(mode)
     parent=model_path(seed,arm)/"selected.pt"
-    m,_=load(parent);scale=fit_scale(seed,arm,m,src)
+    scale=None
     if mode in ("scratch_F","scratch_N"):
-        # Shared architecture initialization; no source learned weights. Normal source replay remains.
+        # No project network or learned project score statistic is loaded.
         configure(seed);m=MaskedDetector(arm).cuda()
+        initialization=f"random architecture seed{seed}; no project network pretraining"
         # Scratch F must use its OWN lawful SOURCE FIT score scale.
         if mode=="scratch_F":
             vals=[]
@@ -149,6 +162,10 @@ def train_target(seed,arm,mode,task=None,micro=4):
                         z=rows[j:j+micro];x=torch.as_tensor(src.windows(d,[r[0] for r in z],[r[1] for r in z]),device="cuda")
                         vals.extend(m.score(x).cpu().tolist())
             v=np.asarray(vals);scale=max(float(np.median(np.abs(v-np.median(v)))),1e-6)
+    else:
+        m,_=load(parent)
+        initialization=f"source checkpoint {digest(parent)}"
+        if mode in ("F","normal_support"):scale=fit_scale(seed,arm,m,src)
     target=None if mode=="S" else Target(task)
     is_f=mode in ("F","normal_support","scratch_F")
     if is_f and not target.identity["eligible"]:raise ValueError("Pre-existing F qualification insufficient")
@@ -156,7 +173,7 @@ def train_target(seed,arm,mode,task=None,micro=4):
     plan,sha=src.schedule(seed,"adapt",2000,8)
     opt=torch.optim.AdamW(m.parameters(),lr=1e-4,weight_decay=1e-4)
     dst.mkdir(parents=True,exist_ok=True)
-    if not (dst/"initial.pt").exists():save(dst/"initial.pt",m,opt,0,parent=str(parent),plan=sha,rank_scale=scale)
+    if not (dst/"initial.pt").exists():save(dst/"initial.pt",m,opt,0,parent=initialization,reference_z=str(parent),plan=sha,rank_scale=scale)
     nfit=nselect=None
     rng=np.random.default_rng(7012025)
     if mode in ("N","scratch_N"):
@@ -173,13 +190,15 @@ def train_target(seed,arm,mode,task=None,micro=4):
         start-=records[-1]["seconds"]
     for step in range(begin,count):
         m.train();opt.zero_grad(set_to_none=True);losses={}
-        torch.manual_seed(seed*1000000+step)
+        torch.manual_seed(seed*1000000+step*10)
         if mode!="S":
             key="copy" if is_f else "u"
             x=(gather(nfit,normal_plan[step]) if mode in ("N","scratch_N")
                else target.get(target.plan[key][step]))
             losses["target"]=fit_batch(m,x,1.,micro)
         for d in range(2):
+            # Source masking/dropout is identical in U and S even when target forward is removed.
+            torch.manual_seed(seed*1000000+step*10+d+1)
             x=torch.as_tensor(src.windows(d,plan[f"id{d}"][step],plan[f"end{d}"][step]),device="cuda")
             losses[f"source{d}"]=fit_batch(m,x,.5,micro)
         if mode in ("F","scratch_F"):
@@ -200,10 +219,12 @@ def train_target(seed,arm,mode,task=None,micro=4):
             row=dict(step=step+1,seconds=time.perf_counter()-start,grad=grad,**losses)
             with (dst/"curve.jsonl").open("a") as f:f.write(json.dumps(row)+"\n")
             print(json.dumps(dict(task=task,arm=arm,mode=mode,**row)),flush=True)
-            save(dst/"latest.pt",m,opt,step+1,parent=str(parent),plan=sha,rank_scale=scale)
-    save(dst/"final.pt",m,opt,count,parent=str(parent),plan=sha,rank_scale=scale)
+            save(dst/"latest.pt",m,opt,step+1,parent=initialization,reference_z=str(parent),plan=sha,rank_scale=scale)
+    save(dst/"final.pt",m,opt,count,parent=initialization,reference_z=str(parent),plan=sha,rank_scale=scale)
     write(dst/"done.json",dict(seed=seed,arm=arm,mode=mode,task=task,steps=count,
-             parent=digest(parent),plan=sha,rank_scale=scale,seconds=time.perf_counter()-start,
+             parent=(digest(parent) if mode not in ("scratch_F","scratch_N") else digest(dst/"initial.pt")),
+             reference_z=digest(parent),initialization=initialization,
+             plan=sha,rank_scale=scale,seconds=time.perf_counter()-start,
              checkpoint=digest(dst/"final.pt"),target_labels_read=False,
              support_qualification=target.f_qualification if is_f else None))
     if nselect is not None:
@@ -243,5 +264,5 @@ def score_target(seed,arm,stage,task,batch=16,intervention=None):
     write(dst/"receipt.json",dict(task=task,seed=seed,variant="lag_masked_"+arm+"_"+name,
           parent=digest(path),bank=digest(dst/"scores.npz"),input=dict(target.identity,panels=score_panels),
           checkpoint=str(path),intervention=intervention,support_qualification=target.f_qualification,seconds=time.perf_counter()-start,
-          window=192,available="window endpoint only",mask_pairs=5))
+          window=192,available="window endpoint only",mask_pairs=5,code=CODE_SHA))
     print(json.dumps(dict(scored=task,arm=arm,stage=stage,seconds=time.perf_counter()-start)),flush=True)

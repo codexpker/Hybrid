@@ -1,5 +1,6 @@
 """Versioned W192 schedules over existing lawful records; no label imports."""
 import hashlib,json,os
+from functools import lru_cache
 from pathlib import Path
 import numpy as np
 import torch
@@ -28,9 +29,18 @@ def gather(x,ends,device="cuda"):
         raise ValueError(("Illegal W192 footprint",ends.min(),ends.max(),len(x)))
     return torch.as_tensor(np.asarray(x[ends[:,None]+np.arange(-W+1,1)]).astype("float32"),device=device)
 
+@lru_cache(maxsize=1)
+def source_records():
+    # Reuse immutable preprocessed observations, NEVER trainable features.
+    groups=normal_groups("source")
+    for domains in groups.values():
+        for records in domains:
+            for record in records:record.flags.writeable=False
+    return groups
+
 class Source:
     def __init__(self):
-        self.groups=normal_groups("source")
+        self.groups=source_records()
     def schedule(self,seed,phase,steps,count):
         path=ROOT/"plans"/f"{seed}_{phase}_{steps}_{count}.npz"
         if not path.exists():
@@ -101,6 +111,8 @@ class Target:
                     tmp=path.with_name(path.name+f".{os.getpid()}.tmp.npz")
                     np.savez_compressed(tmp,**{k:self.plan[k] for k in ("copy","negative","positive","weights")})
                     os.replace(tmp,path)
+                with np.load(path) as old:
+                    assert all(np.array_equal(old[k],self.plan[k]) for k in ("copy","negative","positive","weights"))
                 self.f_qualification["new_plan_sha"]=digest(path)
     def get(self,ends,device="cuda"):
         return gather(self.x,np.asarray(ends)-self.origin,device)

@@ -1,0 +1,23 @@
+{
+  "ordinary_normal_loss": 0.10855474323034286,
+  "ranking_loss": 0.32522052526474,
+  "gradients": {
+    "encoder": 1.3855190574520966,
+    "head": 0.18421262818681022,
+    "read_output": 0.40926955517635377
+  },
+  "formal_trajectory_modified": false,
+  "rank_scale": "unit engineering witness, not formal source-MAD scale",
+  "support": {
+    "normal_support": [
+      512,
+      1024
+    ],
+    "normal_label_points": 512,
+    "legal_W192_normal_ends": 321,
+    "event_unchanged": true,
+    "original_plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+    "support_sha": "06ea4b98e53defc29e999067649bb7715920310f81b37a9b55382f66ba597a2d",
+    "new_plan_sha": "203413231b95dd8e138bd46e25aa75a39a29d4c0af31ad6ca4b94c082ade7452"
+  }
+}

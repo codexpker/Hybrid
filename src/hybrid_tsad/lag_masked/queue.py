@@ -17,6 +17,8 @@ def jobs():
         arms=("base","full","alpha0","alpha1","self","lag0") if seed==2025 else ("base","full")
         for arm in arms:
             source=model_path(seed,arm)
+            add(f"check_{seed}_{arm}","selected_check",[source/"done.json"],
+                source/"selected_check.json",seed=seed,arm=arm)
             add(f"source_{seed}_{arm}","source",[model_path(seed,"base","warm")/"done.json"],
                 source/"done.json",seed=seed,arm=arm,stage="source")
             for task in all_tasks:
@@ -56,7 +58,17 @@ def jobs():
                             [model_path(seed,arm,stage,task)/"done.json"],
                             ROOT/"mechanisms"/str(seed)/arm/(stage if task is None else stage+"_"+task)/"receipt.json",
                             seed=seed,arm=arm,stage=stage,task=task)
-    return sorted(result,key=lambda j:0 if j["kind"]=="source" else 1 if j["kind"]=="mechanism" else 2)
+    for job in result:
+        if job["kind"] in ("score","score_control","adapt","mechanism"):
+            check=model_path(job["seed"],job["arm"])/"selected_check.json"
+            job["need"].append(str(check))
+    def priority(j):
+        if j["kind"]=="source":return 0
+        if j["kind"] in ("selected_check","mechanism"):return 1
+        if j["kind"]=="score_control" or j.get("stage")=="Z":return 2
+        if j.get("mode",j.get("stage")) in ("N","scratch_N"):return 5
+        return 3 if j["seed"]==2025 else 4
+    return sorted(result,key=priority)
 
 def source_mean(seed=2025):
     import torch,numpy as np
@@ -115,6 +127,9 @@ def worker(index):
             kw={k:v for k,v in j.items() if k not in ("id","kind","need","output")}
             if j["kind"]=="source":engine.train_source(**kw)
             elif j["kind"]=="adapt":engine.train_target(**kw)
+            elif j["kind"]=="selected_check":
+                from .selected_check import run
+                run(**kw)
             elif j["kind"]=="mechanism":
                 from .mechanism import run
                 run(**kw)

@@ -4,9 +4,21 @@ import argparse
 import numpy as np
 import pandas as pd
 M=["AP","ROC_AUC","VUS_PR","VUS_ROC"]
+def source_plot(root):
+    # No partial-model plot is described as a scientific effect.
+    import matplotlib;matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    if (root/"source_curves.csv").exists():
+        c=pd.read_csv(root/"source_curves.csv")
+        fig,ax=plt.subplots(figsize=(7,4))
+        for (sd,a,st),g in c.groupby(["seed","arm","stage"]):
+            ax.plot(g.step,g["select"],label=f"{a}/{sd}/{st}",alpha=.8)
+        ax.set(xlabel="Source update",ylabel="Normal SOURCE SELECT objective")
+        ax.legend(fontsize=6,ncol=2);fig.tight_layout();fig.savefig(root/"source_learning.png",dpi=180);plt.close(fig)
+
 def build(root):
     root=Path(root);root.mkdir(parents=True,exist_ok=True)
-    def emit(t,name):
+    def emit(t,name,columns=None):
         t.to_csv(root/(name+".csv"),index=False)
         text=t.copy()
         if "domain" in text:text["domain"]=text.domain.replace({"SWAT":"SWaT"})
@@ -14,9 +26,15 @@ def build(root):
             if m in text and m+"_sd" in text:
                 text[m]=[f"{a:.6f} ± {b:.6f}" if pd.notna(b) else f"{a:.6f} ± NA" for a,b in zip(text[m],text[m+"_sd"])]
         text=text.drop(columns=[m+"_sd" for m in M if m+"_sd" in text])
+        if columns is not None:
+            text=text[[k for k in columns if k in text]]
+            if "cohort" in text:text["cohort"]=text.cohort.replace({"all_available":"All targets","F_eligible":"F-qualified"})
+            text=text.rename(columns={"domain":"Dataset","model":"Method","mode":"Setting","cohort":"Cohort",
+                                      "ROC_AUC":"ROC-AUC","VUS_PR":"VUS-PR","VUS_ROC":"VUS-ROC"})
         (root/(name+".md")).write_text(text.fillna("NA").to_markdown(index=False,floatfmt=".6f")+"\n",encoding="utf-8")
         (root/(name+".tex")).write_text(text.to_latex(index=False,escape=True,na_rep="NA",float_format="%.6f"),encoding="utf-8")
     if (root/"scope.csv").exists():emit(pd.read_csv(root/"scope.csv"),"execution_scope")
+    source_plot(root)
     if not (root/"entity.csv").exists():return
     e=pd.read_csv(root/"entity.csv");e["domain"]=e.task.where(~e.task.str.startswith("machine-"),"SMD")
     assert not e.duplicated(["seed","arm","stage","task","name","panel"]).any()
@@ -48,15 +66,30 @@ def build(root):
               else "normal support + event + source replay" if vals[2] in ("F","scratch_F")
               else "normal support + source replay" if vals[2]=="normal_support" else "normal TEP+HAI")
         summary.append(row)
-    sm=pd.DataFrame(summary);emit(sm,"summary")
-    emit(sm[(sm.panel=="public") & (sm.cohort=="all_available") & sm.arm.isin(["base","full"]) & sm.stage.isin(["Z","N","scratch_N"])],"table1_public")
-    emit(sm[(sm.panel=="query") & sm.arm.isin(["base","full"])],"table2_target")
-    emit(sm[(sm.panel=="public") & (sm.cohort=="all_available") & sm.stage.str.startswith("Z")],"table3_structure")
+    sm=pd.DataFrame(summary)
+    titles={"base":"MMA shared baseline (project protocol)","full":"Lag-aligned fractional masked",
+            "alpha0":"Fixed time coordinate","alpha1":"Fixed Fourier coordinate",
+            "self":"Self-variable read","lag0":"Zero-lag read"}
+    sm["model"]=sm.arm.map(titles)
+    sm["mode"]=sm.stage.map({"Z":"Z","U":"U: ordinary replay","S":"S: source continuation",
+        "N":"N: source initialization","scratch_N":"N: random initialization",
+        "normal_support":"Normal support","F":"Event F","scratch_F":"Random-initialization F",
+        "Z_alpha_override":"Source-mean alpha intervention","Z_break_kv":"K/V correspondence intervention"})
+    emit(sm,"summary")
+    emit(sm[(sm.panel=="public") & (sm.cohort=="all_available") & sm.arm.isin(["base","full"]) & sm.stage.isin(["Z","N","scratch_N"])],"table1_public",["domain","model","mode",*M])
+    target_rows=sm[(sm.panel=="query") & sm.arm.isin(["base","full"]) &
+        ((sm.cohort.eq("all_available") & sm.stage.isin(["Z","U","S","N","scratch_N"])) |
+         (sm.cohort.eq("F_eligible") & sm.stage.isin(["Z","U","normal_support","F","scratch_F"])))]
+    emit(target_rows,"table2_target",["domain","model","mode","cohort",*M])
+    emit(sm[(sm.panel=="public") & (sm.cohort=="all_available") & sm.stage.str.startswith("Z")],"table3_structure",["domain","model","mode",*M])
+    emit(sm[["domain","model","mode","panel","cohort","entities","expected_entities","training_seeds","complete_seeds","training"]],"table_statistics_notes")
     pairs=[]
     comparisons=[("full","U","full","Z"),("full","U","full","S"),("full","U","base","U"),
                  ("base","U","base","Z"),("base","U","base","S"),
                  ("full","F","full","normal_support"),("full","F","full","scratch_F"),
                  ("base","F","base","normal_support"),("base","F","base","scratch_F"),
+                 ("full","F","full","Z"),("full","normal_support","full","Z"),
+                 ("base","F","base","Z"),("base","normal_support","base","Z"),
                  ("full","Z","base","Z"),("alpha0","Z","full","Z"),("alpha1","Z","full","Z"),
                  ("self","Z","full","Z"),("lag0","Z","full","Z"),
                  ("full","Z_alpha_override","full","Z"),("full","Z_break_kv","full","Z")]
@@ -79,9 +112,36 @@ def build(root):
             gains=g.AP.clip(lower=0).sort_values(ascending=False)
             row["positive_gain_top3_share"]=gains.head(3).sum()/gains.sum() if gains.sum()>0 else np.nan
             rows.append(row)
-        emit(pd.DataFrame(rows),"paired_macro")
+        paired=pd.DataFrame(rows)
+        paired["expected_entities"]=[10 if d=="SMD" and ("F" in c or "normal_support" in c)
+                                     else 28 if d=="SMD" else 1
+                                     for d,c in zip(paired.domain,paired.contrast)]
+        paired["complete"]=paired.entities.eq(paired.expected_entities)
+        paired.loc[~paired.complete,M]=np.nan
+        emit(paired,"paired_macro")
+        summary=[]
+        for vals,g in paired.groupby(["contrast","domain","panel","expected_entities"]):
+            good=g[g.complete]
+            row=dict(zip(["contrast","domain","panel","expected_entities"],vals),
+                     training_seeds=len(good),entities=vals[-1] if len(good) else 0)
+            for m in M:row[m]=good[m].mean();row[m+"_sd"]=good[m].std(ddof=1)
+            summary.append(row)
+        emit(pd.DataFrame(summary),"paired_seed_summary")
         emit(pp[pp.domain.eq("SMD")],"smd_device_pairs")
     emit(e[e.domain.eq("SMD")],"smd_device_absolute")
+    if (root/"qualification.csv").exists():
+        q=pd.read_csv(root/"qualification.csv")
+        frows=[]
+        for task,legal in zip(q.task,q.eligible):
+            for seed in (2025,2026,2027):
+                for arm in ("base","full"):
+                    for stage in ("F","normal_support","scratch_F"):
+                        hit=e[e.task.eq(task)&e.seed.eq(seed)&e.arm.eq(arm)&e.stage.eq(stage)&e.panel.eq("query")]
+                        row=dict(task=task,seed=seed,arm=arm,stage=stage,eligible=bool(legal),
+                                 status="sealed" if len(hit) else "pending" if legal else "NA: original support qualification insufficient")
+                        row.update({m:hit[m].iloc[0] if len(hit) else np.nan for m in M})
+                        frows.append(row)
+        emit(pd.DataFrame(frows),"F_qualification_and_results")
     if (root/"references.csv").exists():
         r=pd.read_csv(root/"references.csv");r["domain"]=r.task.where(~r.task.str.startswith("machine-"),"SMD")
         emit(r,"archived_references")
@@ -95,16 +155,6 @@ def build(root):
         emit(pd.DataFrame(rows),"strong_references")
     if (root/"mechanism.csv").exists():
         emit(pd.read_csv(root/"mechanism.csv"),"table3_mechanism")
-    # No partial-model plot is described as a scientific effect.
-    import matplotlib;matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    if (root/"source_curves.csv").exists():
-        c=pd.read_csv(root/"source_curves.csv")
-        fig,ax=plt.subplots(figsize=(7,4))
-        for (sd,a,st),g in c.groupby(["seed","arm","stage"]):
-            ax.plot(g.step,g["select"],label=f"{a}/{sd}/{st}",alpha=.8)
-        ax.set(xlabel="Source update",ylabel="Normal SOURCE SELECT objective")
-        ax.legend(fontsize=6,ncol=2);fig.tight_layout();fig.savefig(root/"source_learning.png",dpi=180);plt.close(fig)
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--root",type=Path,default=Path(__file__).resolve().parents[1]/"docs/experiments/lag_masked")
     build(p.parse_args().root)

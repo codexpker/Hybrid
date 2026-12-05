@@ -17,3 +17,5 @@ These are fixed routine choices needed to make the user's single design runnable
 - Mechanism inputs retain full192 records and endpoint191. At endpoint120 a192-point input is unavailable, so this version does not fabricate or backfill that old shorter-window score.
 - Fixed key/value control cyclically offsets value-candidate identity byone while keeping keys/queries/validity fixed. It is a correspondence intervention, not a joint sensor relabeling or separate tuned predictor.
 - No learned weights, dense raw observations, private raw documents or intermediate full-network feature banks enter Git.
+
+- Target and each source domain use separate deterministic per-step RNG resets for training masks/dropout. Deleting the target term inS therefore preserves source data indices AND source stochastic forward plans, not only batch counts. This was fixed before any adaptation started.
