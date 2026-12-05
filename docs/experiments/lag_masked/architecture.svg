@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="570" viewBox="0 0 1200 570">
+<defs><marker id="a" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7Z" fill="#41566c"/></marker></defs>
+<rect width="1200" height="570" fill="white"/>
+<g font-family="Arial, sans-serif" text-anchor="middle" fill="#183047">
+<text x="600" y="35" font-size="23">Lag-aligned fractional masked detection</text>
+<g stroke="#41566c" stroke-width="1.8" fill="#edf3f8">
+<rect x="25" y="73" width="185" height="82" rx="10"/><rect x="245" y="73" width="185" height="82" rx="10"/>
+<rect x="465" y="73" width="210" height="82" rx="10"/><rect x="715" y="73" width="205" height="82" rx="10"/>
+<rect x="960" y="73" width="210" height="82" rx="10"/>
+</g>
+<g font-size="16"><text x="118" y="103">192-point input</text><text x="118" y="129">Lawful global scaling</text>
+<text x="338" y="102">Two complementary</text><text x="338" y="129">raw-time masks</text>
+<text x="570" y="103">Full shared MMA encoder</text><text x="570" y="129">12 patches / 3 Mixer layers</text>
+<text x="817" y="102">Residual lag / FRFT read</text><text x="817" y="129">Zero-initial output Wₒ</text>
+<text x="1065" y="103">Full shared recon head</text><text x="1065" y="129">Masked-only predictions</text></g>
+<g stroke="#41566c" fill="none" stroke-width="2" marker-end="url(#a)">
+<path d="M210 114H245"/><path d="M430 114H465"/><path d="M675 114H715"/><path d="M920 114H960"/>
+<path d="M338 155V206H150V244"/><path d="M570 155V206H450V244"/>
+<path d="M1065 155V455H940"/>
+</g>
+<g stroke="#168078" stroke-width="1.8" fill="#ecf7f5">
+<rect x="35" y="245" width="230" height="95" rx="10"/><rect x="320" y="245" width="250" height="95" rx="10"/>
+<rect x="625" y="245" width="250" height="95" rx="10"/><rect x="930" y="245" width="235" height="95" rx="10"/>
+</g>
+<g font-size="15"><text x="150" y="271">Visible raw-time lag slices</text><text x="150" y="297">0, 1, 2, 4, 8, 16, 32</text><text x="150" y="323">No wrap / validity masks</text>
+<text x="445" y="272">One alpha per patch / view</text><text x="445" y="297">Common coordinate for candidates</text><text x="445" y="323">16 complex coefficients / 4 bands</text>
+<text x="750" y="272">Receiver query; sender / lag K,V</text><text x="750" y="298">Attention within each band</text><text x="750" y="323">Shared receiver band weights</text>
+<text x="1048" y="272">No valid candidate → zero</text><text x="1048" y="298">Residual to encoded patch</text><text x="1048" y="323">Shared across variable counts</text></g>
+<g stroke="#168078" fill="none" stroke-width="2" marker-end="url(#a)">
+<path d="M265 292H320"/><path d="M570 292H625"/><path d="M875 292H930"/><path d="M1048 245V205H817V155"/>
+</g>
+<rect x="150" y="399" width="790" height="115" rx="12" fill="#f7f4ed" stroke="#9c7f3f" stroke-width="1.8"/>
+<g font-size="16"><text x="545" y="426">Normal source: masked MSE + 0.005 × native patch contrastive loss</text>
+<text x="545" y="454">Score: mean over variables of |x − x̂| + 1 − cosine(shared patch embeddings)</text>
+<text x="545" y="483">Five fixed mask pairs; publish only the current window endpoint</text></g>
+<text x="600" y="548" font-size="14" fill="#536577">Views remain separate until loss / masked reconstruction merge. Source Z → independent U and F.</text>
+</g></svg>

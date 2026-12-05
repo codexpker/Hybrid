@@ -1,3 +1,11 @@
+# 当前执行定义：滞后对齐的分数阶时频掩码模型
+
+12 月 5 日进入用户指定的单一新候选。[完整数学定义](../../docs/experiments/lag_masked/METHOD.md)与[固定训练/评价合同](../../docs/experiments/lag_masked/PROTOCOL.md)为当前入口。MMA 实际完整编码器、互补遮挡、共享重构头及原生 patch 对比项已接入；共同分数阶坐标仅作用于同视图可见、原时间轴对齐的候选。部署固定五组互补遮挡下末点绝对残差加共享嵌入余弦偏离的变量平均。三组实验在运行，尚不主张检测、弱变化、滞后或迁移增量。
+
+以下保留此前方法和资产的历史身份。4c907711 为工作参照，新候选不复用它的分数冒充新结果。
+
+---
+
 # Active working parent and fixed innovation-correlation development
 
 The complete working parent remains4c907711 ([parent definition](../../docs/experiments/protected_peer_state/METHOD.md)). The current bounded [rank-two marginal-preserving innovation correlation](../../docs/experiments/innovation_correlation/METHOD.md) and [fixed results](../../docs/experiments/innovation_correlation/RESULTS.md) are complete development evidence, not an automatic replacement of that parent. R/G and readability are closed as archived work; no F or additional formal matrix is launched.

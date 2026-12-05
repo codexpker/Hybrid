@@ -1,0 +1,64 @@
+# Reproduction layers and current execution
+
+The source package is hybrid_tsad.lag_masked; commands are shared across modes and targets. It requires the existing lawful author workspace with its private source records, numeric target bindings and original role/support plans. None are redistributed. Existing PyTorch2.12.0/CUDA13.0/torch-frft0.8.1 environment is warm-reused without rebuilding.
+
+## Necessary witnesses
+
+~~~sh
+python -m hybrid_tsad.lag_masked checks
+~~~
+
+Actual CUDA checks use legal TEP/HAI batches and all30 input/plan bindings. checks.json records isolation, endpoint transforms, no-candidate fallback, parameter count invariance, zero residual branch, variable/mask permutation and later real gradients/updates. official_equivalence.json records direct original-detector comparisons under identical parameters/masks, plus the upstream unused-annotation import shim.
+
+The witness does not modify any formal trajectory. Checks are not detection evidence.
+
+## Fixed training DAG
+
+~~~sh
+# Run four independent workers with distinct visible CUDA devices:
+CUDA_VISIBLE_DEVICES=0 python -m hybrid_tsad.lag_masked worker --worker 0
+CUDA_VISIBLE_DEVICES=1 python -m hybrid_tsad.lag_masked worker --worker 1
+CUDA_VISIBLE_DEVICES=2 python -m hybrid_tsad.lag_masked worker --worker 2
+CUDA_VISIBLE_DEVICES=3 python -m hybrid_tsad.lag_masked worker --worker 3
+~~~
+
+The queue manifest is materialized before execution. Source jobs take precedence. Exclusive claims avoid duplicate writes. Completion is determined by verified output receipts, never by target performance. A failed job preserves its traceback and checkpoint; clear only its explicit failed marker after fixing the actual error, then resume the documented job. Never relabel failed/missing jobs complete.
+
+Individual shared APIs are available for recovery:
+
+~~~sh
+python -m hybrid_tsad.lag_masked source --seed 2025 --arm base --stage warm
+python -m hybrid_tsad.lag_masked source --seed 2025 --arm full
+python -m hybrid_tsad.lag_masked adapt --seed 2025 --arm full --mode U --task PSM
+python -m hybrid_tsad.lag_masked score --seed 2025 --arm full --stage U --task PSM
+python -m hybrid_tsad.lag_masked mechanism --seed 2025 --arm full --stage Z
+~~~
+
+Source checkpoint state includes model, optimizer and step; target checkpoints likewise. Random training masks/dropout seeds are deterministic functions of seed, step, domain and microbatch; fixed plans are hashed. A continuation loads saved Adam moments and actual step rather than starting a fresh partial trajectory. Formal U/S initialization always uses fresh Adam at Z, as required.
+
+Large intermediates are not cached. Full-network representations are recomputed with gradients. Only necessary weights, normal/source schedules, final scalar score banks, curves and mechanism variable-level evidence are persisted. Current input bindings remain in the previously authorized asset locations.
+
+## Sealed-bank metrics and tables
+
+~~~sh
+python -m hybrid_tsad.lag_masked collect
+python scripts/build_lag_masked.py --root docs/experiments/lag_masked
+~~~
+
+collect reads labels only after score-bank receipts exist and scores are hashed. It reuses the existing independent AP/ROC witness and fixed VUS implementation. Training/scheduling modules do not import labels. Public and isolated QUERY panel endpoints and denominator checks are explicit. Compatible external results have identical endpoint and positive-count assertions;4c bank SHA and numeric input SHA are verified before metric reuse. No mismatched-axis metric is copied without qualification.
+
+The lightweight builder needs only the published full-precision CSVs, pandas, tabulate, Jinja2 and matplotlib. It creates Markdown/LaTeX tables with seed statistics only when available. SMD macro cells areNA until all28 relevant devices are present (10 in the qualified-F cohort). Partial progress remains in the scope table.
+
+## Required mechanism scope
+
+All source main versions and first-seed structural controls use the original and resampled full192-point banks. First-seed base/full additionally compare PSM/SWaT U, sharedS, eventF, normal support and scratchF. Source-only mapping interventions do not become separate training candidates. Adaptation mechanism checks are deliberately limited to the two development domains, avoiding an ablation-by-every-target Cartesian product.
+
+Generator receiver identity is used solely for labeled local diagnostic columns. The system always averages all variables. The original eight-point0.35sigma edit is unchanged. Earlier publication time120 isNA underW192; existing shorter-window results remain archived.
+
+## Scientific and runtime status
+
+Use execution_scope.csv, status.json, source_models.csv, adapted_models.csv and identities.csv as actual progress evidence. Planned jobs are not results. Per-job elapsed time includes its selection and checkpoint/score overhead; the sum of completed jobs is not total four-GPU wall time. Launch/check/debug time is recorded separately when available. No old24-hour cap is applied.
+
+A completely cold reproduction from external raw data has not been rerun for this new package. Runtime checks and training use the retained lawful canonical arrays and source readers; data acquisition and all historical preprocessing audits are not repeated.
+
+W192 support qualification: see [SUPPORT_W192.md](SUPPORT_W192.md). Normal-copy sampling is adjusted within the SAME512 labeled points so the entire reconstructed192-point window is normal. Ranking event/negative endpoints and weights are preserved. Numeric history availability alone is not a normal label.

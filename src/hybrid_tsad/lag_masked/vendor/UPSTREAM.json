@@ -1,0 +1,23 @@
+{
+  "url": "https://github.com/richard-tang199/MMA",
+  "commit": "01ab3687f620e04fd47dba2b8d2d6a345d237c47",
+  "files": {
+    "config.py": {
+      "upstream": "config/patchDetectorConfig.py",
+      "upstream_sha256": "0ac82591897d93c93bdeff3e290f03fefe9b9ad33e22a904ad17d49f739a8f26"
+    },
+    "utility.py": {
+      "upstream": "model/utility.py",
+      "upstream_sha256": "fc3bdd5a617018019e470346891907c6c710770092477647be05b36616e06b66"
+    },
+    "mixer.py": {
+      "upstream": "model/PatchTSMixerLayer.py",
+      "upstream_sha256": "e8b273ca0131c4051063f4f8483218286baf2295dbe869d82ce11813279c4250"
+    },
+    "contrast.py": {
+      "upstream": "model/PatchContrastLayer.py",
+      "upstream_sha256": "a1c54785fb0212be3c0c880a08f52eeac7cceb3fff66f8d9baf7705a728aa399",
+      "extraction": "contrastive_loss and complete contrast encoder classes; unused Transformation/demo/visualization imports omitted"
+    }
+  }
+}

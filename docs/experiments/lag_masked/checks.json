@@ -1,0 +1,89 @@
+{
+  "self_peer_exclusion_error": 0.0,
+  "batch_score_error": 0.0,
+  "zero_branch_max_error": 0.0,
+  "hidden_intervention": {
+    "alpha": 0.0,
+    "attention": 0.0,
+    "legal": 0.0,
+    "prediction": 0.0
+  },
+  "updated_hidden_error": 0.0,
+  "permutation_error": 0.0,
+  "updated_permutation_error": 2.9802322387695312e-08,
+  "no_candidate_read": 0.0,
+  "frft_identity_error": 4.172325134277344e-07,
+  "frft_fourier_error": 6.339564038171375e-07,
+  "sequential_gradients": [
+    {
+      "output": 0.012981007806956768,
+      "order": 0.0,
+      "key_value": 0.0
+    },
+    {
+      "output": 0.010759085416793823,
+      "order": 8.276450671473867e-07,
+      "key_value": 0.0025907617527991533
+    },
+    {
+      "output": 0.009133932180702686,
+      "order": 1.3450505775836064e-06,
+      "key_value": 0.004091234877705574
+    }
+  ],
+  "actual_branch_changes": {
+    "read.band": 0.0015804222784936428,
+    "read.order.0.weight": 0.0009524375200271606,
+    "read.order.0.bias": 0.0013776496052742004,
+    "read.order.2.weight": 0.001358230598270893,
+    "read.order.2.bias": 0.0015656668692827225,
+    "read.query.weight": 0.001578792929649353,
+    "read.query.bias": 0.0015881769359111786,
+    "read.key.weight": 0.0015814527869224548,
+    "read.key.bias": 2.2351741790771484e-08,
+    "read.value.weight": 0.0015977248549461365,
+    "read.value.bias": 0.0015918640419840813,
+    "read.band_weight.weight": 0.0014470405876636505,
+    "read.band_weight.bias": 0.0015376508235931396,
+    "read.output.weight": 0.003003524150699377
+  },
+  "parameters": {
+    "base": 170080,
+    "full": 180533
+  },
+  "throughput": [
+    {
+      "arm": "base",
+      "domain": "TEP",
+      "channels": 52,
+      "micro": 4,
+      "training_seconds": 0.019344937382265927,
+      "score_seconds_per_window": 0.004697963991202414
+    },
+    {
+      "arm": "base",
+      "domain": "HAI",
+      "channels": 79,
+      "micro": 4,
+      "training_seconds": 0.020307746483013034,
+      "score_seconds_per_window": 0.00472641815431416
+    },
+    {
+      "arm": "full",
+      "domain": "TEP",
+      "channels": 52,
+      "micro": 4,
+      "training_seconds": 0.029071152210235596,
+      "score_seconds_per_window": 0.008650507847778498
+    },
+    {
+      "arm": "full",
+      "domain": "HAI",
+      "channels": 79,
+      "micro": 4,
+      "training_seconds": 0.028262911224737765,
+      "score_seconds_per_window": 0.008674649242311715
+    }
+  ],
+  "environment_rebuilt": false
+}

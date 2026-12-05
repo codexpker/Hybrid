@@ -1,0 +1,74 @@
+[
+  {
+    "arm": "base",
+    "task": "PSM",
+    "batch": 16,
+    "seconds_per_endpoint": 0.0010267536068568005
+  },
+  {
+    "arm": "base",
+    "task": "PSM",
+    "batch": 64,
+    "seconds_per_endpoint": 0.0007802762935170904
+  },
+  {
+    "arm": "base",
+    "task": "SWAT",
+    "batch": 16,
+    "seconds_per_endpoint": 0.0010519163566641509
+  },
+  {
+    "arm": "base",
+    "task": "SWAT",
+    "batch": 64,
+    "seconds_per_endpoint": 0.0009652658423874527
+  },
+  {
+    "arm": "base",
+    "task": "machine-1-1",
+    "batch": 16,
+    "seconds_per_endpoint": 0.0012180788937257603
+  },
+  {
+    "arm": "base",
+    "task": "machine-1-1",
+    "batch": 64,
+    "seconds_per_endpoint": 0.001169793778535677
+  },
+  {
+    "arm": "full",
+    "task": "PSM",
+    "batch": 16,
+    "seconds_per_endpoint": 0.002094999625114724
+  },
+  {
+    "arm": "full",
+    "task": "PSM",
+    "batch": 64,
+    "seconds_per_endpoint": 0.0017598550621187314
+  },
+  {
+    "arm": "full",
+    "task": "SWAT",
+    "batch": 16,
+    "seconds_per_endpoint": 0.0024649798637256027
+  },
+  {
+    "arm": "full",
+    "task": "SWAT",
+    "batch": 64,
+    "seconds_per_endpoint": 0.0022154608865093905
+  },
+  {
+    "arm": "full",
+    "task": "machine-1-1",
+    "batch": 16,
+    "seconds_per_endpoint": 0.002997006502118893
+  },
+  {
+    "arm": "full",
+    "task": "machine-1-1",
+    "batch": 64,
+    "seconds_per_endpoint": 0.0027635969192488117
+  }
+]
