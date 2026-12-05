@@ -1,0 +1,26 @@
+{
+  "epoch": 1796475937.2777982,
+  "remaining_jobs": 1778,
+  "remaining_adaptation_endpoints": {
+    "U": 176,
+    "F": 68,
+    "normal_support": 68,
+    "scratch_F": 68,
+    "S": 4,
+    "N": 180,
+    "scratch_N": 180
+  },
+  "projected_remaining_process_hours": 114.5888336669416,
+  "four_card_ideal_hours": 28.6472084167354,
+  "low_high_throughput_scenarios": [
+    91.67106693355328,
+    154.69492545037116
+  ],
+  "scenarios_not_statistical_confidence_intervals": true,
+  "assumptions": "median observed mode/arm timing; N uses U timing when not yet measured; score uses actual endpoint span; excludes extra CPU publication and final tail idle",
+  "remaining_process_hours_by_kind": {
+    "score_control": 0.4131053987134101,
+    "adapt": 95.78977681292427,
+    "score": 18.38595145530391
+  }
+}

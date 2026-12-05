@@ -1,4 +1,4 @@
-% In-progress development snapshot. Metrics use raw [0,1] units. Sample SD is across available complete training-seed results, not devices; one seed has NA SD. Exact seeds, permissions and device denominators remain in the CSV and companion statistics table. Use explicitly matched pair tables for differences.  All structural/readout rows use seed2025 only, matching the trained ablations.  
+% In-progress development snapshot. Metrics use raw [0,1] units. Sample SD is across available complete training-seed results, not devices; one seed has NA SD. Exact seeds, permissions and device denominators remain in the CSV and companion statistics table. Use explicitly matched pair tables for differences.  All structural/readout rows use seed2025 only, matching the trained ablations.
 \begin{tabular}{lllllll}
 \toprule
 Dataset & Method & Setting & AP & ROC-AUC & VUS-PR & VUS-ROC \\
@@ -7,18 +7,24 @@ PSM & Fixed time coordinate & Z & 0.445109 \(\pm\) NA & 0.645828 \(\pm\) NA & 0.
 PSM & Fixed Fourier coordinate & Z & 0.456852 \(\pm\) NA & 0.650209 \(\pm\) NA & 0.506707 \(\pm\) NA & 0.694502 \(\pm\) NA \\
 PSM & MMA shared baseline (project protocol) & Z & 0.441687 \(\pm\) NA & 0.614717 \(\pm\) NA & 0.482033 \(\pm\) NA & 0.657382 \(\pm\) NA \\
 PSM & Lag-aligned fractional masked & Z & 0.471272 \(\pm\) NA & 0.645761 \(\pm\) NA & 0.522316 \(\pm\) NA & 0.690911 \(\pm\) NA \\
+PSM & Lag-aligned fractional masked & Source-mean alpha intervention & 0.483046 \(\pm\) NA & 0.653191 \(\pm\) NA & 0.530013 \(\pm\) NA & 0.696827 \(\pm\) NA \\
+PSM & Lag-aligned fractional masked & K/V correspondence intervention & 0.477053 \(\pm\) NA & 0.641802 \(\pm\) NA & 0.515926 \(\pm\) NA & 0.682895 \(\pm\) NA \\
 PSM & Zero-lag read & Z & 0.455184 \(\pm\) NA & 0.644636 \(\pm\) NA & 0.496400 \(\pm\) NA & 0.686686 \(\pm\) NA \\
 PSM & Self-variable read & Z & 0.419340 \(\pm\) NA & 0.602002 \(\pm\) NA & 0.461067 \(\pm\) NA & 0.646021 \(\pm\) NA \\
 SMD & Fixed time coordinate & Z & 0.441454 \(\pm\) NA & 0.857986 \(\pm\) NA & 0.497885 \(\pm\) NA & 0.895035 \(\pm\) NA \\
 SMD & Fixed Fourier coordinate & Z & 0.435970 \(\pm\) NA & 0.856733 \(\pm\) NA & 0.502079 \(\pm\) NA & 0.900450 \(\pm\) NA \\
 SMD & MMA shared baseline (project protocol) & Z & 0.449978 \(\pm\) NA & 0.838207 \(\pm\) NA & 0.483116 \(\pm\) NA & 0.894891 \(\pm\) NA \\
 SMD & Lag-aligned fractional masked & Z & 0.450010 \(\pm\) NA & 0.859823 \(\pm\) NA & 0.511119 \(\pm\) NA & 0.901674 \(\pm\) NA \\
+SMD & Lag-aligned fractional masked & Source-mean alpha intervention & 0.452096 \(\pm\) NA & 0.855789 \(\pm\) NA & 0.507635 \(\pm\) NA & 0.898499 \(\pm\) NA \\
+SMD & Lag-aligned fractional masked & K/V correspondence intervention & 0.466184 \(\pm\) NA & 0.854006 \(\pm\) NA & 0.509843 \(\pm\) NA & 0.899269 \(\pm\) NA \\
 SMD & Zero-lag read & Z & 0.468498 \(\pm\) NA & 0.850252 \(\pm\) NA & 0.494887 \(\pm\) NA & 0.891422 \(\pm\) NA \\
 SMD & Self-variable read & Z & 0.457443 \(\pm\) NA & 0.842849 \(\pm\) NA & 0.499409 \(\pm\) NA & 0.898815 \(\pm\) NA \\
 SWaT & Fixed time coordinate & Z & 0.714276 \(\pm\) NA & 0.827712 \(\pm\) NA & 0.557633 \(\pm\) NA & 0.755695 \(\pm\) NA \\
 SWaT & Fixed Fourier coordinate & Z & 0.701425 \(\pm\) NA & 0.823846 \(\pm\) NA & 0.489496 \(\pm\) NA & 0.708702 \(\pm\) NA \\
 SWaT & MMA shared baseline (project protocol) & Z & 0.718508 \(\pm\) NA & 0.816313 \(\pm\) NA & 0.517796 \(\pm\) NA & 0.706551 \(\pm\) NA \\
 SWaT & Lag-aligned fractional masked & Z & 0.708789 \(\pm\) NA & 0.823162 \(\pm\) NA & 0.471154 \(\pm\) NA & 0.682610 \(\pm\) NA \\
+SWaT & Lag-aligned fractional masked & Source-mean alpha intervention & 0.687892 \(\pm\) NA & 0.810567 \(\pm\) NA & 0.442061 \(\pm\) NA & 0.643048 \(\pm\) NA \\
+SWaT & Lag-aligned fractional masked & K/V correspondence intervention & 0.714496 \(\pm\) NA & 0.823081 \(\pm\) NA & 0.493943 \(\pm\) NA & 0.684996 \(\pm\) NA \\
 SWaT & Zero-lag read & Z & 0.716504 \(\pm\) NA & 0.824133 \(\pm\) NA & 0.496717 \(\pm\) NA & 0.686096 \(\pm\) NA \\
 SWaT & Self-variable read & Z & 0.716718 \(\pm\) NA & 0.821906 \(\pm\) NA & 0.564032 \(\pm\) NA & 0.752825 \(\pm\) NA \\
 \bottomrule

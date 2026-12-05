@@ -8,6 +8,14 @@ from .data import ROOT,Target,tasks,write,digest
 
 M=["AP","ROC_AUC","VUS_PR","VUS_ROC"]
 
+def read_csv(path):
+    # Hashes are opaque identities, even if their prefix looks like scientific notation.
+    # Explicit types also preserve leading zeros and bypass unsafe numeric inference.
+    ids=("bank","parent","plan","input","checkpoint","code","numeric",
+         "bank_sha256","parent_sha256","selected_sha","selected_sha256","checkpoint_sha256")
+    return pd.read_csv(path,dtype={key:str for key in ids})
+
+
 def collect():
     # Serialize label-side CPU collection; no model or score bank is modified.
     from filelock import FileLock,Timeout
@@ -39,7 +47,8 @@ def _collect():
     (ROOT/"published").mkdir(parents=True,exist_ok=True)
     pd.DataFrame(qualification).to_csv(ROOT/"published"/"qualification.csv",index=False)
     for p in paths:
-        cfg=json.loads(p.read_text());t=pd.read_csv(p.parent/"metrics.csv")
+        write(ROOT/"collect_read_cursor.json",dict(path=str(p.parent/"metrics.csv")))
+        cfg=json.loads(p.read_text());t=read_csv(p.parent/"metrics.csv")
         t["arm"]=p.parents[2].name;t["stage"]=p.parent.name
         tables.append(t)
         ids.append(dict(seed=cfg["seed"],arm=t["arm"].iloc[0],task=cfg["task"],
@@ -69,7 +78,7 @@ def _collect():
     mechanisms=[]
     for p in ROOT.glob("mechanisms/*/*/*/metrics.csv"):
         if correcting_rank_panel and p.parent.name.startswith("scratch_F"):continue
-        t=pd.read_csv(p);t["seed"]=int(p.parents[2].name);t["arm"]=p.parents[1].name;t["stage"]=p.parent.name
+        t=read_csv(p);t["seed"]=int(p.parents[2].name);t["arm"]=p.parents[1].name;t["stage"]=p.parent.name
         receipt=json.loads((p.parent/"receipt.json").read_text())
         t["adaptation_task"]=receipt.get("task") or "shared"
         t["mode"]=receipt["stage"]
@@ -80,12 +89,12 @@ def _collect():
     # Parent source banks and external rows are reused only after exact axis & truth-denominator checks.
     references=[];external_path=Path("results/local_evidence_v1/published/entity.csv")
     if external_path.exists():
-        ext=pd.read_csv(external_path)
+        ext=read_csv(external_path)
         selected=ext[(ext.panel=="public") & ext.method.isin(
           ["official","LEFT","DADA","TimeRCD","CATCH_0","CATCH_1","CATCH_2","PCA","Level deviation"])]
         from ..native_fraction.measure import labels
         from ..timeradar_history_paper import PAPER
-        meta=pd.read_csv(Path(PAPER)/"public_entity.csv")
+        meta=read_csv(Path(PAPER)/"public_entity.csv")
         for row in selected.to_dict("records"):
             a,b=Target(row["task"]).panels["public"]
             assert (int(row["start"]),int(row["stop"]))==(a,b)
@@ -105,7 +114,7 @@ def _collect():
             receipt=json.loads((p/"receipt.json").read_text())
             assert digest(p/"scores.npz")==receipt["bank"]
             assert receipt["input"]["numeric"]==Target(task).identity["numeric"]
-            for row in pd.read_csv(p/"metrics.csv").query("name=='Z'").to_dict("records"):
+            for row in read_csv(p/"metrics.csv").query("name=='Z'").to_dict("records"):
                 a,b=Target(task).panels[row["panel"]]
                 assert (row["start"],row["stop"])==(a,b)
                 row.update(arm="4c working reference",stage="Z",seed=seed,

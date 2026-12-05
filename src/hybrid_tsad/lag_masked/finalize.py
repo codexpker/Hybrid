@@ -3,7 +3,8 @@ import argparse,json,time,subprocess,sys
 from pathlib import Path
 from .data import ROOT,write
 from .queue import jobs
-from .results import collect
+from . import results
+import importlib
 
 def run(builder,wait_hours=48):
     plan=jobs();start=time.time();deadline=start+wait_hours*3600;last=None
@@ -18,7 +19,7 @@ def run(builder,wait_hours=48):
         workers_done=all((ROOT/"queue"/f"worker{i}_done.json").exists() for i in range(4))
         if not remaining and not failures and workers_done:
             write(ROOT/"finalizer_state.json",dict(state="collecting_sealed_banks",epoch=time.time()))
-            while not collect():time.sleep(10)
+            while not importlib.reload(results).collect():time.sleep(10)
             command=[sys.executable,str(builder),"--root",str(ROOT/"published")]
             subprocess.run(command,check=True)
             write(ROOT/"delivery_ready.json",dict(epoch=time.time(),fixed_jobs=len(plan),

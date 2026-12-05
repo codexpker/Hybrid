@@ -14,10 +14,23 @@ PSM,full,U,U,query,all_available,1,1,1,2025,0.4391777426328693,,0.67921826916322
 PSM,full,Z,Z,query,F_eligible,1,1,1,2025,0.492154833023084,,0.6937657107366013,,0.5433244445973211,,0.734622063157679,,normal TEP+HAI,Lag-aligned fractional masked,Z
 PSM,full,Z,Z,query,all_available,1,1,1,2025,0.492154833023084,,0.6937657107366013,,0.5433244445973211,,0.734622063157679,,normal TEP+HAI,Lag-aligned fractional masked,Z
 PSM,full,normal_support,normal_support,query,F_eligible,1,1,1,2025,0.4893559027020446,,0.6884389109396594,,0.536408150062331,,0.7292374057273777,,normal support + source replay,Lag-aligned fractional masked,Normal support
+PSM,full,scratch_F,scratch_F,query,F_eligible,1,1,1,2025,0.4162693672726825,,0.6511144221980818,,0.4310848625216009,,0.6641967868302118,,normal support + event + source replay,Lag-aligned fractional masked,Random-initialization F
+SMD,base,F,F,query,F_eligible,10,0,0,,,,,,,,,,normal support + event + source replay,MMA shared baseline (project protocol),Event F
+SMD,base,S,S,query,all_available,28,0,0,,,,,,,,,,normal source continuation,MMA shared baseline (project protocol),S: source continuation
+SMD,base,U,U,query,F_eligible,10,0,0,,,,,,,,,,mixed target + normal source replay,MMA shared baseline (project protocol),U: ordinary replay
+SMD,base,U,U,query,all_available,28,0,0,,,,,,,,,,mixed target + normal source replay,MMA shared baseline (project protocol),U: ordinary replay
 SMD,base,Z,Z,query,F_eligible,10,10,1,2025,0.5387768541137695,,0.8304728063608936,,0.5301684126450394,,0.8906738049364117,,normal TEP+HAI,MMA shared baseline (project protocol),Z
 SMD,base,Z,Z,query,all_available,28,28,1,2025,0.493827460116282,,0.8399754787787111,,0.5240346181445553,,0.8982933376695839,,normal TEP+HAI,MMA shared baseline (project protocol),Z
+SMD,base,normal_support,normal_support,query,F_eligible,10,0,0,,,,,,,,,,normal support + source replay,MMA shared baseline (project protocol),Normal support
+SMD,base,scratch_F,scratch_F,query,F_eligible,10,0,0,,,,,,,,,,normal support + event + source replay,MMA shared baseline (project protocol),Random-initialization F
+SMD,full,F,F,query,F_eligible,10,0,0,,,,,,,,,,normal support + event + source replay,Lag-aligned fractional masked,Event F
+SMD,full,S,S,query,all_available,28,0,0,,,,,,,,,,normal source continuation,Lag-aligned fractional masked,S: source continuation
+SMD,full,U,U,query,F_eligible,10,0,0,,,,,,,,,,mixed target + normal source replay,Lag-aligned fractional masked,U: ordinary replay
+SMD,full,U,U,query,all_available,28,0,0,,,,,,,,,,mixed target + normal source replay,Lag-aligned fractional masked,U: ordinary replay
 SMD,full,Z,Z,query,F_eligible,10,10,1,2025,0.5312119277279731,,0.8107909635029399,,0.5565675361399015,,0.8501690002588909,,normal TEP+HAI,Lag-aligned fractional masked,Z
 SMD,full,Z,Z,query,all_available,28,28,1,2025,0.4866741027875632,,0.8489805728193861,,0.5536098859457989,,0.8928418486855885,,normal TEP+HAI,Lag-aligned fractional masked,Z
+SMD,full,normal_support,normal_support,query,F_eligible,10,0,0,,,,,,,,,,normal support + source replay,Lag-aligned fractional masked,Normal support
+SMD,full,scratch_F,scratch_F,query,F_eligible,10,0,0,,,,,,,,,,normal support + event + source replay,Lag-aligned fractional masked,Random-initialization F
 SWAT,base,F,F,query,F_eligible,1,1,1,2025,0.7726707087622671,,0.8262844047713416,,0.5550004619995806,,0.6930773923361737,,normal support + event + source replay,MMA shared baseline (project protocol),Event F
 SWAT,base,S,S,query,all_available,1,1,1,2025,0.7837122397712013,,0.8481384820904656,,0.6518184117655762,,0.7917313515091895,,normal source continuation,MMA shared baseline (project protocol),S: source continuation
 SWAT,base,U,U,query,F_eligible,1,1,1,2025,0.7819544298308331,,0.8461883588190252,,0.648854260873955,,0.7819833583554305,,mixed target + normal source replay,MMA shared baseline (project protocol),U: ordinary replay
@@ -25,6 +38,7 @@ SWAT,base,U,U,query,all_available,1,1,1,2025,0.7819544298308331,,0.8461883588190
 SWAT,base,Z,Z,query,F_eligible,1,1,2,"2025,2026",0.7851466350286467,0.000837461925973551,0.8497565995173514,0.002357155819589286,0.6502190668271854,0.004388881640191919,0.789975844093778,0.005523495829764701,normal TEP+HAI,MMA shared baseline (project protocol),Z
 SWAT,base,Z,Z,query,all_available,1,1,2,"2025,2026",0.7851466350286467,0.000837461925973551,0.8497565995173514,0.002357155819589286,0.6502190668271854,0.004388881640191919,0.789975844093778,0.005523495829764701,normal TEP+HAI,MMA shared baseline (project protocol),Z
 SWAT,base,normal_support,normal_support,query,F_eligible,1,1,1,2025,0.7857560989340453,,0.8483936235620368,,0.6507207128527878,,0.7807766762543368,,normal support + source replay,MMA shared baseline (project protocol),Normal support
+SWAT,base,scratch_F,scratch_F,query,F_eligible,1,1,1,2025,0.7855968905414396,,0.8430865154505667,,0.542595806766925,,0.695026722783832,,normal support + event + source replay,MMA shared baseline (project protocol),Random-initialization F
 SWAT,full,F,F,query,F_eligible,1,1,1,2025,0.6544369906574456,,0.8371003630001563,,0.5377649267806675,,0.7382497721844374,,normal support + event + source replay,Lag-aligned fractional masked,Event F
 SWAT,full,S,S,query,all_available,1,1,1,2025,0.7772045131990073,,0.8632974793097868,,0.6016237815583222,,0.75714708262362,,normal source continuation,Lag-aligned fractional masked,S: source continuation
 SWAT,full,U,U,query,F_eligible,1,1,1,2025,0.6337240263428153,,0.8567164477773599,,0.5925059524310515,,0.809709626107482,,mixed target + normal source replay,Lag-aligned fractional masked,U: ordinary replay
@@ -32,3 +46,4 @@ SWAT,full,U,U,query,all_available,1,1,1,2025,0.6337240263428153,,0.8567164477773
 SWAT,full,Z,Z,query,F_eligible,1,1,1,2025,0.7777979914362908,,0.8608090800997148,,0.6137664254148059,,0.7607255170363899,,normal TEP+HAI,Lag-aligned fractional masked,Z
 SWAT,full,Z,Z,query,all_available,1,1,1,2025,0.7777979914362908,,0.8608090800997148,,0.6137664254148059,,0.7607255170363899,,normal TEP+HAI,Lag-aligned fractional masked,Z
 SWAT,full,normal_support,normal_support,query,F_eligible,1,1,1,2025,0.7788989510943247,,0.8629362134932232,,0.5971198910264168,,0.7592533557745058,,normal support + source replay,Lag-aligned fractional masked,Normal support
+SWAT,full,scratch_F,scratch_F,query,F_eligible,1,1,1,2025,0.7726547726586838,,0.8417019950530552,,0.5300211531855432,,0.6910830672695301,,normal support + event + source replay,Lag-aligned fractional masked,Random-initialization F

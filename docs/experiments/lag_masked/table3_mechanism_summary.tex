@@ -1,4 +1,4 @@
-% In-progress development snapshot. Metrics use raw [0,1] units. Sample SD is across available complete training-seed results, not devices; one seed has NA SD. Exact seeds, permissions and device denominators remain in the CSV and companion statistics table. Use explicitly matched pair tables for differences.  
+% In-progress development snapshot. Metrics use raw [0,1] units. Sample SD is across available complete training-seed results, not devices; one seed has NA SD. Exact seeds, permissions and device denominators remain in the CSV and companion statistics table. Use explicitly matched pair tables for differences.
 \begin{tabular}{llllllrrrr}
 \toprule
 bank & arm & stage & family & unit & comparison & AUC & AUC\_seed\_sd & training\_seeds & conditions\_per\_seed \\
@@ -223,6 +223,26 @@ archived\_exposed & full & normal\_support\_SWAT & response & known\_receiver\_d
 archived\_exposed & full & normal\_support\_SWAT & response & system & delay-propagated & 0.616555 & NA & 1 & 6 \\
 archived\_exposed & full & normal\_support\_SWAT & response & system & propagated-clean & 0.565375 & NA & 1 & 6 \\
 archived\_exposed & full & normal\_support\_SWAT & response & system & weak-clean & 0.500470 & NA & 1 & 6 \\
+archived\_exposed & full & scratch\_F\_PSM & platform & known\_receiver\_diagnostic & propagated-clean & 0.985026 & NA & 1 & 1 \\
+archived\_exposed & full & scratch\_F\_PSM & platform & known\_receiver\_diagnostic & violation-propagated & 0.409831 & NA & 1 & 1 \\
+archived\_exposed & full & scratch\_F\_PSM & platform & system & propagated-clean & 1.000000 & NA & 1 & 1 \\
+archived\_exposed & full & scratch\_F\_PSM & platform & system & violation-propagated & 0.460178 & NA & 1 & 1 \\
+archived\_exposed & full & scratch\_F\_PSM & response & known\_receiver\_diagnostic & delay-propagated & 0.752025 & NA & 1 & 6 \\
+archived\_exposed & full & scratch\_F\_PSM & response & known\_receiver\_diagnostic & propagated-clean & 0.643916 & NA & 1 & 6 \\
+archived\_exposed & full & scratch\_F\_PSM & response & known\_receiver\_diagnostic & weak-clean & 0.505480 & NA & 1 & 6 \\
+archived\_exposed & full & scratch\_F\_PSM & response & system & delay-propagated & 0.619159 & NA & 1 & 6 \\
+archived\_exposed & full & scratch\_F\_PSM & response & system & propagated-clean & 0.571976 & NA & 1 & 6 \\
+archived\_exposed & full & scratch\_F\_PSM & response & system & weak-clean & 0.501465 & NA & 1 & 6 \\
+archived\_exposed & full & scratch\_F\_SWAT & platform & known\_receiver\_diagnostic & propagated-clean & 0.460286 & NA & 1 & 1 \\
+archived\_exposed & full & scratch\_F\_SWAT & platform & known\_receiver\_diagnostic & violation-propagated & 0.527344 & NA & 1 & 1 \\
+archived\_exposed & full & scratch\_F\_SWAT & platform & system & propagated-clean & 0.668403 & NA & 1 & 1 \\
+archived\_exposed & full & scratch\_F\_SWAT & platform & system & violation-propagated & 0.513672 & NA & 1 & 1 \\
+archived\_exposed & full & scratch\_F\_SWAT & response & known\_receiver\_diagnostic & delay-propagated & 0.762533 & NA & 1 & 6 \\
+archived\_exposed & full & scratch\_F\_SWAT & response & known\_receiver\_diagnostic & propagated-clean & 0.794940 & NA & 1 & 6 \\
+archived\_exposed & full & scratch\_F\_SWAT & response & known\_receiver\_diagnostic & weak-clean & 0.535807 & NA & 1 & 6 \\
+archived\_exposed & full & scratch\_F\_SWAT & response & system & delay-propagated & 0.580874 & NA & 1 & 6 \\
+archived\_exposed & full & scratch\_F\_SWAT & response & system & propagated-clean & 0.638690 & NA & 1 & 6 \\
+archived\_exposed & full & scratch\_F\_SWAT & response & system & weak-clean & 0.514667 & NA & 1 & 6 \\
 archived\_exposed & lag0 & Z & platform & known\_receiver\_diagnostic & propagated-clean & 0.692057 & NA & 1 & 1 \\
 archived\_exposed & lag0 & Z & platform & known\_receiver\_diagnostic & violation-propagated & 0.664063 & NA & 1 & 1 \\
 archived\_exposed & lag0 & Z & platform & system & propagated-clean & 0.895725 & NA & 1 & 1 \\
@@ -463,6 +483,26 @@ fixed\_same\_process\_warmup\_discarded & full & normal\_support\_SWAT & respons
 fixed\_same\_process\_warmup\_discarded & full & normal\_support\_SWAT & response & system & delay-propagated & 0.624204 & NA & 1 & 6 \\
 fixed\_same\_process\_warmup\_discarded & full & normal\_support\_SWAT & response & system & propagated-clean & 0.580458 & NA & 1 & 6 \\
 fixed\_same\_process\_warmup\_discarded & full & normal\_support\_SWAT & response & system & weak-clean & 0.504756 & NA & 1 & 6 \\
+fixed\_same\_process\_warmup\_discarded & full & scratch\_F\_PSM & platform & known\_receiver\_diagnostic & propagated-clean & 0.975911 & NA & 1 & 1 \\
+fixed\_same\_process\_warmup\_discarded & full & scratch\_F\_PSM & platform & known\_receiver\_diagnostic & violation-propagated & 0.429687 & NA & 1 & 1 \\
+fixed\_same\_process\_warmup\_discarded & full & scratch\_F\_PSM & platform & system & propagated-clean & 1.000000 & NA & 1 & 1 \\
+fixed\_same\_process\_warmup\_discarded & full & scratch\_F\_PSM & platform & system & violation-propagated & 0.492079 & NA & 1 & 1 \\
+fixed\_same\_process\_warmup\_discarded & full & scratch\_F\_PSM & response & known\_receiver\_diagnostic & delay-propagated & 0.769893 & NA & 1 & 6 \\
+fixed\_same\_process\_warmup\_discarded & full & scratch\_F\_PSM & response & known\_receiver\_diagnostic & propagated-clean & 0.674823 & NA & 1 & 6 \\
+fixed\_same\_process\_warmup\_discarded & full & scratch\_F\_PSM & response & known\_receiver\_diagnostic & weak-clean & 0.510977 & NA & 1 & 6 \\
+fixed\_same\_process\_warmup\_discarded & full & scratch\_F\_PSM & response & system & delay-propagated & 0.630697 & NA & 1 & 6 \\
+fixed\_same\_process\_warmup\_discarded & full & scratch\_F\_PSM & response & system & propagated-clean & 0.592792 & NA & 1 & 6 \\
+fixed\_same\_process\_warmup\_discarded & full & scratch\_F\_PSM & response & system & weak-clean & 0.504810 & NA & 1 & 6 \\
+fixed\_same\_process\_warmup\_discarded & full & scratch\_F\_SWAT & platform & known\_receiver\_diagnostic & propagated-clean & 0.442383 & NA & 1 & 1 \\
+fixed\_same\_process\_warmup\_discarded & full & scratch\_F\_SWAT & platform & known\_receiver\_diagnostic & violation-propagated & 0.533095 & NA & 1 & 1 \\
+fixed\_same\_process\_warmup\_discarded & full & scratch\_F\_SWAT & platform & system & propagated-clean & 0.657010 & NA & 1 & 1 \\
+fixed\_same\_process\_warmup\_discarded & full & scratch\_F\_SWAT & platform & system & violation-propagated & 0.517578 & NA & 1 & 1 \\
+fixed\_same\_process\_warmup\_discarded & full & scratch\_F\_SWAT & response & known\_receiver\_diagnostic & delay-propagated & 0.778989 & NA & 1 & 6 \\
+fixed\_same\_process\_warmup\_discarded & full & scratch\_F\_SWAT & response & known\_receiver\_diagnostic & propagated-clean & 0.816497 & NA & 1 & 6 \\
+fixed\_same\_process\_warmup\_discarded & full & scratch\_F\_SWAT & response & known\_receiver\_diagnostic & weak-clean & 0.540093 & NA & 1 & 6 \\
+fixed\_same\_process\_warmup\_discarded & full & scratch\_F\_SWAT & response & system & delay-propagated & 0.587547 & NA & 1 & 6 \\
+fixed\_same\_process\_warmup\_discarded & full & scratch\_F\_SWAT & response & system & propagated-clean & 0.651367 & NA & 1 & 6 \\
+fixed\_same\_process\_warmup\_discarded & full & scratch\_F\_SWAT & response & system & weak-clean & 0.515652 & NA & 1 & 6 \\
 fixed\_same\_process\_warmup\_discarded & lag0 & Z & platform & known\_receiver\_diagnostic & propagated-clean & 0.680339 & NA & 1 & 1 \\
 fixed\_same\_process\_warmup\_discarded & lag0 & Z & platform & known\_receiver\_diagnostic & violation-propagated & 0.625868 & NA & 1 & 1 \\
 fixed\_same\_process\_warmup\_discarded & lag0 & Z & platform & system & propagated-clean & 0.924696 & NA & 1 & 1 \\
@@ -703,6 +743,26 @@ resampled\_same\_assumptions\_exposed & full & normal\_support\_SWAT & response 
 resampled\_same\_assumptions\_exposed & full & normal\_support\_SWAT & response & system & delay-propagated & 0.613245 & NA & 1 & 6 \\
 resampled\_same\_assumptions\_exposed & full & normal\_support\_SWAT & response & system & propagated-clean & 0.563151 & NA & 1 & 6 \\
 resampled\_same\_assumptions\_exposed & full & normal\_support\_SWAT & response & system & weak-clean & 0.502224 & NA & 1 & 6 \\
+resampled\_same\_assumptions\_exposed & full & scratch\_F\_PSM & platform & known\_receiver\_diagnostic & propagated-clean & 0.978082 & NA & 1 & 1 \\
+resampled\_same\_assumptions\_exposed & full & scratch\_F\_PSM & platform & known\_receiver\_diagnostic & violation-propagated & 0.403103 & NA & 1 & 1 \\
+resampled\_same\_assumptions\_exposed & full & scratch\_F\_PSM & platform & system & propagated-clean & 1.000000 & NA & 1 & 1 \\
+resampled\_same\_assumptions\_exposed & full & scratch\_F\_PSM & platform & system & violation-propagated & 0.462674 & NA & 1 & 1 \\
+resampled\_same\_assumptions\_exposed & full & scratch\_F\_PSM & response & known\_receiver\_diagnostic & delay-propagated & 0.727883 & NA & 1 & 6 \\
+resampled\_same\_assumptions\_exposed & full & scratch\_F\_PSM & response & known\_receiver\_diagnostic & propagated-clean & 0.617169 & NA & 1 & 6 \\
+resampled\_same\_assumptions\_exposed & full & scratch\_F\_PSM & response & known\_receiver\_diagnostic & weak-clean & 0.504485 & NA & 1 & 6 \\
+resampled\_same\_assumptions\_exposed & full & scratch\_F\_PSM & response & system & delay-propagated & 0.618309 & NA & 1 & 6 \\
+resampled\_same\_assumptions\_exposed & full & scratch\_F\_PSM & response & system & propagated-clean & 0.575955 & NA & 1 & 6 \\
+resampled\_same\_assumptions\_exposed & full & scratch\_F\_PSM & response & system & weak-clean & 0.502224 & NA & 1 & 6 \\
+resampled\_same\_assumptions\_exposed & full & scratch\_F\_SWAT & platform & known\_receiver\_diagnostic & propagated-clean & 0.492622 & NA & 1 & 1 \\
+resampled\_same\_assumptions\_exposed & full & scratch\_F\_SWAT & platform & known\_receiver\_diagnostic & violation-propagated & 0.492730 & NA & 1 & 1 \\
+resampled\_same\_assumptions\_exposed & full & scratch\_F\_SWAT & platform & system & propagated-clean & 0.622287 & NA & 1 & 1 \\
+resampled\_same\_assumptions\_exposed & full & scratch\_F\_SWAT & platform & system & violation-propagated & 0.508355 & NA & 1 & 1 \\
+resampled\_same\_assumptions\_exposed & full & scratch\_F\_SWAT & response & known\_receiver\_diagnostic & delay-propagated & 0.740180 & NA & 1 & 6 \\
+resampled\_same\_assumptions\_exposed & full & scratch\_F\_SWAT & response & known\_receiver\_diagnostic & propagated-clean & 0.774920 & NA & 1 & 6 \\
+resampled\_same\_assumptions\_exposed & full & scratch\_F\_SWAT & response & known\_receiver\_diagnostic & weak-clean & 0.531973 & NA & 1 & 6 \\
+resampled\_same\_assumptions\_exposed & full & scratch\_F\_SWAT & response & system & delay-propagated & 0.585648 & NA & 1 & 6 \\
+resampled\_same\_assumptions\_exposed & full & scratch\_F\_SWAT & response & system & propagated-clean & 0.645435 & NA & 1 & 6 \\
+resampled\_same\_assumptions\_exposed & full & scratch\_F\_SWAT & response & system & weak-clean & 0.515245 & NA & 1 & 6 \\
 resampled\_same\_assumptions\_exposed & lag0 & Z & platform & known\_receiver\_diagnostic & propagated-clean & 0.681207 & NA & 1 & 1 \\
 resampled\_same\_assumptions\_exposed & lag0 & Z & platform & known\_receiver\_diagnostic & violation-propagated & 0.601345 & NA & 1 & 1 \\
 resampled\_same\_assumptions\_exposed & lag0 & Z & platform & system & propagated-clean & 0.891927 & NA & 1 & 1 \\

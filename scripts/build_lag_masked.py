@@ -4,12 +4,20 @@ import argparse
 import numpy as np
 import pandas as pd
 M=["AP","ROC_AUC","VUS_PR","VUS_ROC"]
+
+def read_csv(path):
+    # Hashes are opaque identities, even if their prefix looks like scientific notation.
+    # Explicit types also preserve leading zeros and bypass unsafe numeric inference.
+    ids=("bank","parent","plan","input","checkpoint","code","numeric",
+         "bank_sha256","parent_sha256","selected_sha","selected_sha256","checkpoint_sha256")
+    return pd.read_csv(path,dtype={key:str for key in ids})
+
 def source_plot(root):
     # No partial-model plot is described as a scientific effect.
     import matplotlib;matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     if (root/"source_curves.csv").exists():
-        c=pd.read_csv(root/"source_curves.csv")
+        c=read_csv(root/"source_curves.csv")
         fig,axes=plt.subplots(2,1,figsize=(8,7))
         for ax,stage in zip(axes,["warm","source"]):
             for (sd,a),g in c[c.stage.eq(stage)].groupby(["seed","arm"]):
@@ -23,7 +31,7 @@ def result_plots(root):
     import matplotlib;matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     if (root/"paired_entity.csv").exists():
-        p=pd.read_csv(root/"paired_entity.csv")
+        p=read_csv(root/"paired_entity.csv")
         u=p[p.contrast.eq("full/Z - base/Z") & p.task.str.startswith("machine-")]
         fig,axes=plt.subplots(2,1,figsize=(11,6),sharex=True)
         devices=sorted(u.task.unique())
@@ -39,7 +47,7 @@ def result_plots(root):
         axes[-1].set_xlabel("SMD device; every available device retained")
         fig.tight_layout();fig.savefig(root/"smd_public_query.png",dpi=180);plt.close(fig)
     if (root/"mechanism.csv").exists():
-        t=pd.read_csv(root/"mechanism.csv")
+        t=read_csv(root/"mechanism.csv")
         if "family" not in t:t["family"]=np.where(t.noise.eq(.1),"platform","response")
         u=t[t.seed.eq(2025)&t.stage.eq("Z")&t.unit.eq("system")]
         arms=["base","full","alpha0","alpha1","self","lag0"]
@@ -76,7 +84,7 @@ def build(root):
                                       "ROC_AUC":"ROC-AUC","VUS_PR":"VUS-PR","VUS_ROC":"VUS-ROC"})
         caption=""
         if name in ("table1_public","table2_target","table3_structure","table3_mechanism_summary"):
-            pending=(root/"scope.csv").exists() and pd.read_csv(root/"scope.csv").status.ne("completed").any()
+            pending=(root/"scope.csv").exists() and read_csv(root/"scope.csv").status.ne("completed").any()
             caption=("In-progress development snapshot. " if pending else "Frozen computed results. ")
             caption+=("Metrics use raw [0,1] units. Sample SD is across available complete training-seed results, not devices; one seed has NA SD. "
                       "Exact seeds, permissions and device denominators remain in the CSV and companion statistics table. "
@@ -84,19 +92,19 @@ def build(root):
             if name=="table3_structure":caption+="All structural/readout rows use seed2025 only, matching the trained ablations.\n\n"
         (root/(name+".md")).write_text(caption+text.fillna("NA").to_markdown(index=False,floatfmt=".6f")+"\n",encoding="utf-8")
         latex=text.to_latex(index=False,escape=True,na_rep="NA",float_format="%.6f")
-        if caption:latex="% "+caption.replace("\n"," ")+"\n"+latex
+        if caption:latex="% "+caption.replace("\n"," ").strip()+"\n"+latex
         latex=latex.replace("\u00b1",r"\(\pm\)")
         (root/(name+".tex")).write_text(latex,encoding="utf-8")
-    if (root/"scope.csv").exists():emit(pd.read_csv(root/"scope.csv"),"execution_scope")
+    if (root/"scope.csv").exists():emit(read_csv(root/"scope.csv"),"execution_scope")
     if (root/"archived_rank_panel64.csv").exists():
-        emit(pd.read_csv(root/"archived_rank_panel64.csv"),"archived_rank_panel64")
+        emit(read_csv(root/"archived_rank_panel64.csv"),"archived_rank_panel64")
     source_plot(root)
     if not (root/"entity.csv").exists():return
-    e=pd.read_csv(root/"entity.csv");e["domain"]=e.task.where(~e.task.str.startswith("machine-"),"SMD")
+    e=read_csv(root/"entity.csv");e["domain"]=e.task.where(~e.task.str.startswith("machine-"),"SMD")
     assert not e.duplicated(["seed","arm","stage","task","name","panel"]).any()
     eligible=None
     if (root/"qualification.csv").exists():
-        q=pd.read_csv(root/"qualification.csv");eligible=set(q.loc[q.eligible,"task"])
+        q=read_csv(root/"qualification.csv");eligible=set(q.loc[q.eligible,"task"])
     else:
         eligible=set(e.loc[e.stage.eq("F"),"task"])
     seed=[]
@@ -193,7 +201,7 @@ def build(root):
         emit(pp[pp.domain.eq("SMD")],"smd_device_pairs")
     emit(e[e.domain.eq("SMD")],"smd_device_absolute")
     if (root/"qualification.csv").exists():
-        q=pd.read_csv(root/"qualification.csv")
+        q=read_csv(root/"qualification.csv")
         frows=[]
         for task,legal in zip(q.task,q.eligible):
             for seed in (2025,2026,2027):
@@ -206,7 +214,7 @@ def build(root):
                         frows.append(row)
         emit(pd.DataFrame(frows),"F_qualification_and_results")
     if (root/"references.csv").exists():
-        r=pd.read_csv(root/"references.csv");r["domain"]=r.task.where(~r.task.str.startswith("machine-"),"SMD")
+        r=read_csv(root/"references.csv");r["domain"]=r.task.where(~r.task.str.startswith("machine-"),"SMD")
         emit(r,"archived_references")
         # Explicitly keep references separate unless their own full device denominator is present.
         rows=[]
@@ -249,7 +257,7 @@ def build(root):
         emit(combined[["domain","model","mode","entities","expected_entities","training_seeds","training","availability"]],
              "table1_permissions_and_statistics")
     if (root/"mechanism.csv").exists():
-        mech=pd.read_csv(root/"mechanism.csv")
+        mech=read_csv(root/"mechanism.csv")
         emit(mech,"table3_mechanism")  # Full lag/noise strata remain available.
         if "family" not in mech:mech["family"]=np.where(mech.noise.eq(.1),"platform","response")
         keys=["bank","arm","stage","family","unit","comparison"]
