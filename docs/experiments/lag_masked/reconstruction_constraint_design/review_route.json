@@ -1,0 +1,15 @@
+{
+  "skill": "research-refine",
+  "backend": "codex",
+  "source": "host-default",
+  "transport": "native",
+  "requested_model": "gpt-6-astra",
+  "requested_effort": "xhigh",
+  "reviewer": "/root/projection_design_review",
+  "fresh_context": true,
+  "model_identity_independently_verified": false,
+  "same_family_provisional_review": true,
+  "review_scope": "definition completeness and minimal falsification, not efficacy approval",
+  "bounded_rounds": 1,
+  "user_constraint": "one bounded design package; no formal jobs; no candidate expansion"
+}

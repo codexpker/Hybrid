@@ -1,0 +1,76 @@
+{
+  "scope": "fresh synthetic CPU batch only; NOT detection or source learning evidence",
+  "parent": "9759d4405743ddd8d7db6c0ec6e5dc8bde84d723",
+  "formal_jobs_launched": 0,
+  "formal_checkpoints_written": 0,
+  "target_labels_read": false,
+  "device": "cpu",
+  "torch": "2.9.1+cu130",
+  "python": "3.12.12",
+  "synthetic_shape": [
+    2,
+    192,
+    3
+  ],
+  "discarded_synthetic_updates": 2,
+  "test_cap_permission": "arbitrary positive synthetic scalar, not source calibration",
+  "original_merged_reconstruction_max_error": 0.0,
+  "original_five_mask_score_finite": true,
+  "loss_only_zero_update_score_error": 0.0,
+  "two_discarded_updates_reconstruction_max_change": 0.0770406648516655,
+  "two_discarded_updates_score_max_change": 0.02311810851097107,
+  "hidden_view_prediction_error": 0.0,
+  "hidden_view_alpha_error": 0.0,
+  "hidden_view_attention_error": 0.0,
+  "frozen_input_gradient_norm": 0.00016513939772266895,
+  "frozen_parameters_no_gradient": true,
+  "snapshot_hash_before": "f20126c7816a9092eb0cba416e1ac0c0a0faa32c4d9d4d4e4d76b86e1e7d943b",
+  "snapshot_equals_current_at_refresh": true,
+  "snapshot_fixed_within_step": true,
+  "scalar_idem_gradient": [
+    0.5400000214576721,
+    0.30000001192092896
+  ],
+  "scalar_tight_gradient": [
+    1.4600000381469727,
+    1.0
+  ],
+  "normal_source_gradient_groups": [
+    {
+      "encoder": 0.02354610711336136,
+      "order": 0.0,
+      "read": 0.013466638512909412,
+      "head": 0.06572646647691727
+    },
+    {
+      "encoder": 0.02198699861764908,
+      "order": 7.1068789111450315e-06,
+      "read": 0.011141335591673851,
+      "head": 0.05345940217375755
+    }
+  ],
+  "mixed_target_gradient_groups": {
+    "encoder": 0.006164969876408577,
+    "order": 7.497731076000491e-07,
+    "read": 0.0024900746066123247,
+    "head": 0.01194398570805788
+  },
+  "current_model_function_updated": true,
+  "fixed_cap_has_no_gradient": true,
+  "tight_bound_verified": true,
+  "zero_source_reference_floor_verified": true,
+  "identity_constraint_zero": true,
+  "constant_constraint_zero": true,
+  "constant_real_normal_mse": 0.904435932636261,
+  "zero_constraints_are_NOT_normality_guarantees": true,
+  "synthetic_source_step_seconds": [
+    0.0669303999748081,
+    0.06680379994213581
+  ],
+  "CPU_process_wall_seconds": 1.222844900097698,
+  "checked_code_sha256": {
+    "projection_contract.py": "851f3050bfe84fddbde3c34c71aa8ceaa1c755392a4fba6495e27341e62c6374",
+    "projection_contract_checks.py": "64f6a7a0a79afe3ba32bbf1744a7365ebf82d2424953be422ac64f5909ef0cd3",
+    "model.py": "82ae57b074a9b804fad8318c9b51167ff784ec670184bb8fe79ca83186472ea8"
+  }
+}

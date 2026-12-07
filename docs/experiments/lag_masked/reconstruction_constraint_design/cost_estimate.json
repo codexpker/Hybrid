@@ -1,0 +1,40 @@
+{
+  "status": "DESIGN_ESTIMATE_NOT_MEASUREMENT",
+  "formal_jobs_run_this_round": 0,
+  "new_A40_formal_process_hours": 0,
+  "historical_sources": [
+    "../read_permissions/costs.csv",
+    "../large_batch_throughput.json",
+    "../inference_throughput.json"
+  ],
+  "historical_full_frozen_read_S_seconds_per_2000_steps": 417.05109272000027,
+  "historical_full_frozen_read_PSM_U_seconds_per_2000_steps": 724.2621738080006,
+  "assumed_new_source_seconds_per_step": [
+    0.5,
+    1.0
+  ],
+  "assumed_new_U_seconds_per_step": [
+    0.8,
+    1.8
+  ],
+  "core_low_hours": 56.666666666666664,
+  "core_high_hours": 123.33333333333333,
+  "display_envelope_hours": [
+    57,
+    124
+  ],
+  "total_public_banks_four_cells": 120,
+  "new_public_banks_if_old_compatible": 60,
+  "new_QUERY_banks": 150,
+  "new_U": 90,
+  "new_shared_S": 2,
+  "new_source_models": 2,
+  "excluded": [
+    "72 matched F/support/scratch-F",
+    "other two seeds",
+    "coordinate/self/lag0 source ablations",
+    "incompatible M0/R0 retraining",
+    "cold environment/data reconstruction"
+  ],
+  "GPU_peak_and_actual_step_throughput": "not measured for this candidate; required before any future launch"
+}

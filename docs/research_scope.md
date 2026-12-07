@@ -15,6 +15,7 @@
 | 12 月 7 日 | lag_masked冻结权重排序归因 | 已完成SWaT固定2025种子Z/N/U原QUERY分项、同权旁路、评分表示控制及源/机制K/V检查。主要损失位于读取重构增量，未将旁路改为部署；仅提出下一轮最小匹配因果对照，本轮不训练。占用既定证据解释的提前量，不顺延审阅节点。[简明归因](experiments/lag_masked/attribution/REPORT.md) |
 | 12 月 7–8 日 | 外部完整方法主比较与冻结read权限验证 | 12月7日完成固定包：CATCH/PCA的SWaT及完整SMD28已补齐，三权限外部面板与全方法共同轴重新计算；原生TimeRadar/LEFT混合银行复核复用。五个冻结read端点及机制/事件评价全部完成；SWaT N部分恢复，U未形成一致净收益，PSM近原状；冻结read不固定Delta函数。当前方法尚无整体外部领先，旧F保持原身份，无新源预训练/F/SMD适配。所有负项及覆盖缺项保留，本轮结束不自动加训练。[整组判断](experiments/lag_masked/external_comparison/RESULTS.md) · [权限结果](experiments/lag_masked/read_permissions/REPORT.md) |
 | 12 月 7–8 日 | 保留源读取重构增量的混合适配 | 12月7日完成：31个U/S均2000步，60份QUERY、31份函数交换和31份原机制封存。PSM/SWaT主要恢复部分退化，AP仍未胜自身Z/S；SMD28相对Z/S四项宏均值略正，AP中位差略负且原U四项更好。仅保留功能对照，不设默认U；原弱变化、machine-3-4延迟负项及全部事件保留。无新源/N/F/种子，不启动下一矩阵。[一页判断](experiments/lag_masked/retained_increment/CONCLUSION.md) · [完整结果](experiments/lag_masked/retained_increment/RESULTS.md) |
+| 12 月 7 日 | 正常重构范围约束的一次方法设计收敛 | 已完成：解决本轮“训练约束怎样对应混合输入与原部署分数”的定义问题；新增检测证据为0，仅CPU图/隔离和退化反例核验；IGAD式范围约束能否改善真实排序、时频/关系必要性和混合净收益仍未获支持；下一项若经后续授权执行，将用完整MMA/读取×原目标/同约束四格、同Z普通U及S区分已有约束、读取和目标数据的作用。本轮不启动正式作业，不扩展候选，不顺延11—12日节点。[合同与边界](experiments/lag_masked/reconstruction_constraint_design/README.md) |
 | 12 月 9–10 日 | 冻结证据与研究正文 | 原矩阵三组表图、证据和判断已于12月7日整理；当前授权的外部补齐与权限对照另列上行，后续将实际结果纳入研究正文，不用排版完成代替方法成熟度。[证据入口](experiments/lag_masked/TABLES.md) |
 | 12 月 11 日 | 导师审阅 | 原定节点保留。 |
 | 12 月 12 日 | 阶段总结 | 按实测贡献判断方法成熟度。 |

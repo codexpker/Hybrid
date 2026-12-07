@@ -1,0 +1,47 @@
+{
+  "accessed_on": "2026-12-07 Asia/Shanghai",
+  "repository_parent": "9759d4405743ddd8d7db6c0ec6e5dc8bde84d723",
+  "IGAD": {
+    "paper": "https://proceedings.neurips.cc/paper_files/paper/2025/file/ebba26f4dbcfe7318e4a263c54e9cf42-Paper-Conference.pdf",
+    "paper_pages": 59,
+    "paper_sha256": "b55937b2dbc9987aabbda31525f8aa776eeb6efbe70fa56662d499d77d0cc12e",
+    "methods_pages": [
+      4,
+      5,
+      6
+    ],
+    "author_repository": "https://github.com/ProEcho1/Idempotent-Generation-for-Anomaly-Detection-IGAD",
+    "commit": "3ea3abe94e8a5e498108a9e00e6f79b0f901b884",
+    "README_sha256": "574b646b412c345e4e39764adb5de53bb715186ead4a77687cb35b5a767ea803",
+    "full_model_training_code_available": false,
+    "models_tree_contains_only_placeholder": true,
+    "verified_code_scope": "README embedded IdempotentLoss and integration guide",
+    "browser_pdf_access": "failed",
+    "direct_official_PDF_HTTP": "200 application/pdf, full PDF locally read",
+    "redistributed_author_code_or_PDF": false
+  },
+  "MEMTO": {
+    "formal_paper": "https://proceedings.neurips.cc/paper_files/paper/2023/file/b4c898eb1fb556b8d871fbe9ead92256-Paper-Conference.pdf",
+    "repo": "https://github.com/gunny97/MEMTO",
+    "commit": "5a3287103021c5c7e7cac9377c626cf18bdea50c",
+    "inspected_files": [
+      "model/ours_memory_module.py"
+    ],
+    "role": "alternative reference only, not incorporated"
+  },
+  "CAROTS": {
+    "formal_paper": "https://proceedings.mlr.press/v267/kim25aa.html",
+    "repo": "https://github.com/kimanki/CAROTS",
+    "commit": "63a41f45a2ae680d5cdbb2d5739e7a11264867cb",
+    "inspected_files": [
+      "models/carots/loss.py",
+      "models/carots/modeling_negative_augmentor.py"
+    ],
+    "role": "overlap with archived source-proxy route; not incorporated"
+  },
+  "local_parent_files": {
+    "src/hybrid_tsad/lag_masked/model.py": "82ae57b074a9b804fad8318c9b51167ff784ec670184bb8fe79ca83186472ea8",
+    "src/hybrid_tsad/lag_masked/engine.py": "2d435f6a9b4d634e2e17f1056b7a7be0f80baff9e7ab769d5da009330d0825c7",
+    "src/hybrid_tsad/lag_masked/__main__.py": "ccfc9f58c2311cf7f30fb34ec04abd11b2db391a3d325718398dcad74751a95e"
+  }
+}
