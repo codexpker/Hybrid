@@ -14,7 +14,23 @@ import numpy as np
 import pandas as pd
 from scipy.stats import rankdata
 
-from .data import ROOT, Target, digest, tasks, write
+from .external_comparison import sha as digest
+
+# CSV-only publication must not import private source/model dependencies.
+# Numerical collection resolves the existing data API only when it is used.
+ROOT = Path("results/lag_masked_v1")
+
+def Target(task):
+    from .data import Target as resolve
+    return resolve(task)
+
+def tasks():
+    from .data import tasks as resolve
+    return resolve()
+
+def write(path, value):
+    from .data import write as resolve
+    return resolve(path, value)
 
 R = ROOT.parent / "lag_masked_retained_increment_v1"
 SEED = 2025
@@ -36,7 +52,7 @@ def table(output, name, rows):
             "Device dispersion is not seed dispersion. QUERY labels are post-seal explanation only.\n\n")
     (output / (name + ".md")).write_text(note + show.to_markdown(index=False, floatfmt=".6f") + "\n", encoding="utf-8")
     (output / (name + ".tex")).write_text("% " + note.replace("\n", " ") + "\n" +
-        show.to_latex(index=False, float_format=lambda value: f"{value:.6f}"), encoding="utf-8")
+        show.to_latex(index=False, escape=True, float_format=lambda value: f"{value:.6f}"), encoding="utf-8")
     return frame
 
 
@@ -353,12 +369,18 @@ def collect(output=None, workers=6, external=None):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command",choices=["collect"])
+    p.add_argument("command",choices=["collect","render"])
+    p.add_argument("--input",type=Path)
     p.add_argument("--output",type=Path)
     p.add_argument("--workers",type=int,default=6)
     p.add_argument("--external",type=Path)
     args=p.parse_args()
-    collect(args.output,args.workers,args.external)
+    if args.command=="render":
+        if args.input is None or args.output is None:p.error("render requires --input and --output")
+        args.output.mkdir(parents=True,exist_ok=True)
+        for source in sorted(args.input.glob("*.csv")):
+            table(args.output,source.stem,pd.read_csv(source,dtype={"bank":str,"parent":str}))
+    else:collect(args.output,args.workers,args.external)
 
 
 if __name__=="__main__":main()

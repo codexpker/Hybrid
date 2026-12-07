@@ -1,0 +1,497 @@
+{
+  "scope": "Read-only fixed legal source SELECT / target U-FIT batch4; no QUERY or labels",
+  "seed": 2025,
+  "parent_checkpoint": "results/lag_masked_v1/models/2025/full/source/selected.pt",
+  "parent_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+  "parent_selected_step": 4000,
+  "device": "CUDA_VISIBLE_DEVICES=0; A40 physicalGPU0",
+  "GPU_snapshot_before": "0, 13601 MiB, 46068 MiB, 100 %\n1, 13277 MiB, 46068 MiB, 100 %\n2, 9440 MiB, 46068 MiB, 100 %\n3, 9404 MiB, 46068 MiB, 100 %\n",
+  "shared_GPU_contention": true,
+  "exclusive_throughput_claim": false,
+  "warmup_repeats_per_function_per_panel": 3,
+  "timed_repeats_per_function_per_panel": 10,
+  "timed_order": "Source then retained on even repetitions; retained then source on odd",
+  "score": "Original student-embedding endpoint formula; five fixed complementary-mask pairs",
+  "source_mode": "Full source eval",
+  "retained_mode": "Zero-step retained eval; frozen full teacher+source-initialized base student",
+  "inference_memory_measurement": "PyTorch peak allocated in this process, one corresponding model resident; inputs retained; not device-global usage",
+  "inputs": {
+    "HAI_SOURCE_SELECT": {
+      "shape": [
+        4,
+        192,
+        79
+      ],
+      "sha256": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6"
+    },
+    "SWAT_U_FIT": {
+      "shape": [
+        4,
+        192,
+        31
+      ],
+      "sha256": "f6213e8aaa98df62082f52765fbd625d7875d0b715f88bfd158f7bcd3971cd1c"
+    }
+  },
+  "zero_step_scores": [
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "max_score_error": 2.9802322387695312e-08
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "max_score_error": 7.450580596923828e-09
+    }
+  ],
+  "state_before": {
+    "source": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "retained": "6820d3d985919ea43f33780a8c7f6e7f3e4e87daa35758df2e02caed4b1d6986"
+  },
+  "state_after": {
+    "source": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "retained": "6820d3d985919ea43f33780a8c7f6e7f3e4e87daa35758df2e02caed4b1d6986"
+  },
+  "state_unchanged": true,
+  "CPU_RNG_unchanged": true,
+  "CUDA_RNG_unchanged": true,
+  "parameter_contract": {
+    "update_rule": "retain_increment",
+    "resident_parameters": 350613,
+    "trainable_parameters": 170080,
+    "teacher_parameters": 180533,
+    "student_parameters": 170080,
+    "per_mask_pair": {
+      "student_encoder": 2,
+      "student_head": 2,
+      "teacher_encoder": 2,
+      "teacher_read": 2,
+      "teacher_head": 4
+    },
+    "per_five_pair_score": {
+      "student_encoder": 10,
+      "student_head": 10,
+      "teacher_encoder": 10,
+      "teacher_read": 10,
+      "teacher_head": 20
+    },
+    "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+    "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+    "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+    "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+    "teacher_counts": {
+      "student_encoder_views": 300,
+      "student_head_views": 300,
+      "teacher_encoder_views": 300,
+      "teacher_read_views": 300,
+      "teacher_head_views": 600
+    }
+  },
+  "source_state_bytes": 734056,
+  "retained_state_bytes": 1414376,
+  "timing_records": [
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "source_full",
+      "repeat": 0,
+      "windows": 4,
+      "wall_seconds": 0.14817818099982105,
+      "CUDA_event_seconds": 0.14137242126464844
+    },
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "retained_zero",
+      "repeat": 0,
+      "windows": 4,
+      "wall_seconds": 0.17402272800245555,
+      "CUDA_event_seconds": 0.1694218292236328
+    },
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "retained_zero",
+      "repeat": 1,
+      "windows": 4,
+      "wall_seconds": 0.18706959500195808,
+      "CUDA_event_seconds": 0.18036941528320313
+    },
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "source_full",
+      "repeat": 1,
+      "windows": 4,
+      "wall_seconds": 0.1415826129996276,
+      "CUDA_event_seconds": 0.13471026611328124
+    },
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "source_full",
+      "repeat": 2,
+      "windows": 4,
+      "wall_seconds": 0.16820079699755297,
+      "CUDA_event_seconds": 0.16153497314453125
+    },
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "retained_zero",
+      "repeat": 2,
+      "windows": 4,
+      "wall_seconds": 0.18240198100102134,
+      "CUDA_event_seconds": 0.1762293701171875
+    },
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "retained_zero",
+      "repeat": 3,
+      "windows": 4,
+      "wall_seconds": 0.186938196002302,
+      "CUDA_event_seconds": 0.18037762451171874
+    },
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "source_full",
+      "repeat": 3,
+      "windows": 4,
+      "wall_seconds": 0.15565267900092294,
+      "CUDA_event_seconds": 0.14891314697265626
+    },
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "source_full",
+      "repeat": 4,
+      "windows": 4,
+      "wall_seconds": 0.15423705099965446,
+      "CUDA_event_seconds": 0.14961561584472657
+    },
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "retained_zero",
+      "repeat": 4,
+      "windows": 4,
+      "wall_seconds": 0.15501222100283485,
+      "CUDA_event_seconds": 0.15048704528808593
+    },
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "retained_zero",
+      "repeat": 5,
+      "windows": 4,
+      "wall_seconds": 0.1874896270019235,
+      "CUDA_event_seconds": 0.1806499786376953
+    },
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "source_full",
+      "repeat": 5,
+      "windows": 4,
+      "wall_seconds": 0.16530435000095167,
+      "CUDA_event_seconds": 0.15921356201171874
+    },
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "source_full",
+      "repeat": 6,
+      "windows": 4,
+      "wall_seconds": 0.15121656699921004,
+      "CUDA_event_seconds": 0.14664498901367187
+    },
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "retained_zero",
+      "repeat": 6,
+      "windows": 4,
+      "wall_seconds": 0.18461297099929652,
+      "CUDA_event_seconds": 0.1778217010498047
+    },
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "retained_zero",
+      "repeat": 7,
+      "windows": 4,
+      "wall_seconds": 0.18318580699997256,
+      "CUDA_event_seconds": 0.17642597961425782
+    },
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "source_full",
+      "repeat": 7,
+      "windows": 4,
+      "wall_seconds": 0.16996304700296605,
+      "CUDA_event_seconds": 0.16315289306640626
+    },
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "source_full",
+      "repeat": 8,
+      "windows": 4,
+      "wall_seconds": 0.15334382700166316,
+      "CUDA_event_seconds": 0.14658253479003908
+    },
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "retained_zero",
+      "repeat": 8,
+      "windows": 4,
+      "wall_seconds": 0.15460186299969791,
+      "CUDA_event_seconds": 0.14795059204101563
+    },
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "retained_zero",
+      "repeat": 9,
+      "windows": 4,
+      "wall_seconds": 0.18609222000304726,
+      "CUDA_event_seconds": 0.17934028625488282
+    },
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "source_full",
+      "repeat": 9,
+      "windows": 4,
+      "wall_seconds": 0.17153110999788623,
+      "CUDA_event_seconds": 0.16479539489746095
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "source_full",
+      "repeat": 0,
+      "windows": 4,
+      "wall_seconds": 0.08072478100075386,
+      "CUDA_event_seconds": 0.07382323455810547
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "retained_zero",
+      "repeat": 0,
+      "windows": 4,
+      "wall_seconds": 0.08880540399695747,
+      "CUDA_event_seconds": 0.0857528305053711
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "retained_zero",
+      "repeat": 1,
+      "windows": 4,
+      "wall_seconds": 0.07510611800171318,
+      "CUDA_event_seconds": 0.07043788909912109
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "source_full",
+      "repeat": 1,
+      "windows": 4,
+      "wall_seconds": 0.08161627200024668,
+      "CUDA_event_seconds": 0.0771041259765625
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "source_full",
+      "repeat": 2,
+      "windows": 4,
+      "wall_seconds": 0.0920033840011456,
+      "CUDA_event_seconds": 0.08522752380371093
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "retained_zero",
+      "repeat": 2,
+      "windows": 4,
+      "wall_seconds": 0.09744073299953016,
+      "CUDA_event_seconds": 0.09234022521972657
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "retained_zero",
+      "repeat": 3,
+      "windows": 4,
+      "wall_seconds": 0.09773629600022105,
+      "CUDA_event_seconds": 0.09311129760742187
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "source_full",
+      "repeat": 3,
+      "windows": 4,
+      "wall_seconds": 0.09116252599778818,
+      "CUDA_event_seconds": 0.08445849609375
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "source_full",
+      "repeat": 4,
+      "windows": 4,
+      "wall_seconds": 0.07113398000001325,
+      "CUDA_event_seconds": 0.06589746856689453
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "retained_zero",
+      "repeat": 4,
+      "windows": 4,
+      "wall_seconds": 0.0847207620026893,
+      "CUDA_event_seconds": 0.08012595367431641
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "retained_zero",
+      "repeat": 5,
+      "windows": 4,
+      "wall_seconds": 0.10022611399836023,
+      "CUDA_event_seconds": 0.09392332458496094
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "source_full",
+      "repeat": 5,
+      "windows": 4,
+      "wall_seconds": 0.08660367100310395,
+      "CUDA_event_seconds": 0.08042086029052735
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "source_full",
+      "repeat": 6,
+      "windows": 4,
+      "wall_seconds": 0.09208597600081703,
+      "CUDA_event_seconds": 0.08525599670410157
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "retained_zero",
+      "repeat": 6,
+      "windows": 4,
+      "wall_seconds": 0.09873211699959938,
+      "CUDA_event_seconds": 0.09197977447509766
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "retained_zero",
+      "repeat": 7,
+      "windows": 4,
+      "wall_seconds": 0.09632046900151181,
+      "CUDA_event_seconds": 0.08973004913330078
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "source_full",
+      "repeat": 7,
+      "windows": 4,
+      "wall_seconds": 0.09075223599938909,
+      "CUDA_event_seconds": 0.08403865814208984
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "source_full",
+      "repeat": 8,
+      "windows": 4,
+      "wall_seconds": 0.07292684200001531,
+      "CUDA_event_seconds": 0.06606028747558594
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "retained_zero",
+      "repeat": 8,
+      "windows": 4,
+      "wall_seconds": 0.07141771799797425,
+      "CUDA_event_seconds": 0.06773452758789063
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "retained_zero",
+      "repeat": 9,
+      "windows": 4,
+      "wall_seconds": 0.09078611500081024,
+      "CUDA_event_seconds": 0.08622386932373047
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "source_full",
+      "repeat": 9,
+      "windows": 4,
+      "wall_seconds": 0.08855947499978356,
+      "CUDA_event_seconds": 0.08182067108154296
+    }
+  ],
+  "summary": [
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "source": {
+        "wall_seconds": 0.1549448650002887,
+        "CUDA_event_seconds": 0.14926438140869142
+      },
+      "retained": {
+        "wall_seconds": 0.18389938899963454,
+        "CUDA_event_seconds": 0.17712384033203127
+      },
+      "wall_median_ratio": 1.1868698520553869,
+      "CUDA_event_median_ratio": 1.186645056646566
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "source": {
+        "wall_seconds": 0.08758157300144376,
+        "CUDA_event_seconds": 0.08112076568603516
+      },
+      "retained": {
+        "wall_seconds": 0.09355329200116103,
+        "CUDA_event_seconds": 0.08797695922851562
+      },
+      "wall_median_ratio": 1.0681846511208337,
+      "CUDA_event_median_ratio": 1.0845183534018434
+    }
+  ],
+  "memory_records": [
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "source_full",
+      "baseline_allocated_bytes": 9607680,
+      "peak_allocated_bytes": 182582272,
+      "incremental_peak_bytes": 172974592,
+      "model_state_bytes": 734056,
+      "reserved_before_bytes": 25165824,
+      "peak_reserved_bytes": 213909504,
+      "windows": 4,
+      "other_model_on_CPU": true
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "source_full",
+      "baseline_allocated_bytes": 9607680,
+      "peak_allocated_bytes": 53138944,
+      "incremental_peak_bytes": 43531264,
+      "model_state_bytes": 734056,
+      "reserved_before_bytes": 213909504,
+      "peak_reserved_bytes": 213909504,
+      "windows": 4,
+      "other_model_on_CPU": true
+    },
+    {
+      "panel": "HAI_SOURCE_SELECT",
+      "function": "retained_zero",
+      "baseline_allocated_bytes": 10298880,
+      "peak_allocated_bytes": 183516160,
+      "incremental_peak_bytes": 173217280,
+      "model_state_bytes": 1414376,
+      "reserved_before_bytes": 23068672,
+      "peak_reserved_bytes": 213909504,
+      "windows": 4,
+      "other_model_on_CPU": true
+    },
+    {
+      "panel": "SWAT_U_FIT",
+      "function": "retained_zero",
+      "baseline_allocated_bytes": 10298880,
+      "peak_allocated_bytes": 53925376,
+      "incremental_peak_bytes": 43626496,
+      "model_state_bytes": 1414376,
+      "reserved_before_bytes": 213909504,
+      "peak_reserved_bytes": 213909504,
+      "windows": 4,
+      "other_model_on_CPU": true
+    }
+  ],
+  "timed_wall_seconds": 5.109498420017189,
+  "script_wall_seconds": 14.49102378599855,
+  "formal_trajectory_changed": false,
+  "new_training": false,
+  "background_workers_untouched": true,
+  "benchmark_script_sha256": "b7aa05f2ebe768ea466408a88af421ec36e399f38ff4dc4e4748b9806534cb96"
+}
