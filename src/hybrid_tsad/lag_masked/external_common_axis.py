@@ -76,7 +76,13 @@ def one(task, planned, output):
         return [], dict(task=task, status="waiting_for_registered_CATCH_training_or_scoring",
                         common_metrics_complete=False)
     # Historical native helpers only read sealed banks, never run a model.
-    refs, missing = public_refs(w, w/PAPER, task, labels(task), np.arange(*t.panels["public"]))
+    # The archive helper asserts its own historical (already tail-clipped)
+    # public axis while loading banks. That axis is not the current protocol.
+    # Retain the helper's assertion; reslice the returned full banks below to
+    # the separately registered CATCH intersection for EVERY included method.
+    from ..timeradar_history_paper import scoring_input
+    _, _, archive_span = scoring_input(w, task, "public")
+    refs, missing = public_refs(w, w/PAPER, task, labels(task), np.arange(*archive_span))
     refs = {key: val for key, val in refs.items() if key[0] in ("LEFT", "DADA", "TimeRCD", "CATCH", "PCA")}
     if task != "PSM":
         # Archive helpers may later admit extra legacy seeds/banks. None can
@@ -107,6 +113,7 @@ def one(task, planned, output):
         assert a < b
     y = labels(task)
     rows = []
+    exclusions = []
 
     def add(method, mode, seed, panel, i, s, h, permission, context, timing, source,
             seed_scope="Registered network seed; no target-label selection"):
@@ -120,6 +127,16 @@ def one(task, planned, output):
     for (name, sd),(i,s,h) in refs.items():
         if name == "PCA":sd=None
         for panel in bounds:
+            a, b = bounds[panel]
+            if int(i[0]) > a or int(i[-1])+1 < b:
+                # DADA's archived SMD native W100 bank omits a tail that is
+                # outside the original public panel but inside QUERY. Never
+                # pad/copy its AP or shorten the registered QUERY for it.
+                assert panel == "query" and name == "DADA", (task,name,panel,a,b,i[0],i[-1])
+                exclusions.append(dict(task=task,method=name,panel=panel,
+                    required_start=a,required_stop=b,bank_start=int(i[0]),bank_stop=int(i[-1])+1,
+                    reason="Archived native bank does not cover registered QUERY intersection; public result retained"))
+                continue
             add("TimeRadar (official pretrained)" if name == "official" else name,
                 "Frozen pretrained" if name in ("DADA", "TimeRCD") else "Target-normal training",
                 sd,panel,i,s,h,
@@ -180,7 +197,7 @@ def one(task, planned, output):
         public_original=t.panels["public"],query_original=t.panels["query"],
         public_common=list(bounds["public"]),query_common=list(bounds["query"]),
         catch_bank_sha256=[x[2] for x in catch],metric_rows=len(rows),
-        no_new_forward=True,no_new_training=True)
+        no_new_forward=True,no_new_training=True,coverage_exclusions=exclusions)
 
 
 def build(output):

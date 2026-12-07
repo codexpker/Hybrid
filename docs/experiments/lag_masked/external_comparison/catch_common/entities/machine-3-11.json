@@ -1,0 +1,40 @@
+{
+  "task": "machine-3-11",
+  "status": "complete",
+  "common_metrics_complete": true,
+  "public_original": [
+    611,
+    28600
+  ],
+  "query_original": [
+    10720,
+    28696
+  ],
+  "public_common": [
+    611,
+    28600
+  ],
+  "query_common": [
+    10720,
+    28608
+  ],
+  "catch_bank_sha256": [
+    "8db3df4e1932b382d5a21d268413afc5077b9280d0eb46fe98094343c5647894"
+  ],
+  "metric_rows": 61,
+  "no_new_forward": true,
+  "no_new_training": true,
+  "coverage_exclusions": [
+    {
+      "task": "machine-3-11",
+      "method": "DADA",
+      "panel": "query",
+      "required_start": 10720,
+      "required_stop": 28608,
+      "bank_start": 0,
+      "bank_stop": 28600,
+      "reason": "Archived native bank does not cover registered QUERY intersection; public result retained"
+    }
+  ],
+  "entity_sha256": "dac22eb6742dec798f9bcf939b16bac5f7b357bb38651a406d3999b515ed538f"
+}

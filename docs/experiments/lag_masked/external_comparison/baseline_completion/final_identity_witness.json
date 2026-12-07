@@ -1,0 +1,116 @@
+{
+  "parent": "b17f78dddc867d9e8e1a89283cf2417b97d6e6eb",
+  "scope": "Read-only verification; no model forward, optimizer, new fit or score direction selection",
+  "CATCH_completed_tasks": 29,
+  "CATCH_SMD_devices": 28,
+  "PCA_completed_tasks": 29,
+  "CATCH_seed": 2025,
+  "SWAT": {
+    "author_revision": "3647c69be5eb56649b072596cf89098e689e20c3",
+    "config_sha256": "97219033e176083f0681d0ecb490edf8ee465c9f630a36546fb691f97b490830",
+    "checkpoint_sha256": "5aa562852a6c14cd980741485556c8ff470263af44d22d8400e8dbd4374c7027",
+    "bank_sha256": "ea3657861d008d91876ee356b073b2c556a59919e8b8530f4819503a5bf164f7",
+    "source_unchanged": true,
+    "raw_normal_shape": [
+      495000,
+      31
+    ],
+    "raw_test_shape": [
+      449919,
+      31
+    ],
+    "raw_inputs_finite": true,
+    "FIT": [
+      0,
+      396000
+    ],
+    "SELECT": [
+      396000,
+      495000
+    ],
+    "scaler_mean_max_error": 0.0,
+    "scaler_scale_max_error": 0.0,
+    "score_definition": "native mean_c((StandardScaler(x)-reconstruction)^2), plus score_lambda*frequency deviation; score_lambda=0",
+    "high_score_means": "larger reconstruction deviation / more anomalous; no negation",
+    "score_entries": 448512,
+    "origin": 495000,
+    "stop": 943512,
+    "score_dtype": "float32",
+    "scores_finite": true,
+    "scores_nonnegative": true,
+    "original_public": [
+      495611,
+      944856
+    ],
+    "common_public": [
+      495611,
+      943512
+    ],
+    "original_query": [
+      608634,
+      944856
+    ],
+    "common_query": [
+      608634,
+      943512
+    ],
+    "logged_temp_score_samples_checked": 35,
+    "max_log_rounding_error": 4.718825817942585e-09,
+    "epochs": [
+      {
+        "epoch": 1,
+        "steps": 12312,
+        "FIT_loss": 0.0673699,
+        "SELECT_MSE": 0.0203351
+      },
+      {
+        "epoch": 2,
+        "steps": 12312,
+        "FIT_loss": 0.0139943,
+        "SELECT_MSE": 0.0048935
+      },
+      {
+        "epoch": 3,
+        "steps": 12312,
+        "FIT_loss": 0.0059787,
+        "SELECT_MSE": 0.0026801
+      }
+    ],
+    "selected_epoch": 3,
+    "selected_state_all_finite": true,
+    "state_tensor_count": 81,
+    "state_element_count": 386716992,
+    "selected_shapes": {
+      "mask_generator.generator.0.weight": [
+        31,
+        512
+      ],
+      "head_f1.linear1.weight": [
+        7424,
+        7424
+      ],
+      "head_f1.linear4.weight": [
+        2048,
+        7424
+      ],
+      "ircom.weight": [
+        2048,
+        4096
+      ]
+    },
+    "main_updates": 36936,
+    "mask_updates": 369
+  },
+  "cost": {
+    "CATCH_claim_seconds": 46601.47881150246,
+    "CATCH_claim_process_hours": 12.94485522541735,
+    "CATCH_receipt_fit_and_score_seconds": 46443.535657758,
+    "CATCH_SWAT_claim_seconds": 13307.996474266052,
+    "profile_fit_seconds": 15.311606467000274,
+    "profile_initialization_and_input_checks": "not independently timed; excluded rather than fabricated",
+    "known_CATCH_plus_profile_lower_bound_process_hours": 12.949108449435961,
+    "PCA_fit_and_score_CPU_wall_seconds": 15.788107329999548,
+    "interpretation": "Process wall time under shared GPUs, including formal child imports/IO via claims; not isolated-GPU throughput or billing. CPU label collection/finalizer separately recorded by parent."
+  },
+  "verification_CPU_wall_seconds": 47.33725129400045
+}

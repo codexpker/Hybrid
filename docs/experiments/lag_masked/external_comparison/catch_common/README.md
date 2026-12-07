@@ -4,9 +4,11 @@
 
 [预登记30任务的公共/QUERY交集](planned_catch_axes.csv)。SWaT公共轴从[495611,944856)缩至[495611,943512)，QUERY从[608634,944856)缩至[608634,943512)，均仅因完整2048窗尾部少1344点；SMD逐机按各自记录长度核对，不能套一个统一设备尾部。
 
-当前只有PSM已完成本补表复算。它的交集与原轴一致，69行全部从原始标量银行重新计算；当前完整MMA/候选的48行四指标与旧同轴指标最大差0，12条公共外部/正常训练汇总最大差2.22e−16。[核验](PSM_original_axis_check.json)。这个见证核验的是新CPU切片/汇总入口，不新增PSM模型、评分前向或训练，也不把既有目标重新称为盲测。
+公共和QUERY共30个任务的共同轴复算均已完成：[collection.json](collection.json)。PSM交集与原轴一致，69行从原始标量银行重新计算；完整MMA/候选48行四指标与旧指标最大差0，12条公共汇总最大差2.22e−16，[见证](PSM_original_axis_check.json)保留。SWaT和SMD28均使用新封存银行，所有纳入结果重算四指标；没有新模型前向或训练。
 
-其余任务须等CATCH作者训练和正式评分封存后再进入。只存在完整rawbank、SHA核验和真实索引覆盖均通过的任务才输出表；不完整的SMD28绝不形成部分设备宏平均。当前表只含PSM不表示外部补齐已完成。缺项是已登记训练/评分正在执行，而不是填NA后略过。
+CPU收集修复了一个历史helper接口差异：旧helper要求自己的原public跨度，不能把当前已裁剪跨度传给它。现在用它自己的历史跨度完成其断言，只取银行，之后才按本补表预登记交集评分。另核对发现旧DADA部分SMD银行少于QUERY所需尾部，因此这些QUERY行明确排除、其公共行保留；逐任务JSON的coverage_exclusions记录所需/实际跨度，不延伸银行、不复制AP、不用部分设备凑SMD宏平均。原指标、权重、预测与评分公式均未修改。
+
+[全部逐机与逐种子结果](common_entity.csv)含原轴和交集跨度、正例分母、银行SHA。新CATCH SMD28完整、seed2025；PSM CATCH仍为原0/1/2三个训练种子，不能视为与候选2025/2026/2027逐种子配对。PCA确定性一次，外部上游预训练未记录种子则不补造SD。已知正常训练、冻结预训练、混合目标学习及离线发布时间分别标明。
 
 数值工作区入口：
 
@@ -20,4 +22,6 @@ PYTHONPATH=tmp/native_fraction/src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 pyth
 
 每个新任务重新从完整MMA/候选的三种子Z/N/随机N银行、官方TimeRadar/TimeRCD/DADA、原LEFT、真实PCA与CATCH原生银行取同一交集，重新计算AP/ROC-AUC/VUS-PR/VUS-ROC；QUERY还按相同规则重算既有Z/U/S和已核验的原生TimeRadar/LEFT适配参照。各方法上下文、训练权限、可用时刻仍分列，端点相同不等于推理时刻相同。CATCH每个位置的评分只能在其所属完整原生窗末发布。
 
-CPU产物入口：[公共正常训练](common_public_normal.md) · [公共冻结](common_public_frozen.md) · [QUERY](common_query.md) · [全精度逐行](common_entity.csv)。原始银行哈希和原轴/交集起止保留在CSV及逐任务JSON；汇总由真实完整设备分母决定。
+CPU产物入口：[公共正常训练](common_public_normal.md) · [公共冻结](common_public_frozen.md) · [QUERY](common_query.md) · [全精度逐行](common_entity.csv) · [覆盖缺项](coverage_exclusions.csv)。原始银行哈希和原轴/交集起止保留在CSV及逐任务JSON；汇总由真实完整设备分母决定。
+
+最终1856行覆盖30任务。14台DADA旧QUERY银行缺尾部，因此不形成DADA的部分SMD QUERY宏平均；全部28台DADA公共结果仍在。CATCH和PCA的SMD公共/共同QUERY均完整28台。[最终复核](../final_verification.json)记录干净目录17张CSV表的重建数值误差0，独立AP/ROC最大误差4.44e−16。Windows与Linux的文件排序差别在逐行核对前按完整身份键规范化，不改变任何指标。
