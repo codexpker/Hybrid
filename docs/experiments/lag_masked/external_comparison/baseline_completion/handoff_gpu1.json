@@ -1,0 +1,9 @@
+{
+  "time": 1796620430.9475448,
+  "gpu": 1,
+  "read_worker_pid": 229052,
+  "read_worker_exited": true,
+  "all_read_workers_done": true,
+  "existing_gpu_snapshot": "0, 27559 MiB, 100 %\n1, 16790 MiB, 52 %\n2, 19214 MiB, 100 %\n3, 17424 MiB, 95 %\n",
+  "reason": "Read fixed matrix finished; source CATCH queue reuses freed GPU without stopping other projects"
+}

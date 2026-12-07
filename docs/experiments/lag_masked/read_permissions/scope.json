@@ -1,0 +1,15 @@
+{
+  "seed": 2025,
+  "training_endpoints": 5,
+  "score_banks": 6,
+  "initial_source_training_repeated": false,
+  "shared_source_continuation_endpoints": 1,
+  "target_training_endpoints": 4,
+  "F_retrained": false,
+  "query_training_labels": false,
+  "completed_jobs": 16,
+  "job_process_seconds": 10316.189363835003,
+  "collect_seconds": 6.49628725599905,
+  "development_exposure": true,
+  "witness": "zero-step exact parent; read states fixed; read backward and encoder/head updates live"
+}

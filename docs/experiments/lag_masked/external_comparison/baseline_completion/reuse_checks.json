@@ -1,0 +1,35 @@
+{
+  "old_PSM_PCA": {
+    "full_SVD": true,
+    "variance": 0.95,
+    "fit_cap": 50000,
+    "max_components": "C-1",
+    "same_algorithm_rule": true
+  },
+  "old_SMD_CATCH": {
+    "task": "machine-1-7",
+    "normal_role": "native chronological80/20, same as new CATCH",
+    "old_seeds": [
+      0,
+      1,
+      2,
+      2021
+    ],
+    "full_archived_weights": [
+      0
+    ],
+    "new_seed": 2025,
+    "old_input": "legacy pickle numeric observations",
+    "current_input": "bound original txt numeric observations",
+    "normal_max_abs_difference": 2.9800415024539006e-08,
+    "test_max_abs_difference": 2.9800415024539006e-08,
+    "exact_float64_identity": false,
+    "reused_as_current_seed2025": false,
+    "reason": "No matching seed2025 endpoint and not an exact numerical input identity; old result retained independently"
+  },
+  "PCA_completion": {
+    "tasks": 29,
+    "public_query_metric_rows": 58,
+    "cumulative_fit_and_score_cpu_wall_seconds": 15.788107329999548
+  }
+}

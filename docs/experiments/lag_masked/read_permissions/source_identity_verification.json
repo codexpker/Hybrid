@@ -1,0 +1,70 @@
+{
+  "source_done": {
+    "seed": 2025,
+    "arm": "full",
+    "stage": "source",
+    "steps": 4000,
+    "selected": 4000,
+    "selected_sha": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "a518abb8fc3fdaaf2c6e9d8ca8171a4398d4eba1dc72df77063070c2532b17ba",
+    "parent": "results/lag_masked_v1/models/2025/base/warm/selected.pt",
+    "parent_selected_step": 3800,
+    "selected_composed_step": 7800,
+    "seconds": 1082.5172899723984,
+    "parameters": 180533
+  },
+  "source_checkpoint_current": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+  "warm_parent_sha": "29c4e4fe0d23419b308f3ac84ba1ff539570b3953efbbe695968f93e5fcbf199",
+  "source_extend_plan_current": "a518abb8fc3fdaaf2c6e9d8ca8171a4398d4eba1dc72df77063070c2532b17ba",
+  "source_retrained": false,
+  "endpoints": [
+    {
+      "endpoint": "N_PSM",
+      "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "source_plan_equal": true,
+      "zero_step_state_equal": true,
+      "source_adapt_plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "normal_plan_equal": true,
+      "normal_plan": "88fc070f2b07724e696550245826163593c5ccc56a97915831ad794f9609b0ea",
+      "old_normal_plan": "88fc070f2b07724e696550245826163593c5ccc56a97915831ad794f9609b0ea",
+      "final_checkpoint_sha_verified": true
+    },
+    {
+      "endpoint": "N_SWAT",
+      "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "source_plan_equal": true,
+      "zero_step_state_equal": true,
+      "source_adapt_plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "normal_plan_equal": true,
+      "normal_plan": "a6bfa34fbd95056c8c9a8514a76808005b5494970d8cf480bab9048c3ca322e2",
+      "old_normal_plan": "a6bfa34fbd95056c8c9a8514a76808005b5494970d8cf480bab9048c3ca322e2",
+      "final_checkpoint_sha_verified": true
+    },
+    {
+      "endpoint": "S",
+      "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "source_plan_equal": true,
+      "zero_step_state_equal": true,
+      "source_adapt_plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "final_checkpoint_sha_verified": true
+    },
+    {
+      "endpoint": "U_PSM",
+      "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "source_plan_equal": true,
+      "zero_step_state_equal": true,
+      "source_adapt_plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "final_checkpoint_sha_verified": true
+    },
+    {
+      "endpoint": "U_SWAT",
+      "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "source_plan_equal": true,
+      "zero_step_state_equal": true,
+      "source_adapt_plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "final_checkpoint_sha_verified": true
+    }
+  ],
+  "forwards_executed": 0,
+  "training_executed": 0
+}

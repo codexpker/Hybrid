@@ -65,7 +65,45 @@ def worker(worker_id):
         failed=[p.stem for p in (OUT / "claims").glob("*.json") if json.loads(p.read_text()).get("status")=="failed"]))
 
 
+def finalize():
+    """Wait for the fixed registrations, then run only sealed-bank CPU collection."""
+    config=register();last=None;start=time.time()
+    while True:
+        complete=[t for t in config["tasks"] if (OUT/"CATCH"/t/str(SEED)/"receipt.json").exists()]
+        failed=[p.stem for p in (OUT/"claims").glob("*.json") if json.loads(p.read_text()).get("status")=="failed"]
+        status=dict(complete=len(complete),registered=len(config["tasks"]),failed=failed)
+        if status!=last:
+            write(OUT/"finalizer_status.json",dict(time=time.time(),**status))
+            print(json.dumps(status),flush=True);last=status
+        if failed:raise RuntimeError("Registered baseline jobs failed; preserve attempts: "+str(failed))
+        if len(complete)==len(config["tasks"]):break
+        time.sleep(30)
+    from .external_baselines import measure
+    from .external_comparison import build
+    measure()
+    destination=Path("results/lag_masked_external_comparison_v1")
+    common=destination/"catch_common"
+    subprocess.run([sys.executable,"-m","hybrid_tsad.lag_masked.external_common_axis",
+                    "--output",str(common)],check=True)
+    build(Path("results/lag_masked_v1/published"),destination,
+          destination/"supplemental_entity.csv",OUT/"published/entity.csv")
+    claims=[json.loads((OUT/"claims"/(t+".json")).read_text()) for t in config["tasks"]]
+    assert all(c["status"]=="complete" for c in claims)
+    cost=dict(registered_CATCH_tasks=len(claims),
+        CATCH_process_seconds_including_startup=sum(c["finished"]-c["started"] for c in claims),
+        profile_fit_seconds_lower_bound=sum(json.loads(p.read_text())["seconds"] for p in (OUT/"CATCH").glob("*/profile/receipt.json")),
+        profile_startup_not_separately_timed=True,
+        wall_seconds_since_finalizer_start=time.time()-start,
+        observation_wait_not_compute_cost=True,shared_GPU_load=True)
+    write(destination/"completion_and_cost.json",cost)
+    print(json.dumps(dict(finalized=True,**cost)),flush=True)
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--worker",type=int,required=True)
-    worker(p.parse_args().worker)
+    p.add_argument("--worker",type=int)
+    p.add_argument("--finalize",action="store_true")
+    a=p.parse_args()
+    if a.finalize:finalize()
+    elif a.worker is not None:worker(a.worker)
+    else:p.error("Choose --worker INDEX or --finalize")

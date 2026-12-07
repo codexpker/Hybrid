@@ -99,7 +99,7 @@ def build(published, output, supplement=None, baseline=None):
         "DADA": "W100; official pretrained", "LEFT": "W192; target-specific author architecture",
         "CATCH": "PSM author seq/patch192/8", "PCA": "Pointwise normal FIT PCA residual"}).fillna("See archived method metadata")
     refs["seed_scope"] = np.where(refs.training_seeds.eq(1), "One retained trained/pretrained result",
-        "Three matched training seeds; archived CATCH uses indices0/1/2")
+        "Three archived CATCH training seeds 0/1/2; not paired with candidate seeds")
     refs["complete_seeds"] = np.where(refs.arm.eq("CATCH"), "0,1,2", "archived")
     refs["runs"] = refs.training_seeds
     upstream = refs.arm.isin(["official", "TimeRCD", "DADA"])
@@ -123,6 +123,19 @@ def build(published, output, supplement=None, baseline=None):
         axis = read(published / "entity.csv")[["task", "panel", "start", "stop", "positives"]].drop_duplicates()
         check = t.merge(axis, on=["task", "panel"], suffixes=("", "_expected"), validate="many_to_one")
         assert len(check) == len(t), "Unknown baseline target/panel"
+        mismatch = (check.start != check.start_expected) | (check.stop != check.stop_expected)
+        if mismatch.any():
+            partial=check[mismatch]
+            assert partial.method.eq("CATCH").all() and partial.status.eq("partial_axis_native_tail").all()
+            plan=read(output/"catch_common"/"planned_catch_axes.csv")
+            witness=partial.merge(plan,on=["task","panel"],validate="many_to_one")
+            assert len(witness)==len(partial)
+            assert (witness.start==witness.common_start).all() and (witness.stop==witness.common_stop).all()
+            assert (witness.start_expected==witness.original_start).all() and (witness.stop_expected==witness.original_stop).all()
+            partial.to_csv(output/"original_axis_exclusions.csv",index=False)
+            # These rows belong only in the all-method common-axis supplement.
+            # Never mix their metrics with the original-axis ranking.
+            t=t.loc[~mismatch.to_numpy()].copy();check=check.loc[~mismatch].copy()
         for key in ["start", "stop", "positives"]:
             assert np.array_equal(check[key], check[key+"_expected"]), ("Baseline axis mismatch", key)
         t["mode"] = "Target-normal training"

@@ -15,8 +15,11 @@ METRICS=["AP","ROC_AUC","VUS_PR","VUS_ROC"]
 def table(root,name,rows):
     t=rows if isinstance(rows,pd.DataFrame) else pd.DataFrame(rows)
     t.to_csv(root/(name+".csv"),index=False)
-    (root/(name+".md")).write_text(t.to_markdown(index=False,floatfmt=".6f")+"\n",encoding="utf-8")
-    (root/(name+".tex")).write_text(t.to_latex(index=False,float_format=lambda x:f"{x:.6f}"),encoding="utf-8")
+    show=t.copy()
+    if "task" in show:show["task"]=show.task.replace({"SWAT":"SWaT"})
+    show=show.rename(columns={"ROC_AUC":"ROC-AUC","VUS_PR":"VUS-PR","VUS_ROC":"VUS-ROC"})
+    (root/(name+".md")).write_text(show.to_markdown(index=False,floatfmt=".6f")+"\n",encoding="utf-8")
+    (root/(name+".tex")).write_text(show.to_latex(index=False,float_format=lambda x:f"{x:.6f}"),encoding="utf-8")
     return t
 
 def collect():
@@ -36,7 +39,10 @@ def collect():
         witness=json.loads((p.parent/"permission_final.json").read_text())
         assert witness["read_before"]==witness["read_after"] and witness["zero_step_all_state_equal"]
         witnesses.append(dict(endpoint=p.parent.name,**witness))
-        identities.append(dict(endpoint=p.parent.name,**done,permission_final=digest(p.parent/"permission_final.json")))
+        published_done=dict(done)
+        published_done["legacy_target_labels_read_field"]=published_done.pop("target_labels_read")
+        published_done.update(query_labels_used_for_training=False,normal_target_training_labels_used=done["mode"]=="N")
+        identities.append(dict(endpoint=p.parent.name,**published_done,permission_final=digest(p.parent/"permission_final.json")))
         for line in (p.parent/"curve.jsonl").read_text().splitlines():curves.append(dict(endpoint=p.parent.name,**json.loads(line)))
         if (p.parent/"normal_diagnostic.json").exists():
             a=pd.DataFrame(json.loads((p.parent/"normal_diagnostic.json").read_text()))
@@ -115,7 +121,8 @@ def collect():
     write(pub/"identities.json",identities);write(pub/"permission_witnesses.json",witnesses)
     completed=list((R/"queue").glob("*.completed.json"))
     write(pub/"scope.json",dict(seed=2025,training_endpoints=5,score_banks=6,
-        source_retrained=False,F_retrained=False,query_training_labels=False,
+        initial_source_training_repeated=False,shared_source_continuation_endpoints=1,
+        target_training_endpoints=4,F_retrained=False,query_training_labels=False,
         completed_jobs=len(completed),job_process_seconds=sum(json.loads(p.read_text())["seconds"] for p in completed),
         collect_seconds=time.perf_counter()-start,development_exposure=True,
         witness="zero-step exact parent; read states fixed; read backward and encoder/head updates live"))

@@ -1,0 +1,245 @@
+[
+  {
+    "endpoint": "N_PSM",
+    "update_rule": "freeze_read",
+    "read_parameters": 10453,
+    "optimized_parameters": 170080,
+    "read_before": "226dd4058241a505f9dd6e7d3e1e771bd085ced4b407749aafbe0c8a217471eb",
+    "read_excluded_from_optimizer": true,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "input_hashes": {
+      "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+      "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+      "target_FIT": "0466e640e73f5b006b5947f5b088fb1f31f90e42340cca06e8ad0d2e99068f46",
+      "target_SELECT": "64aba0436a19c815a0281c7efbb31c47776478c352b8680595a977550634062a"
+    },
+    "target_forward_absent": false,
+    "zero_step_score_error": 0.0,
+    "zero_step_all_state_equal": true,
+    "fresh_adam": true,
+    "isolated_read_to_hidden_gradient_norm": 0.030954496935009956,
+    "gradient_through_read_to_encoder_norms": [
+      0.021482553333044052,
+      0.011667556129395962,
+      0.011297564022243023,
+      0.010473842732608318,
+      0.011009558103978634,
+      0.010269427672028542,
+      0.013186143711209297,
+      0.01171566080302,
+      0.00877781305462122,
+      0.00876038521528244,
+      0.011763439513742924,
+      0.012200622819364071,
+      0.004495799075812101,
+      0.00463507417589426,
+      0.0038272773381322622,
+      0.003928482998162508
+    ],
+    "first_observed_step": 1,
+    "clipped_group_gradient_norms": {
+      "encoder": 0.43772709369659424,
+      "head": 0.049076542258262634
+    },
+    "read_after": "226dd4058241a505f9dd6e7d3e1e771bd085ced4b407749aafbe0c8a217471eb",
+    "read_unchanged": true,
+    "encoder_head_l2_changes": {
+      "encoder": 3.116912603378296,
+      "head": 0.5376125574111938
+    },
+    "steps": 2000,
+    "caveat": "Frozen read weights do not freeze Delta: encoder inputs and head remain live"
+  },
+  {
+    "endpoint": "N_SWAT",
+    "update_rule": "freeze_read",
+    "read_parameters": 10453,
+    "optimized_parameters": 170080,
+    "read_before": "226dd4058241a505f9dd6e7d3e1e771bd085ced4b407749aafbe0c8a217471eb",
+    "read_excluded_from_optimizer": true,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "input_hashes": {
+      "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+      "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+      "target_FIT": "b547ecca73979582171d4d656e87ac8863c8a425c530f9c8c4c72801b354c9a1",
+      "target_SELECT": "70ebc2f3044daebca6501865877c6ffca8a0de304d537bfbbe252e19c45bafab"
+    },
+    "target_forward_absent": false,
+    "zero_step_score_error": 0.0,
+    "zero_step_all_state_equal": true,
+    "fresh_adam": true,
+    "isolated_read_to_hidden_gradient_norm": 0.030954496935009956,
+    "gradient_through_read_to_encoder_norms": [
+      0.02542736940085888,
+      0.03389003500342369,
+      0.004043619614094496,
+      0.004672622308135033,
+      0.01621740311384201,
+      0.0249883271753788,
+      0.004517118912190199,
+      0.0049840714782476425,
+      0.00877781305462122,
+      0.00876038521528244,
+      0.011763439513742924,
+      0.012200622819364071,
+      0.004495799075812101,
+      0.00463507417589426,
+      0.0038272773381322622,
+      0.003928482998162508
+    ],
+    "first_observed_step": 1,
+    "clipped_group_gradient_norms": {
+      "encoder": 0.37586143612861633,
+      "head": 0.018575143069028854
+    },
+    "read_after": "226dd4058241a505f9dd6e7d3e1e771bd085ced4b407749aafbe0c8a217471eb",
+    "read_unchanged": true,
+    "encoder_head_l2_changes": {
+      "encoder": 3.4055492877960205,
+      "head": 1.3087366819381714
+    },
+    "steps": 2000,
+    "caveat": "Frozen read weights do not freeze Delta: encoder inputs and head remain live"
+  },
+  {
+    "endpoint": "S",
+    "update_rule": "freeze_read",
+    "read_parameters": 10453,
+    "optimized_parameters": 170080,
+    "read_before": "226dd4058241a505f9dd6e7d3e1e771bd085ced4b407749aafbe0c8a217471eb",
+    "read_excluded_from_optimizer": true,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "input_hashes": {
+      "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+      "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6"
+    },
+    "target_forward_absent": true,
+    "zero_step_score_error": 0.0,
+    "zero_step_all_state_equal": true,
+    "fresh_adam": true,
+    "isolated_read_to_hidden_gradient_norm": 0.030954496935009956,
+    "gradient_through_read_to_encoder_norms": [
+      0.00877781305462122,
+      0.00876038521528244,
+      0.011763439513742924,
+      0.012200622819364071,
+      0.004495799075812101,
+      0.00463507417589426,
+      0.0038272773381322622,
+      0.003928482998162508
+    ],
+    "first_observed_step": 1,
+    "clipped_group_gradient_norms": {
+      "encoder": 0.09661105275154114,
+      "head": 0.010452603921294212
+    },
+    "read_after": "226dd4058241a505f9dd6e7d3e1e771bd085ced4b407749aafbe0c8a217471eb",
+    "read_unchanged": true,
+    "encoder_head_l2_changes": {
+      "encoder": 2.049682855606079,
+      "head": 0.1957077831029892
+    },
+    "steps": 2000,
+    "caveat": "Frozen read weights do not freeze Delta: encoder inputs and head remain live"
+  },
+  {
+    "endpoint": "U_PSM",
+    "update_rule": "freeze_read",
+    "read_parameters": 10453,
+    "optimized_parameters": 170080,
+    "read_before": "226dd4058241a505f9dd6e7d3e1e771bd085ced4b407749aafbe0c8a217471eb",
+    "read_excluded_from_optimizer": true,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "input_hashes": {
+      "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+      "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+      "target_U_FIT": "b28fc50b73c45dea5842bf1db35e86a58a49b27e0ce6d67a98baf797911118b7"
+    },
+    "target_forward_absent": false,
+    "zero_step_score_error": 0.0,
+    "zero_step_all_state_equal": true,
+    "fresh_adam": true,
+    "isolated_read_to_hidden_gradient_norm": 0.030954496935009956,
+    "gradient_through_read_to_encoder_norms": [
+      0.011998932808637619,
+      0.009258035570383072,
+      0.06068501994013786,
+      0.047122664749622345,
+      0.02672468312084675,
+      0.013748637400567532,
+      0.012604553252458572,
+      0.010553634725511074,
+      0.00877781305462122,
+      0.00876038521528244,
+      0.011763439513742924,
+      0.012200622819364071,
+      0.004495799075812101,
+      0.00463507417589426,
+      0.0038272773381322622,
+      0.003928482998162508
+    ],
+    "first_observed_step": 1,
+    "clipped_group_gradient_norms": {
+      "encoder": 0.9887554049491882,
+      "head": 0.14953480660915375
+    },
+    "read_after": "226dd4058241a505f9dd6e7d3e1e771bd085ced4b407749aafbe0c8a217471eb",
+    "read_unchanged": true,
+    "encoder_head_l2_changes": {
+      "encoder": 3.9825594425201416,
+      "head": 0.8486478328704834
+    },
+    "steps": 2000,
+    "caveat": "Frozen read weights do not freeze Delta: encoder inputs and head remain live"
+  },
+  {
+    "endpoint": "U_SWAT",
+    "update_rule": "freeze_read",
+    "read_parameters": 10453,
+    "optimized_parameters": 170080,
+    "read_before": "226dd4058241a505f9dd6e7d3e1e771bd085ced4b407749aafbe0c8a217471eb",
+    "read_excluded_from_optimizer": true,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "input_hashes": {
+      "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+      "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+      "target_U_FIT": "f6213e8aaa98df62082f52765fbd625d7875d0b715f88bfd158f7bcd3971cd1c"
+    },
+    "target_forward_absent": false,
+    "zero_step_score_error": 0.0,
+    "zero_step_all_state_equal": true,
+    "fresh_adam": true,
+    "isolated_read_to_hidden_gradient_norm": 0.030954496935009956,
+    "gradient_through_read_to_encoder_norms": [
+      0.008197207935154438,
+      0.004902409855276346,
+      0.0038682068698108196,
+      0.004590420518070459,
+      0.22756831347942352,
+      0.26861271262168884,
+      0.0035391298588365316,
+      0.003488438203930855,
+      0.00877781305462122,
+      0.00876038521528244,
+      0.011763439513742924,
+      0.012200622819364071,
+      0.004495799075812101,
+      0.00463507417589426,
+      0.0038272773381322622,
+      0.003928482998162508
+    ],
+    "first_observed_step": 1,
+    "clipped_group_gradient_norms": {
+      "encoder": 0.9986962676048279,
+      "head": 0.05104455351829529
+    },
+    "read_after": "226dd4058241a505f9dd6e7d3e1e771bd085ced4b407749aafbe0c8a217471eb",
+    "read_unchanged": true,
+    "encoder_head_l2_changes": {
+      "encoder": 3.3955554962158203,
+      "head": 1.2515511512756348
+    },
+    "steps": 2000,
+    "caveat": "Frozen read weights do not freeze Delta: encoder inputs and head remain live"
+  }
+]

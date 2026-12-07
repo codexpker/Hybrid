@@ -1,0 +1,22 @@
+{
+  "time": 1796619661.7734652,
+  "gpu": 2,
+  "read_worker_pid": 219643,
+  "read_worker_state": "hrtimer_nanosleep",
+  "all_five_mechanisms_complete": true,
+  "read_worker_holds_job_lock": false,
+  "remaining_locks": [
+    {
+      "pid": 229052,
+      "worker": 1,
+      "time": 1796618100.4018884
+    },
+    {
+      "pid": 229051,
+      "worker": 0,
+      "time": 1796617756.8054383
+    }
+  ],
+  "existing_gpu_snapshot": "0, 18077 MiB, 100 %\n1, 18311 MiB, 100 %\n2, 9794 MiB, 77 %\n3, 17424 MiB, 84 %\n",
+  "reason": "Root authorized idle compute handoff before global barrier; no process stopped"
+}

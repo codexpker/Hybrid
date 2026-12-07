@@ -29,7 +29,7 @@ QUERY上的混合适配也没有整体净收益：候选PSM/SWaT U的三种子AP
 2. `unified_lag_dev_v1`中PSM/SWaT原生TimeRadar Z/U/F，以及`timeradar_history_smd28_v1`中SMD28原生Z/U，共62份银行已核对原SHA、完整QUERY索引并独立复算四指标。名称明确为**TimeRadar骨干＋项目native continuation**：官方初始化、正常TEP+HAI源240步、decoder-only混合U2000；不是原论文官方U成绩。F保持原训练权限与历史身份。
 3. 已归档LEFT PSM/SWaT普通重放U，共六份银行同样核对SHA并切到原QUERY重新计算。其源是**各目标正常前缀**而非TEP+HAI，作者网络宽度不同、训练预算不同；W192非重叠窗口逐位置离线评分，实际可用时间为所属窗口末点，延迟0..191。它们是带权限说明的外部参照，不是同源、同容量或同期可用的严格消融。
 4. SWaT与SMD28的PCA已由作者工程中的真实PCA规则补齐：FIT-only scaler、正常FIT等距上限50000点、full-SVD累计方差95%、至多C−1维、原变量平均平方正交残差。没有用预测脚本冒名。注册与58行公共/QUERY结果见[baseline_completion](baseline_completion/registration.json)。
-5. CATCH的SWaT/SMD28没有可复用的全体兼容旧权重和评分。真实作者入口/固定配置已登记：SWaT正式训练正在GPU3执行（共享负载下估计5.7–6.3小时），SMD28已进入同一固定队列；旧SMD单机另一正常角色结果不能冒充完整SMD28。SWaT作者推理2048块有尾部裁剪，与原公共stop不一致；得到银行后需要独立“含CATCH共同端点”补表，并在该交集从所有既有银行重算，不能直接搬旧AP或覆盖原主轴。
+5. CATCH的SWaT/SMD28没有可复用的全体兼容旧权重和评分。真实作者入口/固定配置已登记：SWaT正式训练正在GPU3执行（共享负载下估计5.7–6.3小时），SMD28已进入同一固定队列；旧SMD单机machine-1-7的作者80/20正常角色与本次一致，但只保留seed0完整权重，本次固定seed2025不存在；旧pkl与当前绑定txt另有约2.98e−8的浮点量化差、输入身份不完全相同。因此保留其历史数值，不能代替本次完整SMD28。SWaT作者推理2048块有尾部裁剪，与原公共stop不一致；得到银行后需要独立“含CATCH共同端点”补表，并在该交集从所有既有银行重算，不能直接搬旧AP或覆盖原主轴。
 6. 未发现可直接覆盖完整SMD28的已归档LEFT混合U，当前仅纳入已核验的双域LEFT；本轮不据此自动开启新的LEFT全量适配矩阵。
 
 ## 复建
@@ -48,3 +48,13 @@ PYTHONPATH=tmp/native_fraction/src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 pyth
 ```
 
 此步骤不前向、不训练；原68银行CPU复算13.92秒，AP/ROC独立计算最大差4.44e−16，原SHA与实际发布延迟记录在[supplemental_entity.csv](supplemental_entity.csv)及[reuse_witnesses.json](reuse_witnesses.json)。原本不同的上下文/预处理权限不会因为端点相同而消失。三域及旧机制银行均已有开发暴露，本轮不是盲测。CATCH/PCA新增成本另在baseline_completion记录，不能和本CPU复用混算。
+
+## CATCH共同轴补表入口（保留第一次主表）
+
+已实现[原始银行重算入口及PSM实际核验](catch_common/README.md)。[预登记覆盖交集](catch_common/planned_catch_axes.csv)只由作者完整窗覆盖和既有评价轴决定：SWaT原public/QUERY右界944856均缩至943512，少1344点；SMD逐机核对192窗尾部，不以目标指标挑切分。原轴主表保持，待CATCH银行封存后，补表从所有方法原标量银行切到该交集重新计算四指标，不能挪用原轴AP。
+
+PSM交集恰与原轴一致，已实际重算69行；其中完整MMA/候选48个同轴行四指标误差0，公共方法12个汇总行最大误差2.22e−16。该核验不代表SWaT/SMD CATCH训练评分已完成。运行以下CPU命令后，未封存任务保留明确waiting状态，SMD只有28台齐全才宏平均：
+
+```sh
+PYTHONPATH=tmp/native_fraction/src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m hybrid_tsad.lag_masked.external_common_axis --output results/lag_masked_external_comparison_v1/catch_common
+```

@@ -1,0 +1,23 @@
+{
+  "checked": "datetime metadata dataflow only; no model fit",
+  "input_shape": [
+    4096,
+    31
+  ],
+  "batch_shape": [
+    2,
+    2048,
+    31
+  ],
+  "changed_config_keys": [
+    "freq"
+  ],
+  "batch_values_bitwise_equal": true,
+  "auxiliary_values_bitwise_equal": true,
+  "model_forward_signature": "CATCHModel.forward(z) only; no time_mark",
+  "static_paths": {
+    "frequency_detection": "CATCH.py:100-110",
+    "segmentation": "baselines/utils.py:261-311",
+    "model": "catch/models/CATCH_model.py:16-123, configs.freq unused"
+  }
+}
