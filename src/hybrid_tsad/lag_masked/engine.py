@@ -21,6 +21,7 @@ def configure(seed):
 def run_root(update_rule="all"):
     if update_rule=="all":return ROOT
     if update_rule=="freeze_read":return ROOT.parent/"lag_masked_read_frozen_v1"
+    if update_rule=="retain_increment":return ROOT.parent/"lag_masked_retained_increment_v1"
     raise ValueError(update_rule)
 
 def model_path(seed,arm,stage="source",task=None,update_rule="all"):
@@ -30,12 +31,16 @@ def save(path,m,opt,step,**meta):
     path.parent.mkdir(parents=True,exist_ok=True)
     tmp=path.with_name(path.name+".tmp")
     torch.save(dict(model=m.state_dict(),optimizer=opt.state_dict() if opt else None,
-                    step=step,arm=m.arm,code=CODE_SHA,**meta),tmp)
+                    step=step,arm=m.arm,code=CODE_SHA,model_type=getattr(m,"model_type","masked"),**meta),tmp)
     os.replace(tmp,path)
 
 def load(path):
     z=torch.load(path,map_location="cpu",weights_only=False)
-    m=MaskedDetector(z["arm"]).cuda();m.load_state_dict(z["model"])
+    if z.get("model_type")=="retained_increment":
+        from .retained_model import RetainedIncrementDetector
+        m=RetainedIncrementDetector(MaskedDetector("full")).cuda()
+    else:m=MaskedDetector(z["arm"]).cuda()
+    m.load_state_dict(z["model"])
     return m,z
 
 def source_loss(model,src,panel,domain,micro=4):
@@ -175,6 +180,12 @@ def train_target(seed,arm,mode,task=None,micro=4,update_rule="all"):
         if (seed,arm)!=(2025,"full") or mode not in ("N","U","S") or (mode!="S" and task not in ("PSM","SWAT")):
             raise ValueError("Frozen-read contract permits only the five registered endpoints")
         m.read.requires_grad_(False)
+    elif update_rule=="retain_increment":
+        from .data import tasks
+        if (seed,arm)!=(2025,"full") or mode not in ("U","S") or (mode=="U" and task not in tasks()) or (mode=="S" and task is not None):
+            raise ValueError("Retained-increment contract permits only 30 U and one shared S")
+        from .retained_model import RetainedIncrementDetector
+        m=RetainedIncrementDetector(m).cuda()
     target=None if mode=="S" else Target(task)
     is_f=mode in ("F","normal_support","scratch_F")
     if is_f and not target.identity["eligible"]:raise ValueError("Pre-existing F qualification insufficient")
@@ -201,6 +212,10 @@ def train_target(seed,arm,mode,task=None,micro=4,update_rule="all"):
     if update_rule=="freeze_read":
         from .permissions import PermissionMonitor
         monitor=PermissionMonitor(m,opt,src,target,nfit,nselect,normal_plan if nfit is not None else None,dst,parent,mode)
+        monitor.begin(begin)
+    elif update_rule=="retain_increment":
+        from .retained_monitor import RetainedMonitor
+        monitor=RetainedMonitor(m,opt,src,target,dst,parent,mode)
         monitor.begin(begin)
     for step in range(begin,count):
         m.train();opt.zero_grad(set_to_none=True);losses={}

@@ -1,0 +1,24 @@
+{
+  "parent_commit": "ce48cabd80d10f73175ee745302d517a9b6a277a",
+  "seed": 2025,
+  "source": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+  "steps": 2000,
+  "source_plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+  "teacher": "complete source eval; no random draws; independent of student hidden",
+  "dropout": "student original p0.2 train; teacher always eval; all eval on score",
+  "training": 31,
+  "query_banks": 60,
+  "mechanisms": 31,
+  "swaps": 31,
+  "total_jobs": 153,
+  "source_files": {
+    "retained_swap.py": "1e414f4e768ca0f7e3c7996b9c78dbde739511629340c94c3db7c63b7b727f23",
+    "retained_model.py": "ee347af8f80a752212eb17aedbd4a03726e7528aaab24d481bb11a46382ecb11",
+    "retained_checks.py": "56e1bd77641aa10360ab4fd50e993e412c57be74a3df2914459572a604f645b6",
+    "retained_queue.py": "1bf8fb68ba47a51dd07d2ddaf9368b6f7affc85b5235131dd86d839d9310a14c",
+    "retained_monitor.py": "bd006e05c2accc15b72f14c897ba8b8ee1ee07fbf0ca49df8f4c868d5413a06d",
+    "retained_results.py": "345fa891b28c8c3dd8593ff78b8645377340b5a8c8fffd2eedb757021484d5ad"
+  },
+  "no_query_label_selection": true,
+  "no_new_source_N_F_seeds": true
+}

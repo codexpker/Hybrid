@@ -14,6 +14,7 @@
 | 12 月 6–8 日 | 同版本首套公开、Z/U/F/N/S及必要结构矩阵 | 12月7日00:32完整完成：2109/2109项、三个匹配种子、全部SMD28及原F合格10台；无失败、无剩余任务。PSM源/F有可重复局部收益，SMD有指标取舍；稳定弱异常、独立结构贡献与跨域U/F优势尚未建立。固定包结束，不自动追加矩阵。[整组判断](experiments/lag_masked/RESULTS.md) |
 | 12 月 7 日 | lag_masked冻结权重排序归因 | 已完成SWaT固定2025种子Z/N/U原QUERY分项、同权旁路、评分表示控制及源/机制K/V检查。主要损失位于读取重构增量，未将旁路改为部署；仅提出下一轮最小匹配因果对照，本轮不训练。占用既定证据解释的提前量，不顺延审阅节点。[简明归因](experiments/lag_masked/attribution/REPORT.md) |
 | 12 月 7–8 日 | 外部完整方法主比较与冻结read权限验证 | 12月7日完成固定包：CATCH/PCA的SWaT及完整SMD28已补齐，三权限外部面板与全方法共同轴重新计算；原生TimeRadar/LEFT混合银行复核复用。五个冻结read端点及机制/事件评价全部完成；SWaT N部分恢复，U未形成一致净收益，PSM近原状；冻结read不固定Delta函数。当前方法尚无整体外部领先，旧F保持原身份，无新源预训练/F/SMD适配。所有负项及覆盖缺项保留，本轮结束不自动加训练。[整组判断](experiments/lag_masked/external_comparison/RESULTS.md) · [权限结果](experiments/lag_masked/read_permissions/REPORT.md) |
+| 12 月 7–8 日 | 保留源读取重构增量的混合适配 | 进行中：从ce48cab承接，真实批次零步/固定Delta/隐藏隔离核验已通过；四卡启动固定31个U/S（seed2025、每端点2000步），同时对旧N/U做31项函数交换诊断。外部主表保留首位；无新源/N/F/种子或分数搜索。全部30任务QUERY及原机制按合同收集，不以单域正负决定其他任务。[固定合同](experiments/lag_masked/retained_increment/PROTOCOL.md) |
 | 12 月 9–10 日 | 冻结证据与研究正文 | 原矩阵三组表图、证据和判断已于12月7日整理；当前授权的外部补齐与权限对照另列上行，后续将实际结果纳入研究正文，不用排版完成代替方法成熟度。[证据入口](experiments/lag_masked/TABLES.md) |
 | 12 月 11 日 | 导师审阅 | 原定节点保留。 |
 | 12 月 12 日 | 阶段总结 | 按实测贡献判断方法成熟度。 |

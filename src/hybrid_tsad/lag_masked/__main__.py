@@ -12,7 +12,7 @@ def main():
     p.add_argument("--micro",type=int,default=4)
     p.add_argument("--batch",type=int,default=16)
     p.add_argument("--worker",type=int,default=0)
-    p.add_argument("--update-rule",choices=("all","freeze_read"),default="all")
+    p.add_argument("--update-rule",choices=("all","freeze_read","retain_increment"),default="all")
     a=p.parse_args()
     if a.command=="checks":
         from .checks import run
