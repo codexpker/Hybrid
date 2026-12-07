@@ -18,5 +18,16 @@
     "paired_seed_summary.csv": "4a3e57601538d221db9f1ec2806145fa80448156166796b10ac3c703efee3855",
     "smd_gain_distribution.csv": "9b91201acf1505ddaa8593a70caaab75672b51ceb5283047d963557c1b22fc74"
   },
-  "builder_sha256": "93d862f79739deef40d9183beeb3f185dce1c4efe6daab20a8251bdc483333f2"
+  "builder_sha256": "93d862f79739deef40d9183beeb3f185dce1c4efe6daab20a8251bdc483333f2",
+  "csv_sha256_normalized_lf": {
+    "entity.csv": "6b19b2955ea829ea1d70afb4de927e221f9e74c219b4da9e34f00f36c2a886e3",
+    "source_models.csv": "0c51680ca7b3e510fa5f0cc2461e7327760949c6ca75c277722fb0456f4b6321",
+    "adapted_models.csv": "b6163a065ab39ad218838248a282cba21ffd10219c9c16528f1b6436c0afa17a",
+    "identities.csv": "c8f73375c1fa00e5a2cbfabb4241ea5bacf860b401b473eab3038288a5d7a6f5",
+    "normal_diagnostic_entity.csv": "fdb6439d0a317128b96e9e47b7448325a392233e024d3dcb6c2812e285e0bb0a",
+    "paired_seed_summary.csv": "34a9ac7fb5222ff0a072047458820d517dcf54f314fa92a4267e415c8fddbd88",
+    "smd_gain_distribution.csv": "ab0f65925187040ad3463fca147ec09eae43cd4b27106d17923377d5ada8c9d5"
+  },
+  "builder_sha256_normalized_lf": "9ba80d438e9679414081b93ea9686f525ec829069970d578de8d882e0dd2c7da",
+  "hash_notes": "Original hashes preserve publication-host raw bytes. For git-tracked text use normalized_lf hashes (CRLF replaced by LF); model/score-bank binary hashes are never normalized."
 }

@@ -21,5 +21,7 @@
   "completion": "review response received and saved verbatim",
   "scope": "Completed CSV evidence and claim support; not an independent integrity audit",
   "raw_response_sha256": "c7d47a9c9d54682f339ace4072951cb72cbdf54656633393a102a5a6d91cb626",
-  "routing_action": "stop_fixed_package_no_automatic_supplement_or_pivot_per_user"
+  "routing_action": "stop_fixed_package_no_automatic_supplement_or_pivot_per_user",
+  "raw_response_sha256_normalized_lf": "c7d47a9c9d54682f339ace4072951cb72cbdf54656633393a102a5a6d91cb626",
+  "hash_notes": "Raw hashes refer to the original publication-host bytes; normalized LF hashes are portable for git-tracked text."
 }
