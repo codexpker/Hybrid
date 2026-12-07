@@ -1,0 +1,18 @@
+{
+  "initial_runtime_commit": "c9b22e5ccd0853c503697cf71f3d5a0ab131c6b1",
+  "initial_extraction_sha256": "1e414f4e768ca0f7e3c7996b9c78dbde739511629340c94c3db7c63b7b727f23",
+  "patched_extraction_and_collector_sha256": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b",
+  "changes": "Algebraic recomposition numerical guard and receipt/CPU explanation only; all score-producing functions and inference loop preserved",
+  "no_remote_active_extraction_changes": true,
+  "scores_changed": false,
+  "new_training": false,
+  "original_native_bank_atol": 1e-05,
+  "recomposition_atol": 1e-05,
+  "recomposition_rtol": 1e-06,
+  "extra_CPU_synthetic_collector_repeat": true,
+  "target_checkpoint_AST_equal": true,
+  "local_components_AST_equal": true,
+  "batch_swaps_AST_equal": true,
+  "streaming_inference_AST_equal": true,
+  "original_bank_replay_loop_AST_equal": true
+}

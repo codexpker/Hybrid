@@ -351,7 +351,11 @@ def collect(output=None, workers=6, external=None):
     costs=[]
     for path in sorted((R/"queue").glob("*.completed.json")):
         cfg=json.loads(path.read_text())
-        costs.append(dict(cfg,job=path.name.removesuffix(".completed.json")))
+        costs.append(dict(cfg,job=path.name.removesuffix(".completed.json"),attempt_status="complete"))
+    for path in sorted((R/"queue/attempt_history").glob("*.json")):
+        cfg=json.loads(path.read_text())
+        if "seconds" in cfg:
+            costs.append(dict(cfg,attempt_status="preserved_failed_attempt",receipt=str(path)))
     table(output,"costs",costs)
     write(output/"identities.json",identities)
     checks=R/"checks.json"

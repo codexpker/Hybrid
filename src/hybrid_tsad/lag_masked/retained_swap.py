@@ -120,8 +120,19 @@ def run(task, target_mode="U", batch=64):
         original_banks[mode] = receipt["bank"]
     assert before == (state_digest(source), state_digest(target))
     # Recomposition can incur float32 roundoff without changing the function.
-    recomposed_score_error = float(np.max(np.abs(arrays[VARIANTS[0]+"_score"]-arrays["source_native_score"])))
-    assert recomposed_score_error < 1e-5
+    source_reference=arrays["source_native_score"]
+    recomposed_source=arrays[VARIANTS[0]+"_score"]
+    reconstruction_difference=np.abs(recomposed_source-source_reference)
+    recomposed_score_error = float(reconstruction_difference.max())
+    recomposed_relative_error = float(np.max(reconstruction_difference/np.maximum(np.abs(source_reference),1e-12)))
+    # F=B+(F-B) is an algebraic identity, not an exact float32 identity.
+    # A label-free magnitude panel exposed a three-ULP difference (2.29e-5
+    # at score127.85); retain the original absolute check for near zero and
+    # add a tight relative allowance. Scores themselves are never corrected.
+    recomposition_atol,recomposition_rtol=1e-5,1e-6
+    assert np.allclose(recomposed_source,source_reference,
+                       atol=recomposition_atol,rtol=recomposition_rtol), (
+                           task,recomposed_score_error,recomposed_relative_error)
     dst.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(dst/"scores.npz", **arrays)
     write(dst/"receipt.json", dict(task=task, mode=target_mode, seed=SEED,
@@ -135,6 +146,9 @@ def run(task, target_mode="U", batch=64):
         variants=list(VARIANTS), source_target_frozen=True, states_unchanged=True,
         source_native_replay_errors=replay,
         recomposed_source_score_max_error=recomposed_score_error,
+        recomposed_source_score_max_relative_error=recomposed_relative_error,
+        recomposition_numeric_guard=dict(atol=recomposition_atol,rtol=recomposition_rtol,
+            normal_or_anomaly_labels_used=False,scores_corrected=False),
         reconstruction_recomposition_max_error=max_reconstruction_error,
         mask_pairs=5, mask_seed=1921605, window=192,
         available="Only at original window endpoint; unchanged QUERY axis",
@@ -224,15 +238,26 @@ def collect(workers=6):
     required=[root/task/"U"/"receipt.json" for task in tasks()]+[root/"SWAT/N/receipt.json"]
     assert len(required)==31 and all(p.exists() for p in required),"All31 swap banks must be sealed before labels"
     receipts=[]
+    numerical=[]
     for p in required:
         cfg=json.loads(p.read_text())
         assert digest(p.with_name("scores.npz"))==cfg["bank"]
         assert cfg["query_labels_read_during_extraction"] is False
         assert cfg["source_target_frozen"] and cfg["states_unchanged"]
         assert max(cfg["source_native_replay_errors"].values())<1e-5
+        with np.load(p.with_name("scores.npz")) as bank:
+            reference=bank["source_native_score"];value=bank[VARIANTS[0]+"_score"]
+        difference=np.abs(value-reference)
+        assert np.allclose(value,reference,atol=1e-5,rtol=1e-6)
+        numerical.append(dict(task=cfg["task"],target_mode=cfg["mode"],
+            maximum_absolute_error=float(difference.max()),
+            maximum_relative_error=float(np.max(difference/np.maximum(np.abs(reference),1e-12))),
+            maximum_tolerance_fraction=float(np.max(difference/(1e-5+1e-6*np.abs(reference)))),
+            atol=1e-5,rtol=1e-6,scores_corrected=False))
         receipts.append(dict(path=str(p),**cfg))
     with ProcessPoolExecutor(max_workers=workers) as pool:groups=list(pool.map(_measure_one,required))
     published=root/"published";published.mkdir(parents=True,exist_ok=True)
+    table(published,"recomposition_numerics",numerical)
     frames={}
     for name in groups[0]:
         frame=pd.DataFrame([row for part in groups for row in part[name]])
