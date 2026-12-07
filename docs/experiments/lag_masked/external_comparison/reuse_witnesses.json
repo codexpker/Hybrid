@@ -1,0 +1,694 @@
+{
+  "rows": [
+    {
+      "task": "PSM",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/unified_lag_dev_v1/bank_manifest.csv",
+      "expected_bank": "0d9c79b50fae13ec95bbfb80c70e6f492066b3d27e75af57ad7abb22ba55d99c",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "PSM",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/unified_lag_dev_v1/bank_manifest.csv",
+      "expected_bank": "c3ec91cdbaaa581f8ae6cd00a8264bdcc9a126bfdc59e03f7b9cafda766703c2",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "PSM",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "F",
+      "source_manifest": "results/unified_lag_dev_v1/bank_manifest.csv",
+      "expected_bank": "a4bfb2bbf9628640fae03068d6949323c211f1effd6eba2deb4df61de65c31ba",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "SWAT",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/unified_lag_dev_v1/bank_manifest.csv",
+      "expected_bank": "477b78e21bb00ee887301cbe756e7a5193c42b65f7007d0bcd0fe3b95c29e88a",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "SWAT",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/unified_lag_dev_v1/bank_manifest.csv",
+      "expected_bank": "5a192e0bb39ebe4b3b57dbb046f29c7b262204039149c912f06353b3f753b7e4",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "SWAT",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "F",
+      "source_manifest": "results/unified_lag_dev_v1/bank_manifest.csv",
+      "expected_bank": "848c9b772b26ec4c1f16436dd74e17d77596e556e6d74e6fd133180f7a00308b",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-1-1",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "11a8ca1931a5dd8ba5039a7f8c896ebbe9a63a630cb7b3e857cd06af4410b678",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-1-1",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "d01ee839efa1c0fee6d24684e7830733e5baa20ea31ce26a00bfe6933ffd5791",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-1-2",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "ba213cf67e7b98623774d886c87f6f13defdffc41425fe52a136a331f6581c56",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-1-2",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "0568aac3f65c55ef9f0e42ac43502a8f2987240ac1fcc5c8e2a71c40ab092572",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-1-3",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "e2b0dfae3f4cdad57d895085b36554c5ff04488f376e9df8e801cb827e058467",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-1-3",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "425790da6c80c8c5146f183ea923ee62396121d0bb9e195199d85b377e59f8ef",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-1-4",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "b5bb80bb45c2f08dd93651fd7710c293f133b0fa858f029b383f4ef69f86aac6",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-1-4",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "ac47b7932e401d3c6e5a440db39e20c2d92c620c14bc471df04109a38d384934",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-1-5",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "71c31e3b4fdb2441805738e017c93eb89e306011d65f8403b54b147c12ae05cf",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-1-5",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "41129dd074ddae66b7240afd025881404ac9fd681d9ed7f83d28a49baa18dde0",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-1-6",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "d4e40f75f77ec28335882bf24b26f3d86c285d55165b954ac51b8eb1f3e8a01d",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-1-6",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "da9e1680e97fe1f9cf4d5899a86c22e42ef334f6d94ddac3704f64c343159274",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-1-7",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "ec1a96ba4a9885fa3347690e0e2c190f4b5f141230491da6b7d32413fecb606c",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-1-7",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "e5126f602aca45e5a9f8b574fe635c6d2a35ec78681a2c5793bdff4e779b8809",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-1-8",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "86021bf61afe3b56170935c5c3738f25538f7df740bd1b3523fa69addff579bd",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-1-8",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "fe22aa19a89f42fc1e03ef2b02349fa4d38f02355f503daf1fc6ac654105fcd5",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-2-1",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "d100de86a1ecac66c4554b388805e59e9cc842e34fa55dbd46ca0c37991fde6e",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-2-1",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "4b960623c0f28c204390e7ef58cb6947745f4607e26eda9bc4a05dd3dd0418d1",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-2-2",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "6d606cbaa17b0cda37a43a83637b1a58539f3fda170ed99178c762196d00dd97",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-2-2",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "cdf61273e913f3007be4b6ec1efb205b11aa7d0ef9a6a3c22b14b4e6f0febc2e",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-2-3",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "89f28c1fe152473d8da3cdfdf57fac87498b8b2cf6ca824ee90a16b16559b25e",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-2-3",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "f88b0160abc73097a9007a3c3e056a32f48816b9cc4c7874ba0d875638676387",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-2-4",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "0e1514851efb1e8438149a710c1551e8223886c2ca97fdeff32268429b74866e",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-2-4",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "905bf3cf36746810cd87c52f38c1876df16a84b22d1928c0cd32491e6b788091",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-2-5",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "2d3c3dbec300024f91906b08389eaac7ec552529a200539dc41dca3f18300afe",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-2-5",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "21daab9a52f54ae308ff05d85365327eb5829863ba94cd54d4ed93aaa8d156bc",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-2-6",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "44c23d1e12634aefbe5b097a671151e523ee2afcf95836745c72ee0b120efd70",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-2-6",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "7eb3a8c44cfe7b9f40718408675d7e25e065951f502cb2077e328c613f971de0",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-2-7",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "641c0df577681ccb1996e17131bc928bd9f96283bbc9b3cc0afc9e5a5d2ce866",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-2-7",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "2c5813643242f62d284cfa061516c9cbc782fe524e6f87ca33caec8b767eef98",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-2-8",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "f02801f613ce9f421f28fc4b17f843450396d5d87f88ca793268d58a8acc9565",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-2-8",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "68ade19a797faeacac4b8ea09cd97919bb605ac3c5cb1c0402e83269b62824fd",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-2-9",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "680fc4c3abefffb6f8d9cd86da3962ade739a3bd52d4b40533c4133f5019bca0",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-2-9",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "60c97439fbf5f80e44f8eff5d2a5fe1b002e590cbab8e155828ba4d35eb4af46",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-1",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "9e351ab6716c54e09e12c4c8425531f92bd931fe13753e37157f9b4759b6b887",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-1",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "f0087700efb23d4ce7b42e705adf0f66cf052939d09a3a9d0a51f7778f112835",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-10",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "67b36096d9ecd5861acb2daced663979c1aadeb57ab153ef7e5440a8fa24c236",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-10",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "83bc233ec19e6aa1b0c0a83ad8aaf84cc7af27fa6daf2c1f24f78450488a5863",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-11",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "2c9973c04ecccb8702ae5d30fbd72aad33b02e49472f1aafe925d1538ccd277f",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-11",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "af12a774b2a6d09ee4f1b2a8c022ec5a8e96519f5838d499cfff1a6175cc8ada",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-2",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "fb9df66b8d762b4e91d88d03f55ff46281ec0dd52819b0dd716165015f34f7e5",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-2",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "2afa3c31c61f2d5bc7e39958dc2826b524a1a31b059bd996a6eaf6996a39388a",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-3",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "3e8dda4cde1eae0375fad54959e46a06f9f77558863222cf131dff0414f7729e",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-3",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "ccebd03925aedcf52559ed336fa13b9d86c3de1e59b843cc649c80e51e954cad",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-4",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "bb412c95549f9ecb5dde9afdcd144e84138413c822350d879d7f885bad1e4906",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-4",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "621e3ee5d37abfe7b644d4dfe4fa77e39618c4fc93de8bb6a58c7b344abc4074",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-5",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "5a01ac2b72bdde94aa3902a85865e9ebff3b75f041c816d25b8e4d6c54289b3b",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-5",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "080a1c1e0b5798ff6f388e199f79fad38efb42b4fc04b9b7ca825c791fa9ab71",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-6",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "9fde990c60edd992cd77573b4060ec90f95c2ae120ec364fb03a24c9260a7f37",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-6",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "7d60487c8d9dfd3ee44d86f2e28590a18d3b34c6947d99c05b0cc630f57a0d7a",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-7",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "262647bddd723035376838b25387a5b829e1a7461d5b9558ee52c2e348502dad",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-7",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "9c56df4ad0ccfe5738ab531467cc2986ad2490238810171fa04c84aa77a17422",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-8",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "49573d4a9f3752bba49be53d7ddbb4ef8a6f6bfcd2ffd71cf41e48c1081b2de9",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-8",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "42aa0ceba5171054a3bbba1cef552b4142028a939f1ffc183456ecb3d60ecc69",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-9",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "Z",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "93ac21fc75fdc32bab67005da8627fecd8faed5037ec873b35171a6c33d90912",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "machine-3-9",
+      "method": "TimeRadar backbone + project native continuation",
+      "mode": "U",
+      "source_manifest": "results/timeradar_history_smd28_v1/bank_manifest.csv",
+      "expected_bank": "eb94e5a2d7c4eb0e9c8531440db5a1e293efe9f2246f89221fe2ac987d29dd65",
+      "same_query_axis": true,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "PSM",
+      "method": "LEFT + project mixed-target replay (archived)",
+      "seed": 2025,
+      "source_receipt": "results/left_author_psm_source_replay_20261118_v1/seed2025/R/RECEIPT.json",
+      "expected_bank": "60afb954e08980f8fa55850fe9f1d6eefbeabcafae956300198723723448884f",
+      "same_query_axis": true,
+      "strict_shared_source_match": false,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "PSM",
+      "method": "LEFT + project mixed-target replay (archived)",
+      "seed": 2026,
+      "source_receipt": "results/left_author_psm_source_replay_20261118_v1/seed2026/R/RECEIPT.json",
+      "expected_bank": "a02f6eafc17825ea9ea4f5ac43fb1884e1de358b8ffc2cec777ece0d82bc2c2e",
+      "same_query_axis": true,
+      "strict_shared_source_match": false,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "PSM",
+      "method": "LEFT + project mixed-target replay (archived)",
+      "seed": 2027,
+      "source_receipt": "results/left_author_psm_source_replay_20261118_v1/seed2027/R/RECEIPT.json",
+      "expected_bank": "44834e0247c28971913d30cf7a0767222c59885986f4a5df55d91d810c1a9b89",
+      "same_query_axis": true,
+      "strict_shared_source_match": false,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "SWAT",
+      "method": "LEFT + project mixed-target replay (archived)",
+      "seed": 2025,
+      "source_receipt": "results/left_author_swat_source_replay_20261118_v1/R/RECEIPT.json",
+      "expected_bank": "593d6188699a65af727ba68809b18de8bf432c2da4a7f938f03714494df1f407",
+      "same_query_axis": true,
+      "strict_shared_source_match": false,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "SWAT",
+      "method": "LEFT + project mixed-target replay (archived)",
+      "seed": 2026,
+      "source_receipt": "results/left_author_swat_source_replay_repeats_20261118_v1/seed2026/R/RECEIPT.json",
+      "expected_bank": "ddfdc41e6ad48dc487a793ff2cf9cc5e027daae462462f26c3207d5407010ee7",
+      "same_query_axis": true,
+      "strict_shared_source_match": false,
+      "new_training": false,
+      "new_forward": false
+    },
+    {
+      "task": "SWAT",
+      "method": "LEFT + project mixed-target replay (archived)",
+      "seed": 2027,
+      "source_receipt": "results/left_author_swat_source_replay_repeats_20261118_v1/seed2027/R/RECEIPT.json",
+      "expected_bank": "f3e9695a277249fc668315f71890c6821923ce7c0e246b030ecbe2c908b1e494",
+      "same_query_axis": true,
+      "strict_shared_source_match": false,
+      "new_training": false,
+      "new_forward": false
+    }
+  ],
+  "seconds": 13.920794201999342,
+  "no_training": true,
+  "no_forward": true,
+  "query_labels_evaluation_only": true
+}

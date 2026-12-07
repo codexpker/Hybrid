@@ -5,7 +5,7 @@ import pandas as pd
 import torch
 from sklearn.metrics import roc_auc_score
 from .data import ROOT,write,digest
-from .engine import load,model_path
+from .engine import load,model_path,run_root
 from .model import evaluation_masks
 from ..native_fraction.receiver_probe import generate
 from ..native_fraction.operating_probe import regime
@@ -26,14 +26,14 @@ def evidence(m,x,batch=16,**kwargs):
         local.append(ll.cpu().numpy())
     return np.concatenate(system),np.concatenate(local)
 
-def run(seed,arm,stage="Z",task=None,intervention=None):
+def run(seed,arm,stage="Z",task=None,intervention=None,update_rule="all"):
     intervention=intervention or {}
     name=(stage if task is None else stage+"_"+task)
     if intervention:name+="_"+next(iter(intervention))
-    dst=ROOT/"mechanisms"/str(seed)/arm/name
+    dst=run_root(update_rule)/"mechanisms"/str(seed)/arm/name
     if (dst/"receipt.json").exists():return
     path=(model_path(seed,arm)/"selected.pt" if stage=="Z" else
-          model_path(seed,arm,stage,None if stage=="S" else task)/"final.pt")
+          model_path(seed,arm,stage,None if stage=="S" else task,update_rule)/"final.pt")
     m,_=load(path);m.eval();rows=[];scores={}
     for bank,first,platform_seed,generated_length in (
         ("archived_exposed",680001,721031,192),

@@ -18,8 +18,13 @@ def configure(seed):
     torch.manual_seed(seed);np.random.seed(seed)
     if torch.cuda.is_available():torch.cuda.manual_seed_all(seed)
 
-def model_path(seed,arm,stage="source",task=None):
-    return ROOT/"models"/str(seed)/arm/(stage if task is None else stage+"_"+task)
+def run_root(update_rule="all"):
+    if update_rule=="all":return ROOT
+    if update_rule=="freeze_read":return ROOT.parent/"lag_masked_read_frozen_v1"
+    raise ValueError(update_rule)
+
+def model_path(seed,arm,stage="source",task=None,update_rule="all"):
+    return run_root(update_rule)/"models"/str(seed)/arm/(stage if task is None else stage+"_"+task)
 
 def save(path,m,opt,step,**meta):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -139,8 +144,8 @@ def fit_scale(seed,arm,m,src):
                  permission="normal SOURCE FIT only",definition="unscaled MAD, lower bound 1e-6"))
     return scale
 
-def train_target(seed,arm,mode,task=None,micro=4):
-    dst=model_path(seed,arm,mode,task)
+def train_target(seed,arm,mode,task=None,micro=4,update_rule="all"):
+    dst=model_path(seed,arm,mode,task,update_rule)
     if (dst/"done.json").exists():return
     configure(seed+44000);src=Source()
     if mode not in ("U","S","N","scratch_N","F","normal_support","scratch_F"):
@@ -166,12 +171,16 @@ def train_target(seed,arm,mode,task=None,micro=4):
         m,_=load(parent)
         initialization=f"source checkpoint {digest(parent)}"
         if mode in ("F","normal_support"):scale=fit_scale(seed,arm,m,src)
+    if update_rule=="freeze_read":
+        if (seed,arm)!=(2025,"full") or mode not in ("N","U","S") or (mode!="S" and task not in ("PSM","SWAT")):
+            raise ValueError("Frozen-read contract permits only the five registered endpoints")
+        m.read.requires_grad_(False)
     target=None if mode=="S" else Target(task)
     is_f=mode in ("F","normal_support","scratch_F")
     if is_f and not target.identity["eligible"]:raise ValueError("Pre-existing F qualification insufficient")
     count=240 if is_f else 2000
     plan,sha=src.schedule(seed,"adapt",2000,8)
-    opt=torch.optim.AdamW(m.parameters(),lr=1e-4,weight_decay=1e-4)
+    opt=torch.optim.AdamW((p for p in m.parameters() if p.requires_grad),lr=1e-4,weight_decay=1e-4)
     dst.mkdir(parents=True,exist_ok=True)
     if not (dst/"initial.pt").exists():save(dst/"initial.pt",m,opt,0,parent=initialization,reference_z=str(parent),plan=sha,rank_scale=scale)
     nfit=nselect=None
@@ -188,6 +197,11 @@ def train_target(seed,arm,mode,task=None,micro=4):
         begin=resume["step"]
         records=[json.loads(v) for v in (dst/"curve.jsonl").read_text().splitlines()]
         start-=records[-1]["seconds"]
+    monitor=None
+    if update_rule=="freeze_read":
+        from .permissions import PermissionMonitor
+        monitor=PermissionMonitor(m,opt,src,target,nfit,nselect,normal_plan if nfit is not None else None,dst,parent,mode)
+        monitor.begin(begin)
     for step in range(begin,count):
         m.train();opt.zero_grad(set_to_none=True);losses={}
         torch.manual_seed(seed*1000000+step*10)
@@ -214,18 +228,22 @@ def train_target(seed,arm,mode,task=None,micro=4):
                 term.backward();terms.append(float(term.detach()))
             losses["pair"]=sum(terms)
         grad=float(torch.nn.utils.clip_grad_norm_(m.parameters(),1.,error_if_nonfinite=True))
+        if monitor is not None:monitor.before_update(step)
         opt.step()
+        if monitor is not None:monitor.after_update(step)
         if (step+1)%100==0 or step==0:
             row=dict(step=step+1,seconds=time.perf_counter()-start,grad=grad,**losses)
             with (dst/"curve.jsonl").open("a") as f:f.write(json.dumps(row)+"\n")
             print(json.dumps(dict(task=task,arm=arm,mode=mode,**row)),flush=True)
             save(dst/"latest.pt",m,opt,step+1,parent=initialization,reference_z=str(parent),plan=sha,rank_scale=scale)
     save(dst/"final.pt",m,opt,count,parent=initialization,reference_z=str(parent),plan=sha,rank_scale=scale)
+    if monitor is not None:monitor.finish(count)
     write(dst/"done.json",dict(seed=seed,arm=arm,mode=mode,task=task,steps=count,
              parent=(digest(parent) if mode not in ("scratch_F","scratch_N") else digest(dst/"initial.pt")),
              reference_z=digest(parent),initialization=initialization,
              plan=sha,rank_scale=scale,seconds=time.perf_counter()-start,
              checkpoint=digest(dst/"final.pt"),target_labels_read=False,
+             update_rule=update_rule,
              support_qualification=target.f_qualification if is_f else None))
     if nselect is not None:
         normal_diagnostic(m,nfit,nselect,dst,micro)
@@ -240,13 +258,13 @@ def normal_diagnostic(m,fit,select,dst,micro):
                 rows.append(dict(role=name,count=len(batch),mse=float(o["mse"]),loss=float(o["loss"])))
     write(dst/"normal_diagnostic.json",rows)
 
-def score_target(seed,arm,stage,task,batch=16,intervention=None):
+def score_target(seed,arm,stage,task,batch=16,intervention=None,update_rule="all"):
     target=Target(task);intervention=intervention or {}
     name=stage+("_"+next(iter(intervention)) if intervention else "")
-    dst=ROOT/"banks"/str(seed)/arm/task/name
+    dst=run_root(update_rule)/"banks"/str(seed)/arm/task/name
     if (dst/"receipt.json").exists():return
     path=(model_path(seed,arm)/"selected.pt" if stage=="Z" else
-          model_path(seed,arm,stage,None if stage=="S" else task)/"final.pt")
+          model_path(seed,arm,stage,None if stage=="S" else task,update_rule)/"final.pt")
     m,_=load(path);m.eval();out={};start=time.perf_counter()
     # Union public/QUERY numeric footprints. Includes QUERY tails cropped out of public axis.
     score_panels=(target.panels if stage in ("Z","N","scratch_N") else
@@ -263,6 +281,6 @@ def score_target(seed,arm,stage,task,batch=16,intervention=None):
     dst.mkdir(parents=True,exist_ok=True);np.savez_compressed(dst/"scores.npz",**out)
     write(dst/"receipt.json",dict(task=task,seed=seed,variant="lag_masked_"+arm+"_"+name,
           parent=digest(path),bank=digest(dst/"scores.npz"),input=dict(target.identity,panels=score_panels),
-          checkpoint=str(path),intervention=intervention,support_qualification=target.f_qualification,seconds=time.perf_counter()-start,
+          checkpoint=str(path),intervention=intervention,update_rule=update_rule,support_qualification=target.f_qualification,seconds=time.perf_counter()-start,
           window=192,available="window endpoint only",mask_pairs=5,code=CODE_SHA))
     print(json.dumps(dict(scored=task,arm=arm,stage=stage,seconds=time.perf_counter()-start)),flush=True)

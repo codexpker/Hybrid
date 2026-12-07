@@ -1,0 +1,26 @@
+% Metrics use raw [0,1] units. SD, where present, is the sample SD across the declared training/adaptation seeds, never across SMD devices. A blank SD denotes one result. SMD first averages all 28 devices inside each seed. The shared endpoint axis does not make context, training rights, model size or release time identical.
+\begin{tabular}{llllrrrllll}
+\toprule
+domain & model & mode & training & entities & runs & training\_seeds & AP & ROC\_AUC & VUS\_PR & VUS\_ROC \\
+\midrule
+PSM & CATCH & Target-normal training & Target normal FIT and SELECT; FIT-only scaler & 1 & 3 & 3.000000 & 0.437276 \(\pm\) 0.008436 & 0.646114 \(\pm\) 0.006077 & 0.527617 \(\pm\) 0.008656 & 0.695567 \(\pm\) 0.006674 \\
+PSM & Complete MMA (project protocol) & N: random initialization & normal target FIT + source replay & 1 & 3 & 3.000000 & 0.494961 \(\pm\) 0.005143 & 0.655367 \(\pm\) 0.002537 & 0.530406 \(\pm\) 0.004800 & 0.695178 \(\pm\) 0.002229 \\
+PSM & Complete MMA (project protocol) & N: source initialization & normal target FIT + source replay & 1 & 3 & 3.000000 & 0.434029 \(\pm\) 0.002279 & 0.621201 \(\pm\) 0.001099 & 0.476613 \(\pm\) 0.002935 & 0.666022 \(\pm\) 0.001393 \\
+PSM & LEFT & Target-normal training & Target-normal FIT and SELECT with full normal-prefix scaler & 1 & 1 & 1.000000 & 0.577412 & 0.775419 & 0.574606 & 0.784912 \\
+PSM & Lag-aligned fractional masked & N: random initialization & normal target FIT + source replay & 1 & 3 & 3.000000 & 0.456986 \(\pm\) 0.011907 & 0.633007 \(\pm\) 0.006091 & 0.503609 \(\pm\) 0.010546 & 0.678310 \(\pm\) 0.005105 \\
+PSM & Lag-aligned fractional masked & N: source initialization & normal target FIT + source replay & 1 & 3 & 3.000000 & 0.447639 \(\pm\) 0.001437 & 0.636771 \(\pm\) 0.002402 & 0.500217 \(\pm\) 0.001079 & 0.684214 \(\pm\) 0.003045 \\
+PSM & PCA & Target-normal training & Target normal FIT-only scaler and PCA & 1 & 1 & 0.000000 & 0.534686 & 0.792039 & 0.529244 & 0.765728 \\
+SMD & Complete MMA (project protocol) & N: random initialization & normal target FIT + source replay & 28 & 3 & 3.000000 & 0.439264 \(\pm\) 0.003184 & 0.833352 \(\pm\) 0.001758 & 0.458322 \(\pm\) 0.003201 & 0.888335 \(\pm\) 0.001589 \\
+SMD & Complete MMA (project protocol) & N: source initialization & normal target FIT + source replay & 28 & 3 & 3.000000 & 0.451430 \(\pm\) 0.000452 & 0.843987 \(\pm\) 0.000909 & 0.489729 \(\pm\) 0.000171 & 0.898853 \(\pm\) 0.000384 \\
+SMD & LEFT & Target-normal training & Target-normal FIT and SELECT with full normal-prefix scaler & 28 & 1 & 1.000000 & 0.499277 & 0.877592 & 0.542618 & 0.917325 \\
+SMD & Lag-aligned fractional masked & N: random initialization & normal target FIT + source replay & 28 & 3 & 3.000000 & 0.425509 \(\pm\) 0.007526 & 0.836702 \(\pm\) 0.003508 & 0.479633 \(\pm\) 0.008716 & 0.881295 \(\pm\) 0.004951 \\
+SMD & Lag-aligned fractional masked & N: source initialization & normal target FIT + source replay & 28 & 3 & 3.000000 & 0.438066 \(\pm\) 0.005138 & 0.852708 \(\pm\) 0.002851 & 0.501165 \(\pm\) 0.008965 & 0.898067 \(\pm\) 0.003463 \\
+SMD & PCA & Target-normal training & Target normal FIT-only scaler and PCA & 28 & 1 & 0.000000 & 0.372907 & 0.738749 & 0.376136 & 0.809050 \\
+SWaT & Complete MMA (project protocol) & N: random initialization & normal target FIT + source replay & 1 & 3 & 3.000000 & 0.737398 \(\pm\) 0.000779 & 0.831250 \(\pm\) 0.000204 & 0.501598 \(\pm\) 0.000431 & 0.687784 \(\pm\) 0.002223 \\
+SWaT & Complete MMA (project protocol) & N: source initialization & normal target FIT + source replay & 1 & 3 & 3.000000 & 0.714388 \(\pm\) 0.000633 & 0.811425 \(\pm\) 0.000912 & 0.523534 \(\pm\) 0.002173 & 0.711807 \(\pm\) 0.001136 \\
+SWaT & LEFT & Target-normal training & Target-normal FIT and SELECT with full normal-prefix scaler & 1 & 1 & 1.000000 & 0.543882 & 0.820670 & 0.534722 & 0.809097 \\
+SWaT & Lag-aligned fractional masked & N: random initialization & normal target FIT + source replay & 1 & 3 & 3.000000 & 0.725676 \(\pm\) 0.003868 & 0.829970 \(\pm\) 0.003373 & 0.517633 \(\pm\) 0.015654 & 0.715594 \(\pm\) 0.014108 \\
+SWaT & Lag-aligned fractional masked & N: source initialization & normal target FIT + source replay & 1 & 3 & 3.000000 & 0.470866 \(\pm\) 0.152214 & 0.798039 \(\pm\) 0.010715 & 0.394815 \(\pm\) 0.091429 & 0.709202 \(\pm\) 0.006154 \\
+SWaT & PCA & Target-normal training & Target normal FIT-only scaler and PCA & 1 & 1 & 0.000000 & 0.714407 & 0.811786 & 0.350054 & 0.545544 \\
+\bottomrule
+\end{tabular}

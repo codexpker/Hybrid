@@ -1,0 +1,6 @@
+Metrics use raw [0,1] units. SD, where present, is the sample SD across the declared training/adaptation seeds, never across SMD devices. A blank SD denotes one result. SMD first averages all 28 devices inside each seed. The shared endpoint axis does not make context, training rights, model size or release time identical.
+
+| domain   | model                                            | mode   | training                                                                                      |   entities |   training_seeds |       AP |   ROC_AUC |   VUS_PR |   VUS_ROC |
+|:---------|:-------------------------------------------------|:-------|:----------------------------------------------------------------------------------------------|-----------:|-----------------:|---------:|----------:|---------:|----------:|
+| PSM      | TimeRadar backbone + project native continuation | F      | Official initialization + TEP/HAI normal source; one event + normal support; project native F |          1 |                1 | 0.490236 |  0.711109 | 0.444227 |  0.653735 |
+| SWaT     | TimeRadar backbone + project native continuation | F      | Official initialization + TEP/HAI normal source; one event + normal support; project native F |          1 |                1 | 0.789974 |  0.870722 | 0.573876 |  0.743372 |

@@ -13,6 +13,7 @@
 | 12 月 5 日 | 滞后对齐的分数阶时频掩码模型：实现与启动 | 按时完成固定MMA实现、必要隔离/数值核验和源训练启动；三个种子的匹配源与首种子结构源臂均已完成。[固定定义](experiments/lag_masked/METHOD.md) |
 | 12 月 6–8 日 | 同版本首套公开、Z/U/F/N/S及必要结构矩阵 | 12月7日00:32完整完成：2109/2109项、三个匹配种子、全部SMD28及原F合格10台；无失败、无剩余任务。PSM源/F有可重复局部收益，SMD有指标取舍；稳定弱异常、独立结构贡献与跨域U/F优势尚未建立。固定包结束，不自动追加矩阵。[整组判断](experiments/lag_masked/RESULTS.md) |
 | 12 月 7 日 | lag_masked冻结权重排序归因 | 已完成SWaT固定2025种子Z/N/U原QUERY分项、同权旁路、评分表示控制及源/机制K/V检查。主要损失位于读取重构增量，未将旁路改为部署；仅提出下一轮最小匹配因果对照，本轮不训练。占用既定证据解释的提前量，不顺延审阅节点。[简明归因](experiments/lag_masked/attribution/REPORT.md) |
+| 12 月 7–8 日 | 外部完整方法主比较与冻结read权限验证 | 进行中：已有外部三权限面板已交付；原生TimeRadar/LEFT混合银行CPU复核纳入，PCA的SWaT/SMD28已补齐。CATCH按作者真实入口、预登记配置补训练/评分，长作业测时另列；内部仅新增PSM/SWaT N/U和共享S五个冻结read端点，不修改评分、不重跑源/F/SMD适配。外部主表优先，权限对照不能替代完整方法竞争力。[外部主表](experiments/lag_masked/external_comparison/README.md) · [五端点合同](experiments/lag_masked/read_permissions/PROTOCOL.md) |
 | 12 月 9–10 日 | 冻结证据与研究正文 | 三组表图、证据和整组判断已于12月7日提前整理；正文按局部有效与实质缺口组织，不追加训练，不用排版完成代替方法成熟度。[证据入口](experiments/lag_masked/TABLES.md) |
 | 12 月 11 日 | 导师审阅 | 原定节点保留。 |
 | 12 月 12 日 | 阶段总结 | 按实测贡献判断方法成熟度。 |
