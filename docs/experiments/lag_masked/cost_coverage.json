@@ -1,0 +1,26 @@
+{
+  "planned_jobs": 2109,
+  "completed_outputs": 2109,
+  "timed_main_jobs": 2105,
+  "untimed_completed_jobs": [
+    {
+      "id": "check_2025_base",
+      "kind": "selected_check"
+    },
+    {
+      "id": "check_2025_full",
+      "kind": "selected_check"
+    },
+    {
+      "id": "check_2025_alpha0",
+      "kind": "selected_check"
+    },
+    {
+      "id": "check_2025_alpha1",
+      "kind": "selected_check"
+    }
+  ],
+  "archived_repair_timing_records": 7,
+  "known_auxiliary_seconds": 104.22404763335362,
+  "limitation": "No duration is invented for unmetered early checks/launches. Worker-slot envelopes include idle/reload time and are not exact GPU billing."
+}

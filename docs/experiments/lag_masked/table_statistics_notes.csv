@@ -7,30 +7,42 @@ PSM,Fixed Fourier coordinate,Z,public,F_eligible,1,1,1,2025,normal TEP+HAI
 PSM,Fixed Fourier coordinate,Z,public,all_available,1,1,1,2025,normal TEP+HAI
 PSM,Fixed Fourier coordinate,Z,query,F_eligible,1,1,1,2025,normal TEP+HAI
 PSM,Fixed Fourier coordinate,Z,query,all_available,1,1,1,2025,normal TEP+HAI
-PSM,MMA shared baseline (project protocol),Event F,query,F_eligible,1,1,2,"2025,2026",normal support + event + source replay
-PSM,MMA shared baseline (project protocol),Event F,query,all_available,1,1,2,"2025,2026",normal support + event + source replay
-PSM,MMA shared baseline (project protocol),S: source continuation,query,F_eligible,1,1,2,"2025,2026",normal source continuation
-PSM,MMA shared baseline (project protocol),S: source continuation,query,all_available,1,1,2,"2025,2026",normal source continuation
-PSM,MMA shared baseline (project protocol),U: ordinary replay,query,F_eligible,1,1,2,"2025,2026",mixed target + normal source replay
-PSM,MMA shared baseline (project protocol),U: ordinary replay,query,all_available,1,1,2,"2025,2026",mixed target + normal source replay
-PSM,MMA shared baseline (project protocol),Z,public,F_eligible,1,1,2,"2025,2026",normal TEP+HAI
-PSM,MMA shared baseline (project protocol),Z,public,all_available,1,1,2,"2025,2026",normal TEP+HAI
-PSM,MMA shared baseline (project protocol),Z,query,F_eligible,1,1,2,"2025,2026",normal TEP+HAI
-PSM,MMA shared baseline (project protocol),Z,query,all_available,1,1,2,"2025,2026",normal TEP+HAI
-PSM,MMA shared baseline (project protocol),Normal support,query,F_eligible,1,1,2,"2025,2026",normal support + source replay
-PSM,MMA shared baseline (project protocol),Normal support,query,all_available,1,1,2,"2025,2026",normal support + source replay
-PSM,MMA shared baseline (project protocol),Random-initialization F,query,F_eligible,1,1,2,"2025,2026",normal support + event + source replay
-PSM,MMA shared baseline (project protocol),Random-initialization F,query,all_available,1,1,2,"2025,2026",normal support + event + source replay
-PSM,Lag-aligned fractional masked,Event F,query,F_eligible,1,1,2,"2025,2026",normal support + event + source replay
-PSM,Lag-aligned fractional masked,Event F,query,all_available,1,1,2,"2025,2026",normal support + event + source replay
-PSM,Lag-aligned fractional masked,S: source continuation,query,F_eligible,1,1,2,"2025,2026",normal source continuation
-PSM,Lag-aligned fractional masked,S: source continuation,query,all_available,1,1,2,"2025,2026",normal source continuation
-PSM,Lag-aligned fractional masked,U: ordinary replay,query,F_eligible,1,1,2,"2025,2026",mixed target + normal source replay
-PSM,Lag-aligned fractional masked,U: ordinary replay,query,all_available,1,1,2,"2025,2026",mixed target + normal source replay
-PSM,Lag-aligned fractional masked,Z,public,F_eligible,1,1,2,"2025,2026",normal TEP+HAI
-PSM,Lag-aligned fractional masked,Z,public,all_available,1,1,2,"2025,2026",normal TEP+HAI
-PSM,Lag-aligned fractional masked,Z,query,F_eligible,1,1,2,"2025,2026",normal TEP+HAI
-PSM,Lag-aligned fractional masked,Z,query,all_available,1,1,2,"2025,2026",normal TEP+HAI
+PSM,MMA shared baseline (project protocol),Event F,query,F_eligible,1,1,3,"2025,2026,2027",normal support + event + source replay
+PSM,MMA shared baseline (project protocol),Event F,query,all_available,1,1,3,"2025,2026,2027",normal support + event + source replay
+PSM,MMA shared baseline (project protocol),N: source initialization,public,F_eligible,1,1,3,"2025,2026,2027",normal target FIT + source replay
+PSM,MMA shared baseline (project protocol),N: source initialization,public,all_available,1,1,3,"2025,2026,2027",normal target FIT + source replay
+PSM,MMA shared baseline (project protocol),N: source initialization,query,F_eligible,1,1,3,"2025,2026,2027",normal target FIT + source replay
+PSM,MMA shared baseline (project protocol),N: source initialization,query,all_available,1,1,3,"2025,2026,2027",normal target FIT + source replay
+PSM,MMA shared baseline (project protocol),S: source continuation,query,F_eligible,1,1,3,"2025,2026,2027",normal source continuation
+PSM,MMA shared baseline (project protocol),S: source continuation,query,all_available,1,1,3,"2025,2026,2027",normal source continuation
+PSM,MMA shared baseline (project protocol),U: ordinary replay,query,F_eligible,1,1,3,"2025,2026,2027",mixed target + normal source replay
+PSM,MMA shared baseline (project protocol),U: ordinary replay,query,all_available,1,1,3,"2025,2026,2027",mixed target + normal source replay
+PSM,MMA shared baseline (project protocol),Z,public,F_eligible,1,1,3,"2025,2026,2027",normal TEP+HAI
+PSM,MMA shared baseline (project protocol),Z,public,all_available,1,1,3,"2025,2026,2027",normal TEP+HAI
+PSM,MMA shared baseline (project protocol),Z,query,F_eligible,1,1,3,"2025,2026,2027",normal TEP+HAI
+PSM,MMA shared baseline (project protocol),Z,query,all_available,1,1,3,"2025,2026,2027",normal TEP+HAI
+PSM,MMA shared baseline (project protocol),Normal support,query,F_eligible,1,1,3,"2025,2026,2027",normal support + source replay
+PSM,MMA shared baseline (project protocol),Normal support,query,all_available,1,1,3,"2025,2026,2027",normal support + source replay
+PSM,MMA shared baseline (project protocol),Random-initialization F,query,F_eligible,1,1,3,"2025,2026,2027",normal support + event + source replay
+PSM,MMA shared baseline (project protocol),Random-initialization F,query,all_available,1,1,3,"2025,2026,2027",normal support + event + source replay
+PSM,MMA shared baseline (project protocol),N: random initialization,public,F_eligible,1,1,3,"2025,2026,2027",normal target FIT + source replay
+PSM,MMA shared baseline (project protocol),N: random initialization,public,all_available,1,1,3,"2025,2026,2027",normal target FIT + source replay
+PSM,MMA shared baseline (project protocol),N: random initialization,query,F_eligible,1,1,3,"2025,2026,2027",normal target FIT + source replay
+PSM,MMA shared baseline (project protocol),N: random initialization,query,all_available,1,1,3,"2025,2026,2027",normal target FIT + source replay
+PSM,Lag-aligned fractional masked,Event F,query,F_eligible,1,1,3,"2025,2026,2027",normal support + event + source replay
+PSM,Lag-aligned fractional masked,Event F,query,all_available,1,1,3,"2025,2026,2027",normal support + event + source replay
+PSM,Lag-aligned fractional masked,N: source initialization,public,F_eligible,1,1,3,"2025,2026,2027",normal target FIT + source replay
+PSM,Lag-aligned fractional masked,N: source initialization,public,all_available,1,1,3,"2025,2026,2027",normal target FIT + source replay
+PSM,Lag-aligned fractional masked,N: source initialization,query,F_eligible,1,1,3,"2025,2026,2027",normal target FIT + source replay
+PSM,Lag-aligned fractional masked,N: source initialization,query,all_available,1,1,3,"2025,2026,2027",normal target FIT + source replay
+PSM,Lag-aligned fractional masked,S: source continuation,query,F_eligible,1,1,3,"2025,2026,2027",normal source continuation
+PSM,Lag-aligned fractional masked,S: source continuation,query,all_available,1,1,3,"2025,2026,2027",normal source continuation
+PSM,Lag-aligned fractional masked,U: ordinary replay,query,F_eligible,1,1,3,"2025,2026,2027",mixed target + normal source replay
+PSM,Lag-aligned fractional masked,U: ordinary replay,query,all_available,1,1,3,"2025,2026,2027",mixed target + normal source replay
+PSM,Lag-aligned fractional masked,Z,public,F_eligible,1,1,3,"2025,2026,2027",normal TEP+HAI
+PSM,Lag-aligned fractional masked,Z,public,all_available,1,1,3,"2025,2026,2027",normal TEP+HAI
+PSM,Lag-aligned fractional masked,Z,query,F_eligible,1,1,3,"2025,2026,2027",normal TEP+HAI
+PSM,Lag-aligned fractional masked,Z,query,all_available,1,1,3,"2025,2026,2027",normal TEP+HAI
 PSM,Lag-aligned fractional masked,Source-mean alpha intervention,public,F_eligible,1,1,1,2025,normal TEP+HAI
 PSM,Lag-aligned fractional masked,Source-mean alpha intervention,public,all_available,1,1,1,2025,normal TEP+HAI
 PSM,Lag-aligned fractional masked,Source-mean alpha intervention,query,F_eligible,1,1,1,2025,normal TEP+HAI
@@ -39,10 +51,14 @@ PSM,Lag-aligned fractional masked,K/V correspondence intervention,public,F_eligi
 PSM,Lag-aligned fractional masked,K/V correspondence intervention,public,all_available,1,1,1,2025,normal TEP+HAI
 PSM,Lag-aligned fractional masked,K/V correspondence intervention,query,F_eligible,1,1,1,2025,normal TEP+HAI
 PSM,Lag-aligned fractional masked,K/V correspondence intervention,query,all_available,1,1,1,2025,normal TEP+HAI
-PSM,Lag-aligned fractional masked,Normal support,query,F_eligible,1,1,2,"2025,2026",normal support + source replay
-PSM,Lag-aligned fractional masked,Normal support,query,all_available,1,1,2,"2025,2026",normal support + source replay
-PSM,Lag-aligned fractional masked,Random-initialization F,query,F_eligible,1,1,2,"2025,2026",normal support + event + source replay
-PSM,Lag-aligned fractional masked,Random-initialization F,query,all_available,1,1,2,"2025,2026",normal support + event + source replay
+PSM,Lag-aligned fractional masked,Normal support,query,F_eligible,1,1,3,"2025,2026,2027",normal support + source replay
+PSM,Lag-aligned fractional masked,Normal support,query,all_available,1,1,3,"2025,2026,2027",normal support + source replay
+PSM,Lag-aligned fractional masked,Random-initialization F,query,F_eligible,1,1,3,"2025,2026,2027",normal support + event + source replay
+PSM,Lag-aligned fractional masked,Random-initialization F,query,all_available,1,1,3,"2025,2026,2027",normal support + event + source replay
+PSM,Lag-aligned fractional masked,N: random initialization,public,F_eligible,1,1,3,"2025,2026,2027",normal target FIT + source replay
+PSM,Lag-aligned fractional masked,N: random initialization,public,all_available,1,1,3,"2025,2026,2027",normal target FIT + source replay
+PSM,Lag-aligned fractional masked,N: random initialization,query,F_eligible,1,1,3,"2025,2026,2027",normal target FIT + source replay
+PSM,Lag-aligned fractional masked,N: random initialization,query,all_available,1,1,3,"2025,2026,2027",normal target FIT + source replay
 PSM,Zero-lag read,Z,public,F_eligible,1,1,1,2025,normal TEP+HAI
 PSM,Zero-lag read,Z,public,all_available,1,1,1,2025,normal TEP+HAI
 PSM,Zero-lag read,Z,query,F_eligible,1,1,1,2025,normal TEP+HAI
@@ -59,30 +75,42 @@ SMD,Fixed Fourier coordinate,Z,public,F_eligible,10,10,1,2025,normal TEP+HAI
 SMD,Fixed Fourier coordinate,Z,public,all_available,28,28,1,2025,normal TEP+HAI
 SMD,Fixed Fourier coordinate,Z,query,F_eligible,10,10,1,2025,normal TEP+HAI
 SMD,Fixed Fourier coordinate,Z,query,all_available,28,28,1,2025,normal TEP+HAI
-SMD,MMA shared baseline (project protocol),Event F,query,F_eligible,10,10,1,2025,normal support + event + source replay
+SMD,MMA shared baseline (project protocol),Event F,query,F_eligible,10,10,3,"2025,2026,2027",normal support + event + source replay
 SMD,MMA shared baseline (project protocol),Event F,query,all_available,0,28,0,,normal support + event + source replay
-SMD,MMA shared baseline (project protocol),S: source continuation,query,F_eligible,10,10,1,2025,normal source continuation
-SMD,MMA shared baseline (project protocol),S: source continuation,query,all_available,28,28,1,2025,normal source continuation
-SMD,MMA shared baseline (project protocol),U: ordinary replay,query,F_eligible,10,10,1,2025,mixed target + normal source replay
-SMD,MMA shared baseline (project protocol),U: ordinary replay,query,all_available,28,28,1,2025,mixed target + normal source replay
-SMD,MMA shared baseline (project protocol),Z,public,F_eligible,10,10,1,2025,normal TEP+HAI
-SMD,MMA shared baseline (project protocol),Z,public,all_available,28,28,1,2025,normal TEP+HAI
-SMD,MMA shared baseline (project protocol),Z,query,F_eligible,10,10,1,2025,normal TEP+HAI
-SMD,MMA shared baseline (project protocol),Z,query,all_available,28,28,1,2025,normal TEP+HAI
-SMD,MMA shared baseline (project protocol),Normal support,query,F_eligible,10,10,1,2025,normal support + source replay
+SMD,MMA shared baseline (project protocol),N: source initialization,public,F_eligible,10,10,3,"2025,2026,2027",normal target FIT + source replay
+SMD,MMA shared baseline (project protocol),N: source initialization,public,all_available,28,28,3,"2025,2026,2027",normal target FIT + source replay
+SMD,MMA shared baseline (project protocol),N: source initialization,query,F_eligible,10,10,3,"2025,2026,2027",normal target FIT + source replay
+SMD,MMA shared baseline (project protocol),N: source initialization,query,all_available,28,28,3,"2025,2026,2027",normal target FIT + source replay
+SMD,MMA shared baseline (project protocol),S: source continuation,query,F_eligible,10,10,3,"2025,2026,2027",normal source continuation
+SMD,MMA shared baseline (project protocol),S: source continuation,query,all_available,28,28,3,"2025,2026,2027",normal source continuation
+SMD,MMA shared baseline (project protocol),U: ordinary replay,query,F_eligible,10,10,3,"2025,2026,2027",mixed target + normal source replay
+SMD,MMA shared baseline (project protocol),U: ordinary replay,query,all_available,28,28,3,"2025,2026,2027",mixed target + normal source replay
+SMD,MMA shared baseline (project protocol),Z,public,F_eligible,10,10,3,"2025,2026,2027",normal TEP+HAI
+SMD,MMA shared baseline (project protocol),Z,public,all_available,28,28,3,"2025,2026,2027",normal TEP+HAI
+SMD,MMA shared baseline (project protocol),Z,query,F_eligible,10,10,3,"2025,2026,2027",normal TEP+HAI
+SMD,MMA shared baseline (project protocol),Z,query,all_available,28,28,3,"2025,2026,2027",normal TEP+HAI
+SMD,MMA shared baseline (project protocol),Normal support,query,F_eligible,10,10,3,"2025,2026,2027",normal support + source replay
 SMD,MMA shared baseline (project protocol),Normal support,query,all_available,0,28,0,,normal support + source replay
-SMD,MMA shared baseline (project protocol),Random-initialization F,query,F_eligible,10,10,1,2025,normal support + event + source replay
+SMD,MMA shared baseline (project protocol),Random-initialization F,query,F_eligible,10,10,3,"2025,2026,2027",normal support + event + source replay
 SMD,MMA shared baseline (project protocol),Random-initialization F,query,all_available,0,28,0,,normal support + event + source replay
-SMD,Lag-aligned fractional masked,Event F,query,F_eligible,10,10,1,2025,normal support + event + source replay
+SMD,MMA shared baseline (project protocol),N: random initialization,public,F_eligible,10,10,3,"2025,2026,2027",normal target FIT + source replay
+SMD,MMA shared baseline (project protocol),N: random initialization,public,all_available,28,28,3,"2025,2026,2027",normal target FIT + source replay
+SMD,MMA shared baseline (project protocol),N: random initialization,query,F_eligible,10,10,3,"2025,2026,2027",normal target FIT + source replay
+SMD,MMA shared baseline (project protocol),N: random initialization,query,all_available,28,28,3,"2025,2026,2027",normal target FIT + source replay
+SMD,Lag-aligned fractional masked,Event F,query,F_eligible,10,10,3,"2025,2026,2027",normal support + event + source replay
 SMD,Lag-aligned fractional masked,Event F,query,all_available,0,28,0,,normal support + event + source replay
-SMD,Lag-aligned fractional masked,S: source continuation,query,F_eligible,10,10,1,2025,normal source continuation
-SMD,Lag-aligned fractional masked,S: source continuation,query,all_available,28,28,1,2025,normal source continuation
-SMD,Lag-aligned fractional masked,U: ordinary replay,query,F_eligible,10,10,1,2025,mixed target + normal source replay
-SMD,Lag-aligned fractional masked,U: ordinary replay,query,all_available,28,28,1,2025,mixed target + normal source replay
-SMD,Lag-aligned fractional masked,Z,public,F_eligible,10,10,1,2025,normal TEP+HAI
-SMD,Lag-aligned fractional masked,Z,public,all_available,28,28,1,2025,normal TEP+HAI
-SMD,Lag-aligned fractional masked,Z,query,F_eligible,10,10,1,2025,normal TEP+HAI
-SMD,Lag-aligned fractional masked,Z,query,all_available,28,28,1,2025,normal TEP+HAI
+SMD,Lag-aligned fractional masked,N: source initialization,public,F_eligible,10,10,3,"2025,2026,2027",normal target FIT + source replay
+SMD,Lag-aligned fractional masked,N: source initialization,public,all_available,28,28,3,"2025,2026,2027",normal target FIT + source replay
+SMD,Lag-aligned fractional masked,N: source initialization,query,F_eligible,10,10,3,"2025,2026,2027",normal target FIT + source replay
+SMD,Lag-aligned fractional masked,N: source initialization,query,all_available,28,28,3,"2025,2026,2027",normal target FIT + source replay
+SMD,Lag-aligned fractional masked,S: source continuation,query,F_eligible,10,10,3,"2025,2026,2027",normal source continuation
+SMD,Lag-aligned fractional masked,S: source continuation,query,all_available,28,28,3,"2025,2026,2027",normal source continuation
+SMD,Lag-aligned fractional masked,U: ordinary replay,query,F_eligible,10,10,3,"2025,2026,2027",mixed target + normal source replay
+SMD,Lag-aligned fractional masked,U: ordinary replay,query,all_available,28,28,3,"2025,2026,2027",mixed target + normal source replay
+SMD,Lag-aligned fractional masked,Z,public,F_eligible,10,10,3,"2025,2026,2027",normal TEP+HAI
+SMD,Lag-aligned fractional masked,Z,public,all_available,28,28,3,"2025,2026,2027",normal TEP+HAI
+SMD,Lag-aligned fractional masked,Z,query,F_eligible,10,10,3,"2025,2026,2027",normal TEP+HAI
+SMD,Lag-aligned fractional masked,Z,query,all_available,28,28,3,"2025,2026,2027",normal TEP+HAI
 SMD,Lag-aligned fractional masked,Source-mean alpha intervention,public,F_eligible,10,10,1,2025,normal TEP+HAI
 SMD,Lag-aligned fractional masked,Source-mean alpha intervention,public,all_available,28,28,1,2025,normal TEP+HAI
 SMD,Lag-aligned fractional masked,Source-mean alpha intervention,query,F_eligible,10,10,1,2025,normal TEP+HAI
@@ -91,10 +119,14 @@ SMD,Lag-aligned fractional masked,K/V correspondence intervention,public,F_eligi
 SMD,Lag-aligned fractional masked,K/V correspondence intervention,public,all_available,28,28,1,2025,normal TEP+HAI
 SMD,Lag-aligned fractional masked,K/V correspondence intervention,query,F_eligible,10,10,1,2025,normal TEP+HAI
 SMD,Lag-aligned fractional masked,K/V correspondence intervention,query,all_available,28,28,1,2025,normal TEP+HAI
-SMD,Lag-aligned fractional masked,Normal support,query,F_eligible,10,10,1,2025,normal support + source replay
+SMD,Lag-aligned fractional masked,Normal support,query,F_eligible,10,10,3,"2025,2026,2027",normal support + source replay
 SMD,Lag-aligned fractional masked,Normal support,query,all_available,0,28,0,,normal support + source replay
-SMD,Lag-aligned fractional masked,Random-initialization F,query,F_eligible,10,10,1,2025,normal support + event + source replay
+SMD,Lag-aligned fractional masked,Random-initialization F,query,F_eligible,10,10,3,"2025,2026,2027",normal support + event + source replay
 SMD,Lag-aligned fractional masked,Random-initialization F,query,all_available,0,28,0,,normal support + event + source replay
+SMD,Lag-aligned fractional masked,N: random initialization,public,F_eligible,10,10,3,"2025,2026,2027",normal target FIT + source replay
+SMD,Lag-aligned fractional masked,N: random initialization,public,all_available,28,28,3,"2025,2026,2027",normal target FIT + source replay
+SMD,Lag-aligned fractional masked,N: random initialization,query,F_eligible,10,10,3,"2025,2026,2027",normal target FIT + source replay
+SMD,Lag-aligned fractional masked,N: random initialization,query,all_available,28,28,3,"2025,2026,2027",normal target FIT + source replay
 SMD,Zero-lag read,Z,public,F_eligible,10,10,1,2025,normal TEP+HAI
 SMD,Zero-lag read,Z,public,all_available,28,28,1,2025,normal TEP+HAI
 SMD,Zero-lag read,Z,query,F_eligible,10,10,1,2025,normal TEP+HAI
@@ -111,30 +143,42 @@ SWAT,Fixed Fourier coordinate,Z,public,F_eligible,1,1,1,2025,normal TEP+HAI
 SWAT,Fixed Fourier coordinate,Z,public,all_available,1,1,1,2025,normal TEP+HAI
 SWAT,Fixed Fourier coordinate,Z,query,F_eligible,1,1,1,2025,normal TEP+HAI
 SWAT,Fixed Fourier coordinate,Z,query,all_available,1,1,1,2025,normal TEP+HAI
-SWAT,MMA shared baseline (project protocol),Event F,query,F_eligible,1,1,2,"2025,2026",normal support + event + source replay
-SWAT,MMA shared baseline (project protocol),Event F,query,all_available,1,1,2,"2025,2026",normal support + event + source replay
-SWAT,MMA shared baseline (project protocol),S: source continuation,query,F_eligible,1,1,2,"2025,2026",normal source continuation
-SWAT,MMA shared baseline (project protocol),S: source continuation,query,all_available,1,1,2,"2025,2026",normal source continuation
-SWAT,MMA shared baseline (project protocol),U: ordinary replay,query,F_eligible,1,1,2,"2025,2026",mixed target + normal source replay
-SWAT,MMA shared baseline (project protocol),U: ordinary replay,query,all_available,1,1,2,"2025,2026",mixed target + normal source replay
-SWAT,MMA shared baseline (project protocol),Z,public,F_eligible,1,1,2,"2025,2026",normal TEP+HAI
-SWAT,MMA shared baseline (project protocol),Z,public,all_available,1,1,2,"2025,2026",normal TEP+HAI
-SWAT,MMA shared baseline (project protocol),Z,query,F_eligible,1,1,2,"2025,2026",normal TEP+HAI
-SWAT,MMA shared baseline (project protocol),Z,query,all_available,1,1,2,"2025,2026",normal TEP+HAI
-SWAT,MMA shared baseline (project protocol),Normal support,query,F_eligible,1,1,2,"2025,2026",normal support + source replay
-SWAT,MMA shared baseline (project protocol),Normal support,query,all_available,1,1,2,"2025,2026",normal support + source replay
-SWAT,MMA shared baseline (project protocol),Random-initialization F,query,F_eligible,1,1,2,"2025,2026",normal support + event + source replay
-SWAT,MMA shared baseline (project protocol),Random-initialization F,query,all_available,1,1,2,"2025,2026",normal support + event + source replay
-SWAT,Lag-aligned fractional masked,Event F,query,F_eligible,1,1,1,2025,normal support + event + source replay
-SWAT,Lag-aligned fractional masked,Event F,query,all_available,1,1,1,2025,normal support + event + source replay
-SWAT,Lag-aligned fractional masked,S: source continuation,query,F_eligible,1,1,2,"2025,2026",normal source continuation
-SWAT,Lag-aligned fractional masked,S: source continuation,query,all_available,1,1,2,"2025,2026",normal source continuation
-SWAT,Lag-aligned fractional masked,U: ordinary replay,query,F_eligible,1,1,1,2025,mixed target + normal source replay
-SWAT,Lag-aligned fractional masked,U: ordinary replay,query,all_available,1,1,1,2025,mixed target + normal source replay
-SWAT,Lag-aligned fractional masked,Z,public,F_eligible,1,1,2,"2025,2026",normal TEP+HAI
-SWAT,Lag-aligned fractional masked,Z,public,all_available,1,1,2,"2025,2026",normal TEP+HAI
-SWAT,Lag-aligned fractional masked,Z,query,F_eligible,1,1,2,"2025,2026",normal TEP+HAI
-SWAT,Lag-aligned fractional masked,Z,query,all_available,1,1,2,"2025,2026",normal TEP+HAI
+SWAT,MMA shared baseline (project protocol),Event F,query,F_eligible,1,1,3,"2025,2026,2027",normal support + event + source replay
+SWAT,MMA shared baseline (project protocol),Event F,query,all_available,1,1,3,"2025,2026,2027",normal support + event + source replay
+SWAT,MMA shared baseline (project protocol),N: source initialization,public,F_eligible,1,1,3,"2025,2026,2027",normal target FIT + source replay
+SWAT,MMA shared baseline (project protocol),N: source initialization,public,all_available,1,1,3,"2025,2026,2027",normal target FIT + source replay
+SWAT,MMA shared baseline (project protocol),N: source initialization,query,F_eligible,1,1,3,"2025,2026,2027",normal target FIT + source replay
+SWAT,MMA shared baseline (project protocol),N: source initialization,query,all_available,1,1,3,"2025,2026,2027",normal target FIT + source replay
+SWAT,MMA shared baseline (project protocol),S: source continuation,query,F_eligible,1,1,3,"2025,2026,2027",normal source continuation
+SWAT,MMA shared baseline (project protocol),S: source continuation,query,all_available,1,1,3,"2025,2026,2027",normal source continuation
+SWAT,MMA shared baseline (project protocol),U: ordinary replay,query,F_eligible,1,1,3,"2025,2026,2027",mixed target + normal source replay
+SWAT,MMA shared baseline (project protocol),U: ordinary replay,query,all_available,1,1,3,"2025,2026,2027",mixed target + normal source replay
+SWAT,MMA shared baseline (project protocol),Z,public,F_eligible,1,1,3,"2025,2026,2027",normal TEP+HAI
+SWAT,MMA shared baseline (project protocol),Z,public,all_available,1,1,3,"2025,2026,2027",normal TEP+HAI
+SWAT,MMA shared baseline (project protocol),Z,query,F_eligible,1,1,3,"2025,2026,2027",normal TEP+HAI
+SWAT,MMA shared baseline (project protocol),Z,query,all_available,1,1,3,"2025,2026,2027",normal TEP+HAI
+SWAT,MMA shared baseline (project protocol),Normal support,query,F_eligible,1,1,3,"2025,2026,2027",normal support + source replay
+SWAT,MMA shared baseline (project protocol),Normal support,query,all_available,1,1,3,"2025,2026,2027",normal support + source replay
+SWAT,MMA shared baseline (project protocol),Random-initialization F,query,F_eligible,1,1,3,"2025,2026,2027",normal support + event + source replay
+SWAT,MMA shared baseline (project protocol),Random-initialization F,query,all_available,1,1,3,"2025,2026,2027",normal support + event + source replay
+SWAT,MMA shared baseline (project protocol),N: random initialization,public,F_eligible,1,1,3,"2025,2026,2027",normal target FIT + source replay
+SWAT,MMA shared baseline (project protocol),N: random initialization,public,all_available,1,1,3,"2025,2026,2027",normal target FIT + source replay
+SWAT,MMA shared baseline (project protocol),N: random initialization,query,F_eligible,1,1,3,"2025,2026,2027",normal target FIT + source replay
+SWAT,MMA shared baseline (project protocol),N: random initialization,query,all_available,1,1,3,"2025,2026,2027",normal target FIT + source replay
+SWAT,Lag-aligned fractional masked,Event F,query,F_eligible,1,1,3,"2025,2026,2027",normal support + event + source replay
+SWAT,Lag-aligned fractional masked,Event F,query,all_available,1,1,3,"2025,2026,2027",normal support + event + source replay
+SWAT,Lag-aligned fractional masked,N: source initialization,public,F_eligible,1,1,3,"2025,2026,2027",normal target FIT + source replay
+SWAT,Lag-aligned fractional masked,N: source initialization,public,all_available,1,1,3,"2025,2026,2027",normal target FIT + source replay
+SWAT,Lag-aligned fractional masked,N: source initialization,query,F_eligible,1,1,3,"2025,2026,2027",normal target FIT + source replay
+SWAT,Lag-aligned fractional masked,N: source initialization,query,all_available,1,1,3,"2025,2026,2027",normal target FIT + source replay
+SWAT,Lag-aligned fractional masked,S: source continuation,query,F_eligible,1,1,3,"2025,2026,2027",normal source continuation
+SWAT,Lag-aligned fractional masked,S: source continuation,query,all_available,1,1,3,"2025,2026,2027",normal source continuation
+SWAT,Lag-aligned fractional masked,U: ordinary replay,query,F_eligible,1,1,3,"2025,2026,2027",mixed target + normal source replay
+SWAT,Lag-aligned fractional masked,U: ordinary replay,query,all_available,1,1,3,"2025,2026,2027",mixed target + normal source replay
+SWAT,Lag-aligned fractional masked,Z,public,F_eligible,1,1,3,"2025,2026,2027",normal TEP+HAI
+SWAT,Lag-aligned fractional masked,Z,public,all_available,1,1,3,"2025,2026,2027",normal TEP+HAI
+SWAT,Lag-aligned fractional masked,Z,query,F_eligible,1,1,3,"2025,2026,2027",normal TEP+HAI
+SWAT,Lag-aligned fractional masked,Z,query,all_available,1,1,3,"2025,2026,2027",normal TEP+HAI
 SWAT,Lag-aligned fractional masked,Source-mean alpha intervention,public,F_eligible,1,1,1,2025,normal TEP+HAI
 SWAT,Lag-aligned fractional masked,Source-mean alpha intervention,public,all_available,1,1,1,2025,normal TEP+HAI
 SWAT,Lag-aligned fractional masked,Source-mean alpha intervention,query,F_eligible,1,1,1,2025,normal TEP+HAI
@@ -143,10 +187,14 @@ SWAT,Lag-aligned fractional masked,K/V correspondence intervention,public,F_elig
 SWAT,Lag-aligned fractional masked,K/V correspondence intervention,public,all_available,1,1,1,2025,normal TEP+HAI
 SWAT,Lag-aligned fractional masked,K/V correspondence intervention,query,F_eligible,1,1,1,2025,normal TEP+HAI
 SWAT,Lag-aligned fractional masked,K/V correspondence intervention,query,all_available,1,1,1,2025,normal TEP+HAI
-SWAT,Lag-aligned fractional masked,Normal support,query,F_eligible,1,1,1,2025,normal support + source replay
-SWAT,Lag-aligned fractional masked,Normal support,query,all_available,1,1,1,2025,normal support + source replay
-SWAT,Lag-aligned fractional masked,Random-initialization F,query,F_eligible,1,1,1,2025,normal support + event + source replay
-SWAT,Lag-aligned fractional masked,Random-initialization F,query,all_available,1,1,1,2025,normal support + event + source replay
+SWAT,Lag-aligned fractional masked,Normal support,query,F_eligible,1,1,3,"2025,2026,2027",normal support + source replay
+SWAT,Lag-aligned fractional masked,Normal support,query,all_available,1,1,3,"2025,2026,2027",normal support + source replay
+SWAT,Lag-aligned fractional masked,Random-initialization F,query,F_eligible,1,1,3,"2025,2026,2027",normal support + event + source replay
+SWAT,Lag-aligned fractional masked,Random-initialization F,query,all_available,1,1,3,"2025,2026,2027",normal support + event + source replay
+SWAT,Lag-aligned fractional masked,N: random initialization,public,F_eligible,1,1,3,"2025,2026,2027",normal target FIT + source replay
+SWAT,Lag-aligned fractional masked,N: random initialization,public,all_available,1,1,3,"2025,2026,2027",normal target FIT + source replay
+SWAT,Lag-aligned fractional masked,N: random initialization,query,F_eligible,1,1,3,"2025,2026,2027",normal target FIT + source replay
+SWAT,Lag-aligned fractional masked,N: random initialization,query,all_available,1,1,3,"2025,2026,2027",normal target FIT + source replay
 SWAT,Zero-lag read,Z,public,F_eligible,1,1,1,2025,normal TEP+HAI
 SWAT,Zero-lag read,Z,public,all_available,1,1,1,2025,normal TEP+HAI
 SWAT,Zero-lag read,Z,query,F_eligible,1,1,1,2025,normal TEP+HAI

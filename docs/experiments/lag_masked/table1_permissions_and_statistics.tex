@@ -2,12 +2,24 @@
 \toprule
 domain & model & mode & entities & expected\_entities & training\_seeds & training & availability \\
 \midrule
-PSM & MMA shared baseline (project protocol) & Z & 1 & 1 & 2 & normal TEP+HAI & Causal at W192 endpoint \\
-PSM & Lag-aligned fractional masked & Z & 1 & 1 & 2 & normal TEP+HAI & Causal at W192 endpoint \\
-SMD & MMA shared baseline (project protocol) & Z & 28 & 28 & 1 & normal TEP+HAI & Causal at W192 endpoint \\
-SMD & Lag-aligned fractional masked & Z & 28 & 28 & 1 & normal TEP+HAI & Causal at W192 endpoint \\
-SWaT & MMA shared baseline (project protocol) & Z & 1 & 1 & 2 & normal TEP+HAI & Causal at W192 endpoint \\
-SWaT & Lag-aligned fractional masked & Z & 1 & 1 & 2 & normal TEP+HAI & Causal at W192 endpoint \\
+PSM & MMA shared baseline (project protocol) & N: source initialization & 1 & 1 & 3 & normal target FIT + source replay & Causal at W192 endpoint \\
+PSM & MMA shared baseline (project protocol) & Z & 1 & 1 & 3 & normal TEP+HAI & Causal at W192 endpoint \\
+PSM & MMA shared baseline (project protocol) & N: random initialization & 1 & 1 & 3 & normal target FIT + source replay & Causal at W192 endpoint \\
+PSM & Lag-aligned fractional masked & N: source initialization & 1 & 1 & 3 & normal target FIT + source replay & Causal at W192 endpoint \\
+PSM & Lag-aligned fractional masked & Z & 1 & 1 & 3 & normal TEP+HAI & Causal at W192 endpoint \\
+PSM & Lag-aligned fractional masked & N: random initialization & 1 & 1 & 3 & normal target FIT + source replay & Causal at W192 endpoint \\
+SMD & MMA shared baseline (project protocol) & N: source initialization & 28 & 28 & 3 & normal target FIT + source replay & Causal at W192 endpoint \\
+SMD & MMA shared baseline (project protocol) & Z & 28 & 28 & 3 & normal TEP+HAI & Causal at W192 endpoint \\
+SMD & MMA shared baseline (project protocol) & N: random initialization & 28 & 28 & 3 & normal target FIT + source replay & Causal at W192 endpoint \\
+SMD & Lag-aligned fractional masked & N: source initialization & 28 & 28 & 3 & normal target FIT + source replay & Causal at W192 endpoint \\
+SMD & Lag-aligned fractional masked & Z & 28 & 28 & 3 & normal TEP+HAI & Causal at W192 endpoint \\
+SMD & Lag-aligned fractional masked & N: random initialization & 28 & 28 & 3 & normal target FIT + source replay & Causal at W192 endpoint \\
+SWaT & MMA shared baseline (project protocol) & N: source initialization & 1 & 1 & 3 & normal target FIT + source replay & Causal at W192 endpoint \\
+SWaT & MMA shared baseline (project protocol) & Z & 1 & 1 & 3 & normal TEP+HAI & Causal at W192 endpoint \\
+SWaT & MMA shared baseline (project protocol) & N: random initialization & 1 & 1 & 3 & normal target FIT + source replay & Causal at W192 endpoint \\
+SWaT & Lag-aligned fractional masked & N: source initialization & 1 & 1 & 3 & normal target FIT + source replay & Causal at W192 endpoint \\
+SWaT & Lag-aligned fractional masked & Z & 1 & 1 & 3 & normal TEP+HAI & Causal at W192 endpoint \\
+SWaT & Lag-aligned fractional masked & N: random initialization & 1 & 1 & 3 & normal target FIT + source replay & Causal at W192 endpoint \\
 PSM & 4c working reference & Archived reference & 1 & 1 & 3 & TEP+HAI normal source; inherited target scaler & original 72-point model endpoint \\
 PSM & CATCH & Archived reference & 1 & 1 & 3 & Target normal FIT and SELECT; FIT-only scaler & Offline W192; score available at window end \\
 PSM & DADA & Archived reference & 1 & 1 & 1 & Official checkpoint, target full normal training scaler only & Offline W100; score available at window end \\

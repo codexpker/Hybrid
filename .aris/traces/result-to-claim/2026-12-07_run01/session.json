@@ -1,0 +1,25 @@
+{
+  "route": {
+    "backend": "codex",
+    "host": "codex",
+    "source": "host-default",
+    "model": "gpt-6-astra",
+    "effort": "ultra",
+    "transport": "native",
+    "fresh_tool": "spawn_agent",
+    "continuation_tool": "send_input"
+  },
+  "native_reviewer_session": "/root/lag_masked_claim_review",
+  "requested_identity": {
+    "model": "gpt-6-astra",
+    "effort": "ultra"
+  },
+  "actual_model_identity_exposure": "not separately returned by native collaboration tool",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "fresh_context": true,
+  "completion": "review response received and saved verbatim",
+  "scope": "Completed CSV evidence and claim support; not an independent integrity audit",
+  "raw_response_sha256": "c7d47a9c9d54682f339ace4072951cb72cbdf54656633393a102a5a6d91cb626",
+  "routing_action": "stop_fixed_package_no_automatic_supplement_or_pivot_per_user"
+}

@@ -1,27 +1,16 @@
 {
-  "epoch": 1796491698.1492243,
+  "epoch": 1796610141.7211788,
   "planned_jobs": 2109,
-  "completed_jobs": 674,
-  "remaining_jobs": 1435,
-  "remaining_adaptation_endpoints": {
-    "scratch_F": 45,
-    "U": 116,
-    "F": 44,
-    "normal_support": 44,
-    "S": 2,
-    "N": 180,
-    "scratch_N": 180
-  },
-  "projected_remaining_process_hours": 98.23561095201302,
-  "four_card_ideal_hours": 24.558902738003255,
-  "remaining_process_hours_by_kind": {
-    "score": 17.712664257354195,
-    "adapt": 80.52294669465883
-  },
+  "completed_jobs": 2109,
+  "remaining_jobs": 0,
+  "remaining_adaptation_endpoints": {},
+  "projected_remaining_process_hours": 0,
+  "four_card_ideal_hours": 0.0,
+  "remaining_process_hours_by_kind": {},
   "unmeasured_jobs": [],
   "low_high_throughput_scenarios": [
-    78.58848876161042,
-    132.61807478521757
+    0.0,
+    0.0
   ],
   "scenarios_not_statistical_confidence_intervals": true,
   "assumptions": "Matched job kind/mode/arm/task medians where observed, then pooled medians. N/scratch_N fall back to N or U training; their public scoring falls back to Z. Full durations include in-flight jobs. CPU publishing, channel/domain variation and final tail idle are not modeled."

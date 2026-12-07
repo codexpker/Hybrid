@@ -109,6 +109,19 @@ def _collect():
         (source if "selected" in v else adapt).append(v)
     for name,rows in (("source_curves",curves),("source_models",source),("adapted_models",adapt)):
         if rows:pd.DataFrame(rows).to_csv(pub/(name+".csv"),index=False)
+    normal=[]
+    for v in adapt:
+        if v["mode"] not in ("N","scratch_N"):continue
+        path=Path(v["path"]).with_name("normal_diagnostic.json")
+        if not path.exists():continue  # A running N writes its fixed diagnostic after its checkpoint.
+        raw=pd.DataFrame(json.loads(path.read_text()))
+        for role,g in raw.groupby("role"):
+            count=int(g["count"].sum());assert count>0
+            normal.append(dict(seed=v["seed"],arm=v["arm"],mode=v["mode"],task=v["task"],
+                role=role,windows=count,mse=float(np.average(g.mse,weights=g["count"])),
+                loss=float(np.average(g.loss,weights=g["count"])),checkpoint=v["checkpoint"],
+                permission="known-normal target FIT; SELECT diagnostic only, not selection"))
+    if normal:pd.DataFrame(normal).to_csv(pub/"normal_diagnostic_entity.csv",index=False)
     mechanisms=[]
     for p in ROOT.glob("mechanisms/*/*/*/metrics.csv"):
         if correcting_rank_panel and p.parent.name.startswith("scratch_F"):continue
@@ -212,6 +225,15 @@ def _collect():
         v=json.loads(p.read_text())
         if "seconds" in v:aux.append(dict(operation=p.stem,seconds=v["seconds"],process_hours=v["seconds"]/3600))
     if aux:pd.DataFrame(aux).to_csv(pub/"auxiliary_compute.csv",index=False)
+    timed={v["job"] for v in completed}
+    untimed=[dict(id=j["id"],kind=j["kind"]) for j in manifest
+             if Path(j["output"]).exists() and j["id"] not in timed]
+    write(pub/"cost_coverage.json",dict(planned_jobs=len(manifest),
+        completed_outputs=sum(Path(j["output"]).exists() for j in manifest),
+        timed_main_jobs=sum(j["id"] in timed for j in manifest),untimed_completed_jobs=untimed,
+        archived_repair_timing_records=sum(v["archived_implementation_correction"] for v in completed),
+        known_auxiliary_seconds=sum(v["seconds"] for v in aux),
+        limitation="No duration is invented for unmetered early checks/launches. Worker-slot envelopes include idle/reload time and are not exact GPU billing."))
     write(pub/"status.json",dict(as_of_epoch=time.time(),source_phases_done=len(source),adaptations_done=len(adapt),
           sealed_banks=len(paths),measured_banks=len(paths),mechanisms=len(mechanisms),
           scientific_effect="not inferred from completeness",development_exposure=True))

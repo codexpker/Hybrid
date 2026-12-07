@@ -1,14 +1,26 @@
-% In-progress development snapshot. Metrics use raw [0,1] units. Sample SD is across available complete training-seed results, not devices; one seed has NA SD. Exact seeds, permissions and device denominators remain in the CSV and companion statistics table. Use explicitly matched pair tables for differences.
+% Frozen computed results. Metrics use raw [0,1] units. Sample SD is across available complete training-seed results, not devices; one seed has NA SD. Exact seeds, permissions and device denominators remain in the CSV and companion statistics table. Use explicitly matched pair tables for differences.
 \begin{tabular}{llllllll}
 \toprule
 Dataset & Method & Setting & permission & AP & ROC-AUC & VUS-PR & VUS-ROC \\
 \midrule
-PSM & MMA shared baseline (project protocol) & Z & Normal source + target scaler & 0.443364 \(\pm\) 0.002373 & 0.616284 \(\pm\) 0.002217 & 0.483491 \(\pm\) 0.002063 & 0.658798 \(\pm\) 0.002002 \\
-PSM & Lag-aligned fractional masked & Z & Normal source + target scaler & 0.462511 \(\pm\) 0.012391 & 0.636016 \(\pm\) 0.013782 & 0.511043 \(\pm\) 0.015943 & 0.680667 \(\pm\) 0.014488 \\
-SMD & MMA shared baseline (project protocol) & Z & Normal source + target scaler & 0.449978 \(\pm\) NA & 0.838207 \(\pm\) NA & 0.483116 \(\pm\) NA & 0.894891 \(\pm\) NA \\
-SMD & Lag-aligned fractional masked & Z & Normal source + target scaler & 0.450010 \(\pm\) NA & 0.859823 \(\pm\) NA & 0.511119 \(\pm\) NA & 0.901674 \(\pm\) NA \\
-SWaT & MMA shared baseline (project protocol) & Z & Normal source + target scaler & 0.717977 \(\pm\) 0.000750 & 0.815425 \(\pm\) 0.001255 & 0.514748 \(\pm\) 0.004310 & 0.705677 \(\pm\) 0.001235 \\
-SWaT & Lag-aligned fractional masked & Z & Normal source + target scaler & 0.721864 \(\pm\) 0.018491 & 0.824705 \(\pm\) 0.002182 & 0.477989 \(\pm\) 0.009666 & 0.680975 \(\pm\) 0.002312 \\
+PSM & MMA shared baseline (project protocol) & N: source initialization & Target normal + source replay & 0.434029 \(\pm\) 0.002279 & 0.621201 \(\pm\) 0.001099 & 0.476613 \(\pm\) 0.002935 & 0.666022 \(\pm\) 0.001393 \\
+PSM & MMA shared baseline (project protocol) & Z & Normal source + target scaler & 0.442232 \(\pm\) 0.002581 & 0.615666 \(\pm\) 0.001899 & 0.483177 \(\pm\) 0.001557 & 0.658483 \(\pm\) 0.001517 \\
+PSM & MMA shared baseline (project protocol) & N: random initialization & Target normal + source replay & 0.494961 \(\pm\) 0.005143 & 0.655367 \(\pm\) 0.002537 & 0.530406 \(\pm\) 0.004800 & 0.695178 \(\pm\) 0.002229 \\
+PSM & Lag-aligned fractional masked & N: source initialization & Target normal + source replay & 0.447639 \(\pm\) 0.001437 & 0.636771 \(\pm\) 0.002402 & 0.500217 \(\pm\) 0.001079 & 0.684214 \(\pm\) 0.003045 \\
+PSM & Lag-aligned fractional masked & Z & Normal source + target scaler & 0.457521 \(\pm\) 0.012306 & 0.635305 \(\pm\) 0.009823 & 0.507589 \(\pm\) 0.012762 & 0.680573 \(\pm\) 0.010246 \\
+PSM & Lag-aligned fractional masked & N: random initialization & Target normal + source replay & 0.456986 \(\pm\) 0.011907 & 0.633007 \(\pm\) 0.006091 & 0.503609 \(\pm\) 0.010546 & 0.678310 \(\pm\) 0.005105 \\
+SMD & MMA shared baseline (project protocol) & N: source initialization & Target normal + source replay & 0.451430 \(\pm\) 0.000452 & 0.843987 \(\pm\) 0.000909 & 0.489729 \(\pm\) 0.000171 & 0.898853 \(\pm\) 0.000384 \\
+SMD & MMA shared baseline (project protocol) & Z & Normal source + target scaler & 0.449525 \(\pm\) 0.001417 & 0.836914 \(\pm\) 0.001150 & 0.482160 \(\pm\) 0.002665 & 0.893625 \(\pm\) 0.001124 \\
+SMD & MMA shared baseline (project protocol) & N: random initialization & Target normal + source replay & 0.439264 \(\pm\) 0.003184 & 0.833352 \(\pm\) 0.001758 & 0.458322 \(\pm\) 0.003201 & 0.888335 \(\pm\) 0.001589 \\
+SMD & Lag-aligned fractional masked & N: source initialization & Target normal + source replay & 0.438066 \(\pm\) 0.005138 & 0.852708 \(\pm\) 0.002851 & 0.501165 \(\pm\) 0.008965 & 0.898067 \(\pm\) 0.003463 \\
+SMD & Lag-aligned fractional masked & Z & Normal source + target scaler & 0.450201 \(\pm\) 0.004476 & 0.858625 \(\pm\) 0.001110 & 0.515367 \(\pm\) 0.003808 & 0.904512 \(\pm\) 0.002472 \\
+SMD & Lag-aligned fractional masked & N: random initialization & Target normal + source replay & 0.425509 \(\pm\) 0.007526 & 0.836702 \(\pm\) 0.003508 & 0.479633 \(\pm\) 0.008716 & 0.881295 \(\pm\) 0.004951 \\
+SWaT & MMA shared baseline (project protocol) & N: source initialization & Target normal + source replay & 0.714388 \(\pm\) 0.000633 & 0.811425 \(\pm\) 0.000912 & 0.523534 \(\pm\) 0.002173 & 0.711807 \(\pm\) 0.001136 \\
+SWaT & MMA shared baseline (project protocol) & Z & Normal source + target scaler & 0.717543 \(\pm\) 0.000920 & 0.814742 \(\pm\) 0.001480 & 0.515287 \(\pm\) 0.003187 & 0.706097 \(\pm\) 0.001136 \\
+SWaT & MMA shared baseline (project protocol) & N: random initialization & Target normal + source replay & 0.737398 \(\pm\) 0.000779 & 0.831250 \(\pm\) 0.000204 & 0.501598 \(\pm\) 0.000431 & 0.687784 \(\pm\) 0.002223 \\
+SWaT & Lag-aligned fractional masked & N: source initialization & Target normal + source replay & 0.470866 \(\pm\) 0.152214 & 0.798039 \(\pm\) 0.010715 & 0.394815 \(\pm\) 0.091429 & 0.709202 \(\pm\) 0.006154 \\
+SWaT & Lag-aligned fractional masked & Z & Normal source + target scaler & 0.717008 \(\pm\) 0.015547 & 0.820139 \(\pm\) 0.008056 & 0.468204 \(\pm\) 0.018274 & 0.672294 \(\pm\) 0.015125 \\
+SWaT & Lag-aligned fractional masked & N: random initialization & Target normal + source replay & 0.725676 \(\pm\) 0.003868 & 0.829970 \(\pm\) 0.003373 & 0.517633 \(\pm\) 0.015654 & 0.715594 \(\pm\) 0.014108 \\
 PSM & 4c working reference & Archived reference & Normal source + target scaler & 0.458411 \(\pm\) 0.017277 & 0.655512 \(\pm\) 0.007822 & 0.493876 \(\pm\) 0.013934 & 0.684474 \(\pm\) 0.005458 \\
 PSM & CATCH & Archived reference & Target normal training & 0.437276 \(\pm\) 0.008436 & 0.646114 \(\pm\) 0.006077 & 0.527617 \(\pm\) 0.008656 & 0.695567 \(\pm\) 0.006674 \\
 PSM & DADA & Archived reference & Official pretrained + target scaler & 0.396643 \(\pm\) NA & 0.604112 \(\pm\) NA & 0.440513 \(\pm\) NA & 0.651205 \(\pm\) NA \\

@@ -1,55 +1,67 @@
-% In-progress development snapshot. Metrics use raw [0,1] units. Sample SD is across available complete training-seed results, not devices; one seed has NA SD. Exact seeds, permissions and device denominators remain in the CSV and companion statistics table. Use explicitly matched pair tables for differences.
+% Frozen computed results. Metrics use raw [0,1] units. Sample SD is across available complete training-seed results, not devices; one seed has NA SD. Exact seeds, permissions and device denominators remain in the CSV and companion statistics table. Use explicitly matched pair tables for differences.
 \begin{tabular}{llllllll}
 \toprule
 Dataset & Method & Setting & Cohort & AP & ROC-AUC & VUS-PR & VUS-ROC \\
 \midrule
-PSM & MMA shared baseline (project protocol) & Event F & F-qualified & 0.525758 \(\pm\) 0.009211 & 0.736372 \(\pm\) 0.024025 & 0.566024 \(\pm\) 0.012284 & 0.771164 \(\pm\) 0.022195 \\
-PSM & MMA shared baseline (project protocol) & S: source continuation & All targets & 0.439277 \(\pm\) 0.001502 & 0.648640 \(\pm\) 0.001101 & 0.480052 \(\pm\) 0.001067 & 0.688770 \(\pm\) 0.000732 \\
-PSM & MMA shared baseline (project protocol) & U: ordinary replay & F-qualified & 0.424943 \(\pm\) 0.007823 & 0.655993 \(\pm\) 0.003053 & 0.462853 \(\pm\) 0.007350 & 0.696315 \(\pm\) 0.002823 \\
-PSM & MMA shared baseline (project protocol) & U: ordinary replay & All targets & 0.424943 \(\pm\) 0.007823 & 0.655993 \(\pm\) 0.003053 & 0.462853 \(\pm\) 0.007350 & 0.696315 \(\pm\) 0.002823 \\
-PSM & MMA shared baseline (project protocol) & Z & F-qualified & 0.446197 \(\pm\) 0.004687 & 0.653026 \(\pm\) 0.002871 & 0.487162 \(\pm\) 0.002957 & 0.692956 \(\pm\) 0.001929 \\
-PSM & MMA shared baseline (project protocol) & Z & All targets & 0.446197 \(\pm\) 0.004687 & 0.653026 \(\pm\) 0.002871 & 0.487162 \(\pm\) 0.002957 & 0.692956 \(\pm\) 0.001929 \\
-PSM & MMA shared baseline (project protocol) & Normal support & F-qualified & 0.445864 \(\pm\) 0.000905 & 0.662796 \(\pm\) 0.000849 & 0.484574 \(\pm\) 0.000997 & 0.702458 \(\pm\) 0.001083 \\
-PSM & MMA shared baseline (project protocol) & Random-initialization F & F-qualified & 0.457433 \(\pm\) 0.015034 & 0.695336 \(\pm\) 0.009614 & 0.469836 \(\pm\) 0.012116 & 0.700445 \(\pm\) 0.007374 \\
-PSM & Lag-aligned fractional masked & Event F & F-qualified & 0.547534 \(\pm\) 0.012041 & 0.744609 \(\pm\) 0.006443 & 0.593234 \(\pm\) 0.009937 & 0.782369 \(\pm\) 0.005904 \\
-PSM & Lag-aligned fractional masked & S: source continuation & All targets & 0.468692 \(\pm\) 0.005364 & 0.674293 \(\pm\) 0.011451 & 0.517325 \(\pm\) 0.008279 & 0.715601 \(\pm\) 0.011405 \\
-PSM & Lag-aligned fractional masked & U: ordinary replay & F-qualified & 0.410511 \(\pm\) 0.040541 & 0.646896 \(\pm\) 0.045711 & 0.462315 \(\pm\) 0.046439 & 0.691855 \(\pm\) 0.045355 \\
-PSM & Lag-aligned fractional masked & U: ordinary replay & All targets & 0.410511 \(\pm\) 0.040541 & 0.646896 \(\pm\) 0.045711 & 0.462315 \(\pm\) 0.046439 & 0.691855 \(\pm\) 0.045355 \\
-PSM & Lag-aligned fractional masked & Z & F-qualified & 0.477597 \(\pm\) 0.020588 & 0.679555 \(\pm\) 0.020097 & 0.527336 \(\pm\) 0.022612 & 0.720887 \(\pm\) 0.019424 \\
-PSM & Lag-aligned fractional masked & Z & All targets & 0.477597 \(\pm\) 0.020588 & 0.679555 \(\pm\) 0.020097 & 0.527336 \(\pm\) 0.022612 & 0.720887 \(\pm\) 0.019424 \\
-PSM & Lag-aligned fractional masked & Normal support & F-qualified & 0.481174 \(\pm\) 0.011570 & 0.683238 \(\pm\) 0.007355 & 0.528313 \(\pm\) 0.011448 & 0.724145 \(\pm\) 0.007202 \\
-PSM & Lag-aligned fractional masked & Random-initialization F & F-qualified & 0.422287 \(\pm\) 0.008510 & 0.657134 \(\pm\) 0.008514 & 0.436435 \(\pm\) 0.007567 & 0.668197 \(\pm\) 0.005658 \\
-SMD & MMA shared baseline (project protocol) & Event F & F-qualified & 0.526230 \(\pm\) NA & 0.842432 \(\pm\) NA & 0.490801 \(\pm\) NA & 0.882613 \(\pm\) NA \\
-SMD & MMA shared baseline (project protocol) & S: source continuation & All targets & 0.494362 \(\pm\) NA & 0.840450 \(\pm\) NA & 0.523840 \(\pm\) NA & 0.898138 \(\pm\) NA \\
-SMD & MMA shared baseline (project protocol) & U: ordinary replay & F-qualified & 0.546182 \(\pm\) NA & 0.832108 \(\pm\) NA & 0.544144 \(\pm\) NA & 0.894055 \(\pm\) NA \\
-SMD & MMA shared baseline (project protocol) & U: ordinary replay & All targets & 0.503183 \(\pm\) NA & 0.848868 \(\pm\) NA & 0.537335 \(\pm\) NA & 0.904531 \(\pm\) NA \\
-SMD & MMA shared baseline (project protocol) & Z & F-qualified & 0.538777 \(\pm\) NA & 0.830473 \(\pm\) NA & 0.530168 \(\pm\) NA & 0.890674 \(\pm\) NA \\
-SMD & MMA shared baseline (project protocol) & Z & All targets & 0.493827 \(\pm\) NA & 0.839975 \(\pm\) NA & 0.524035 \(\pm\) NA & 0.898293 \(\pm\) NA \\
-SMD & MMA shared baseline (project protocol) & Normal support & F-qualified & 0.534760 \(\pm\) NA & 0.829595 \(\pm\) NA & 0.524324 \(\pm\) NA & 0.888651 \(\pm\) NA \\
-SMD & MMA shared baseline (project protocol) & Random-initialization F & F-qualified & 0.514715 \(\pm\) NA & 0.833185 \(\pm\) NA & 0.470751 \(\pm\) NA & 0.872695 \(\pm\) NA \\
-SMD & Lag-aligned fractional masked & Event F & F-qualified & 0.544274 \(\pm\) NA & 0.795941 \(\pm\) NA & 0.543463 \(\pm\) NA & 0.828966 \(\pm\) NA \\
-SMD & Lag-aligned fractional masked & S: source continuation & All targets & 0.487620 \(\pm\) NA & 0.848315 \(\pm\) NA & 0.555320 \(\pm\) NA & 0.892935 \(\pm\) NA \\
-SMD & Lag-aligned fractional masked & U: ordinary replay & F-qualified & 0.541707 \(\pm\) NA & 0.869624 \(\pm\) NA & 0.594991 \(\pm\) NA & 0.916800 \(\pm\) NA \\
-SMD & Lag-aligned fractional masked & U: ordinary replay & All targets & 0.494400 \(\pm\) NA & 0.869951 \(\pm\) NA & 0.569841 \(\pm\) NA & 0.916665 \(\pm\) NA \\
-SMD & Lag-aligned fractional masked & Z & F-qualified & 0.531212 \(\pm\) NA & 0.810791 \(\pm\) NA & 0.556568 \(\pm\) NA & 0.850169 \(\pm\) NA \\
-SMD & Lag-aligned fractional masked & Z & All targets & 0.486674 \(\pm\) NA & 0.848981 \(\pm\) NA & 0.553610 \(\pm\) NA & 0.892842 \(\pm\) NA \\
-SMD & Lag-aligned fractional masked & Normal support & F-qualified & 0.530242 \(\pm\) NA & 0.784692 \(\pm\) NA & 0.556490 \(\pm\) NA & 0.836905 \(\pm\) NA \\
-SMD & Lag-aligned fractional masked & Random-initialization F & F-qualified & 0.494507 \(\pm\) NA & 0.830296 \(\pm\) NA & 0.506539 \(\pm\) NA & 0.864384 \(\pm\) NA \\
-SWaT & MMA shared baseline (project protocol) & Event F & F-qualified & 0.772891 \(\pm\) 0.000311 & 0.828442 \(\pm\) 0.003051 & 0.548762 \(\pm\) 0.008823 & 0.678537 \(\pm\) 0.020563 \\
-SWaT & MMA shared baseline (project protocol) & S: source continuation & All targets & 0.783658 \(\pm\) 0.000077 & 0.847765 \(\pm\) 0.000528 & 0.649916 \(\pm\) 0.002690 & 0.789216 \(\pm\) 0.003557 \\
-SWaT & MMA shared baseline (project protocol) & U: ordinary replay & F-qualified & 0.781258 \(\pm\) 0.000985 & 0.846101 \(\pm\) 0.000123 & 0.650333 \(\pm\) 0.002091 & 0.784121 \(\pm\) 0.003022 \\
-SWaT & MMA shared baseline (project protocol) & U: ordinary replay & All targets & 0.781258 \(\pm\) 0.000985 & 0.846101 \(\pm\) 0.000123 & 0.650333 \(\pm\) 0.002091 & 0.784121 \(\pm\) 0.003022 \\
-SWaT & MMA shared baseline (project protocol) & Z & F-qualified & 0.785147 \(\pm\) 0.000837 & 0.849757 \(\pm\) 0.002357 & 0.650219 \(\pm\) 0.004389 & 0.789976 \(\pm\) 0.005523 \\
-SWaT & MMA shared baseline (project protocol) & Z & All targets & 0.785147 \(\pm\) 0.000837 & 0.849757 \(\pm\) 0.002357 & 0.650219 \(\pm\) 0.004389 & 0.789976 \(\pm\) 0.005523 \\
-SWaT & MMA shared baseline (project protocol) & Normal support & F-qualified & 0.785557 \(\pm\) 0.000282 & 0.849016 \(\pm\) 0.000880 & 0.653538 \(\pm\) 0.003984 & 0.784469 \(\pm\) 0.005222 \\
-SWaT & MMA shared baseline (project protocol) & Random-initialization F & F-qualified & 0.786070 \(\pm\) 0.000669 & 0.843359 \(\pm\) 0.000385 & 0.541716 \(\pm\) 0.001245 & 0.692529 \(\pm\) 0.003532 \\
-SWaT & Lag-aligned fractional masked & Event F & F-qualified & 0.654437 \(\pm\) NA & 0.837100 \(\pm\) NA & 0.537765 \(\pm\) NA & 0.738250 \(\pm\) NA \\
-SWaT & Lag-aligned fractional masked & S: source continuation & All targets & 0.784919 \(\pm\) 0.010909 & 0.857926 \(\pm\) 0.007597 & 0.617233 \(\pm\) 0.022075 & 0.756611 \(\pm\) 0.000758 \\
-SWaT & Lag-aligned fractional masked & U: ordinary replay & F-qualified & 0.633724 \(\pm\) NA & 0.856716 \(\pm\) NA & 0.592506 \(\pm\) NA & 0.809710 \(\pm\) NA \\
-SWaT & Lag-aligned fractional masked & U: ordinary replay & All targets & 0.633724 \(\pm\) NA & 0.856716 \(\pm\) NA & 0.592506 \(\pm\) NA & 0.809710 \(\pm\) NA \\
-SWaT & Lag-aligned fractional masked & Z & F-qualified & 0.791358 \(\pm\) 0.019177 & 0.862795 \(\pm\) 0.002809 & 0.624920 \(\pm\) 0.015773 & 0.762598 \(\pm\) 0.002648 \\
-SWaT & Lag-aligned fractional masked & Z & All targets & 0.791358 \(\pm\) 0.019177 & 0.862795 \(\pm\) 0.002809 & 0.624920 \(\pm\) 0.015773 & 0.762598 \(\pm\) 0.002648 \\
-SWaT & Lag-aligned fractional masked & Normal support & F-qualified & 0.778899 \(\pm\) NA & 0.862936 \(\pm\) NA & 0.597120 \(\pm\) NA & 0.759253 \(\pm\) NA \\
-SWaT & Lag-aligned fractional masked & Random-initialization F & F-qualified & 0.772655 \(\pm\) NA & 0.841702 \(\pm\) NA & 0.530021 \(\pm\) NA & 0.691083 \(\pm\) NA \\
+PSM & MMA shared baseline (project protocol) & Event F & F-qualified & 0.536477 \(\pm\) 0.019675 & 0.743348 \(\pm\) 0.020847 & 0.580165 \(\pm\) 0.025987 & 0.778646 \(\pm\) 0.020354 \\
+PSM & MMA shared baseline (project protocol) & N: source initialization & All targets & 0.437886 \(\pm\) 0.003473 & 0.660335 \(\pm\) 0.003143 & 0.475934 \(\pm\) 0.004719 & 0.700630 \(\pm\) 0.003308 \\
+PSM & MMA shared baseline (project protocol) & S: source continuation & All targets & 0.439480 \(\pm\) 0.001119 & 0.648913 \(\pm\) 0.000911 & 0.480885 \(\pm\) 0.001628 & 0.689280 \(\pm\) 0.001025 \\
+PSM & MMA shared baseline (project protocol) & U: ordinary replay & F-qualified & 0.428687 \(\pm\) 0.008523 & 0.658201 \(\pm\) 0.004392 & 0.467592 \(\pm\) 0.009716 & 0.698792 \(\pm\) 0.004731 \\
+PSM & MMA shared baseline (project protocol) & U: ordinary replay & All targets & 0.428687 \(\pm\) 0.008523 & 0.658201 \(\pm\) 0.004392 & 0.467592 \(\pm\) 0.009716 & 0.698792 \(\pm\) 0.004731 \\
+PSM & MMA shared baseline (project protocol) & Z & F-qualified & 0.444973 \(\pm\) 0.003934 & 0.652803 \(\pm\) 0.002067 & 0.486682 \(\pm\) 0.002250 & 0.693045 \(\pm\) 0.001373 \\
+PSM & MMA shared baseline (project protocol) & Z & All targets & 0.444973 \(\pm\) 0.003934 & 0.652803 \(\pm\) 0.002067 & 0.486682 \(\pm\) 0.002250 & 0.693045 \(\pm\) 0.001373 \\
+PSM & MMA shared baseline (project protocol) & Normal support & F-qualified & 0.444786 \(\pm\) 0.001972 & 0.661126 \(\pm\) 0.002954 & 0.484335 \(\pm\) 0.000818 & 0.701098 \(\pm\) 0.002477 \\
+PSM & MMA shared baseline (project protocol) & Random-initialization F & F-qualified & 0.456070 \(\pm\) 0.010890 & 0.692125 \(\pm\) 0.008783 & 0.469144 \(\pm\) 0.008651 & 0.699165 \(\pm\) 0.005667 \\
+PSM & MMA shared baseline (project protocol) & N: random initialization & All targets & 0.508822 \(\pm\) 0.006287 & 0.696988 \(\pm\) 0.003051 & 0.544838 \(\pm\) 0.007007 & 0.734505 \(\pm\) 0.003220 \\
+PSM & Lag-aligned fractional masked & Event F & F-qualified & 0.544818 \(\pm\) 0.009727 & 0.746956 \(\pm\) 0.006106 & 0.591768 \(\pm\) 0.007471 & 0.784536 \(\pm\) 0.005613 \\
+PSM & Lag-aligned fractional masked & N: source initialization & All targets & 0.457157 \(\pm\) 0.001081 & 0.677742 \(\pm\) 0.003015 & 0.507163 \(\pm\) 0.002530 & 0.720420 \(\pm\) 0.003909 \\
+PSM & Lag-aligned fractional masked & S: source continuation & All targets & 0.468594 \(\pm\) 0.003797 & 0.677456 \(\pm\) 0.009777 & 0.519047 \(\pm\) 0.006570 & 0.719048 \(\pm\) 0.010035 \\
+PSM & Lag-aligned fractional masked & U: ordinary replay & F-qualified & 0.407874 \(\pm\) 0.029029 & 0.645807 \(\pm\) 0.032377 & 0.459872 \(\pm\) 0.033109 & 0.691095 \(\pm\) 0.032098 \\
+PSM & Lag-aligned fractional masked & U: ordinary replay & All targets & 0.407874 \(\pm\) 0.029029 & 0.645807 \(\pm\) 0.032377 & 0.459872 \(\pm\) 0.033109 & 0.691095 \(\pm\) 0.032098 \\
+PSM & Lag-aligned fractional masked & Z & F-qualified & 0.470661 \(\pm\) 0.018875 & 0.678583 \(\pm\) 0.014310 & 0.521618 \(\pm\) 0.018807 & 0.720372 \(\pm\) 0.013764 \\
+PSM & Lag-aligned fractional masked & Z & All targets & 0.470661 \(\pm\) 0.018875 & 0.678583 \(\pm\) 0.014310 & 0.521618 \(\pm\) 0.018807 & 0.720372 \(\pm\) 0.013764 \\
+PSM & Lag-aligned fractional masked & Normal support & F-qualified & 0.478420 \(\pm\) 0.009471 & 0.683047 \(\pm\) 0.005211 & 0.526092 \(\pm\) 0.008962 & 0.724099 \(\pm\) 0.005093 \\
+PSM & Lag-aligned fractional masked & Random-initialization F & F-qualified & 0.395398 \(\pm\) 0.046961 & 0.641582 \(\pm\) 0.027602 & 0.413800 \(\pm\) 0.039569 & 0.655577 \(\pm\) 0.022222 \\
+PSM & Lag-aligned fractional masked & N: random initialization & All targets & 0.467822 \(\pm\) 0.012517 & 0.673401 \(\pm\) 0.007167 & 0.513114 \(\pm\) 0.012756 & 0.715530 \(\pm\) 0.006742 \\
+SMD & MMA shared baseline (project protocol) & Event F & F-qualified & 0.525961 \(\pm\) 0.009336 & 0.838627 \(\pm\) 0.003576 & 0.488878 \(\pm\) 0.010936 & 0.881173 \(\pm\) 0.003666 \\
+SMD & MMA shared baseline (project protocol) & N: source initialization & All targets & 0.496341 \(\pm\) 0.000248 & 0.844809 \(\pm\) 0.000835 & 0.533312 \(\pm\) 0.000255 & 0.901618 \(\pm\) 0.000318 \\
+SMD & MMA shared baseline (project protocol) & S: source continuation & All targets & 0.493535 \(\pm\) 0.001718 & 0.840460 \(\pm\) 0.000547 & 0.522918 \(\pm\) 0.002715 & 0.897855 \(\pm\) 0.000250 \\
+SMD & MMA shared baseline (project protocol) & U: ordinary replay & F-qualified & 0.544988 \(\pm\) 0.001582 & 0.831965 \(\pm\) 0.001290 & 0.541635 \(\pm\) 0.002742 & 0.893816 \(\pm\) 0.000431 \\
+SMD & MMA shared baseline (project protocol) & U: ordinary replay & All targets & 0.501403 \(\pm\) 0.002380 & 0.848915 \(\pm\) 0.000744 & 0.535777 \(\pm\) 0.002100 & 0.904402 \(\pm\) 0.000429 \\
+SMD & MMA shared baseline (project protocol) & Z & F-qualified & 0.538803 \(\pm\) 0.003979 & 0.831172 \(\pm\) 0.002812 & 0.529446 \(\pm\) 0.006960 & 0.891340 \(\pm\) 0.001965 \\
+SMD & MMA shared baseline (project protocol) & Z & All targets & 0.493655 \(\pm\) 0.001202 & 0.839943 \(\pm\) 0.000253 & 0.523231 \(\pm\) 0.002878 & 0.897719 \(\pm\) 0.000555 \\
+SMD & MMA shared baseline (project protocol) & Normal support & F-qualified & 0.535400 \(\pm\) 0.002571 & 0.828883 \(\pm\) 0.002015 & 0.525469 \(\pm\) 0.003879 & 0.888828 \(\pm\) 0.001257 \\
+SMD & MMA shared baseline (project protocol) & Random-initialization F & F-qualified & 0.513869 \(\pm\) 0.000751 & 0.832990 \(\pm\) 0.000187 & 0.472116 \(\pm\) 0.002537 & 0.872738 \(\pm\) 0.000925 \\
+SMD & MMA shared baseline (project protocol) & N: random initialization & All targets & 0.489919 \(\pm\) 0.003235 & 0.836809 \(\pm\) 0.002374 & 0.509352 \(\pm\) 0.003112 & 0.893688 \(\pm\) 0.002138 \\
+SMD & Lag-aligned fractional masked & Event F & F-qualified & 0.554166 \(\pm\) 0.010807 & 0.820878 \(\pm\) 0.039084 & 0.554227 \(\pm\) 0.010895 & 0.851615 \(\pm\) 0.027591 \\
+SMD & Lag-aligned fractional masked & N: source initialization & All targets & 0.487606 \(\pm\) 0.004264 & 0.850210 \(\pm\) 0.008042 & 0.551536 \(\pm\) 0.003844 & 0.896347 \(\pm\) 0.004612 \\
+SMD & Lag-aligned fractional masked & S: source continuation & All targets & 0.489796 \(\pm\) 0.002852 & 0.846971 \(\pm\) 0.006921 & 0.556751 \(\pm\) 0.001467 & 0.895449 \(\pm\) 0.003919 \\
+SMD & Lag-aligned fractional masked & U: ordinary replay & F-qualified & 0.542882 \(\pm\) 0.003675 & 0.862073 \(\pm\) 0.008172 & 0.591998 \(\pm\) 0.003195 & 0.913897 \(\pm\) 0.002660 \\
+SMD & Lag-aligned fractional masked & U: ordinary replay & All targets & 0.492690 \(\pm\) 0.001633 & 0.868253 \(\pm\) 0.003958 & 0.566243 \(\pm\) 0.003272 & 0.915905 \(\pm\) 0.002178 \\
+SMD & Lag-aligned fractional masked & Z & F-qualified & 0.544659 \(\pm\) 0.011659 & 0.823582 \(\pm\) 0.011081 & 0.570359 \(\pm\) 0.012093 & 0.871050 \(\pm\) 0.018630 \\
+SMD & Lag-aligned fractional masked & Z & All targets & 0.490032 \(\pm\) 0.002936 & 0.851536 \(\pm\) 0.002373 & 0.557123 \(\pm\) 0.004376 & 0.899023 \(\pm\) 0.005415 \\
+SMD & Lag-aligned fractional masked & Normal support & F-qualified & 0.542873 \(\pm\) 0.010977 & 0.810296 \(\pm\) 0.037453 & 0.565182 \(\pm\) 0.009299 & 0.863675 \(\pm\) 0.028750 \\
+SMD & Lag-aligned fractional masked & Random-initialization F & F-qualified & 0.513240 \(\pm\) 0.019961 & 0.832986 \(\pm\) 0.003405 & 0.518465 \(\pm\) 0.013132 & 0.867705 \(\pm\) 0.002965 \\
+SMD & Lag-aligned fractional masked & N: random initialization & All targets & 0.468469 \(\pm\) 0.004836 & 0.832785 \(\pm\) 0.007807 & 0.528150 \(\pm\) 0.005626 & 0.880016 \(\pm\) 0.002560 \\
+SWaT & MMA shared baseline (project protocol) & Event F & F-qualified & 0.772216 \(\pm\) 0.001189 & 0.829199 \(\pm\) 0.002525 & 0.546082 \(\pm\) 0.007776 & 0.670658 \(\pm\) 0.019942 \\
+SWaT & MMA shared baseline (project protocol) & N: source initialization & All targets & 0.781188 \(\pm\) 0.000594 & 0.846662 \(\pm\) 0.000359 & 0.652910 \(\pm\) 0.001743 & 0.786801 \(\pm\) 0.001832 \\
+SWaT & MMA shared baseline (project protocol) & S: source continuation & All targets & 0.783653 \(\pm\) 0.000055 & 0.847853 \(\pm\) 0.000403 & 0.648882 \(\pm\) 0.002612 & 0.787799 \(\pm\) 0.003515 \\
+SWaT & MMA shared baseline (project protocol) & U: ordinary replay & F-qualified & 0.781105 \(\pm\) 0.000745 & 0.845890 \(\pm\) 0.000376 & 0.650899 \(\pm\) 0.001774 & 0.783629 \(\pm\) 0.002301 \\
+SWaT & MMA shared baseline (project protocol) & U: ordinary replay & All targets & 0.781105 \(\pm\) 0.000745 & 0.845890 \(\pm\) 0.000376 & 0.650899 \(\pm\) 0.001774 & 0.783629 \(\pm\) 0.002301 \\
+SWaT & MMA shared baseline (project protocol) & Z & F-qualified & 0.784607 \(\pm\) 0.001106 & 0.848660 \(\pm\) 0.002527 & 0.648219 \(\pm\) 0.004651 & 0.786000 \(\pm\) 0.007916 \\
+SWaT & MMA shared baseline (project protocol) & Z & All targets & 0.784607 \(\pm\) 0.001106 & 0.848660 \(\pm\) 0.002527 & 0.648219 \(\pm\) 0.004651 & 0.786000 \(\pm\) 0.007916 \\
+SWaT & MMA shared baseline (project protocol) & Normal support & F-qualified & 0.785561 \(\pm\) 0.000199 & 0.849543 \(\pm\) 0.001105 & 0.654699 \(\pm\) 0.003461 & 0.786360 \(\pm\) 0.004936 \\
+SWaT & MMA shared baseline (project protocol) & Random-initialization F & F-qualified & 0.787028 \(\pm\) 0.001725 & 0.843221 \(\pm\) 0.000362 & 0.543162 \(\pm\) 0.002655 & 0.693685 \(\pm\) 0.003200 \\
+SWaT & MMA shared baseline (project protocol) & N: random initialization & All targets & 0.807643 \(\pm\) 0.001072 & 0.871582 \(\pm\) 0.000451 & 0.642484 \(\pm\) 0.000252 & 0.789999 \(\pm\) 0.002638 \\
+SWaT & Lag-aligned fractional masked & Event F & F-qualified & 0.721893 \(\pm\) 0.059926 & 0.838619 \(\pm\) 0.007331 & 0.516883 \(\pm\) 0.019013 & 0.707281 \(\pm\) 0.026834 \\
+SWaT & Lag-aligned fractional masked & N: source initialization & All targets & 0.507981 \(\pm\) 0.172109 & 0.822938 \(\pm\) 0.017282 & 0.469788 \(\pm\) 0.131773 & 0.762770 \(\pm\) 0.005558 \\
+SWaT & Lag-aligned fractional masked & S: source continuation & All targets & 0.780274 \(\pm\) 0.011145 & 0.854130 \(\pm\) 0.008490 & 0.607450 \(\pm\) 0.023038 & 0.749496 \(\pm\) 0.012335 \\
+SWaT & Lag-aligned fractional masked & U: ordinary replay & F-qualified & 0.660894 \(\pm\) 0.109289 & 0.856480 \(\pm\) 0.030148 & 0.614016 \(\pm\) 0.074843 & 0.821239 \(\pm\) 0.031032 \\
+SWaT & Lag-aligned fractional masked & U: ordinary replay & All targets & 0.660894 \(\pm\) 0.109289 & 0.856480 \(\pm\) 0.030148 & 0.614016 \(\pm\) 0.074843 & 0.821239 \(\pm\) 0.031032 \\
+SWaT & Lag-aligned fractional masked & Z & F-qualified & 0.785688 \(\pm\) 0.016744 & 0.857100 \(\pm\) 0.010061 & 0.618044 \(\pm\) 0.016316 & 0.754431 \(\pm\) 0.014270 \\
+SWaT & Lag-aligned fractional masked & Z & All targets & 0.785688 \(\pm\) 0.016744 & 0.857100 \(\pm\) 0.010061 & 0.618044 \(\pm\) 0.016316 & 0.754431 \(\pm\) 0.014270 \\
+SWaT & Lag-aligned fractional masked & Normal support & F-qualified & 0.783812 \(\pm\) 0.010303 & 0.856222 \(\pm\) 0.006879 & 0.614722 \(\pm\) 0.024651 & 0.756941 \(\pm\) 0.012337 \\
+SWaT & Lag-aligned fractional masked & Random-initialization F & F-qualified & 0.775912 \(\pm\) 0.008342 & 0.837751 \(\pm\) 0.003790 & 0.527909 \(\pm\) 0.007681 & 0.683410 \(\pm\) 0.009894 \\
+SWaT & Lag-aligned fractional masked & N: random initialization & All targets & 0.794857 \(\pm\) 0.003948 & 0.871546 \(\pm\) 0.003727 & 0.656401 \(\pm\) 0.011608 & 0.803065 \(\pm\) 0.009387 \\
 \bottomrule
 \end{tabular}

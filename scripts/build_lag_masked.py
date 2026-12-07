@@ -46,6 +46,26 @@ def result_plots(root):
         axes[-1].set_xticks(range(len(devices)),[x.replace("machine-","") for x in devices],rotation=90)
         axes[-1].set_xlabel("SMD device; every available device retained")
         fig.tight_layout();fig.savefig(root/"smd_public_query.png",dpi=180);plt.close(fig)
+    if (root/"paired_seed_summary.csv").exists():
+        t=read_csv(root/"paired_seed_summary.csv")
+        t=t[t.panel.eq("query")]
+        fig,axes=plt.subplots(1,2,figsize=(12,4.3))
+        panels=[(["full/U - full/Z","full/U - full/S","full/U - base/U"],
+                 ["U minus own Z","U minus own S","Candidate U minus baseline U"],"Mixed U; SMD28"),
+                (["full/F - full/normal_support","full/F - full/scratch_F"],
+                 ["Event F minus normal support","Source-init F minus random-init F"],"Event / initialization; SMD10")]
+        for ax,(contrasts,labels,title) in zip(axes,panels):
+            for i,(contrast,label) in enumerate(zip(contrasts,labels)):
+                g=t[t.contrast.eq(contrast)].set_index("domain").reindex(["PSM","SWAT","SMD"])
+                width=.23
+                ax.bar(np.arange(3)+(i-(len(contrasts)-1)/2)*width,g.AP*100,width,
+                       yerr=g.AP_sd*100,label=label,capsize=3)
+            ax.axhline(0,color="black",lw=.7)
+            ax.set(xticks=np.arange(3),xticklabels=["PSM","SWaT","SMD"],
+                   ylabel="Paired AP difference (pp)",title=title)
+            ax.legend(fontsize=7.5)
+        fig.suptitle("Matched training-seed means and sample SD; other metrics retained in tables",fontsize=11)
+        fig.tight_layout();fig.savefig(root/"adaptation_pairs.png",dpi=180);plt.close(fig)
     if (root/"mechanism.csv").exists():
         t=read_csv(root/"mechanism.csv")
         if "family" not in t:t["family"]=np.where(t.noise.eq(.1),"platform","response")
@@ -205,6 +225,33 @@ def build(root):
             summary.append(row)
         emit(pd.DataFrame(summary),"paired_seed_summary")
         emit(pp[pp.domain.eq("SMD")],"smd_device_pairs")
+        good=paired[paired.domain.eq("SMD") & paired.complete][["contrast","panel","seed"]]
+        smd=pp[pp.domain.eq("SMD")].merge(good,on=["contrast","panel","seed"],validate="many_to_one")
+        devices=[]
+        for vals,g in smd.groupby(["contrast","panel","task"]):
+            row=dict(zip(["contrast","panel","task"],vals),training_seeds=g.seed.nunique(),
+                     complete_seeds=",".join(map(str,sorted(g.seed.unique()))),
+                     AP_positive_seeds=int(g.AP.gt(1e-12).sum()))
+            for m in M:row[m]=g[m].mean();row[m+"_sd"]=g[m].std(ddof=1)
+            devices.append(row)
+        if devices:
+            dev=pd.DataFrame(devices);emit(dev,"smd_device_seed_mean")
+            distribution=[]
+            for vals,g in dev.groupby(["contrast","panel"]):
+                assert g.training_seeds.nunique()==1
+                gains=g.set_index("task").AP.clip(lower=0).sort_values(ascending=False)
+                losses=(-g.set_index("task").AP).clip(lower=0).sort_values(ascending=False)
+                row=dict(zip(["contrast","panel"],vals),entities=len(g),
+                    training_seeds=int(g.training_seeds.iloc[0]),AP_device_median=g.AP.median(),
+                    AP_device_sd=g.AP.std(ddof=1),AP_win=int(g.AP.gt(1e-12).sum()),
+                    AP_tie=int(g.AP.abs().le(1e-12).sum()),AP_loss=int(g.AP.lt(-1e-12).sum()),
+                    positive_gain_top3_share=gains.head(3).sum()/gains.sum() if gains.sum()>0 else np.nan,
+                    positive_gain_top3_devices=",".join(gains[gains.gt(0)].head(3).index),
+                    negative_loss_top3_share=losses.head(3).sum()/losses.sum() if losses.sum()>0 else np.nan,
+                    negative_loss_top3_devices=",".join(losses[losses.gt(0)].head(3).index))
+                for m in M:row[m]=g[m].mean()
+                distribution.append(row)
+            emit(pd.DataFrame(distribution),"smd_gain_distribution")
     emit(e[e.domain.eq("SMD")],"smd_device_absolute")
     if (root/"qualification.csv").exists():
         q=read_csv(root/"qualification.csv")
@@ -262,6 +309,24 @@ def build(root):
         emit(combined,"table1_public",["domain","model","mode","permission",*M])
         emit(combined[["domain","model","mode","entities","expected_entities","training_seeds","training","availability"]],
              "table1_permissions_and_statistics")
+    if (root/"normal_diagnostic_entity.csv").exists():
+        n=read_csv(root/"normal_diagnostic_entity.csv")
+        n["domain"]=n.task.where(~n.task.str.startswith("machine-"),"SMD")
+        rows=[]
+        for vals,g in n.groupby(["domain","arm","mode","role","seed"]):
+            expected=28 if vals[0]=="SMD" else 1
+            rows.append(dict(zip(["domain","arm","mode","role","seed"],vals),entities=g.task.nunique(),
+                expected_entities=expected,complete=g.task.nunique()==expected,
+                mse=g.mse.mean() if g.task.nunique()==expected else np.nan,
+                loss=g.loss.mean() if g.task.nunique()==expected else np.nan))
+        ns=pd.DataFrame(rows);emit(ns,"normal_diagnostic_seed_macro")
+        rows=[]
+        for vals,g in ns.groupby(["domain","arm","mode","role"]):
+            good=g[g.complete]
+            rows.append(dict(zip(["domain","arm","mode","role"],vals),training_seeds=len(good),
+                mse=good.mse.mean(),mse_seed_sd=good.mse.std(ddof=1),
+                loss=good.loss.mean(),loss_seed_sd=good.loss.std(ddof=1)))
+        emit(pd.DataFrame(rows),"normal_diagnostic_summary")
     if (root/"mechanism.csv").exists():
         mech=read_csv(root/"mechanism.csv")
         emit(mech,"table3_mechanism")  # Full lag/noise strata remain available.

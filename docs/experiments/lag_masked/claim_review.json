@@ -1,0 +1,20 @@
+{
+  "claim_supported": "partial",
+  "intended_joint_claim_supported": "no",
+  "confidence": "high",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "integrity_status": "unavailable",
+  "requested_model": "gpt-6-astra",
+  "requested_effort": "ultra",
+  "actual_model_returned": "not separately exposed by native tool",
+  "reviewer_session": "/root/lag_masked_claim_review",
+  "fresh_context": true,
+  "evidence_precheck": {
+    "csv_cells_exact": 24,
+    "companion_verified": 24,
+    "raw_csv_boundary_false_negatives_preserved": true
+  },
+  "routing_action": "Record supported limited claims and stop this fixed package; no automatic training, pivot, candidate search or submission claim.",
+  "claim_scope": "PSM source and event benefits; metric-dependent SMD gains. General mixed adaptation, broad event gains and independent dynamic/lag/correspondence benefits not established."
+}
