@@ -10,6 +10,8 @@
 
 数值工作区入口：
 
+队列最终收集前补充了一项身份保护：SWaT/SMD从历史helper读取参照后，先明确删除其中所有旧CATCH/PCA键，再只装入本次登记的CATCH seed2025及确定性PCA银行，并核验这两个唯一键；旧单机/旧seed不能参与新交集或新宏平均。PSM刻意保留原已封存的三个CATCH种子和原PCA。该保护没有新增训练、评分前向或指标矩阵。
+
 ```sh
 PYTHONPATH=tmp/native_fraction/src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m hybrid_tsad.lag_masked.external_common_axis --output results/lag_masked_external_comparison_v1/catch_common
 ```

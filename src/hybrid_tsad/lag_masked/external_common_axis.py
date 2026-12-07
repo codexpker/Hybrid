@@ -79,6 +79,10 @@ def one(task, planned, output):
     refs, missing = public_refs(w, w/PAPER, task, labels(task), np.arange(*t.panels["public"]))
     refs = {key: val for key, val in refs.items() if key[0] in ("LEFT", "DADA", "TimeRCD", "CATCH", "PCA")}
     if task != "PSM":
+        # Archive helpers may later admit extra legacy seeds/banks. None can
+        # silently join the newly registered SWaT/SMD cohort or its coverage.
+        # PSM deliberately keeps its already sealed three-seed CATCH cohort.
+        refs = {key: val for key, val in refs.items() if key[0] not in ("CATCH", "PCA")}
         i, s, h, receipt = bank_arrays(catch_folder)
         assert receipt["input"]["numeric"] == t.identity["numeric"]
         width = int(receipt.get("width", 2048 if task == "SWAT" else 192))
@@ -90,6 +94,7 @@ def one(task, planned, output):
         i, s, h, pca_receipt = bank_arrays(Path("results/lag_masked_external_v1/PCA")/task)
         assert pca_receipt["input"]["numeric"] == t.identity["numeric"]
         refs["PCA", None] = i, s, h
+        assert {key for key in refs if key[0] in ("CATCH", "PCA")} == {("CATCH", 2025), ("PCA", None)}
     # PSM uses its already admitted three native CATCH banks unchanged.
     catch = [v for k,v in refs.items() if k[0] == "CATCH"]
     assert catch
