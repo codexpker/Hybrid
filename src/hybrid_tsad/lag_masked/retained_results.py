@@ -51,8 +51,10 @@ def table(output, name, rows):
             "no training-seed SD is invented. SMD averages all28 device metrics equally. "
             "Device dispersion is not seed dispersion. QUERY labels are post-seal explanation only.\n\n")
     (output / (name + ".md")).write_text(note + show.to_markdown(index=False, floatfmt=".6f") + "\n", encoding="utf-8")
-    (output / (name + ".tex")).write_text("% " + note.replace("\n", " ") + "\n" +
-        show.to_latex(index=False, escape=True, float_format=lambda value: f"{value:.6f}"), encoding="utf-8")
+    latex = "% " + note.strip().replace("\n", " ") + "\n" + show.to_latex(
+        index=False, escape=True, float_format=lambda value: f"{value:.6f}")
+    (output / (name + ".tex")).write_text(
+        "\n".join(line.rstrip() for line in latex.splitlines()) + "\n", encoding="utf-8")
     return frame
 
 
