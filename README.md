@@ -2,6 +2,8 @@
 
 当前固定候选：[滞后对齐分数阶掩码模型](docs/experiments/lag_masked/METHOD.md)。2026年12月7日已完成同一版本的三种子公开、Z/U/S/N/F及固定消融矩阵。[完整判断](docs/experiments/lag_masked/RESULTS.md) · [三组投稿式表图](docs/experiments/lag_masked/TABLES.md) · [复建入口](docs/experiments/lag_masked/REPRODUCTION.md)。PSM源检测及事件监督有可重复局部收益，SMD有指标取舍；稳定弱异常、独立时频/关系/lag贡献与跨域U/F优势尚未建立。固定包结束，不自动替换4c工作参照，不启动下一套模型或新PDF，全部旧资产保留。
 
+最近完成[冻结权重归因](docs/experiments/lag_masked/attribution/REPORT.md)：SWaT正常N的主要退化发生于新增读取的重构增量，主要不是评分embedding漂移；这不是已训练完成的修复。旧正式矩阵保持，本轮没有新增训练或部署版本选择。
+
 历史对照：已完成完整4c父模型内的边际保持 rank2 创新相关开发：正常源 NLL 改善，PSM 公共 AP 有小幅正项，但 SWaT/SMD AP 下降，正确变量对应未超过固定打乱。双域 U 比自身 Z/S 略好；尚不足替换工作父模型。[完整结果](docs/experiments/innovation_correlation/RESULTS.md) · [模型定义](docs/experiments/innovation_correlation/METHOD.md) · [三张开发表](docs/experiments/innovation_correlation/TABLES.md)。不自动追加 F、种子或新矩阵。
 
 此前已完成跨背景代理检测对象与目标时间配对的固定开发包。新共享 logit 的公共 Z 明显弱于工作父模型；PSM 的关系模型 U 有局部目标贡献，SWaT 未超过源续训 S，整体检测与机制优势尚未建立。[本轮结果](docs/experiments/source_discrimination/cross_background/RESULTS.md) · [唯一模型定义](docs/experiments/source_discrimination/cross_background/METHOD.md) · [复现入口](docs/experiments/source_discrimination/cross_background/REPRODUCTION.md)。4c907711、receiver_response_gap、C880 及旧资产继续保留；本版不包含 F、SMD U、额外种子或坐标消融。

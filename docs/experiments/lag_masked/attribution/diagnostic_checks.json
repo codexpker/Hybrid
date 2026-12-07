@@ -1,0 +1,23 @@
+{
+  "parent": "c842616288fc8eb957cdfad1fc122161e00c88c0",
+  "seed": 2025,
+  "target": "SWAT",
+  "new_training_endpoints": 0,
+  "query_ends": [
+    608634,
+    944856
+  ],
+  "query_count": 336222,
+  "all_query_labels_after_sealing": true,
+  "all_parameters_frozen": true,
+  "all_checkpoint_states_unchanged": true,
+  "max_official_replay_error": 9.5367431640625e-07,
+  "max_component_identity_error": 0.0,
+  "max_cached_bypass_error": 0.0,
+  "source_inputs_identical_across_models": true,
+  "max_panel_original_read_error": 0.0,
+  "max_value_linear_sum_error": 4.76837158203125e-06,
+  "max_centered_logit_sum_error": 5.7220458984375e-06,
+  "max_existing_mechanism_replay_error": 2.384185793236071e-07,
+  "note": "Numerical/data binding checks for the NEW diagnostic only; no repetition of the formal training or historical audit."
+}
