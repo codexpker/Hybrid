@@ -1,0 +1,25 @@
+% Absolute metrics use [0,1]. New and strict paired results use only network seed2025; no training-seed SD is invented. SMD averages all28 device metrics equally. Device dispersion is not seed dispersion. QUERY labels are post-seal explanation only.  
+\begin{tabular}{llrrllllrrrr}
+\toprule
+domain & model & training\_seed & devices & permission & panel & context & availability & AP & ROC-AUC & VUS-PR & VUS-ROC \\
+\midrule
+PSM & base\_U & 2025 & 1 & Complete MMA mixed U + normal source replay & Original isolated QUERY & W192/P16; five complementary mask pairs & Window endpoint t & 0.430475 & 0.658152 & 0.468050 & 0.698312 \\
+PSM & old\_full\_S & 2025 & 1 & Archived full-network source continuation & Original isolated QUERY & W192/P16; five complementary mask pairs & Window endpoint t & 0.472485 & 0.682389 & 0.523179 & 0.723665 \\
+PSM & old\_full\_U & 2025 & 1 & Archived full-network mixed U + normal source replay & Original isolated QUERY & W192/P16; five complementary mask pairs & Window endpoint t & 0.439178 & 0.679218 & 0.495153 & 0.723926 \\
+PSM & retained\_S & 2025 & 1 & Source-only continuation; same student rights and source plan as retained U & Original isolated QUERY & W192/P16; five complementary mask pairs & Window endpoint t & 0.485624 & 0.689325 & 0.537781 & 0.730521 \\
+PSM & retained\_U & 2025 & 1 & Mixed U; student base encoder/head; frozen source reconstruction increment & Original isolated QUERY & W192/P16; five complementary mask pairs & Window endpoint t & 0.484949 & 0.699912 & 0.536504 & 0.741613 \\
+PSM & source\_Z & 2025 & 1 & Archived full source Z; no target updates & Original isolated QUERY & W192/P16; five complementary mask pairs & Window endpoint t & 0.492155 & 0.693766 & 0.543324 & 0.734622 \\
+SMD & base\_U & 2025 & 28 & Complete MMA mixed U + normal source replay & Original isolated QUERY & W192/P16; five complementary mask pairs & Window endpoint t & 0.503183 & 0.848868 & 0.537335 & 0.904531 \\
+SMD & old\_full\_S & 2025 & 28 & Archived full-network source continuation & Original isolated QUERY & W192/P16; five complementary mask pairs & Window endpoint t & 0.487620 & 0.848315 & 0.555320 & 0.892935 \\
+SMD & old\_full\_U & 2025 & 28 & Archived full-network mixed U + normal source replay & Original isolated QUERY & W192/P16; five complementary mask pairs & Window endpoint t & 0.494400 & 0.869951 & 0.569841 & 0.916665 \\
+SMD & retained\_S & 2025 & 28 & Source-only continuation; same student rights and source plan as retained U & Original isolated QUERY & W192/P16; five complementary mask pairs & Window endpoint t & 0.487254 & 0.849093 & 0.554683 & 0.893158 \\
+SMD & retained\_U & 2025 & 28 & Mixed U; student base encoder/head; frozen source reconstruction increment & Original isolated QUERY & W192/P16; five complementary mask pairs & Window endpoint t & 0.487777 & 0.851658 & 0.560349 & 0.899117 \\
+SMD & source\_Z & 2025 & 28 & Archived full source Z; no target updates & Original isolated QUERY & W192/P16; five complementary mask pairs & Window endpoint t & 0.486674 & 0.848981 & 0.553610 & 0.892842 \\
+SWaT & base\_U & 2025 & 1 & Complete MMA mixed U + normal source replay & Original isolated QUERY & W192/P16; five complementary mask pairs & Window endpoint t & 0.781954 & 0.846188 & 0.648854 & 0.781983 \\
+SWaT & old\_full\_S & 2025 & 1 & Archived full-network source continuation & Original isolated QUERY & W192/P16; five complementary mask pairs & Window endpoint t & 0.777205 & 0.863297 & 0.601624 & 0.757147 \\
+SWaT & old\_full\_U & 2025 & 1 & Archived full-network mixed U + normal source replay & Original isolated QUERY & W192/P16; five complementary mask pairs & Window endpoint t & 0.633724 & 0.856716 & 0.592506 & 0.809710 \\
+SWaT & retained\_S & 2025 & 1 & Source-only continuation; same student rights and source plan as retained U & Original isolated QUERY & W192/P16; five complementary mask pairs & Window endpoint t & 0.779011 & 0.861163 & 0.612738 & 0.759657 \\
+SWaT & retained\_U & 2025 & 1 & Mixed U; student base encoder/head; frozen source reconstruction increment & Original isolated QUERY & W192/P16; five complementary mask pairs & Window endpoint t & 0.776020 & 0.861027 & 0.610587 & 0.758065 \\
+SWaT & source\_Z & 2025 & 1 & Archived full source Z; no target updates & Original isolated QUERY & W192/P16; five complementary mask pairs & Window endpoint t & 0.777798 & 0.860809 & 0.613766 & 0.760726 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,2106 @@
+[
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/PSM/U/receipt.json",
+    "task": "PSM",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "07a29cd84bf20aa6c35b162425cf6247eb85ec997675219c83e7fcf1f4ca6433",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "34389f7c8c2f7af21e0e796a905d01958cee228147d25b8ab30ca705d9048320",
+    "original_banks": {
+      "Z": "ef6bc81c299f79656caed1ececd6383d293cee25bc7124b489d178c558319c4b",
+      "U": "10e93c09a028e3aa0569bc1586db101bf0432dc35c5f575024534a92341f44d9"
+    },
+    "bank": "26ef6b053055fc2d4b41582e4ec694737e6816262f2f0f4ee38c93de81531293",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          23115,
+          87744
+        ]
+      },
+      "eligible": true,
+      "numeric": "20fc91f8ccdca11c5dfe5b264b38ce2f80a40a979eb111ae0e53e0a3ce124e5a",
+      "plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+      "channels": 25
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 2.384185791015625e-07,
+      "U": 2.384185791015625e-07
+    },
+    "recomposed_source_score_max_error": 2.384185791015625e-07,
+    "reconstruction_recomposition_max_error": 1.9073486328125e-06,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 554.3521408970009,
+    "code": "1e414f4e768ca0f7e3c7996b9c78dbde739511629340c94c3db7c63b7b727f23"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/SWAT/U/receipt.json",
+    "task": "SWAT",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "c8fd1f9e4f6e136a80aad2eb4eb5c17490988aedcc86c1ef458609e91c9f39db",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "20e01840c81c64779b63ddc0af96a3cb64c681bec7180351d5cbf22fadaa5d3e",
+    "original_banks": {
+      "Z": "9a110999934cde0730911d27975af69177ba8d1de0897df9539a1d1fa158d63c",
+      "U": "6b4251d10613ce500eb4dc4d434de528c94b29fe9086baafcdd15865e75e5d2f"
+    },
+    "bank": "af8cdbef2cd15c5dcd2f7027a8cd4366e6d5c65b3141392d077fc2ca63766a7b",
+    "input": {
+      "origin": 495000,
+      "panels": {
+        "query": [
+          608634,
+          944856
+        ]
+      },
+      "eligible": true,
+      "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+      "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+      "channels": 31
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 9.5367431640625e-07,
+      "U": 9.5367431640625e-07
+    },
+    "recomposed_source_score_max_error": 9.5367431640625e-07,
+    "reconstruction_recomposition_max_error": 3.814697265625e-06,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 5113.003915306999,
+    "code": "1e414f4e768ca0f7e3c7996b9c78dbde739511629340c94c3db7c63b7b727f23"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-1-1/U/receipt.json",
+    "task": "machine-1-1",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "9e6e877c02e9fa5b988d6e783f88ffccb25044656643732bd86c0b6560a5d51d",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "6f12832386eb2f3c1cba97991cb40914abcd187c612045d06d4a38a0631fcf6c",
+    "original_banks": {
+      "Z": "0b9fc52efda9730bd2380c2f849c56e04da24ff4163998c1220cf1c897ba3d06",
+      "U": "ccc3c723b5e17723eb18e90029423448057fa06249ef823f9c5feebe6671c57d"
+    },
+    "bank": "5946d5b48ea8d2eda2c00f55820b6dee2c921fa4e806e05fad1ab975c2382610",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          10648,
+          28479
+        ]
+      },
+      "eligible": false,
+      "numeric": "6e4bdfabdfa90ce7317b1714889e924a89aba370f07f35e69b1f12aa3380cb2f",
+      "plan": "5b3fa47dfdbc5cbe0c6101639c438e699ae010d7c78e2a05a9e385c3a93b2617",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 9.5367431640625e-07,
+      "U": 9.5367431640625e-07
+    },
+    "recomposed_source_score_max_error": 9.5367431640625e-07,
+    "reconstruction_recomposition_max_error": 0.00390625,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 244.93629211900043,
+    "code": "1e414f4e768ca0f7e3c7996b9c78dbde739511629340c94c3db7c63b7b727f23"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-1-2/U/receipt.json",
+    "task": "machine-1-2",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "79985e2546592cf0c90975d5a9c8277327f4912cd2f7317091c9cbeff0512baa",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "49c77d84c32a3694c34a16d009afd488e79429f383a504d6bfcbc13331f8923d",
+    "original_banks": {
+      "Z": "89ea593ea7ea497a68e957fc7f309ac6c6425fb2ab1ffc5eef37bdac89111b4a",
+      "U": "158bae8e866c3f9c052dfcd3347ffaf91e5aed0dd7ac79af5cc4b6578087a02a"
+    },
+    "bank": "55b869ebf315e806f1c77d7798ae8c2c9f5ccc793718b4a11aa2d82c475d3675",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          9053,
+          23694
+        ]
+      },
+      "eligible": false,
+      "numeric": "6f1c237f5bb0ad0fd3f7fe0604188d4c5e63a567acb76a9bc331b1d2139cb393",
+      "plan": "0b7ba597b2b406968f0ad352dbc0b4cc7d43fd5340e52a5e9f162b61749914cc",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 4.76837158203125e-07,
+      "U": 4.76837158203125e-07
+    },
+    "recomposed_source_score_max_error": 2.384185791015625e-07,
+    "reconstruction_recomposition_max_error": 3.814697265625e-06,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 175.67209571000058,
+    "code": "1e414f4e768ca0f7e3c7996b9c78dbde739511629340c94c3db7c63b7b727f23"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-1-3/U/receipt.json",
+    "task": "machine-1-3",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "2ae670a8944e977619ad735e4b7760c5c29e91070030e886ab7ed8209e7089d7",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "d6b8fa903ad94cd291d51baa4a40e05ffa57d0b79ffe2a817f1c7ab26977251a",
+    "original_banks": {
+      "Z": "4f6dfbde047cdbd99ddb7b45ba790f3f445f3c285dd8d0f5fd4295fb31b9278c",
+      "U": "3bc5b21c1a4ce7d3e598de7056301adb0339c73c3319aefbbcc6f7bfd43d6fa7"
+    },
+    "bank": "5efd94b9c178f5221ae2d576e5c08b509db1af995542a7c545cd8e96bd16d51f",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          9056,
+          23703
+        ]
+      },
+      "eligible": false,
+      "numeric": "01600853b3e1f7bf8f50a3f191e96fa4bb06628052440069bb5ef7ac9a38193f",
+      "plan": "98a52f6f599240025b81dc7c9d12dd40c6078c3c2ace5aae98105ed16c0606ad",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 7.62939453125e-06,
+      "U": 9.5367431640625e-07
+    },
+    "recomposed_source_score_max_error": 2.288818359375e-05,
+    "recomposed_source_score_max_relative_error": 3.481810892935755e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 0.0001220703125,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 198.10083867499634,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-1-4/U/receipt.json",
+    "task": "machine-1-4",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "7173dd6011fa36968e0f7058744319dcfd7ec558b7717c1a9c2ea731ae6b19a2",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "a2c99564411c45e4810116b92080c94880ac9dcd96d044a5d3e9b1852e514b13",
+    "original_banks": {
+      "Z": "e55295f1dd35e476df1a4ab8967da12f393df545e26158572c8986fb2978be21",
+      "U": "d2d00ee36fb46f48a3d88ba758d48bd2aa02f20a34da87ae3a93006b85780a63"
+    },
+    "bank": "be1a51b9ac3e2fe613af090135a06622cbbf9e468e3f91b05bf06d494de294ae",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          9057,
+          23707
+        ]
+      },
+      "eligible": false,
+      "numeric": "bcb0f9f7e9de3a0421beb48529a248069b867c4fb1d95e6febd370442608e707",
+      "plan": "b3db2371fd3873a8d74d32a7b0ea0fba2c7c151c7f240147cc0072971915dc2a",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 1.9073486328125e-06,
+      "U": 1.9073486328125e-06
+    },
+    "recomposed_source_score_max_error": 3.0517578125e-05,
+    "recomposed_source_score_max_relative_error": 2.7002462843483954e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 0.0009765625,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 199.55161994000082,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-1-5/U/receipt.json",
+    "task": "machine-1-5",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "fc41eaa7eeb359775ae122da18d0a5382845d4e146eb0df26e0e0ba8ffedd3e6",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "796222a67a0510e76fef35f5858a60ac4014a12e5c944cd7e4412e42d7d739e3",
+    "original_banks": {
+      "Z": "de3fc6c35de01acc4a3af5a2d6efeda405bb9c75e115699db0fed1b019ed0f49",
+      "U": "b4327bdb039c34f6b78b660aafa48de5e3c9f56fb77542ed21ebd0e616a9030b"
+    },
+    "bank": "ebd00f4dc6ea5ae026e9d1a7344caafb1502dd6ff814a31739922bd3860d7e8b",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          9057,
+          23706
+        ]
+      },
+      "eligible": false,
+      "numeric": "bdaf0dbb65be6550487774cb703f2866077211712be29c44986eb6c31eb3a9d5",
+      "plan": "cefc7d486cbd1850dfaded0cdcfd79d653b998a8b41cea17ae3dee96007ecd0d",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 3.814697265625e-06,
+      "U": 9.5367431640625e-07
+    },
+    "recomposed_source_score_max_error": 4.76837158203125e-07,
+    "recomposed_source_score_max_relative_error": 2.6606119263306027e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 6.103515625e-05,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 104.23143323800468,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-1-6/U/receipt.json",
+    "task": "machine-1-6",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "62400241a061cddcb6864689c46ee785e91d058f31c9fe23b6dc21cb6dabcb63",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "981542af1d5f8c04fa26528827371da9c7fcc4a0b8b232e325697715988cef64",
+    "original_banks": {
+      "Z": "8cab6483d84d033e55ea642cfd08079fe2f499566a5fc1846e5114c97dbd38e1",
+      "U": "9be519bda8cfb3af3b2ec05e8270a93d58e0c9106eb23f47ca254b0e74a43f41"
+    },
+    "bank": "3cc17089c884ac8f6a2e8f85b459c42fdacdb8afb325bb5f7f50fa8da84f511e",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          9051,
+          23689
+        ]
+      },
+      "eligible": true,
+      "numeric": "331b4bb6f2c5cb5227018a5da8c3740e8ef4226ad5f2979b118b2e78fb2fb73d",
+      "plan": "a6e62de17fdf32b3056c89b212de6a95a54d7254a13f21ff866adf88588c0f63",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 1.9073486328125e-06,
+      "U": 9.5367431640625e-07
+    },
+    "recomposed_source_score_max_error": 1.9073486328125e-06,
+    "recomposed_source_score_max_relative_error": 2.3013505767721654e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 7.62939453125e-06,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 197.08083022499704,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-1-7/U/receipt.json",
+    "task": "machine-1-7",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "008c9d7c1ee084049637d45eac6eb7e5161b19bc83c2f4b3a3df0099ced31e99",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "b0184b6d0f9712376311a2c278264c65f44b3025be0e9ffa0ee03648e6d6cfcb",
+    "original_banks": {
+      "Z": "05315a7cc7d5a10e51077560f32fe5b88bfd1267c502add142765b4d997d66b5",
+      "U": "f33811fe7a89b79a407318c8eb419cb3e029a71550dcfb0ab93fb613ebe8f999"
+    },
+    "bank": "5f4359dd0c9eb909322fdd996ec67ffe6ae1e9923ab3ab8d6bb56a88709adc54",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          9054,
+          23697
+        ]
+      },
+      "eligible": true,
+      "numeric": "f234b78b5374335eb5c897d1039827b38bc19e7576cb8d01b4c2161312d8f3ef",
+      "plan": "4978484996543a31001bc477daa2ea8cf80b7d553da3ac1c4dc35b07f2f3d3dc",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 4.76837158203125e-07,
+      "U": 2.384185791015625e-07
+    },
+    "recomposed_source_score_max_error": 4.76837158203125e-07,
+    "recomposed_source_score_max_relative_error": 2.6864151436711836e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 3.814697265625e-06,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 196.4880798410013,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-1-8/U/receipt.json",
+    "task": "machine-1-8",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "273d10392202a4cb5626ad2edd8c9ac456e024de3bf634c141ab000ed50986f4",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "f94348933d3ce6382ad56a0c805108c308f41a32adf588c4da2407aa59e8bd8a",
+    "original_banks": {
+      "Z": "a93a05be7e403b45a4e50bd96e161573d5140c411cd004897bc30767c5839276",
+      "U": "465537da8bf8494dc5a2f6de2ae695bc89b06b6967c0308b602cd4e27643caae"
+    },
+    "bank": "de00098432d6f2e8095bf48dd7810a5593b8eb3375fa96aa94573f1d951ff393",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          9054,
+          23699
+        ]
+      },
+      "eligible": true,
+      "numeric": "42405fb3785ad7a9ca81886bccf76cad9f37f9b0b2aefa0d10a5c646a19d025b",
+      "plan": "cf4ed849d269a9d202ebf9c15ddea047c1bd1508d25c8b1cd09e806130ebeee1",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 9.5367431640625e-07,
+      "U": 4.76837158203125e-07
+    },
+    "recomposed_source_score_max_error": 9.5367431640625e-07,
+    "recomposed_source_score_max_relative_error": 2.3677525007315126e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 7.62939453125e-06,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 111.18355946800148,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-2-1/U/receipt.json",
+    "task": "machine-2-1",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "8fd381aed9fd43d8cb5f3ec2a0996e1ea0f1cc39c60ddb159be38650a68169e1",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "1eb8bd578401e82ce0c90df0f9fdcb11e1e20decdf647e6cc208f4b49539ebb4",
+    "original_banks": {
+      "Z": "d57e96ff5f070fa3a82813fa4861f15de692b9b7fc9cfc10d095233dbcaade04",
+      "U": "3fe804ee6191b54947d1658fb0120c86904fb774466da1820a2c4fc97a3ab2f6"
+    },
+    "bank": "95c88a3125259ba48dbd41c1afaec6708b6f7d89b9dd8848bbe42d696e63ae78",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          9053,
+          23694
+        ]
+      },
+      "eligible": false,
+      "numeric": "afd438781538b492b9fefb0d9f473d9d67d409a1dfc3181887e1c8c69303d68b",
+      "plan": "e367ea4e4780971c45288a04521bfe669e66c717ffa33d30f34d997a59dff743",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 9.5367431640625e-07,
+      "U": 4.76837158203125e-07
+    },
+    "recomposed_source_score_max_error": 4.76837158203125e-07,
+    "recomposed_source_score_max_relative_error": 2.3707528384875332e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 6.103515625e-05,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 110.17752032999852,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-2-2/U/receipt.json",
+    "task": "machine-2-2",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "b6ee2a90030c820bf98b9800e5791b890205c9016dd9d01b483bf25455fed89a",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "696771a25b096a5c6767c316851b502a1b4c39d645b7b61f00732d0cc4e02b9e",
+    "original_banks": {
+      "Z": "2334b873f052b07fde5e191989df9f9b6784ef82f266147768fe9cee98d878f7",
+      "U": "d2e70e66fe1babbbf0d6428096a4c271ea542d71bfefcda13e9bb9574e9fee4d"
+    },
+    "bank": "7cf0de616661033932584afa092de48d45e3fa541ac2b8aa79d5421974652150",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          9055,
+          23700
+        ]
+      },
+      "eligible": false,
+      "numeric": "1b02d5e6df8c6d35d4218b9028fd74a00b09e3505334ad684942cecf851485cc",
+      "plan": "9097ae6bc514ee8b3b1bd7005e4507e326e0ec91b8c9f397fa0077923d0e88cf",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 4.76837158203125e-07,
+      "U": 1.9073486328125e-06
+    },
+    "recomposed_source_score_max_error": 9.5367431640625e-07,
+    "recomposed_source_score_max_relative_error": 2.3844583552090626e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 3.0517578125e-05,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 196.07227011500072,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-2-3/U/receipt.json",
+    "task": "machine-2-3",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "f5c67abb7ac4548adfed83dd1a8b77e213aa6dca694e519cf322a7932830deb4",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "879d4e58a26381e749676aab6454f1e610f8df030190b6216b2756e7480a5bbc",
+    "original_banks": {
+      "Z": "f8d7cb5d23d952de7e8a5a0c22f511f7945ba9e77cad8a78da19008bf14e0fe7",
+      "U": "47c7539453a7606e804a4915cd125f851b7ed429d8c98ac7af27aee7659c19ed"
+    },
+    "bank": "f910bb61f22342ea732ffc367720cd47a660fe4711d933be3ab7183b99b9ba8f",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          9051,
+          23689
+        ]
+      },
+      "eligible": false,
+      "numeric": "dc17657a82e7d3bddba5df9885104fac561db0c7ddf3a0735a44ce2b5c153f1b",
+      "plan": "39e5860c185e65a23497f82d7c580ff9157ff208591394efbf2daadf4847b143",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 2.384185791015625e-07,
+      "U": 2.384185791015625e-07
+    },
+    "recomposed_source_score_max_error": 1.1920928955078125e-07,
+    "recomposed_source_score_max_relative_error": 2.512279593247513e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 3.814697265625e-06,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 195.98084038799425,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-2-4/U/receipt.json",
+    "task": "machine-2-4",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "3f62a54533425f68355507cdebff0cc1ca0b55cd463cb336eaeb5f7f0c6c3007",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "656ccaac5f3661fe8304de72998b4f0bbaac6ae72bdaf5c4a2b9e10db3c736b0",
+    "original_banks": {
+      "Z": "fafb266434c3bc3bec08e1a5cc1968f25de01f66e832bc1c036ecb5e8446282f",
+      "U": "c54fd2360e747b8acd05106078708509ce1a80434358083d70c91892d59e029c"
+    },
+    "bank": "9d983e15e21295ad35e4bb31bd44f915b8d6b3a03b67f7e2f029dbcac0ea0edb",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          9051,
+          23689
+        ]
+      },
+      "eligible": true,
+      "numeric": "8859f17996d39bd2838cc7c733734718df1821d1614294be80e83a2c6ef1a712",
+      "plan": "4f4d88e35c190408df0d9751ac813db035a959511df152717cc15b28d086b71e",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 1.9073486328125e-06,
+      "U": 1.9073486328125e-06
+    },
+    "recomposed_source_score_max_error": 9.5367431640625e-07,
+    "recomposed_source_score_max_relative_error": 2.72945584356421e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 7.62939453125e-06,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 109.60768895100045,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-2-5/U/receipt.json",
+    "task": "machine-2-5",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "6f034325863ea4525d4fd6604d8aa0529dd2664dfeada28d9c6ed3c7d987109b",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "342a28b9b662ae8fbde451a4f1b9982909966687dd2ded74f1f05398b9860e1e",
+    "original_banks": {
+      "Z": "792e384acb61cd9def41fd61270d67330f260098eb1a52cff56a54b50a187862",
+      "U": "8f0ab61ac4bf6ba3368c3b0663a399077c53b5b970825446967bd73d1abec382"
+    },
+    "bank": "15a4bedd6421b51e7ca85b5221b2af8f66fa34fe6eb020a7d1a4924db36c3bbf",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          9051,
+          23689
+        ]
+      },
+      "eligible": true,
+      "numeric": "38970503d23514277e5782ebda8787e5dee8e0b68ebac24b81e3344e6714b90d",
+      "plan": "7069e1a907dab5fd7b6986f0b8db62918fd3e9fd3d9806f304825dade9eed406",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 2.384185791015625e-07,
+      "U": 9.5367431640625e-07
+    },
+    "recomposed_source_score_max_error": 9.5367431640625e-07,
+    "recomposed_source_score_max_relative_error": 2.747741234543355e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 3.814697265625e-06,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 197.62061958999402,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-2-6/U/receipt.json",
+    "task": "machine-2-6",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "79fe2e7cb10606bf7e0c943ed2ab001d9a0c396752a26a4a8c593f4862626927",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "a6ea3439b6581442fc223d81779175f11adcebba7818e46f1c17e23829e290da",
+    "original_banks": {
+      "Z": "1729a0c483a540abeaa179392626bad8dc5a65a8e13f56597423dc9aec4f470b",
+      "U": "72ade37fdebdebff522747dff0a14f0a75feb12d642a0fe2f629bedbff39642b"
+    },
+    "bank": "b6681a5e9ffcf104f8a3af29620b08cc61e61de15306f2af5cca2da985a905c2",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          10736,
+          28743
+        ]
+      },
+      "eligible": false,
+      "numeric": "268e560735efc0ecab6bfe110b0d565b6a03c254f05db70dfd10c02e7f720c14",
+      "plan": "4aea4b50bd025e678bd1dabad303a244874e354aca1c627a7479bb02a57e99f5",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 4.76837158203125e-07,
+      "U": 2.384185791015625e-07
+    },
+    "recomposed_source_score_max_error": 4.76837158203125e-07,
+    "recomposed_source_score_max_relative_error": 2.746456857494195e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 3.0517578125e-05,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 162.13037639399408,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-2-7/U/receipt.json",
+    "task": "machine-2-7",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "97b836c91a7633204b0744c0133468a524ec501763f5611b742f82e9c301487b",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "14fbac40b9d5f3c29a7209bb193559d7b91b587b7e7720f319d766e185db347d",
+    "original_banks": {
+      "Z": "b9446b57baafcd78b57192c87dd6577e38b1dc99030697d69731cd283ed70be4",
+      "U": "e756ef4d728d8b84216268fc3ad7a5746bc62a364a986c4c160b3e3df9f508c9"
+    },
+    "bank": "720fce79151093ab4203eeeceba2bf9a9fd856d70ca7e3712103d6de2bfa815d",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          9053,
+          23696
+        ]
+      },
+      "eligible": false,
+      "numeric": "1c308d999bec6f71f7442b5890a5b5e1dceb0fb2b5461f9c116d76fc8adc0a1f",
+      "plan": "4de629a5037983ace74486875425cf5b0653f35122c5ec06eb18df836eddf39d",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 4.76837158203125e-07,
+      "U": 4.76837158203125e-07
+    },
+    "recomposed_source_score_max_error": 4.76837158203125e-07,
+    "recomposed_source_score_max_relative_error": 2.9199489404163614e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 3.814697265625e-06,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 149.01021406400105,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-2-8/U/receipt.json",
+    "task": "machine-2-8",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "6ad8123198009e638ebca08d4c1473c794b8b1e55b2c49479b85bb5250aeb858",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "51f2432d913744fd31d66fd1fd185e476590348ece1c3cee1c26d0b285e622ba",
+    "original_banks": {
+      "Z": "e534c7db0e2ef38e87ec5b6e1387006b4b470c8fcf75763396660717b7d692a0",
+      "U": "8298fb8e24e786c402a644d17f122920638108b15289ea5681cedfe17c6679e8"
+    },
+    "bank": "bcc7f57c415eaf2b2e687f2508d033ac28fae2bbc0b903fc221381a1c1bfffb4",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          9056,
+          23703
+        ]
+      },
+      "eligible": false,
+      "numeric": "9f9721b14e432d837820ace16562d4be2be364d679504c81875b0ace77fa1b03",
+      "plan": "d8acf45c3e1387c9e321a7e69b507976214f36e39be9c5426786fb076754332b",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 1.9073486328125e-06,
+      "U": 2.86102294921875e-06
+    },
+    "recomposed_source_score_max_error": 1.9073486328125e-06,
+    "recomposed_source_score_max_relative_error": 2.412360800008173e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 0.0009765625,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 107.85220047199982,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-2-9/U/receipt.json",
+    "task": "machine-2-9",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "f555024390f380463759f6030e5d9cfdce37e44e13aca925e9563d68e5839e1a",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "11bdaa8f1e6adf51f6d9d382ee99d1c2da8b1b3284d7174534c0834ee14f701a",
+    "original_banks": {
+      "Z": "9f0f54228044f0e119e6aa44610862dfa2ec3d177d0bb6cb5bc7bbaf99c5fa62",
+      "U": "cbb9f6c46175d22410a7f9b1c4a13f91954c59d26b573bf39e64499c79adec01"
+    },
+    "bank": "1cde9d6152ab60fd909c258e8c879f016ff4454be472fd524211b564ffde85f8",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          10729,
+          28722
+        ]
+      },
+      "eligible": false,
+      "numeric": "4a6390b4dca5172c6bae34921445a5d4bf772733c300141ece7c0376dd260f25",
+      "plan": "a30d8b4b478e4ccb02223b8908e1b764a3dfcf2b5945db8185207f277eabeb4d",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 1.9073486328125e-06,
+      "U": 3.814697265625e-06
+    },
+    "recomposed_source_score_max_error": 1.9073486328125e-06,
+    "recomposed_source_score_max_relative_error": 3.0914540616322483e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 0.0009765625,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 244.21721540699946,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-3-1/U/receipt.json",
+    "task": "machine-3-1",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "f7efe3af2d7cc9077b6d509df65b8f0c6d7b293ed654f2627b908ed09571ddf1",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "d2c477f5afdb8fa9b8943fb8d33339e4413e38b3f763718f65618224c7fd3deb",
+    "original_banks": {
+      "Z": "f608d1310cf38d68cd07e282b2ff6e6806f00c664fb41868633d2794085fdd60",
+      "U": "39ae2b3170945de757d5b1ddc254cff8174a991bb233a6e4b0f221e4c2c362fe"
+    },
+    "bank": "c7253ee870f9f788e15cbdcc6e2fc9e7c5445b05f1e0957647945470b5db420a",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          10721,
+          28700
+        ]
+      },
+      "eligible": true,
+      "numeric": "feb124b3748040881cc4f15cd09f0dd1c0efc5cf69b37b5194304614f77f776c",
+      "plan": "0d63abf81158d3faadf2cc38b4f545288be5e0db8ed59403a7c7dc564140b9dd",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 4.76837158203125e-07,
+      "U": 1.9073486328125e-06
+    },
+    "recomposed_source_score_max_error": 3.0517578125e-05,
+    "recomposed_source_score_max_relative_error": 2.673818357834534e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 0.000244140625,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 240.72337634299765,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-3-10/U/receipt.json",
+    "task": "machine-3-10",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "9f202368699bd7c0907dcda78fac5d085b15bec0d9c48a6251a3687095a0ec76",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "7810f4a9b292dd838a630387c5edba1caf5d08573bbbf29e0fe99c4c3c98e822",
+    "original_banks": {
+      "Z": "2cb35f3603e9bd56098549c3b59338d80a63e57f8e4f4615b76501ce9b6f89c6",
+      "U": "14a56e5a5bf5fb53d77fe0d4c7538eddf6a689c70056391dc94cddfe38feb203"
+    },
+    "bank": "d98c82c89443384ec2846b33eb8c8a21e6b36ee48b66f0909efb2260cdd64c87",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          9052,
+          23693
+        ]
+      },
+      "eligible": false,
+      "numeric": "dcee225b648ef1507f5adb741f34665ac39e4e29264b714ae978c51b5a591d5f",
+      "plan": "19d4f9043a7e07fa92ad8c45d681ab9a509dee98d9e7ffb1758f2d1d9727f31d",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 2.384185791015625e-07,
+      "U": 4.76837158203125e-07
+    },
+    "recomposed_source_score_max_error": 2.384185791015625e-07,
+    "recomposed_source_score_max_relative_error": 3.1777122444509587e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 1.9073486328125e-06,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 196.90609504599706,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-3-11/U/receipt.json",
+    "task": "machine-3-11",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "b93e5ddebd1f09193c9de2467d241c86923740c29805adbe69948624b56510c0",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "100bab1a318f60eb035fb19555b189f4788ffd1a7695038ad6d8ee64f82a9c3f",
+    "original_banks": {
+      "Z": "0759e8bf3b71b2b25781198e11c82a260a833fcad1c970f857272066dc42067d",
+      "U": "9800d47d7e63a58cdb451ce6f02021fa875708056adba8b9b4c6e90738d591f8"
+    },
+    "bank": "f6913bc791c6cc31d1acc97413b2baf5eff801c56a093d813eef37d068b4fe6d",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          10720,
+          28696
+        ]
+      },
+      "eligible": false,
+      "numeric": "2c4892adc2608168dc55fb1675cabb873a572473eb6e38df5a647ac742940cf4",
+      "plan": "de450c230035ee358b3877128a88fe587dd171bce0b83b8252d0da6c9bf7d1ca",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 7.62939453125e-06,
+      "U": 7.62939453125e-06
+    },
+    "recomposed_source_score_max_error": 7.62939453125e-06,
+    "recomposed_source_score_max_relative_error": 2.964093539503665e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 0.0009765625,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 241.06345016200066,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-3-2/U/receipt.json",
+    "task": "machine-3-2",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "9586cb69d04b890494c17dad01f2917bf1f87d9629882ca92a1b5dd3e36141a4",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "ee5d570325c4594f8edea2d110cda2cb4ffbe8924d6d05a28b3521f9d269c28e",
+    "original_banks": {
+      "Z": "87854f6711e80b786f6f8173d16b78cf84f5c4dbcbec17b3e106cd56c4e6e214",
+      "U": "2c1c933e99b384e1ae85b1c57bfb442b2d1be68d893d0eeef9ca5908413ddd2e"
+    },
+    "bank": "0c810846ccc51026ed3790f7d9dca87c846eac8be797de9d21a564cd301f0c20",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          9056,
+          23703
+        ]
+      },
+      "eligible": true,
+      "numeric": "627816c729a574f66aa585ecb23556c0737a33ea3cdf897dfe9dd65281b3bfaa",
+      "plan": "c6e69ea520972f1cdce117fbb4d8f80cf711a028c35bd8dd734f6653c1e21ecc",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 3.5762786865234375e-07,
+      "U": 4.76837158203125e-07
+    },
+    "recomposed_source_score_max_error": 1.9073486328125e-06,
+    "recomposed_source_score_max_relative_error": 2.4834622536218376e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 3.0517578125e-05,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 199.26749887299957,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-3-3/U/receipt.json",
+    "task": "machine-3-3",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "6fa11101b6428325dbf207f24951676b18410fb7a28e6055953bacc8058d8135",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "74fa5031416e768b182f2368115ea3a306b589bd779591f207dfdfd0e5cbe430",
+    "original_banks": {
+      "Z": "fe479c108e15c52da2bd254d99c4664750b3007933414c73662ac466edde1b29",
+      "U": "aad8b1d258ce3424395718499f3575a509915be38098350735d3b10a4916b3aa"
+    },
+    "bank": "673a80e03d1e22e1921f8cc9b921faf4178a99d8dd3f2b3fcf602298b4db21a7",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          9056,
+          23703
+        ]
+      },
+      "eligible": false,
+      "numeric": "7ec133c076da54bf538581f1ad2056abd5895de00d4b7454a1e3e7661f836cb6",
+      "plan": "38f0f360273aa7e7fe7db40420989545e8180ad1f8601b111867c821fcef5a26",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 2.384185791015625e-07,
+      "U": 2.384185791015625e-07
+    },
+    "recomposed_source_score_max_error": 2.384185791015625e-07,
+    "recomposed_source_score_max_relative_error": 2.540949424201244e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 7.62939453125e-06,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 198.90460617699864,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-3-4/U/receipt.json",
+    "task": "machine-3-4",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "39a58945bdad7f780266e69c5ed6606545bc1e221ff1a8d02c7d9eecaa122b71",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "0a56cd98a42d2cdfc437bd28210bf3e1644a51cdfb4fd040fafb64353f3bd84f",
+    "original_banks": {
+      "Z": "601d6b3c5f812cb5079222eacfecc9fa6e486a043a2361b0c03e027bb5a06262",
+      "U": "884d4eb22c7fc425f9eadc0e9c1312ea1d20460b84cfb1aead015e3d25411ae6"
+    },
+    "bank": "95c63048c3e556dd49dc1834b876efd403022b8f64377217e8c0d8d6f0d37740",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          9050,
+          23687
+        ]
+      },
+      "eligible": true,
+      "numeric": "a432c56f89ce3a11aca46b53ac63bcdc56f94a4b3fb871db508ccf661a99f9f0",
+      "plan": "0b698af442357123e951df5323bcb87a93712ddf57034194b112c5b79303c3ac",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 7.62939453125e-06,
+      "U": 9.5367431640625e-07
+    },
+    "recomposed_source_score_max_error": 1.1444091796875e-05,
+    "recomposed_source_score_max_relative_error": 1.979984318722927e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 3.0517578125e-05,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 199.82592004499747,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-3-5/U/receipt.json",
+    "task": "machine-3-5",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "84e6d86b92ae0af5cc40e3f10021301e7db2c1c9763060ab4e5cb47ddcf8829a",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "14e2bc272dac01893a994837bb58b9817039127ec24fe4643a5acffa0da5e647",
+    "original_banks": {
+      "Z": "7418f60aa15aa31c12c59267eabe8cc9de8934367c82f524a8d68baed62e49d2",
+      "U": "ec2a68ee33e910b22e942c04aa724a3ad18170020b6b4882e31b516891efa004"
+    },
+    "bank": "b9f624acae514499fb0d7ec4f81b1aa77575677f56e1ebb5f1dd3b44c07874d7",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          9052,
+          23691
+        ]
+      },
+      "eligible": true,
+      "numeric": "03d425a22789cf05ebd101055ba2bcfc2baea2bc249f52cb6a71c4f475c1287a",
+      "plan": "2485e4cdcfab966c9bffe2449d3fa8dbdade64145a1c5d70055c749f1a0f4f41",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 1.9073486328125e-06,
+      "U": 9.5367431640625e-07
+    },
+    "recomposed_source_score_max_error": 1.9073486328125e-06,
+    "recomposed_source_score_max_relative_error": 2.3605574028806586e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 3.0517578125e-05,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 86.53133711100236,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-3-6/U/receipt.json",
+    "task": "machine-3-6",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "fa44ff271d28c6b6414f557d9c52802c37da9f5dc33c6606096ddb524eeddea9",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "a937487bd11b2e022ff0d54988d5f5f5452e785d81192f5b50d262de4dc5af7a",
+    "original_banks": {
+      "Z": "ddab0647db2331e3c98bbe1aae613b0f9c81f5f182e496e0eebad2fc7f10b5d1",
+      "U": "29cb8f24f921d5b99490374a29ed272ef47d8f4df6643915b392a11edeb1ce07"
+    },
+    "bank": "7a6c2053d6e61c499dea0f54cd65a04b654925e872c512f6cc223b6e6840efda",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          10730,
+          28726
+        ]
+      },
+      "eligible": false,
+      "numeric": "a0cf253473b19befe52ce368f6cae16217ef610f91ac0ba3550388c0c3937702",
+      "plan": "583921c346d0973e9865ebbead53293e962c56b89f7ca7285a6d582c7fd39523",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 3.814697265625e-06,
+      "U": 9.5367431640625e-07
+    },
+    "recomposed_source_score_max_error": 9.5367431640625e-07,
+    "recomposed_source_score_max_relative_error": 2.804705445669242e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 3.0517578125e-05,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 107.26626801800012,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-3-7/U/receipt.json",
+    "task": "machine-3-7",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "5af88232eacb6fc15ec54412f7c1097c6a0a843a9552cc2bc24ee9e723d8b007",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "44b91e295e412592e721b563f23386b7b31b83dd0f9fb8a032c084a9c6b751bd",
+    "original_banks": {
+      "Z": "ec1ed83221bd9b7b283a09be1e41969f81709afaf41e1679e6acc5de4c642c88",
+      "U": "37ea658a17cdfe71a799203ea7b20c16d2d635813cd707ccbde95e149508a226"
+    },
+    "bank": "eaf425cada8106c438c9862c8d4d04affa99a2746c5c16c3ac364c3656b0c013",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          10723,
+          28705
+        ]
+      },
+      "eligible": false,
+      "numeric": "bb7b0f1e178b9726d25d5af4748a1d1a3af827ccf4f85bbc8e13718d837afe7d",
+      "plan": "8f8e9b7a612bee56675083e6e872db50157d14dc5168a0c666bfb015d05e1531",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 9.5367431640625e-07,
+      "U": 9.5367431640625e-07
+    },
+    "recomposed_source_score_max_error": 1.430511474609375e-06,
+    "recomposed_source_score_max_relative_error": 2.3369653945337632e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 0.0009765625,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 106.64788781199604,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-3-8/U/receipt.json",
+    "task": "machine-3-8",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "4089d14951ec63453b0078db3a3b602fd6dabc0532778a40a6a0c0f65ac5402a",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "97bb6609f5156831d9ea0dc0345cff1fe839532d822e1e42f76919c91e29b82c",
+    "original_banks": {
+      "Z": "3e1df9b396defd2d20011390a700939058438a6cd618c97ae13141dfe07890b6",
+      "U": "de400f995b8c4a92e3e8642303842c78f02329698107427ffc2bc8248ccd0600"
+    },
+    "bank": "873030966d66d82b3f9d3b6ebc85a4c57ef0bd58688c8515757c71f5cfa22fb1",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          10723,
+          28704
+        ]
+      },
+      "eligible": false,
+      "numeric": "0a52af263a744f7425887dce6804de5f8f59dbe78d541560dfab9ca3241f77cd",
+      "plan": "8583013b6f8435f7f52dbd8789c01eece0e608f0b98500ab386359396b1cf2ce",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 3.814697265625e-06,
+      "U": 4.76837158203125e-07
+    },
+    "recomposed_source_score_max_error": 3.814697265625e-06,
+    "recomposed_source_score_max_relative_error": 2.374798526716404e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 3.0517578125e-05,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 243.18802546900406,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/machine-3-9/U/receipt.json",
+    "task": "machine-3-9",
+    "mode": "U",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "ee268b3006be43ac895aa5917da81b96a1d476a12cc16e7cfd6a966bf367c23e",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "96201a0b60534b4272194f543fc57b36014a0027439af6f6f2b30fd8521c642f",
+    "original_banks": {
+      "Z": "874c1058d6bd17e0de0ba2769b2dd60c76c085dddb37be58a56fe970269f02c7",
+      "U": "6fd1c90ec2282b701b0bac1f5472ec02a232c08f89b1323e29aaace41d196366"
+    },
+    "bank": "b4ba3fb06151fe9232eb1d8e2de75af7162c9373e5db24ce53be5d39cadaad1a",
+    "input": {
+      "origin": 0,
+      "panels": {
+        "query": [
+          10726,
+          28713
+        ]
+      },
+      "eligible": true,
+      "numeric": "2a8e50b3a5a7aa65129b90b658601e197893a5c8e92edff08222d9a00eb386cf",
+      "plan": "680bc7bb51a0ffe8922060c959ab96e0feddbbd3769c63370e920b0002ddaa91",
+      "channels": 38
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 4.76837158203125e-07,
+      "U": 2.384185791015625e-07
+    },
+    "recomposed_source_score_max_error": 4.76837158203125e-07,
+    "recomposed_source_score_max_relative_error": 2.498936453321221e-07,
+    "recomposition_numeric_guard": {
+      "atol": 1e-05,
+      "rtol": 1e-06,
+      "normal_or_anomaly_labels_used": false,
+      "scores_corrected": false
+    },
+    "reconstruction_recomposition_max_error": 0.000244140625,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 243.59090782600106,
+    "code": "3ce9b8273f9f9b5ce8b5739c31f2e2b3523ac425ab62f928abd1f46ff609f64b"
+  },
+  {
+    "path": "results/lag_masked_retained_increment_v1/swaps/SWAT/N/receipt.json",
+    "task": "SWAT",
+    "mode": "N",
+    "seed": 2025,
+    "purpose": "Frozen function swaps only; not a formal deployment version",
+    "source_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "target_checkpoint": "2f2770e983a5a1167b0e9ea42c80bb40a05f080c94dc423e01ac2df627c2b36b",
+    "source_state": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+    "target_state": "2e12c53fc643e3f2d4cbc4fe6536eaf1704cf9c982ac061e794b7d9599b9f91b",
+    "original_banks": {
+      "Z": "9a110999934cde0730911d27975af69177ba8d1de0897df9539a1d1fa158d63c",
+      "N": "76729606ae17f797e82272d9f140bc2932c0decb254fb2fe3feed3b9e8511044"
+    },
+    "bank": "ecb59b27aa973889f3d27c5bb46af65c28cd6913e53d6575b05808fc20328984",
+    "input": {
+      "origin": 495000,
+      "panels": {
+        "query": [
+          608634,
+          944856
+        ]
+      },
+      "eligible": true,
+      "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+      "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+      "channels": 31
+    },
+    "source_embedding_checkpoint": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "score_embedding": "Fixed source Z encoder.patch_embedding for all four diagnostic functions",
+    "target_native_score": "Auxiliary original target-embedding replay witness only",
+    "variants": [
+      "source_base_source_delta",
+      "target_base_target_delta",
+      "target_base_source_delta",
+      "source_base_target_delta"
+    ],
+    "source_target_frozen": true,
+    "states_unchanged": true,
+    "source_native_replay_errors": {
+      "Z": 9.5367431640625e-07,
+      "N": 4.76837158203125e-07
+    },
+    "recomposed_source_score_max_error": 9.5367431640625e-07,
+    "reconstruction_recomposition_max_error": 3.814697265625e-06,
+    "mask_pairs": 5,
+    "mask_seed": 1921605,
+    "window": 192,
+    "available": "Only at original window endpoint; unchanged QUERY axis",
+    "query_labels_read_during_extraction": false,
+    "batch": 64,
+    "forward_counts_per_mask_pair": {
+      "source_encoder": 2,
+      "source_read": 2,
+      "source_head": 4,
+      "target_encoder": 2,
+      "target_read": 2,
+      "target_head": 4
+    },
+    "seconds": 5486.780091995999,
+    "code": "1e414f4e768ca0f7e3c7996b9c78dbde739511629340c94c3db7c63b7b727f23"
+  }
+]

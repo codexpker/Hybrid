@@ -259,7 +259,12 @@ def mechanism_tables(receipts):
             t["model"] = "old_"+arm+"_"+name
             rows.append(t)
     all_rows = pd.concat(rows, ignore_index=True)
-    keys = ["model", "bank", "comparison", "unit"]
+    # The fixed regime() platform and generate() lag/weak records both use
+    # the literal 'propagated-clean'. They are different counterexamples.
+    # Existing bank registration fixes their noise values; do not pool them.
+    assert all_rows.noise.isin([.04,.4,.1]).all()
+    all_rows["family"] = np.where(all_rows.noise.eq(.1),"platform","lag_weak")
+    keys = ["model", "bank", "family", "comparison", "unit"]
     summary = all_rows.groupby(keys, dropna=False, sort=True).agg(
         strata=("AUC", "size"), AUC=("AUC", "mean"), paired_mean=("paired_mean", "mean"),
         mean_stratum_paired_median=("paired_median", "mean"), win=("win", "mean")).reset_index()

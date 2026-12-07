@@ -1,0 +1,23 @@
+% Absolute metrics use [0,1]. New and strict paired results use only network seed2025; no training-seed SD is invented. SMD averages all28 device metrics equally. Device dispersion is not seed dispersion. QUERY labels are post-seal explanation only.  
+\begin{tabular}{llrrrrrrrrrrlr}
+\toprule
+contrast & metric & devices & mean & median & min & max & wins & ties & losses & positive\_gain\_sum & top3\_positive\_gain\_share & top3\_positive\_devices & top3\_absolute\_change\_share \\
+\midrule
+retained\_U - base\_U & AP & 28 & -0.015407 & -0.001324 & -0.195606 & 0.138461 & 14 & 0 & 14 & 0.645795 & 0.561188 & machine-3-6,machine-3-5,machine-3-1 & 0.315889 \\
+retained\_U - base\_U & ROC\_AUC & 28 & 0.002790 & 0.006816 & -0.295791 & 0.076378 & 20 & 0 & 8 & 0.523290 & 0.411332 & machine-3-6,machine-3-2,machine-1-4 & 0.457028 \\
+retained\_U - base\_U & VUS\_PR & 28 & 0.023014 & 0.025136 & -0.186188 & 0.228843 & 19 & 0 & 9 & 1.369095 & 0.382448 & machine-3-6,machine-3-11,machine-2-5 & 0.269282 \\
+retained\_U - base\_U & VUS\_ROC & 28 & -0.005415 & 0.006212 & -0.438793 & 0.072231 & 20 & 0 & 8 & 0.442330 & 0.396329 & machine-3-2,machine-3-6,machine-2-2 & 0.571183 \\
+retained\_U - old\_full\_U & AP & 28 & -0.006623 & -0.003856 & -0.177570 & 0.191815 & 11 & 0 & 17 & 0.510338 & 0.645135 & machine-3-5,machine-3-8,machine-1-5 & 0.411703 \\
+retained\_U - old\_full\_U & ROC\_AUC & 28 & -0.018293 & -0.000427 & -0.499314 & 0.086949 & 14 & 0 & 14 & 0.246068 & 0.652024 & machine-2-2,machine-3-11,machine-3-7 & 0.693415 \\
+retained\_U - old\_full\_U & VUS\_PR & 28 & -0.009491 & -0.000040 & -0.111664 & 0.068314 & 14 & 0 & 14 & 0.424725 & 0.437994 & machine-3-7,machine-3-8,machine-2-2 & 0.272184 \\
+retained\_U - old\_full\_U & VUS\_ROC & 28 & -0.017548 & -0.000156 & -0.509214 & 0.092691 & 12 & 0 & 16 & 0.221763 & 0.701277 & machine-2-2,machine-3-7,machine-3-2 & 0.752089 \\
+retained\_U - retained\_S & AP & 28 & 0.000522 & -0.000006 & -0.092381 & 0.043116 & 14 & 0 & 14 & 0.164877 & 0.547357 & machine-1-6,machine-2-1,machine-1-3 & 0.518078 \\
+retained\_U - retained\_S & ROC\_AUC & 28 & 0.002565 & 0.000266 & -0.045907 & 0.042052 & 16 & 1 & 11 & 0.221750 & 0.490840 & machine-2-2,machine-2-1,machine-1-6 & 0.356406 \\
+retained\_U - retained\_S & VUS\_PR & 28 & 0.005667 & 0.000047 & -0.101033 & 0.172947 & 15 & 1 & 12 & 0.316069 & 0.751654 & machine-1-6,machine-2-1,machine-2-2 & 0.660626 \\
+retained\_U - retained\_S & VUS\_ROC & 28 & 0.005959 & 0.000237 & -0.018238 & 0.103478 & 16 & 1 & 11 & 0.230261 & 0.765453 & machine-1-6,machine-2-2,machine-2-1 & 0.600161 \\
+retained\_U - source\_Z & AP & 28 & 0.001103 & -0.000007 & -0.091635 & 0.043760 & 14 & 0 & 14 & 0.169244 & 0.526156 & machine-1-6,machine-2-1,machine-1-3 & 0.524312 \\
+retained\_U - source\_Z & ROC\_AUC & 28 & 0.002677 & 0.000343 & -0.046228 & 0.037659 & 17 & 1 & 10 & 0.224724 & 0.438030 & machine-2-2,machine-2-1,machine-1-6 & 0.332721 \\
+retained\_U - source\_Z & VUS\_PR & 28 & 0.006739 & 0.000268 & -0.099757 & 0.175262 & 17 & 1 & 10 & 0.330651 & 0.717459 & machine-1-6,machine-2-1,machine-2-2 & 0.661624 \\
+retained\_U - source\_Z & VUS\_ROC & 28 & 0.006275 & 0.000430 & -0.018409 & 0.105570 & 18 & 1 & 9 & 0.235898 & 0.726981 & machine-1-6,machine-2-2,machine-2-1 & 0.579172 \\
+\bottomrule
+\end{tabular}

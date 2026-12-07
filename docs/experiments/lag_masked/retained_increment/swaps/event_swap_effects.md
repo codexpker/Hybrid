@@ -1,0 +1,33 @@
+| task         | target_mode   | contrast                                                        |   events |   wins |   ties |   losses |   event_equal_mean_rank_change |   event_median_rank_change |
+|:-------------|:--------------|:----------------------------------------------------------------|---------:|-------:|-------:|---------:|-------------------------------:|---------------------------:|
+| PSM          | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |       50 |     11 |      0 |       39 |                      -0.034145 |                  -0.024549 |
+| SWaT         | N             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |       22 |      7 |      0 |       15 |                      -0.030622 |                  -0.034676 |
+| SWaT         | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |       22 |     12 |      0 |       10 |                      -0.031890 |                   0.007591 |
+| machine-1-1  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |        8 |      2 |      0 |        6 |                      -0.049598 |                  -0.059237 |
+| machine-1-2  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |        7 |      4 |      0 |        3 |                       0.004090 |                   0.000271 |
+| machine-1-3  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |        8 |      2 |      0 |        6 |                      -0.014315 |                  -0.021586 |
+| machine-1-4  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |       10 |      3 |      0 |        7 |                      -0.005281 |                  -0.006371 |
+| machine-1-5  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |        7 |      3 |      0 |        4 |                       0.004256 |                  -0.000874 |
+| machine-1-6  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |       18 |      3 |      0 |       15 |                      -0.191592 |                  -0.235804 |
+| machine-1-7  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |        7 |      4 |      0 |        3 |                       0.007200 |                   0.006419 |
+| machine-1-8  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |        9 |      5 |      0 |        4 |                       0.010954 |                   0.003209 |
+| machine-2-1  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |       11 |      5 |      0 |        6 |                      -0.001525 |                  -0.006939 |
+| machine-2-2  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |       11 |      9 |      0 |        2 |                       0.030141 |                   0.023785 |
+| machine-2-3  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |        6 |      3 |      0 |        3 |                       0.025677 |                   0.005960 |
+| machine-2-4  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |       12 |      4 |      0 |        8 |                      -0.014346 |                  -0.002505 |
+| machine-2-5  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |       14 |      9 |      0 |        5 |                      -0.001513 |                   0.001526 |
+| machine-2-6  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |        5 |      3 |      0 |        2 |                       0.066406 |                   0.032806 |
+| machine-2-7  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |       13 |     11 |      0 |        2 |                       0.035110 |                   0.017893 |
+| machine-2-8  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |        1 |      0 |      0 |        1 |                      -0.001626 |                  -0.001626 |
+| machine-2-9  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |       10 |      4 |      0 |        6 |                       0.001220 |                  -0.001804 |
+| machine-3-1  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |        1 |      1 |      0 |        0 |                       0.000073 |                   0.000073 |
+| machine-3-10 | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |        7 |      4 |      0 |        3 |                       0.002657 |                   0.000379 |
+| machine-3-11 | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |        3 |      2 |      0 |        1 |                       0.039178 |                   0.055491 |
+| machine-3-2  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |        8 |      3 |      0 |        5 |                      -0.020489 |                  -0.025937 |
+| machine-3-3  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |       16 |     10 |      0 |        6 |                       0.049327 |                   0.034979 |
+| machine-3-4  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |        5 |      0 |      0 |        5 |                      -0.341543 |                  -0.272529 |
+| machine-3-5  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |        9 |      5 |      0 |        4 |                      -0.007570 |                   0.000524 |
+| machine-3-6  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |        9 |      5 |      0 |        4 |                       0.009971 |                   0.000116 |
+| machine-3-7  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |        4 |      4 |      0 |        0 |                       0.043460 |                   0.042065 |
+| machine-3-8  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |        6 |      3 |      0 |        3 |                       0.007812 |                   0.000453 |
+| machine-3-9  | U             | B_target+Delta_Z minus B_target+Delta_target; fixed Z embedding |        1 |      1 |      0 |        0 |                       0.004560 |                   0.004560 |

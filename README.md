@@ -6,7 +6,7 @@
 
 已完成[完整方法外部比较与整合判断](docs/experiments/lag_masked/external_comparison/RESULTS.md)：CATCH/PCA的SWaT及完整SMD28均补齐；正常训练、冻结预训练/共享源、混合目标学习分面列四指标与真实可用时间，原轴及含CATCH共同轴分别保留。候选尚无整体外部领先。[五个冻结read更新权限对照](docs/experiments/lag_masked/read_permissions/REPORT.md)已完成：SWaT N部分恢复，U有指标取舍且未形成一致净收益，PSM变化很小；原弱变化/延迟没有稳定新增量。不把诊断旁路放入正式排名，不将旧F拼成已验证的新权限统一版本。本轮固定范围结束，不自动追加训练。
 
-当前执行[保留源读取重构增量的固定适配](docs/experiments/lag_masked/retained_increment/PROTOCOL.md)：冻结完整源教师，学生只学习基础重构；seed2025的PSM/SWaT/SMD28 U及共享S共31端点，旧权重函数交换并行。零步、固定增量和隔离检查已通过，实际检测结论待完整封存评价；旧F不改名，外部主表仍为汇报第一部分。
+已完成[保留源读取重构增量的固定适配](docs/experiments/lag_masked/retained_increment/RESULTS.md)：31个seed2025 U/S、全部SMD28、函数交换和原机制均已运行。冻结完整源函数确实固定Delta，PSM/SWaT主要挽回退化；SMD相对Z/S有小幅、不均匀的宏收益，但原完整U四项更好。规则仅保留为功能对照，不设为默认U，不自动扩展训练。[一页判断](docs/experiments/lag_masked/retained_increment/CONCLUSION.md) · [数学合同](docs/experiments/lag_masked/retained_increment/PROTOCOL.md)。外部Z保持原身份，旧F不拼接为新版本。
 
 历史对照：已完成完整4c父模型内的边际保持 rank2 创新相关开发：正常源 NLL 改善，PSM 公共 AP 有小幅正项，但 SWaT/SMD AP 下降，正确变量对应未超过固定打乱。双域 U 比自身 Z/S 略好；尚不足替换工作父模型。[完整结果](docs/experiments/innovation_correlation/RESULTS.md) · [模型定义](docs/experiments/innovation_correlation/METHOD.md) · [三张开发表](docs/experiments/innovation_correlation/TABLES.md)。不自动追加 F、种子或新矩阵。
 

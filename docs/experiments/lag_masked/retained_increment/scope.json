@@ -1,0 +1,21 @@
+{
+  "seed": 2025,
+  "training_endpoints": 31,
+  "shared_S": 1,
+  "target_U": 30,
+  "banks": 60,
+  "mechanism_endpoints": 31,
+  "SMD_devices": 28,
+  "new_F": false,
+  "new_N": false,
+  "new_source_pretraining": false,
+  "strict_pair_seed": 2025,
+  "training_seed_standard_deviation": "NA: one new training seed",
+  "query_labels_used_for_training": false,
+  "development_exposure": true,
+  "source_init": "one fixed full source selected endpoint for all targets",
+  "function_swaps": "Separate diagnostic readouts; not formal deployment results",
+  "teacher_inference_cost_included": true,
+  "job_process_seconds": 48828.58853331594,
+  "CPU_collection_seconds": 21.042735732997244
+}

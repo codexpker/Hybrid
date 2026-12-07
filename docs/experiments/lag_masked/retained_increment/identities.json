@@ -1,0 +1,2481 @@
+[
+  {
+    "endpoint": "U_PSM",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "PSM",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 654.5802064599993,
+    "checkpoint": "dee31b04d1fefd786b75feb57fe89e9155ae225711638398ebe4a6991ac3d9f7",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "b28fc50b73c45dea5842bf1db35e86a58a49b27e0ce6d67a98baf797911118b7"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.2938588559627533,
+        "head": 0.031803905963897705
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 5.31104040145874,
+        "head": 1.9158235788345337
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "e6730f6b9ce5cab5d5201be6a40b753d90e08194b7457ab754d14bd996251c8f"
+  },
+  {
+    "endpoint": "U_SWAT",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "SWAT",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 527.428980572,
+    "checkpoint": "d0649e4328a32e816b4dc6431f674c3f0549dfd7f2f30ea43567df28d2f359c0",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "f6213e8aaa98df62082f52765fbd625d7875d0b715f88bfd158f7bcd3971cd1c"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.8853628039360046,
+        "head": 0.02430187724530697
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 4.7765045166015625,
+        "head": 2.045156478881836
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "246ce0fa1fa36be1777fbac0790ddba3f1821f47c769cae32afeda453bb86d40"
+  },
+  {
+    "endpoint": "U_machine-1-1",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-1-1",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 536.6169347670002,
+    "checkpoint": "76449fa72479f68efb973b6d556cd72ed6b1dd2b9568e363f86cf673fd187644",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "5b96b70c44f400ad7c58132cf5c709fa8b9f7f605060497f6cef0f68cf96a786"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.9975531697273254,
+        "head": 0.06990000605583191
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 6.968717575073242,
+        "head": 3.854659080505371
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "40847d970c7dd678fabd26c423f76ed47c701e03f870177bd8a14f25a893c5f3"
+  },
+  {
+    "endpoint": "U_machine-1-2",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-1-2",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 546.6648610529992,
+    "checkpoint": "0d948beaafdfe561fbd8213ed5b71684a8cffa015b5dbf3e40fefcf723f9afe7",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "0cad8d0cd4b6451d74734b098e9080ca869de3291d28a3f35332178c1e3fa6ad"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.18911197781562805,
+        "head": 0.05590195208787918
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 5.72883415222168,
+        "head": 1.717745065689087
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "3b5e8025947a476fbd1f3be0aab0d45f121dac3880ac88ae2e2dbf56c5e1a18b"
+  },
+  {
+    "endpoint": "U_machine-1-3",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-1-3",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 533.2401727880024,
+    "checkpoint": "d46fe19119a157a7331455c5777abe9a094f681b16495e28fcb9e8f6bf01c7af",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "923002fe83fe78f8ddfe2d29a49ece8234def513dbdf89322032865fb875b382"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.9995639324188232,
+        "head": 0.02951154299080372
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 8.340003967285156,
+        "head": 5.715710639953613
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "9ead2617c0211f97e53a1445a5127a0a9c72eb2999e129318bd9ade8c1b9b89b"
+  },
+  {
+    "endpoint": "U_machine-1-4",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-1-4",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 554.5654258249997,
+    "checkpoint": "dee987e17ef5c1cfaf5f7f6385cad430fc6fcceaf473fb452969f4ea719e787c",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "f4d15ad789f91141c96d172b338b63a9b96af0cecf94d5a155518455431e7c9a"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.999413788318634,
+        "head": 0.03422173112630844
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 8.32010555267334,
+        "head": 5.851891040802002
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "2ea08d40933647cf8ce3ac047e098382af5a177c0e67ac3d82769d95fa716f6c"
+  },
+  {
+    "endpoint": "U_machine-1-5",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-1-5",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 575.2487599970009,
+    "checkpoint": "f2fbf5890887d9adf1cebd207b01f520ebf7990ad2a9bcc0346d00f8d044cff1",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "8512296a9d5547f1599edd5904f8d59fda21608e4ab46f6f93a4c9369357ddab"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.1476605087518692,
+        "head": 0.04327735677361488
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 12.383642196655273,
+        "head": 4.7069807052612305
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "e04f9e5a256c26c1508207957e8d3e94801e7753f252d2a3e45b885bbc3ef97c"
+  },
+  {
+    "endpoint": "U_machine-1-6",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-1-6",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 669.7936792229993,
+    "checkpoint": "b8aad95461d29ec5364d17e3c67f2ed4c4666bb407f4b1422ad3b98c3d970295",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "96cd7de92efd905a6f38a95f448f05d0cf8b3fb65ba73f0f67ae0baa20d28e2a"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.9949414134025574,
+        "head": 0.1004549190402031
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 9.171316146850586,
+        "head": 5.17168664932251
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "183aa2fd3ccd711f2d3b12f5a54859973c79311467506b120168484bb914d3f3"
+  },
+  {
+    "endpoint": "U_machine-1-7",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-1-7",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 667.9553352709991,
+    "checkpoint": "20801e8e32d41449fbe5c8c9eff14253fb2c5b5419a0ed80f3bf440abf19d065",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "9639a6795723402d36bcb1306d6e698b61d2fd24c90b9477c8df9a956de46b5f"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.27961334586143494,
+        "head": 0.019168034195899963
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 4.83696174621582,
+        "head": 2.362996816635132
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "751529c20b8098735bfb33e470f942ef2d980d3ecc311c28de56d360be0e873b"
+  },
+  {
+    "endpoint": "U_machine-1-8",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-1-8",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 688.586387334999,
+    "checkpoint": "2e4367aebe0b100b4614707517fd610f6fc7ce8dd9071445a771f358577a61aa",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "26244c747f4ddb6b1224e770c491d45f33912688ba262775940ee205f19aede9"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.1154865100979805,
+        "head": 0.019398663192987442
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 6.492712020874023,
+        "head": 0.890673041343689
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "8037503696282f616b8e4953f03e20e96d5e45953b79c1cf1b19687dfc5bbf80"
+  },
+  {
+    "endpoint": "U_machine-2-1",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-2-1",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 645.3897358859977,
+    "checkpoint": "693950ba78c63b4c3fb78790502aa8b3538bf6be17c3a926b1cdb461dee8145f",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "95063e324dc8e64e27c770780eb59957668d2aa499594a14c298048f6f22d411"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.2679119110107422,
+        "head": 0.09593040496110916
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 6.819500923156738,
+        "head": 1.624567985534668
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "827cc30ad40f438c34271c53add1d98d8ffb418a1739c03850f0e71a9f138b94"
+  },
+  {
+    "endpoint": "U_machine-2-2",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-2-2",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 636.116527266,
+    "checkpoint": "05a0900011e6a8bbeac11f72d7940792c39bc5cd6c23f5ba9ce17b2796344dc5",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "f53bab724562aaf9fe25b9d7f3cb5f717c14b6ff2cadfac918c6cb3b78c126dd"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.17476941645145416,
+        "head": 0.015538174659013748
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 12.352665901184082,
+        "head": 4.627664566040039
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "28a497f8f2de7d823a1fe3240b1cf773ae9f8bb26daeeca435d8c00d07e31d75"
+  },
+  {
+    "endpoint": "U_machine-2-3",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-2-3",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 594.7901612159985,
+    "checkpoint": "296d8c74983b3ebbad7e9b5268be376043bbee51ab818f33794365cab12152de",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "894d9759741639fd6c7fcdd57dd8fb18b6c4ab51a06adacd658d5751cea10981"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.1624816358089447,
+        "head": 0.01803867518901825
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 3.6005067825317383,
+        "head": 0.449952632188797
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "98230ce796cc75e424f80f9495ed55dc37469b0ecde7d92ef519cd093c136a2d"
+  },
+  {
+    "endpoint": "U_machine-2-4",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-2-4",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 645.8150713059949,
+    "checkpoint": "5630794c785acd24f021abfb285337ed31e8f9708f971275cf34111c612355cd",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "e7acaaa4913de9623909af21a5f462bd4366114428bc896b2f5e792af0e17975"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.09388978779315948,
+        "head": 0.019775835797190666
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 7.462693214416504,
+        "head": 1.2895320653915405
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "415a0810ec52ff146c93054c3fa19513bf098fe2552106c54f5f4c37f791ae36"
+  },
+  {
+    "endpoint": "U_machine-2-5",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-2-5",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 634.2005501050007,
+    "checkpoint": "b3cfe458d9132c47b46d2d63a5af36eb1bc33c76bf85655a1757492bcf5b8d4e",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "8f30caef5df1b2f9b1ed1c03038bd6d90ef75bb6432a6247771198af4135531e"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.1482585072517395,
+        "head": 0.014969006180763245
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 5.114660263061523,
+        "head": 0.595245361328125
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "6278148936d872bd194e6067a61113d86eeceaabd06099cdb46d3973037153ad"
+  },
+  {
+    "endpoint": "U_machine-2-6",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-2-6",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 582.636168432,
+    "checkpoint": "55ab7b7f91537306fa5c47c6951ee1042ad701110fb05185ad85b075bc6c152b",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "60483d0b1a8ef5c8905296b720dfb6c229e17c5382c9839677cc97276eceec0d"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.9980373382568359,
+        "head": 0.06260643154382706
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 5.534075736999512,
+        "head": 2.7400708198547363
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "8ac4b848d6fad7e64591f502a4fca6245c99035d2e7e5edad63761ddf0661f24"
+  },
+  {
+    "endpoint": "U_machine-2-7",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-2-7",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 612.2053244199997,
+    "checkpoint": "c0248369e929c4f70db49a9333f248556e43876e8ea794cfe792a1f694213f28",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "3e461b5331283d3ab189386b07b3b8b04f7ad792da6347c7bf8e51ba82409a42"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.08210141211748123,
+        "head": 0.01486606802791357
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 5.475196838378906,
+        "head": 0.6201547980308533
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "057aeb9ab4e36564618bc7c802269052a67ad9759470335fe193323bb999f03a"
+  },
+  {
+    "endpoint": "U_machine-2-8",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-2-8",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 590.9974103850036,
+    "checkpoint": "ce36b59b8aef44fc5f091ef416f04a0423b4cd31728757353db865ab57c8180b",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "f1a89daa7a1d9e427834046fe6bff6b0d48fbc5b24c1b2e3fcfdae90e5540691"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.5579421520233154,
+        "head": 0.040249619632959366
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 6.349982261657715,
+        "head": 2.37309193611145
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "12baeae938bb8358729cebed86ce4a63050c41347982dddf766f7a5a37f90394"
+  },
+  {
+    "endpoint": "U_machine-2-9",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-2-9",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 588.096178011001,
+    "checkpoint": "b0600aecac94e6eacbf8362569b207f6238408eee461d4e5827e2fe7e2498088",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "ddb5f2ec084b83e7edace7ca055687b9f6588b362e6f83fd5e8faefcb6e6e1c0"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.4105384051799774,
+        "head": 0.020121611654758453
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 6.495838165283203,
+        "head": 4.01741886138916
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "bffa9fb07a088b1591360f6b8e156faf402b3404f4207feb01872d9fe6fb6b47"
+  },
+  {
+    "endpoint": "U_machine-3-1",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-3-1",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 645.0756132410024,
+    "checkpoint": "f31c683173f8f4336869bc9e127dd0c3ce785c99bdead967147852c57e0979b5",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "0b0d4135d3719a98c898c9f793a4ff3791db9b85e743b4d321de8fcc0a2349ae"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.8696340322494507,
+        "head": 0.10759761184453964
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 6.2949934005737305,
+        "head": 1.2512463331222534
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "3c3627a71f6025b097324bc0d48df4644b3edf931492447a96a7ebf3d7bda923"
+  },
+  {
+    "endpoint": "U_machine-3-10",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-3-10",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 662.1327901049954,
+    "checkpoint": "652bb8e1897fb0e6353b6a29be480fae68e8f6a400c6c156e404bc0f3cb17306",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "f3b0461862cd436e2a30caf22668c6d52e4e7b5509cf077da1cddd05bd5a885d"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.1337120085954666,
+        "head": 0.014119891449809074
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 5.961243152618408,
+        "head": 0.7522556781768799
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "1389793bd3bacf680dca1c3be809f718c62c02a9491fc1f7487817c84afe296c"
+  },
+  {
+    "endpoint": "U_machine-3-11",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-3-11",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 583.745132940996,
+    "checkpoint": "7e2801a7d6daaa7073dec385c8461228d7beb57f721e856b472aee78b1e28ffe",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "24a8028714cf7fac7a02cfee58b699e61cd10acef905e8efba26b3f2dce4e0a5"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.41199496388435364,
+        "head": 0.026520008221268654
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 5.189768314361572,
+        "head": 2.7374210357666016
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "d5ff2d60019c3d779d8db680a9814d06d0a211f908c0e742c7199ad42f06fc26"
+  },
+  {
+    "endpoint": "U_machine-3-2",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-3-2",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 646.2462581599975,
+    "checkpoint": "b5036d0e308a8049ab1a77f82349067d3bb957f9c8131d884e0d3c21a533225d",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "62ac3a3a7008dd1088b741c81557256951cee15d5657675ec0b43aab5e07e6ae"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.2159041464328766,
+        "head": 0.018998024985194206
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 6.0179243087768555,
+        "head": 2.2955429553985596
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "c4cfc36a3c87db6d4c54451945478c36fc9b0159c7cc6992b400c0b4f885e301"
+  },
+  {
+    "endpoint": "U_machine-3-3",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-3-3",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 579.1648124240019,
+    "checkpoint": "1542d64290489ae1723cd9255df30d519cdf3ae272d4441395aae6534077f1f7",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "5228192510386050a416ddb976d0fa4eb956bd60605a1570c4f44aec783a8ccd"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.13751375675201416,
+        "head": 0.014210156165063381
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 5.646993637084961,
+        "head": 0.7000210881233215
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "d650038872228668580eababe88b6fe1370bb7f8fb9020265e5b7ded5cb22758"
+  },
+  {
+    "endpoint": "U_machine-3-4",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-3-4",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 633.1108888680028,
+    "checkpoint": "ac84b0164553d32cc963b443adface2a15ee35f6d2dcea7e77e678f52df14e9b",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "29379651264c9aef19d08e1899e4603af55500f3e7d07f00daa8698e978ce27f"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.970069944858551,
+        "head": 0.2428256869316101
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 11.860404968261719,
+        "head": 6.84867000579834
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "7697116286491405388b45686ea33b15e2dcf208b089f8b2ccc59e5dd0bd93eb"
+  },
+  {
+    "endpoint": "U_machine-3-5",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-3-5",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 629.8365864260049,
+    "checkpoint": "bf0bf80cc0234a186dcab525023f4aa4b1e5ff630577ed4a53a843629d364ec1",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "eeb289f7585eabf44cc33f8f0dc18cc87e71d6332316932605f117934f7be2f2"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.09300264716148376,
+        "head": 0.016741422936320305
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 5.836130619049072,
+        "head": 1.9724900722503662
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "6870323bd796f12d889c419bcbb4a1c6f3efc32d2ea2a663222a22b291ea4539"
+  },
+  {
+    "endpoint": "U_machine-3-6",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-3-6",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 646.5664593379988,
+    "checkpoint": "2e9a12aaf4674d744d7b1b8b05bffbeb38bd5ac8eba874998d4c2f70e3f5791e",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "6d806a0b47d1d7cbcd70793ec8f6ac13914c7d331087531028166411e99bb9af"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.5101954936981201,
+        "head": 0.058602768927812576
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 5.122771263122559,
+        "head": 1.0923845767974854
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "a4a06215d847c47121926c9c1b74b3dcdea9f4e021dae5aa8cb8c8cdc94dcd65"
+  },
+  {
+    "endpoint": "U_machine-3-7",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-3-7",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 654.9382826220026,
+    "checkpoint": "1064d5ecfa0ed76a944867fa9c3a74121da5c3da3e820023f0b9ed57ccbca1fc",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "308198a4160646e72f3ceb760eb6111d76ce193ae01734556d79c0f2a26ae1e7"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.09303127229213715,
+        "head": 0.026572000235319138
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 5.856019020080566,
+        "head": 2.032397747039795
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "35388cd66382aa59fe6fb91a4a5eefee569c816911e48bd597c678704a0f74df"
+  },
+  {
+    "endpoint": "U_machine-3-8",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-3-8",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 613.8337868480012,
+    "checkpoint": "298cc9717b8511622bda141ef8f29fae72423b45c85a39b809bd89ffef1d2429",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "d323f6ba169505cc0e95ffbd5c90217ff836b3a27cb8e7e5eafc2e98508c7c1e"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.20770049095153809,
+        "head": 0.019647330045700073
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 7.017618179321289,
+        "head": 3.9935302734375
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "6e5691208851d8d14fa5221434dc16d53c2aee2acf5d25120cceb7ffd83d1397"
+  },
+  {
+    "endpoint": "U_machine-3-9",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "U",
+    "task": "machine-3-9",
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 643.4891346379954,
+    "checkpoint": "1afa770466513b49430a534a47c622d5859ef04e19bb06b15b21c6a0087ec644",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6",
+        "target_U_FIT": "7f5aa44efb04f26650ca58dd2ca1d5fb811b245141562bd7a410753274670780"
+      },
+      "target_forward_absent": false,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 32130,
+          "student_head_views": 32130,
+          "teacher_encoder_views": 32130,
+          "teacher_read_views": 32130,
+          "teacher_head_views": 64260
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.9935799241065979,
+        "head": 0.11312328279018402
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 6.386076927185059,
+        "head": 1.3408361673355103
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "bd482c4b90b92787f571ee28a3b54132da9062ac8c31673eb8aa94da91a1b5a9"
+  },
+  {
+    "endpoint": "S",
+    "seed": 2025,
+    "arm": "full",
+    "mode": "S",
+    "task": null,
+    "steps": 2000,
+    "parent": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "reference_z": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "initialization": "source checkpoint 8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "rank_scale": null,
+    "seconds": 290.26412620599876,
+    "checkpoint": "aa94dc24cff4252f1d2db156b12c4a33da1e912282e78823982976ba6dbf7400",
+    "target_labels_read": false,
+    "update_rule": "retain_increment",
+    "support_qualification": null,
+    "witness": {
+      "update_rule": "retain_increment",
+      "source_sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "teacher_before": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_excluded_from_optimizer": true,
+      "panel_inputs": {
+        "TEP": "affa933156df922de23175038a86c273501ea2266354cca636fc694dc5f30316",
+        "HAI": "8d6635f7b2af54ffa0902463c030907dfb47491a20603a3eb3cacf68ccbb12f6"
+      },
+      "target_forward_absent": true,
+      "computation": {
+        "update_rule": "retain_increment",
+        "resident_parameters": 350613,
+        "trainable_parameters": 170080,
+        "teacher_parameters": 180533,
+        "student_parameters": 170080,
+        "per_mask_pair": {
+          "student_encoder": 2,
+          "student_head": 2,
+          "teacher_encoder": 2,
+          "teacher_read": 2,
+          "teacher_head": 4
+        },
+        "per_five_pair_score": {
+          "student_encoder": 10,
+          "student_head": 10,
+          "teacher_encoder": 10,
+          "teacher_read": 10,
+          "teacher_head": 20
+        },
+        "teacher_dropout": "Always eval: all teacher dropout disabled, no random draws",
+        "student_dropout": "Original encoder/head p=0.2 during training; eval during scoring",
+        "teacher_RNG": "Deterministic eval computation; independent of and does not advance student RNG",
+        "score_embedding": "Student encoder.patch_embedding for both observed and reconstructed patches",
+        "teacher_counts": {
+          "student_encoder_views": 16090,
+          "student_head_views": 16090,
+          "teacher_encoder_views": 16090,
+          "teacher_read_views": 16090,
+          "teacher_head_views": 32180
+        }
+      },
+      "fresh_adam": true,
+      "initial_student_and_teacher_exact_source": true,
+      "zero_step_score_max_error": 2.9802322387695312e-08,
+      "first_observed_step": 1,
+      "clipped_gradient_norms": {
+        "encoder": 0.047998543828725815,
+        "head": 0.011402860283851624
+      },
+      "teacher_after": "638675e7f95f2c1339a536cf31d4c7f8692ff7d95a0a1e6fad015b7c73567883",
+      "teacher_unchanged": true,
+      "teacher_gradients_none": true,
+      "student_update_l2": {
+        "encoder": 4.437668323516846,
+        "head": 0.7574903964996338
+      },
+      "steps": 2000,
+      "fixed_panel_increment_max_error": 0
+    },
+    "witness_sha256": "978f086028840ec16b09a5f9a2b5d159281bf65479ba4a31aba1b8698f22f858"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "all_fixed_jobs": 153,
+  "collections": [
+    {
+      "module": "retained_results",
+      "exit_code": 0,
+      "seconds": 23.07441597500292,
+      "log": "results/lag_masked_retained_increment_v1/retained_results_collection.log"
+    },
+    {
+      "module": "retained_swap",
+      "exit_code": 0,
+      "seconds": 15.121968564999406,
+      "log": "results/lag_masked_retained_increment_v1/retained_swap_collection.log"
+    }
+  ],
+  "no_new_training": true,
+  "no_new_forward": true,
+  "waiting_seconds_not_compute": 2800.7916792722535,
+  "finished": 1796650347.177214
+}
