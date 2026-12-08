@@ -1,0 +1,68 @@
+[
+  {
+    "cell": "M1",
+    "task": "PSM",
+    "shape": [
+      4,
+      192,
+      25
+    ],
+    "dropout_calls": 26,
+    "RNG_state_equal": true
+  },
+  {
+    "cell": "M1",
+    "task": "SWAT",
+    "shape": [
+      4,
+      192,
+      31
+    ],
+    "dropout_calls": 26,
+    "RNG_state_equal": true
+  },
+  {
+    "cell": "M1",
+    "task": "machine-1-1",
+    "shape": [
+      4,
+      192,
+      38
+    ],
+    "dropout_calls": 26,
+    "RNG_state_equal": true
+  },
+  {
+    "cell": "R1",
+    "task": "PSM",
+    "shape": [
+      4,
+      192,
+      25
+    ],
+    "dropout_calls": 26,
+    "RNG_state_equal": true
+  },
+  {
+    "cell": "R1",
+    "task": "SWAT",
+    "shape": [
+      4,
+      192,
+      31
+    ],
+    "dropout_calls": 26,
+    "RNG_state_equal": true
+  },
+  {
+    "cell": "R1",
+    "task": "machine-1-1",
+    "shape": [
+      4,
+      192,
+      38
+    ],
+    "dropout_calls": 26,
+    "RNG_state_equal": true
+  }
+]

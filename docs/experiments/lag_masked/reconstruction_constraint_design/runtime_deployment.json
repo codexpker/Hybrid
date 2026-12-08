@@ -1,0 +1,21 @@
+{
+  "published_commit": "aeba1792391058ae5aeca4702128f1503d49c67d",
+  "phase": "initial source/S deployment; target RNG repair subsequently recorded separately",
+  "current_registration": "runtime_registration.json",
+  "target_RNG_repair": "runtime_rng_resume.json",
+  "deployment": "file-hash-verified package, not a git checkout",
+  "initial_training_modules_unchanged": true,
+  "torch": "2.12.0+cu130",
+  "cuda": "13.0",
+  "python": "3.12.13",
+  "runtime_source_files": {
+    "projection_contract.py": "851f3050bfe84fddbde3c34c71aa8ceaa1c755392a4fba6495e27341e62c6374",
+    "projection_contract_checks.py": "64f6a7a0a79afe3ba32bbf1744a7365ebf82d2424953be422ac64f5909ef0cd3",
+    "projection_run.py": "7f3098d3efda0250a6b896547fd7fa3df61add60bbacdf4f4c2599a181e6979d"
+  },
+  "postlaunch_reporting_only_modules": {
+    "projection_results.py": "1be1211904665f625fc3d620698ad86e70cc5bb50d2d0739670d9e4af0070f29",
+    "projection_probe.py": "de67e4e19907b1d7c0a34322bf87a6559555d257e9a9e0b3b6d72c1db7c45eae"
+  },
+  "scientific_model_engine_and_helper_not_modified_after_launch": true
+}

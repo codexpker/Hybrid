@@ -86,6 +86,11 @@ def term(model,snapshot,x,g,a0,normal,mask=None):
     base=model(x,mask) if normal else None
     z=source_fourier_proposals(x,g) if normal else x
     q=projection_terms(model,snapshot,z,mask,a0)
+    if not normal:
+        # J is deterministic, but subsequent target masks must follow the exact
+        # archived ordinary-forward RNG plan, including its dropout draws.
+        from .projection_rng import preserve_normal_dropout_rng
+        preserve_normal_dropout_rng(model,x,mask)
     with torch.no_grad():
         distance=(q['first'].detach()-q['second_live'].detach()).abs().flatten(1).mean(1)/q['cap']
         stats=dict(I=float(q['idem'].detach()),T=float(q['tight'].detach()),J=float(q['loss'].detach()),

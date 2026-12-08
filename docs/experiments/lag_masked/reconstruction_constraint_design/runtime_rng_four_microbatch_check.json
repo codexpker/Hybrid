@@ -1,0 +1,44 @@
+[
+  {
+    "cell": "M1",
+    "task": "PSM",
+    "four_microbatch_masks_equal": true,
+    "post_backward_CUDA_RNG_equal": true,
+    "CPU_RNG_equal": true
+  },
+  {
+    "cell": "M1",
+    "task": "SWAT",
+    "four_microbatch_masks_equal": true,
+    "post_backward_CUDA_RNG_equal": true,
+    "CPU_RNG_equal": true
+  },
+  {
+    "cell": "M1",
+    "task": "machine-1-1",
+    "four_microbatch_masks_equal": true,
+    "post_backward_CUDA_RNG_equal": true,
+    "CPU_RNG_equal": true
+  },
+  {
+    "cell": "R1",
+    "task": "PSM",
+    "four_microbatch_masks_equal": true,
+    "post_backward_CUDA_RNG_equal": true,
+    "CPU_RNG_equal": true
+  },
+  {
+    "cell": "R1",
+    "task": "SWAT",
+    "four_microbatch_masks_equal": true,
+    "post_backward_CUDA_RNG_equal": true,
+    "CPU_RNG_equal": true
+  },
+  {
+    "cell": "R1",
+    "task": "machine-1-1",
+    "four_microbatch_masks_equal": true,
+    "post_backward_CUDA_RNG_equal": true,
+    "CPU_RNG_equal": true
+  }
+]

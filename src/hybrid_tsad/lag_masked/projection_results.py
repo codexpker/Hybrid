@@ -11,6 +11,32 @@ from .retained_results import table
 
 METRICS=['AP','ROC_AUC','VUS_PR','VUS_ROC']
 
+def validate_references():
+    """No labels: archived banks/weights/plans must still match current inputs."""
+    from . import engine
+    from .data import Source
+    _,plan_sha=Source().schedule(SEED,'adapt',2000,8)
+    rows=[]
+    for cell,oldarm in [('M0','base'),('R0','full')]:
+        source=engine.model_path(SEED,oldarm)/'selected.pt';source_sha=digest(source)
+        for task in tasks():
+            t=Target(task)
+            for mode in ('Z','U','S'):
+                folder=bank(cell,task,mode);cfg=json.loads((folder/'receipt.json').read_text())
+                expected_panels=t.panels if mode=='Z' else {'query':t.panels['query']}
+                assert cfg['input']['panels']==expected_panels
+                assert cfg['input']['numeric']==t.identity['numeric'] and cfg['input']['plan']==t.identity['plan']
+                assert cfg['window']==192 and cfg['mask_pairs']==5 and not cfg.get('intervention')
+                parent=source if mode=='Z' else engine.model_path(SEED,oldarm,mode,None if mode=='S' else task)/'final.pt'
+                assert cfg['parent']==digest(parent)
+                if mode!='Z':
+                    done=json.loads((parent.parent/'done.json').read_text())
+                    assert done['steps']==2000 and done['plan']==plan_sha and done['reference_z']==source_sha
+                assert cfg['bank']==digest(folder/'scores.npz')
+                rows.append(dict(cell=cell,task=task,mode=mode,parent=cfg['parent'],bank=cfg['bank'],input=t.identity['numeric'],plan=t.identity['plan'],panels=expected_panels))
+    write(ROOT/'reference_bank_reuse.json',dict(compatible=True,count=len(rows),rows=rows,labels_read=False))
+    return rows
+
 def source_diagnostics(out):
     """Fixed FIT/SELECT panel, selected AND final; CPU, no fitting/target input."""
     import torch
@@ -19,11 +45,14 @@ def source_diagnostics(out):
     from .model import MaskedDetector
     from .data import Source
     torch.set_num_threads(1);src=Source();a0=calibrate()['a0'];rows=[]
-    for cell in ('M1','R1'):
-        initial=torch.load(path(cell)/'initial.pt',map_location='cpu',weights_only=False)['model']
+    from . import engine
+    for cell in ('M0','M1','R0','R1'):
+        network_arm='base' if cell.startswith('M') else 'full'
+        source_path=(engine.model_path(SEED,network_arm) if cell in ('M0','R0') else path(cell))
+        initial=torch.load(source_path/'initial.pt',map_location='cpu',weights_only=False)['model']
         for endpoint in ('selected','final'):
-            cp=path(cell)/(endpoint+'.pt');cfg=torch.load(cp,map_location='cpu',weights_only=False)
-            model=MaskedDetector(arm(cell));model.load_state_dict(cfg['model']);model.eval();snapshot=current_copy(model)
+            cp=source_path/(endpoint+'.pt');cfg=torch.load(cp,map_location='cpu',weights_only=False)
+            model=MaskedDetector(network_arm);model.load_state_dict(cfg['model']);model.eval();snapshot=current_copy(model)
             movements={}
             for group in ('encoder','read','head'):
                 v=[(p-initial[n]).square().sum() for n,p in model.state_dict().items() if n.startswith(group+'.') and p.is_floating_point()]
@@ -66,6 +95,13 @@ def contrasts(panel):
 def collect():
     spec=jobs();missing=[j['id'] for j in spec if not Path(j['output']).exists()]
     assert not missing,'No label-side evaluation before ALL registered seals: '+str(missing[:12])
+    for cell in ('M1','R1'):
+        for p in (ROOT/cell/'models').rglob('done.json'):
+            meta=json.loads(p.read_text())
+            assert meta['steps']==(4000 if meta['mode']=='source' else 2000)
+            assert meta['seed']==SEED and meta['query_labels_read'] is False
+            assert meta['a0']==json.loads((ROOT/'calibration.json').read_text())['a0']
+    validate_references()
     from ..native_fraction.revision_metrics import measure
     from ..native_fraction.measure import labels
     receipts=[];descriptors=[];identities=[]
@@ -106,8 +142,12 @@ def collect():
     entity['domain']=entity.task.where(~entity.task.str.startswith('machine-'),'SMD');absolute=[]
     for (panel,domain,model),g in entity.groupby(['panel','domain','model']):
         expected=28 if domain=='SMD' else 1;assert len(g)==expected
-        absolute.append(dict(panel=panel,domain=domain,model=model,seed=SEED,devices=expected,permission='shared normal source Z' if model.endswith('_Z') else ('source-only continuation' if model.endswith('_S') else 'mixed unlabeled U plus normal source replay'),**g[METRICS].mean().to_dict()))
-    table(out,'absolute',absolute);pairs=[]
+        absolute.append(dict(panel=panel,domain=domain,model=model,seed=SEED,devices=expected,permission='shared normal source Z' if model.endswith('_Z') else ('source-only continuation' if model.endswith('_S') else 'mixed unlabeled U plus normal source replay'),preprocessing='unchanged frozen preprocessing; original input/scaler binding',availability='W192 window endpoint; five fixed complementary masks',**g[METRICS].mean().to_dict()))
+    table(out,'absolute',absolute)
+    absolute_frame=pd.DataFrame(absolute)
+    table(out,'table1_public',absolute_frame[absolute_frame.panel.eq('public')])
+    table(out,'table2_query',absolute_frame[absolute_frame.panel.eq('query')])
+    pairs=[]
     for (panel,task),g in entity.groupby(['panel','task']):
         indexed=g.set_index('model')
         for left,right in contrasts(panel):
@@ -125,16 +165,97 @@ def collect():
             row.update({k+'_device_median':np.median(v),k+'_wins':int((v>1e-12).sum()),k+'_ties':int((np.abs(v)<=1e-12).sum()),k+'_losses':int((v< -1e-12).sum()),k+'_positive_top3_share':np.sort(pos)[-3:].sum()/pos.sum() if pos.sum() else np.nan})
         paired.append(row)
     table(out,'paired_summary',paired)
-    mechanisms=[];risks=[];cost=[]
+    paired_frame=pd.DataFrame(paired)
+    table(out,'table2_query_differences',paired_frame[paired_frame.panel.eq('query')])
+    table(out,'table3_source_reading',paired_frame[paired_frame.panel.eq('public')])
+    mechanisms=[];risks=[];cost=[];training_parts=[]
     for cell in ('M1','R1'):
         for p in (ROOT/cell/'mechanisms').rglob('metrics.csv'):
             q=pd.read_csv(p);q['cell']=cell;q['endpoint_name']=p.parent.name;q['family']=np.where(q.noise.eq(.1),'platform','lag_weak');mechanisms.append(q)
         for p in (ROOT/cell/'models').rglob('curve.json'):
             for row in json.loads(p.read_text()):risks.append(dict(cell=cell,**row))
+        for p in (ROOT/cell/'models').rglob('fit.jsonl'):
+            for line in p.read_text().splitlines():
+                record=json.loads(line)
+                for role in sorted({v['role'] for v in record['parts']}):
+                    parts=[v for v in record['parts'] if v['role']==role]
+                    row=dict(cell=cell,endpoint=p.parent.name,step=record['step'],seconds=record['seconds'],grad=record['grad'],role=role)
+                    for key in sorted(set().union(*(v.keys() for v in parts))-{'role'}):
+                        vals=[v[key] for v in parts if v.get(key) is not None]
+                        row[key]=float(np.mean(vals)) if vals else np.nan
+                    training_parts.append(row)
+    # Reuse only extant, version-compatible original mechanisms. Missing archived
+    # comparisons stay explicit; they do not create new jobs or substitute banks.
+    missing_reference_mechanisms=[]
+    for cell,network_arm in [('M0','base'),('R0','full')]:
+        base=Path('results/lag_masked_v1/mechanisms')/str(SEED)/network_arm
+        expected=['Z','S']+['U_'+t for t in tasks()]
+        for tag in expected:
+            p=base/tag/'metrics.csv'
+            if not p.exists():missing_reference_mechanisms.append(dict(cell=cell,endpoint=tag,reason='no archived mechanism result; no extra job automatically added'));continue
+            cfg=json.loads((p.parent/'receipt.json').read_text())
+            oldroot=Path('results/lag_masked_v1/models')/str(SEED)/network_arm
+            cp=oldroot/'source/selected.pt' if tag=='Z' else oldroot/tag/'final.pt'
+            assert cfg['checkpoint']==digest(cp) and cfg['footprint']==192 and cfg['seed']==SEED
+            assert cfg['scores']==digest(p.parent/'scores.npz')
+            q=pd.read_csv(p);q['cell']=cell;q['endpoint_name']=tag;q['family']=np.where(q.noise.eq(.1),'platform','lag_weak');mechanisms.append(q)
+        c=Path('results/lag_masked_v1/models')/str(SEED)/network_arm/'source/curve.json'
+        for row in json.loads(c.read_text()):risks.append(dict(cell=cell,**row))
     for p in (ROOT/'queue').glob('*.completed.json'):
-        q=json.loads(p.read_text());cost.append(dict(job=q['job']['id'],kind=q['job']['kind'],seconds=q['seconds'],worker=q['worker']))
+        q=json.loads(p.read_text());cost.append(dict(job=q['job']['id'],kind=q['job']['kind'],seconds=q['seconds'],worker=q['worker'],attempt_status='formal_complete'))
+    for p in (ROOT/'attempt_history').rglob('*.completed.json'):
+        q=json.loads(p.read_text());cost.append(dict(job=q['job']['id'],kind=q['job']['kind'],seconds=q['seconds'],worker=q['worker'],attempt_status='preserved_pre_RNG_alignment'))
     table(out,'mechanisms',pd.concat(mechanisms,ignore_index=True));table(out,'normal_source_risks',risks);table(out,'costs',cost)
+    (out/'TABLES.md').write_text(
+        '# 四组固定开发表\n\n外部位置首先保留原external_comparison完整方法主表及训练/预处理/可用时间权限；本包内部四臂不替代外部比较。\n\n'
+        '1. [公开四臂绝对值](table1_public.md)，原外部主表路径为../external_comparison/README.md。\n'
+        '2. [同轴目标学习绝对值](table2_query.md)与[严格配对](table2_query_differences.md)。\n'
+        '3. [源目标和读取作用](table3_source_reading.md)，交互仅描述效果，不作AP加法归因。\n'
+        '4. [原机制全部分层](mechanisms.md)、[正常源SELECT风险](normal_source_risks.md)、'
+        '[固定FIT/SELECT及选中/终点诊断](source_fixed_panel_diagnostics.md)、[训练项轨迹CSV](training_parts.csv)。\n\n'
+        '全部表同步CSV/Markdown/LaTeX；SMD逐机后等权28台，单种子无训练种子SD，旧F不改名，已有开发暴露保留。\n',encoding='utf-8')
+    pd.DataFrame(training_parts).to_csv(out/'training_parts.csv',index=False)
     write(out/'identities.json',identities);write(out/'completion.json',dict(complete=True,training=94,banks=210,seed=2025,devices=28,no_new_F=True,all_events_retained=True,source_mixture_labels_not_used=True,cost_process_hours=sum(c['seconds'] for c in cost)/3600,postseal=True))
+    write(out/'archived_mechanism_coverage.json',dict(missing=missing_reference_mechanisms,no_new_baseline_training_or_matrix=True))
+    report=['# 固定核心包整组事实判断（自动生成，待人工复核）','',
+        '完整方法的外部位置先见原external_comparison主表；本包没有重训外部方法。以下只报告seed2025、原轴的匹配结果，不补造训练种子标准差。',
+        '','## 1．源目标与新增读取','']
+    aps=pd.DataFrame(absolute)
+    for domain in ('PSM','SWAT','SMD'):
+        g=aps[aps.domain.eq(domain)&aps.panel.eq('public')].set_index('model')
+        report.append('**'+domain.replace('SWAT','SWaT')+'**：')
+        for left,right in [('M1_Z','M0_Z'),('R1_Z','R0_Z'),('R1_Z','M1_Z')]:
+            report.append('- '+left+' − '+right+'：'+', '.join(k+' '+format(float(g.loc[left,k]-g.loc[right,k]),'+.6f') for k in METRICS)+'。')
+    report.extend(['','## 2．目标数据及学习规则',''])
+    for domain in ('PSM','SWAT','SMD'):
+        g=aps[aps.domain.eq(domain)&aps.panel.eq('query')].set_index('model')
+        report.append('**'+domain.replace('SWAT','SWaT')+'**：')
+        for left,right in [('R1_U','R1_Z'),('R1_U','R1_S'),('R1_U','R1_U_copy'),('R1_U','M1_U')]:
+            report.append('- '+left+' − '+right+'：'+', '.join(k+' '+format(float(g.loc[left,k]-g.loc[right,k]),'+.6f') for k in METRICS)+'。')
+    report.extend(['','## 3．源端选权与解释边界',''])
+    for cell in ('M1','R1'):
+        d=json.loads((path(cell)/'done.json').read_text())
+        report.append('- '+cell+'完成4000步，正常SELECT选中'+str(d['selected'])+'步；完整固定终点与独立源诊断保留，未给终点新增目标矩阵。')
+        if d['selected']==0:report.append('  第0步继承已训练的共同warm模型，并非全随机网络；不能把未保留的4000步终点学习归为该Z的收益。')
+    report.extend(['','SMD全部28台的中位差、胜平负和正收益集中度见paired_summary；不能用宏平均代替全设备分布。PSM/SWaT所有QUERY事件见events，正常P99不称误报率。',
+        '机制见mechanisms：原强度、原bank、全部lag/噪声和已知位置/系统结果分开；旧机制缺项在archived_mechanism_coverage中明确登记，没有挑选有利设备或重命名旧银行。',
+        '若U高于普通U但不高于自身Z，只能解释为减轻损害；若高于Z却不高于S，不能把净增量归于混合目标数据。指标交互只是描述，不是AP加法归因。',
+        '本包不提供FRFT、正确关系对应或显式lag各自的独立贡献；相同现成约束的MMA必须同时看。旧F不拼接为本版F，单种子和所有目标/旧机制的开发暴露保留。没有因矩阵完成宣称方法成立，不自动追加候选或搜索。'])
+    (out/'REPORT.md').write_text('\n'.join(report)+'\n',encoding='utf-8')
+    result=pd.read_csv(out/'entity.csv',dtype={'bank':str,'parent':str})
+    assert len(result)==510 and result.seed.eq(SEED).all()
+    assert np.isfinite(result[METRICS]).all().all()
+    assert result[result.panel.eq('public')].groupby('model').size().eq(30).all()
+    assert result[result.panel.eq('query')].groupby('model').size().eq(30).all()
+    for task,n in [('PSM',50),('SWAT',22)]:
+        assert pd.DataFrame(events).query('task == @task').groupby('model').size().eq(n).all()
+    for cell in ('M1','R1'):
+        proof=json.loads((ROOT/cell/'target_update_probe.json').read_text())
+        assert proof['parent_sha']==digest(path(cell)/'selected.pt') and not proof['query_labels_read']
+    write(out/'publication_ready.json',dict(complete=True,entity_rows=510,public_rows=120,query_rows=390,
+        formal_seed=SEED,new_training=94,new_banks=210,no_training_seed_SD=True,
+        automatic_report_requires_scientific_review=True,
+        files={p.name:digest(p) for p in out.iterdir() if p.is_file() and p.name!='publication_ready.json'}))
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--wait',action='store_true');a=p.parse_args()

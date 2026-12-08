@@ -1,0 +1,32 @@
+{
+  "paths": {
+    "results/lag_masked_projection_v1/M1/models/2025/base/U_SWAT": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/M1/models/2025/base/U_SWAT",
+    "results/lag_masked_projection_v1/M1/models/2025/base/U_machine-1-2": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/M1/models/2025/base/U_machine-1-2",
+    "results/lag_masked_projection_v1/M1/models/2025/base/U_machine-1-3": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/M1/models/2025/base/U_machine-1-3",
+    "results/lag_masked_projection_v1/M1/models/2025/base/U_machine-1-1": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/M1/models/2025/base/U_machine-1-1",
+    "results/lag_masked_projection_v1/M1/models/2025/base/U_PSM": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/M1/models/2025/base/U_PSM",
+    "results/lag_masked_projection_v1/M1/banks/2025/base/PSM/U": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/M1/banks/2025/base/PSM/U",
+    "results/lag_masked_projection_v1/M1/banks/2025/base/machine-1-1/U": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/M1/banks/2025/base/machine-1-1/U",
+    "results/lag_masked_projection_v1/M1/banks/2025/base/SWAT/U": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/M1/banks/2025/base/SWAT/U",
+    "results/lag_masked_projection_v1/M1/mechanisms/2025/base/U_SWAT": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/M1/mechanisms/2025/base/U_SWAT",
+    "results/lag_masked_projection_v1/M1/mechanisms/2025/base/U_machine-1-1": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/M1/mechanisms/2025/base/U_machine-1-1",
+    "results/lag_masked_projection_v1/M1/mechanisms/2025/base/U_PSM": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/M1/mechanisms/2025/base/U_PSM",
+    "results/lag_masked_projection_v1/M1/target_update_probe.json": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/M1/target_update_probe.json",
+    "results/lag_masked_projection_v1/R1/target_update_probe.json": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/R1/target_update_probe.json",
+    "results/lag_masked_projection_v1/queue/M1_fit_U_PSM.completed.json": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/queue/M1_fit_U_PSM.completed.json",
+    "results/lag_masked_projection_v1/queue/M1_score_U_PSM.completed.json": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/queue/M1_score_U_PSM.completed.json",
+    "results/lag_masked_projection_v1/queue/M1_mechanism_U_PSM.completed.json": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/queue/M1_mechanism_U_PSM.completed.json",
+    "results/lag_masked_projection_v1/queue/M1_fit_U_SWAT.completed.json": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/queue/M1_fit_U_SWAT.completed.json",
+    "results/lag_masked_projection_v1/queue/M1_score_U_SWAT.completed.json": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/queue/M1_score_U_SWAT.completed.json",
+    "results/lag_masked_projection_v1/queue/M1_mechanism_U_SWAT.completed.json": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/queue/M1_mechanism_U_SWAT.completed.json",
+    "results/lag_masked_projection_v1/queue/M1_fit_U_machine-1-1.completed.json": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/queue/M1_fit_U_machine-1-1.completed.json",
+    "results/lag_masked_projection_v1/queue/M1_score_U_machine-1-1.completed.json": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/queue/M1_score_U_machine-1-1.completed.json",
+    "results/lag_masked_projection_v1/queue/M1_mechanism_U_machine-1-1.completed.json": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/queue/M1_mechanism_U_machine-1-1.completed.json",
+    "results/lag_masked_projection_v1/queue/M1_fit_U_machine-1-2.completed.json": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/queue/M1_fit_U_machine-1-2.completed.json",
+    "results/lag_masked_projection_v1/queue/M1_fit_U_machine-1-3.completed.json": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/queue/M1_fit_U_machine-1-3.completed.json",
+    "results/lag_masked_projection_v1/deployment.json": "results/lag_masked_projection_v1/attempt_history/pre_rng_alignment/deployment.json"
+  },
+  "reason": "eval J omitted ordinary dropout random draws; restore exact target mask schedule; no labels consulted",
+  "source_S_Z_Ucopy_unchanged": true,
+  "all_affected_U_rerun_from_Z": true
+}
