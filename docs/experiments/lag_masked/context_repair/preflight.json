@@ -1,0 +1,66 @@
+{
+  "parent_sha": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+  "hidden_truth_isolation_exact": true,
+  "checked_read_modules": [
+    "order",
+    "key",
+    "value"
+  ],
+  "checked_read_invocations": 3,
+  "tau_bypass_exact": true,
+  "huber_center_gradient_equal": true,
+  "inner_head_gradient": 0.04778943210840225,
+  "repair_stopped": true,
+  "original_four_micro_outer_masks_equal": true,
+  "train_eval_numerical_path": "eval with autograd for training",
+  "score_batch_consistency_max_abs": 4.470348358154297e-08,
+  "placeholder_thresholds_used_only_for_probe": true,
+  "profiles": [
+    {
+      "mode": "source",
+      "repair": false,
+      "seconds": 0.5260665646686297,
+      "score_windows_per_second": null,
+      "peak_mib": 1646.06689453125
+    },
+    {
+      "mode": "source",
+      "repair": true,
+      "seconds": 0.5140817919988573,
+      "score_windows_per_second": null,
+      "peak_mib": 1646.06689453125
+    },
+    {
+      "mode": "mixed",
+      "repair": false,
+      "seconds": 0.3560908283349515,
+      "score_windows_per_second": null,
+      "peak_mib": 1646.06689453125
+    },
+    {
+      "mode": "mixed",
+      "repair": true,
+      "seconds": 0.4101246373320464,
+      "score_windows_per_second": null,
+      "peak_mib": 1646.06689453125
+    },
+    {
+      "mode": "score",
+      "repair": false,
+      "seconds": 0.144055305335011,
+      "score_windows_per_second": 444.2738144989758,
+      "peak_mib": 707.05126953125
+    },
+    {
+      "mode": "score",
+      "repair": true,
+      "seconds": 0.4235862093337346,
+      "score_windows_per_second": 151.09084901670101,
+      "peak_mib": 716.5927734375
+    }
+  ],
+  "gpu": "NVIDIA A40",
+  "pytorch": "2.12.0+cu130",
+  "formal_weights_written": false,
+  "target_labels_read": false
+}

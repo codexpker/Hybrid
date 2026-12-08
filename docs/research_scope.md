@@ -19,6 +19,7 @@
 | 12 月 9–10 日 | 冻结证据与研究正文 | 原矩阵三组表图、证据和判断已于12月7日整理；当前授权的外部补齐与权限对照另列上行，后续将实际结果纳入研究正文，不用排版完成代替方法成熟度。[证据入口](experiments/lag_masked/TABLES.md) |
 | 12 月 8 日 | 固定正常范围约束单种子核心开发 | 已完成：94 个正式训练端点、210 份评分银行、94 个机制端点。两条源正常 SELECT 均选第 0 步。R1 约束 U 的三域 AP 均低于自身 Z 与同 Z 普通 U，SWaT 对共享 S 有局部收益。该约束不纳入当前完整方法。N/F、额外种子和坐标消融在本轮范围之外。11—12 日节点照旧。[整组判断与表格](experiments/lag_masked/reconstruction_constraint_design/core_results/RESULTS.md) |
 | 12 月 8 日 | 遮挡算子与正常 train/eval 风险的训练定义核验 | 已完成：高斯反例否定最优遮挡预测必应满足全位置复合幂等。五份封存权重的 eval 重构逐值一致，M1/R1 的 HAI 终点显示可重复的同窗风险分离。Dropout 开关解释封存状态上的模式差异，历史振荡成因未定。本项只计训练定义核验，不计新方法或投稿成熟度进展。[报告、原始表和复现](experiments/lag_masked/reconstruction_constraint_design/definition_audit/REPORT.md) |
+| 12 月 8 日起 | 逐视图上下文修正与局部稳健学习固定开发 | 执行中。原 R0 权重和全部 Z 银行身份、逐视图隔离、Huber 和真实吞吐已核对。启动共同源准备及 15 端点固定队列，后续包括双域 U/S、SWaT 正常 N、三域公共和原机制。暂无检测结论。[唯一执行记录](experiments/lag_masked/context_repair/EXECUTION.md) |
 | 12 月 11 日 | 导师审阅 | 原定节点保留。 |
 | 12 月 12 日 | 阶段总结 | 按实测贡献判断方法成熟度。 |
 

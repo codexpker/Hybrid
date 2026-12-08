@@ -1,0 +1,499 @@
+{
+  "parent": {
+    "seed": 2025,
+    "arm": "full",
+    "stage": "source",
+    "steps": 4000,
+    "selected": 4000,
+    "selected_sha": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+    "plan": "a518abb8fc3fdaaf2c6e9d8ca8171a4398d4eba1dc72df77063070c2532b17ba",
+    "parent": "results/lag_masked_v1/models/2025/base/warm/selected.pt",
+    "parent_selected_step": 3800,
+    "selected_composed_step": 7800,
+    "seconds": 1082.5172899723984,
+    "parameters": 180533
+  },
+  "banks": [
+    {
+      "task": "PSM",
+      "bank": "ef6bc81c299f79656caed1ececd6383d293cee25bc7124b489d178c558319c4b",
+      "panels": {
+        "public": [
+          611,
+          87744
+        ],
+        "query": [
+          23115,
+          87744
+        ]
+      },
+      "numeric": "20fc91f8ccdca11c5dfe5b264b38ce2f80a40a979eb111ae0e53e0a3ce124e5a",
+      "plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97"
+    },
+    {
+      "task": "SWAT",
+      "bank": "9a110999934cde0730911d27975af69177ba8d1de0897df9539a1d1fa158d63c",
+      "panels": {
+        "public": [
+          495611,
+          944856
+        ],
+        "query": [
+          608634,
+          944856
+        ]
+      },
+      "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+      "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09"
+    },
+    {
+      "task": "machine-1-1",
+      "bank": "0b9fc52efda9730bd2380c2f849c56e04da24ff4163998c1220cf1c897ba3d06",
+      "panels": {
+        "public": [
+          611,
+          28400
+        ],
+        "query": [
+          10648,
+          28479
+        ]
+      },
+      "numeric": "6e4bdfabdfa90ce7317b1714889e924a89aba370f07f35e69b1f12aa3380cb2f",
+      "plan": "5b3fa47dfdbc5cbe0c6101639c438e699ae010d7c78e2a05a9e385c3a93b2617"
+    },
+    {
+      "task": "machine-1-2",
+      "bank": "89ea593ea7ea497a68e957fc7f309ac6c6425fb2ab1ffc5eef37bdac89111b4a",
+      "panels": {
+        "public": [
+          611,
+          23600
+        ],
+        "query": [
+          9053,
+          23694
+        ]
+      },
+      "numeric": "6f1c237f5bb0ad0fd3f7fe0604188d4c5e63a567acb76a9bc331b1d2139cb393",
+      "plan": "0b7ba597b2b406968f0ad352dbc0b4cc7d43fd5340e52a5e9f162b61749914cc"
+    },
+    {
+      "task": "machine-1-3",
+      "bank": "4f6dfbde047cdbd99ddb7b45ba790f3f445f3c285dd8d0f5fd4295fb31b9278c",
+      "panels": {
+        "public": [
+          611,
+          23616
+        ],
+        "query": [
+          9056,
+          23703
+        ]
+      },
+      "numeric": "01600853b3e1f7bf8f50a3f191e96fa4bb06628052440069bb5ef7ac9a38193f",
+      "plan": "98a52f6f599240025b81dc7c9d12dd40c6078c3c2ace5aae98105ed16c0606ad"
+    },
+    {
+      "task": "machine-1-4",
+      "bank": "e55295f1dd35e476df1a4ab8967da12f393df545e26158572c8986fb2978be21",
+      "panels": {
+        "public": [
+          611,
+          23616
+        ],
+        "query": [
+          9057,
+          23707
+        ]
+      },
+      "numeric": "bcb0f9f7e9de3a0421beb48529a248069b867c4fb1d95e6febd370442608e707",
+      "plan": "b3db2371fd3873a8d74d32a7b0ea0fba2c7c151c7f240147cc0072971915dc2a"
+    },
+    {
+      "task": "machine-1-5",
+      "bank": "de3fc6c35de01acc4a3af5a2d6efeda405bb9c75e115699db0fed1b019ed0f49",
+      "panels": {
+        "public": [
+          611,
+          23616
+        ],
+        "query": [
+          9057,
+          23706
+        ]
+      },
+      "numeric": "bdaf0dbb65be6550487774cb703f2866077211712be29c44986eb6c31eb3a9d5",
+      "plan": "cefc7d486cbd1850dfaded0cdcfd79d653b998a8b41cea17ae3dee96007ecd0d"
+    },
+    {
+      "task": "machine-1-6",
+      "bank": "8cab6483d84d033e55ea642cfd08079fe2f499566a5fc1846e5114c97dbd38e1",
+      "panels": {
+        "public": [
+          611,
+          23600
+        ],
+        "query": [
+          9051,
+          23689
+        ]
+      },
+      "numeric": "331b4bb6f2c5cb5227018a5da8c3740e8ef4226ad5f2979b118b2e78fb2fb73d",
+      "plan": "a6e62de17fdf32b3056c89b212de6a95a54d7254a13f21ff866adf88588c0f63"
+    },
+    {
+      "task": "machine-1-7",
+      "bank": "05315a7cc7d5a10e51077560f32fe5b88bfd1267c502add142765b4d997d66b5",
+      "panels": {
+        "public": [
+          611,
+          23600
+        ],
+        "query": [
+          9054,
+          23697
+        ]
+      },
+      "numeric": "f234b78b5374335eb5c897d1039827b38bc19e7576cb8d01b4c2161312d8f3ef",
+      "plan": "4978484996543a31001bc477daa2ea8cf80b7d553da3ac1c4dc35b07f2f3d3dc"
+    },
+    {
+      "task": "machine-1-8",
+      "bank": "a93a05be7e403b45a4e50bd96e161573d5140c411cd004897bc30767c5839276",
+      "panels": {
+        "public": [
+          611,
+          23600
+        ],
+        "query": [
+          9054,
+          23699
+        ]
+      },
+      "numeric": "42405fb3785ad7a9ca81886bccf76cad9f37f9b0b2aefa0d10a5c646a19d025b",
+      "plan": "cf4ed849d269a9d202ebf9c15ddea047c1bd1508d25c8b1cd09e806130ebeee1"
+    },
+    {
+      "task": "machine-2-1",
+      "bank": "d57e96ff5f070fa3a82813fa4861f15de692b9b7fc9cfc10d095233dbcaade04",
+      "panels": {
+        "public": [
+          611,
+          23600
+        ],
+        "query": [
+          9053,
+          23694
+        ]
+      },
+      "numeric": "afd438781538b492b9fefb0d9f473d9d67d409a1dfc3181887e1c8c69303d68b",
+      "plan": "e367ea4e4780971c45288a04521bfe669e66c717ffa33d30f34d997a59dff743"
+    },
+    {
+      "task": "machine-2-2",
+      "bank": "2334b873f052b07fde5e191989df9f9b6784ef82f266147768fe9cee98d878f7",
+      "panels": {
+        "public": [
+          611,
+          23616
+        ],
+        "query": [
+          9055,
+          23700
+        ]
+      },
+      "numeric": "1b02d5e6df8c6d35d4218b9028fd74a00b09e3505334ad684942cecf851485cc",
+      "plan": "9097ae6bc514ee8b3b1bd7005e4507e326e0ec91b8c9f397fa0077923d0e88cf"
+    },
+    {
+      "task": "machine-2-3",
+      "bank": "f8d7cb5d23d952de7e8a5a0c22f511f7945ba9e77cad8a78da19008bf14e0fe7",
+      "panels": {
+        "public": [
+          611,
+          23600
+        ],
+        "query": [
+          9051,
+          23689
+        ]
+      },
+      "numeric": "dc17657a82e7d3bddba5df9885104fac561db0c7ddf3a0735a44ce2b5c153f1b",
+      "plan": "39e5860c185e65a23497f82d7c580ff9157ff208591394efbf2daadf4847b143"
+    },
+    {
+      "task": "machine-2-4",
+      "bank": "fafb266434c3bc3bec08e1a5cc1968f25de01f66e832bc1c036ecb5e8446282f",
+      "panels": {
+        "public": [
+          611,
+          23600
+        ],
+        "query": [
+          9051,
+          23689
+        ]
+      },
+      "numeric": "8859f17996d39bd2838cc7c733734718df1821d1614294be80e83a2c6ef1a712",
+      "plan": "4f4d88e35c190408df0d9751ac813db035a959511df152717cc15b28d086b71e"
+    },
+    {
+      "task": "machine-2-5",
+      "bank": "792e384acb61cd9def41fd61270d67330f260098eb1a52cff56a54b50a187862",
+      "panels": {
+        "public": [
+          611,
+          23600
+        ],
+        "query": [
+          9051,
+          23689
+        ]
+      },
+      "numeric": "38970503d23514277e5782ebda8787e5dee8e0b68ebac24b81e3344e6714b90d",
+      "plan": "7069e1a907dab5fd7b6986f0b8db62918fd3e9fd3d9806f304825dade9eed406"
+    },
+    {
+      "task": "machine-2-6",
+      "bank": "1729a0c483a540abeaa179392626bad8dc5a65a8e13f56597423dc9aec4f470b",
+      "panels": {
+        "public": [
+          611,
+          28608
+        ],
+        "query": [
+          10736,
+          28743
+        ]
+      },
+      "numeric": "268e560735efc0ecab6bfe110b0d565b6a03c254f05db70dfd10c02e7f720c14",
+      "plan": "4aea4b50bd025e678bd1dabad303a244874e354aca1c627a7479bb02a57e99f5"
+    },
+    {
+      "task": "machine-2-7",
+      "bank": "b9446b57baafcd78b57192c87dd6577e38b1dc99030697d69731cd283ed70be4",
+      "panels": {
+        "public": [
+          611,
+          23600
+        ],
+        "query": [
+          9053,
+          23696
+        ]
+      },
+      "numeric": "1c308d999bec6f71f7442b5890a5b5e1dceb0fb2b5461f9c116d76fc8adc0a1f",
+      "plan": "4de629a5037983ace74486875425cf5b0653f35122c5ec06eb18df836eddf39d"
+    },
+    {
+      "task": "machine-2-8",
+      "bank": "e534c7db0e2ef38e87ec5b6e1387006b4b470c8fcf75763396660717b7d692a0",
+      "panels": {
+        "public": [
+          611,
+          23616
+        ],
+        "query": [
+          9056,
+          23703
+        ]
+      },
+      "numeric": "9f9721b14e432d837820ace16562d4be2be364d679504c81875b0ace77fa1b03",
+      "plan": "d8acf45c3e1387c9e321a7e69b507976214f36e39be9c5426786fb076754332b"
+    },
+    {
+      "task": "machine-2-9",
+      "bank": "9f0f54228044f0e119e6aa44610862dfa2ec3d177d0bb6cb5bc7bbaf99c5fa62",
+      "panels": {
+        "public": [
+          611,
+          28608
+        ],
+        "query": [
+          10729,
+          28722
+        ]
+      },
+      "numeric": "4a6390b4dca5172c6bae34921445a5d4bf772733c300141ece7c0376dd260f25",
+      "plan": "a30d8b4b478e4ccb02223b8908e1b764a3dfcf2b5945db8185207f277eabeb4d"
+    },
+    {
+      "task": "machine-3-1",
+      "bank": "f608d1310cf38d68cd07e282b2ff6e6806f00c664fb41868633d2794085fdd60",
+      "panels": {
+        "public": [
+          611,
+          28608
+        ],
+        "query": [
+          10721,
+          28700
+        ]
+      },
+      "numeric": "feb124b3748040881cc4f15cd09f0dd1c0efc5cf69b37b5194304614f77f776c",
+      "plan": "0d63abf81158d3faadf2cc38b4f545288be5e0db8ed59403a7c7dc564140b9dd"
+    },
+    {
+      "task": "machine-3-10",
+      "bank": "2cb35f3603e9bd56098549c3b59338d80a63e57f8e4f4615b76501ce9b6f89c6",
+      "panels": {
+        "public": [
+          611,
+          23600
+        ],
+        "query": [
+          9052,
+          23693
+        ]
+      },
+      "numeric": "dcee225b648ef1507f5adb741f34665ac39e4e29264b714ae978c51b5a591d5f",
+      "plan": "19d4f9043a7e07fa92ad8c45d681ab9a509dee98d9e7ffb1758f2d1d9727f31d"
+    },
+    {
+      "task": "machine-3-11",
+      "bank": "0759e8bf3b71b2b25781198e11c82a260a833fcad1c970f857272066dc42067d",
+      "panels": {
+        "public": [
+          611,
+          28600
+        ],
+        "query": [
+          10720,
+          28696
+        ]
+      },
+      "numeric": "2c4892adc2608168dc55fb1675cabb873a572473eb6e38df5a647ac742940cf4",
+      "plan": "de450c230035ee358b3877128a88fe587dd171bce0b83b8252d0da6c9bf7d1ca"
+    },
+    {
+      "task": "machine-3-2",
+      "bank": "87854f6711e80b786f6f8173d16b78cf84f5c4dbcbec17b3e106cd56c4e6e214",
+      "panels": {
+        "public": [
+          611,
+          23616
+        ],
+        "query": [
+          9056,
+          23703
+        ]
+      },
+      "numeric": "627816c729a574f66aa585ecb23556c0737a33ea3cdf897dfe9dd65281b3bfaa",
+      "plan": "c6e69ea520972f1cdce117fbb4d8f80cf711a028c35bd8dd734f6653c1e21ecc"
+    },
+    {
+      "task": "machine-3-3",
+      "bank": "fe479c108e15c52da2bd254d99c4664750b3007933414c73662ac466edde1b29",
+      "panels": {
+        "public": [
+          611,
+          23616
+        ],
+        "query": [
+          9056,
+          23703
+        ]
+      },
+      "numeric": "7ec133c076da54bf538581f1ad2056abd5895de00d4b7454a1e3e7661f836cb6",
+      "plan": "38f0f360273aa7e7fe7db40420989545e8180ad1f8601b111867c821fcef5a26"
+    },
+    {
+      "task": "machine-3-4",
+      "bank": "601d6b3c5f812cb5079222eacfecc9fa6e486a043a2361b0c03e027bb5a06262",
+      "panels": {
+        "public": [
+          611,
+          23600
+        ],
+        "query": [
+          9050,
+          23687
+        ]
+      },
+      "numeric": "a432c56f89ce3a11aca46b53ac63bcdc56f94a4b3fb871db508ccf661a99f9f0",
+      "plan": "0b698af442357123e951df5323bcb87a93712ddf57034194b112c5b79303c3ac"
+    },
+    {
+      "task": "machine-3-5",
+      "bank": "7418f60aa15aa31c12c59267eabe8cc9de8934367c82f524a8d68baed62e49d2",
+      "panels": {
+        "public": [
+          611,
+          23600
+        ],
+        "query": [
+          9052,
+          23691
+        ]
+      },
+      "numeric": "03d425a22789cf05ebd101055ba2bcfc2baea2bc249f52cb6a71c4f475c1287a",
+      "plan": "2485e4cdcfab966c9bffe2449d3fa8dbdade64145a1c5d70055c749f1a0f4f41"
+    },
+    {
+      "task": "machine-3-6",
+      "bank": "ddab0647db2331e3c98bbe1aae613b0f9c81f5f182e496e0eebad2fc7f10b5d1",
+      "panels": {
+        "public": [
+          611,
+          28608
+        ],
+        "query": [
+          10730,
+          28726
+        ]
+      },
+      "numeric": "a0cf253473b19befe52ce368f6cae16217ef610f91ac0ba3550388c0c3937702",
+      "plan": "583921c346d0973e9865ebbead53293e962c56b89f7ca7285a6d582c7fd39523"
+    },
+    {
+      "task": "machine-3-7",
+      "bank": "ec1ed83221bd9b7b283a09be1e41969f81709afaf41e1679e6acc5de4c642c88",
+      "panels": {
+        "public": [
+          611,
+          28608
+        ],
+        "query": [
+          10723,
+          28705
+        ]
+      },
+      "numeric": "bb7b0f1e178b9726d25d5af4748a1d1a3af827ccf4f85bbc8e13718d837afe7d",
+      "plan": "8f8e9b7a612bee56675083e6e872db50157d14dc5168a0c666bfb015d05e1531"
+    },
+    {
+      "task": "machine-3-8",
+      "bank": "3e1df9b396defd2d20011390a700939058438a6cd618c97ae13141dfe07890b6",
+      "panels": {
+        "public": [
+          611,
+          28608
+        ],
+        "query": [
+          10723,
+          28704
+        ]
+      },
+      "numeric": "0a52af263a744f7425887dce6804de5f8f59dbe78d541560dfab9ca3241f77cd",
+      "plan": "8583013b6f8435f7f52dbd8789c01eece0e608f0b98500ab386359396b1cf2ce"
+    },
+    {
+      "task": "machine-3-9",
+      "bank": "874c1058d6bd17e0de0ba2769b2dd60c76c085dddb37be58a56fe970269f02c7",
+      "panels": {
+        "public": [
+          611,
+          28608
+        ],
+        "query": [
+          10726,
+          28713
+        ]
+      },
+      "numeric": "2a8e50b3a5a7aa65129b90b658601e197893a5c8e92edff08222d9a00eb386cf",
+      "plan": "680bc7bb51a0ffe8922060c959ab96e0feddbbd3769c63370e920b0002ddaa91"
+    }
+  ],
+  "target_labels_read": false
+}
