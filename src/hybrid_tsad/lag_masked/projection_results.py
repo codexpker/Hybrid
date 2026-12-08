@@ -283,6 +283,39 @@ def collect():
         automatic_report_requires_scientific_review=True,
         files={p.name:digest(p) for p in out.iterdir() if p.is_file() and p.name!='publication_ready.json'}))
 
+def publication_table(output,name,frame):
+    # Full-precision numeric CSV remains authoritative; compact paper views
+    # retain separate historical/current seed scopes and a permissions appendix.
+    table(output,name,frame)
+    metadata=['domain','model','mode','permission','training','training_seeds',
+              'seed_scope','entities','context','availability','provenance']
+    table(output,name+'_permissions',frame[metadata])
+    view=frame[['domain','model','mode','permission','training_seeds','entities']].copy()
+    view['domain']=view.domain.replace({'SWAT':'SWaT'})
+    view['permission']=view.permission.str.replace('; see original per-row training permissions','',regex=False).replace({
+        'shared normal source Z':'TEP+HAI normal Z',
+        'source-only continuation':'TEP+HAI only S',
+        'mixed unlabeled U plus normal source replay':'Mixed target + source replay',
+        'target known-normal training':'Target-normal training',
+        'pretrained/shared-source frozen':'Pretrained / shared-source frozen',
+        'mixed-target context references':'Mixed-target reference (rights differ)'})
+    view['training_seeds']=view.training_seeds.map(lambda v:'not recorded' if pd.isna(v) else str(int(v)))
+    view['entities']=view.entities.map(lambda v:str(int(v)))
+    for key in METRICS:
+        view[key]=[f'{v:.6f}'+(f' ± {sd:.6f}' if pd.notna(sd) else '')
+                   for v,sd in zip(frame[key],frame[key+'_sd'])]
+    view=view.rename(columns={'domain':'Dataset','model':'Method','mode':'Mode',
+        'permission':'Training panel','training_seeds':'Training seeds','entities':'Devices',
+        'ROC_AUC':'ROC-AUC','VUS_PR':'VUS-PR','VUS_ROC':'VUS-ROC'})
+    note=('Absolute metrics [0,1]. ± denotes archived training-seed sample SD only; '
+          'current matched seed2025 rows have no seed SD. SMD uses all28 device metrics equally. '
+          'The CSV retains full precision and the permissions appendix retains preprocessing, '
+          'context, available time and exact historical seed scope. Zero seeds means a deterministic fit. No cross-seed strict pairing. '
+          'Both new source arms selected step0 of their extension; that step inherits the trained common warm model.\n\n')
+    (output/(name+'.md')).write_text(note+view.to_markdown(index=False)+'\n',encoding='utf-8')
+    (output/(name+'.tex')).write_text('% '+note.strip()+'\n'+view.to_latex(index=False,escape=True),encoding='utf-8')
+
+
 def publish_from_csv(source,external,output):
     """CSV-only tables; retain original axes, training rights and seed scopes."""
     source,external,output=map(Path,(source,external,output))
@@ -325,8 +358,8 @@ def publish_from_csv(source,external,output):
         preserved.append(v)
     public=pd.concat([preserved[0],preserved[1],current[current.panel.eq('public')]],ignore_index=True)
     query=pd.concat([preserved[2],current[current.panel.eq('query')]],ignore_index=True)
-    table(output,'table1_external_and_core',public)
-    table(output,'table2_external_and_core',query)
+    publication_table(output,'table1_external_and_core',public)
+    publication_table(output,'table2_external_and_core',query)
     write(output/'csv_publication.json',dict(source_manifest=digest(source/'publication_ready.json'),
         axes=digest(external/'axis_registry.csv'),no_forward_or_training=True,
         external={f:digest(external/f) for f in ['public_normal.csv','public_frozen.csv','mixed_query.csv']},
