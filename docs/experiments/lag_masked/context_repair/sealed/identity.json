@@ -1,0 +1,5327 @@
+{
+  "training": [
+    {
+      "endpoint": "P",
+      "parent": "results/lag_masked_v1/models/2025/full/source/selected.pt",
+      "parent_sha": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "plan": "a518abb8fc3fdaaf2c6e9d8ca8171a4398d4eba1dc72df77063070c2532b17ba",
+      "mode": "prepare",
+      "task": null,
+      "seed": 2025,
+      "repair": false,
+      "tau_in": 0.0,
+      "tau_out": null,
+      "target_plan": null,
+      "steps": 800,
+      "selected_sha": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "final_sha": "3b26b085d4fa911533f1108eba70ba7e4d002ba26df9efcfa63885f86700d6d9",
+      "seconds": 436.16592376200424,
+      "selected_step": 800,
+      "target_labels_read": false
+    },
+    {
+      "endpoint": "raw",
+      "parent": "results/lag_masked_context_repair_v1/models/P/selected.pt",
+      "parent_sha": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "plan": "a518abb8fc3fdaaf2c6e9d8ca8171a4398d4eba1dc72df77063070c2532b17ba",
+      "mode": "source",
+      "task": null,
+      "seed": 2025,
+      "repair": false,
+      "tau_in": 1.5894843339920044,
+      "tau_out": null,
+      "target_plan": null,
+      "steps": 800,
+      "selected_sha": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "final_sha": "23a185bd12c4005cdcd9bf61aea6e6dce80092e85a05ea4139e9c6ad0b19539d",
+      "seconds": 440.62028052899404,
+      "selected_step": 800,
+      "target_labels_read": false
+    },
+    {
+      "endpoint": "repair",
+      "parent": "results/lag_masked_context_repair_v1/models/P/selected.pt",
+      "parent_sha": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "plan": "a518abb8fc3fdaaf2c6e9d8ca8171a4398d4eba1dc72df77063070c2532b17ba",
+      "mode": "source",
+      "task": null,
+      "seed": 2025,
+      "repair": true,
+      "tau_in": 1.5894843339920044,
+      "tau_out": null,
+      "target_plan": null,
+      "steps": 800,
+      "selected_sha": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "final_sha": "0c4c914235a1088f4a96f086fbc50d716c52708807b8cf10b48078969dee8e96",
+      "seconds": 576.536973187991,
+      "selected_step": 800,
+      "target_labels_read": false
+    },
+    {
+      "endpoint": "raw_U_PSM_q",
+      "parent": "results/lag_masked_context_repair_v1/models/raw/selected.pt",
+      "parent_sha": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "mode": "U",
+      "task": "PSM",
+      "seed": 2025,
+      "repair": false,
+      "tau_in": 1.5894843339920044,
+      "tau_out": null,
+      "target_plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+      "steps": 2000,
+      "selected_sha": "a4a8053d3e7c550ad9dfe5375e0cafa3cc4b944b7a384e2062272aa5a60dcdbd",
+      "final_sha": "a4a8053d3e7c550ad9dfe5375e0cafa3cc4b944b7a384e2062272aa5a60dcdbd",
+      "seconds": 714.7392893929937,
+      "selected_step": 2000,
+      "target_labels_read": false
+    },
+    {
+      "endpoint": "raw_U_PSM_h",
+      "parent": "results/lag_masked_context_repair_v1/models/raw/selected.pt",
+      "parent_sha": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "mode": "U",
+      "task": "PSM",
+      "seed": 2025,
+      "repair": false,
+      "tau_in": 1.5894843339920044,
+      "tau_out": 1.535717487335205,
+      "target_plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+      "steps": 2000,
+      "selected_sha": "202cf3236bf4b8c26b3005798a42e66c6daa245a860899b00c1f33d29316336a",
+      "final_sha": "202cf3236bf4b8c26b3005798a42e66c6daa245a860899b00c1f33d29316336a",
+      "seconds": 906.3680267410091,
+      "selected_step": 2000,
+      "target_labels_read": false
+    },
+    {
+      "endpoint": "raw_U_SWAT_q",
+      "parent": "results/lag_masked_context_repair_v1/models/raw/selected.pt",
+      "parent_sha": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "mode": "U",
+      "task": "SWAT",
+      "seed": 2025,
+      "repair": false,
+      "tau_in": 1.5894843339920044,
+      "tau_out": null,
+      "target_plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+      "steps": 2000,
+      "selected_sha": "adb5961b93cde5005307390c6ce17935ffd6623f0ec5879d2767026a31d388e0",
+      "final_sha": "adb5961b93cde5005307390c6ce17935ffd6623f0ec5879d2767026a31d388e0",
+      "seconds": 907.805034265999,
+      "selected_step": 2000,
+      "target_labels_read": false
+    },
+    {
+      "endpoint": "raw_U_SWAT_h",
+      "parent": "results/lag_masked_context_repair_v1/models/raw/selected.pt",
+      "parent_sha": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "mode": "U",
+      "task": "SWAT",
+      "seed": 2025,
+      "repair": false,
+      "tau_in": 1.5894843339920044,
+      "tau_out": 1.535717487335205,
+      "target_plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+      "steps": 2000,
+      "selected_sha": "cf90fd501fa11c42ab1299e1dfc02289f7379deb9770c0cc4378495c6bf8b528",
+      "final_sha": "cf90fd501fa11c42ab1299e1dfc02289f7379deb9770c0cc4378495c6bf8b528",
+      "seconds": 724.6568826649891,
+      "selected_step": 2000,
+      "target_labels_read": false
+    },
+    {
+      "endpoint": "raw_S",
+      "parent": "results/lag_masked_context_repair_v1/models/raw/selected.pt",
+      "parent_sha": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "mode": "S",
+      "task": null,
+      "seed": 2025,
+      "repair": false,
+      "tau_in": 1.5894843339920044,
+      "tau_out": null,
+      "target_plan": null,
+      "steps": 2000,
+      "selected_sha": "1642a38d3ebd0bced71f6263aa8abc2993066152c3ea7ee99e85a9fc07302557",
+      "final_sha": "1642a38d3ebd0bced71f6263aa8abc2993066152c3ea7ee99e85a9fc07302557",
+      "seconds": 667.0563659709878,
+      "selected_step": 2000,
+      "target_labels_read": false
+    },
+    {
+      "endpoint": "raw_N_SWAT",
+      "parent": "results/lag_masked_context_repair_v1/models/raw/selected.pt",
+      "parent_sha": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "mode": "N",
+      "task": "SWAT",
+      "seed": 2025,
+      "repair": false,
+      "tau_in": 1.5894843339920044,
+      "tau_out": null,
+      "target_plan": "b1963e17cd7b7ba1bea18ff3e624829af76c35ca0a176f3658fb13726e95f8d7",
+      "steps": 2000,
+      "selected_sha": "f412558244accadf1ce4c2a1db622627b0b92f3ca69e6464e91570e82571efa5",
+      "final_sha": "f412558244accadf1ce4c2a1db622627b0b92f3ca69e6464e91570e82571efa5",
+      "seconds": 811.698824594001,
+      "selected_step": 2000,
+      "target_labels_read": false
+    },
+    {
+      "endpoint": "repair_U_PSM_q",
+      "parent": "results/lag_masked_context_repair_v1/models/repair/selected.pt",
+      "parent_sha": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "mode": "U",
+      "task": "PSM",
+      "seed": 2025,
+      "repair": true,
+      "tau_in": 1.5894843339920044,
+      "tau_out": null,
+      "target_plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+      "steps": 2000,
+      "selected_sha": "9bdf907f10a4e05a0d97c6957492263dde9fe4fa74c813383c1f87b85af84046",
+      "final_sha": "9bdf907f10a4e05a0d97c6957492263dde9fe4fa74c813383c1f87b85af84046",
+      "seconds": 833.9019312209857,
+      "selected_step": 2000,
+      "target_labels_read": false
+    },
+    {
+      "endpoint": "repair_U_PSM_h",
+      "parent": "results/lag_masked_context_repair_v1/models/repair/selected.pt",
+      "parent_sha": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "mode": "U",
+      "task": "PSM",
+      "seed": 2025,
+      "repair": true,
+      "tau_in": 1.5894843339920044,
+      "tau_out": 1.535717487335205,
+      "target_plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+      "steps": 2000,
+      "selected_sha": "18950e27ed864545c53f79aa099b103e8bc666a41789bd13b005f1c05659bad7",
+      "final_sha": "18950e27ed864545c53f79aa099b103e8bc666a41789bd13b005f1c05659bad7",
+      "seconds": 831.1668861790095,
+      "selected_step": 2000,
+      "target_labels_read": false
+    },
+    {
+      "endpoint": "repair_U_SWAT_q",
+      "parent": "results/lag_masked_context_repair_v1/models/repair/selected.pt",
+      "parent_sha": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "mode": "U",
+      "task": "SWAT",
+      "seed": 2025,
+      "repair": true,
+      "tau_in": 1.5894843339920044,
+      "tau_out": null,
+      "target_plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+      "steps": 2000,
+      "selected_sha": "6bb6929f31bb4ec15ab3950bc6c0faaf719a6246d86fdcc97064e0ca4c44e224",
+      "final_sha": "6bb6929f31bb4ec15ab3950bc6c0faaf719a6246d86fdcc97064e0ca4c44e224",
+      "seconds": 881.3166294929979,
+      "selected_step": 2000,
+      "target_labels_read": false
+    },
+    {
+      "endpoint": "repair_U_SWAT_h",
+      "parent": "results/lag_masked_context_repair_v1/models/repair/selected.pt",
+      "parent_sha": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "mode": "U",
+      "task": "SWAT",
+      "seed": 2025,
+      "repair": true,
+      "tau_in": 1.5894843339920044,
+      "tau_out": 1.535717487335205,
+      "target_plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+      "steps": 2000,
+      "selected_sha": "48bf4771efc33784dfaa220b0a47367d7cd7378eb19f8e4a84e60001f8e03e38",
+      "final_sha": "48bf4771efc33784dfaa220b0a47367d7cd7378eb19f8e4a84e60001f8e03e38",
+      "seconds": 815.8089069830021,
+      "selected_step": 2000,
+      "target_labels_read": false
+    },
+    {
+      "endpoint": "repair_S",
+      "parent": "results/lag_masked_context_repair_v1/models/repair/selected.pt",
+      "parent_sha": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "mode": "S",
+      "task": null,
+      "seed": 2025,
+      "repair": true,
+      "tau_in": 1.5894843339920044,
+      "tau_out": null,
+      "target_plan": null,
+      "steps": 2000,
+      "selected_sha": "5d81129ea87bd282f11cd9ac60b3e3d9524d0dfc68a83da3d406d41259f49f8b",
+      "final_sha": "5d81129ea87bd282f11cd9ac60b3e3d9524d0dfc68a83da3d406d41259f49f8b",
+      "seconds": 515.4528570479888,
+      "selected_step": 2000,
+      "target_labels_read": false
+    },
+    {
+      "endpoint": "repair_N_SWAT",
+      "parent": "results/lag_masked_context_repair_v1/models/repair/selected.pt",
+      "parent_sha": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "mode": "N",
+      "task": "SWAT",
+      "seed": 2025,
+      "repair": true,
+      "tau_in": 1.5894843339920044,
+      "tau_out": null,
+      "target_plan": "b1963e17cd7b7ba1bea18ff3e624829af76c35ca0a176f3658fb13726e95f8d7",
+      "steps": 2000,
+      "selected_sha": "a73165416c4253ef751939b5e96aabf01bc0963f513eef247f413904fb1d87ee",
+      "final_sha": "a73165416c4253ef751939b5e96aabf01bc0963f513eef247f413904fb1d87ee",
+      "seconds": 810.9085688199848,
+      "selected_step": 2000,
+      "target_labels_read": false
+    }
+  ],
+  "banks": [
+    {
+      "name": "raw_U_PSM_q",
+      "task": "PSM",
+      "variant": "context_repair_raw_U_PSM_q",
+      "seed": 2025,
+      "parent": "a4a8053d3e7c550ad9dfe5375e0cafa3cc4b944b7a384e2062272aa5a60dcdbd",
+      "bank": "d04f41a254cfb1f495796e2e42dd2147f471370c75817158cd28debb7f2d8f54",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "query": [
+            23115,
+            87744
+          ]
+        },
+        "eligible": true,
+        "numeric": "20fc91f8ccdca11c5dfe5b264b38ce2f80a40a979eb111ae0e53e0a3ce124e5a",
+        "plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+        "channels": 25
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 117.61510989299859,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_U_PSM_h",
+      "task": "PSM",
+      "variant": "context_repair_raw_U_PSM_h",
+      "seed": 2025,
+      "parent": "202cf3236bf4b8c26b3005798a42e66c6daa245a860899b00c1f33d29316336a",
+      "bank": "296b6656533d14dbb2569889a0110ec53243a3d2e56783aa36cb24f7064e2bc4",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "query": [
+            23115,
+            87744
+          ]
+        },
+        "eligible": true,
+        "numeric": "20fc91f8ccdca11c5dfe5b264b38ce2f80a40a979eb111ae0e53e0a3ce124e5a",
+        "plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+        "channels": 25
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 117.23660107099568,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_U_SWAT_q",
+      "task": "SWAT",
+      "variant": "context_repair_raw_U_SWAT_q",
+      "seed": 2025,
+      "parent": "adb5961b93cde5005307390c6ce17935ffd6623f0ec5879d2767026a31d388e0",
+      "bank": "e062d71fc066dd37f79a8ad346607c80da74cec5524f3ac6a06e32ba691d5ede",
+      "input": {
+        "origin": 495000,
+        "panels": {
+          "query": [
+            608634,
+            944856
+          ]
+        },
+        "eligible": true,
+        "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+        "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+        "channels": 31
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 763.9745829899912,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_U_SWAT_h",
+      "task": "SWAT",
+      "variant": "context_repair_raw_U_SWAT_h",
+      "seed": 2025,
+      "parent": "cf90fd501fa11c42ab1299e1dfc02289f7379deb9770c0cc4378495c6bf8b528",
+      "bank": "8ed9c20b7aa623f2c3cbca9501339430f0d3b385126e4f494a93282c6dfc2ac1",
+      "input": {
+        "origin": 495000,
+        "panels": {
+          "query": [
+            608634,
+            944856
+          ]
+        },
+        "eligible": true,
+        "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+        "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+        "channels": 31
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 759.2161455640162,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_S",
+      "task": "PSM",
+      "variant": "context_repair_raw_S",
+      "seed": 2025,
+      "parent": "1642a38d3ebd0bced71f6263aa8abc2993066152c3ea7ee99e85a9fc07302557",
+      "bank": "f68deba7c635644f47ac453a835e21f9eac05774cfc880ac0a197d19c302d84f",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "query": [
+            23115,
+            87744
+          ]
+        },
+        "eligible": true,
+        "numeric": "20fc91f8ccdca11c5dfe5b264b38ce2f80a40a979eb111ae0e53e0a3ce124e5a",
+        "plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+        "channels": 25
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 117.1153978589864,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_S",
+      "task": "SWAT",
+      "variant": "context_repair_raw_S",
+      "seed": 2025,
+      "parent": "1642a38d3ebd0bced71f6263aa8abc2993066152c3ea7ee99e85a9fc07302557",
+      "bank": "3d119bd657a2f012d76c27c05ae6fa6c85b0d947a0c84391c6c536dcc030147d",
+      "input": {
+        "origin": 495000,
+        "panels": {
+          "query": [
+            608634,
+            944856
+          ]
+        },
+        "eligible": true,
+        "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+        "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+        "channels": 31
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 761.241214181995,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_N_SWAT",
+      "task": "SWAT",
+      "variant": "context_repair_raw_N_SWAT",
+      "seed": 2025,
+      "parent": "f412558244accadf1ce4c2a1db622627b0b92f3ca69e6464e91570e82571efa5",
+      "bank": "81867c3d3fd8f416bcb89e993de7d4fb601d384a675448f6d6af683ab8a38f21",
+      "input": {
+        "origin": 495000,
+        "panels": {
+          "query": [
+            608634,
+            944856
+          ]
+        },
+        "eligible": true,
+        "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+        "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+        "channels": 31
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 764.0700931700121,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "PSM",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "2846c475d2ce7006d115c245b9d9da477899a1c0699727fab422869dcc32d93d",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            87744
+          ],
+          "query": [
+            23115,
+            87744
+          ]
+        },
+        "eligible": true,
+        "numeric": "20fc91f8ccdca11c5dfe5b264b38ce2f80a40a979eb111ae0e53e0a3ce124e5a",
+        "plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+        "channels": 25
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 343.7487095069955,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "SWAT",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "a1b6528692139b690e3d5a20a07148b225db677b600233038e466c34375e0c86",
+      "input": {
+        "origin": 495000,
+        "panels": {
+          "public": [
+            495611,
+            944856
+          ],
+          "query": [
+            608634,
+            944856
+          ]
+        },
+        "eligible": true,
+        "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+        "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+        "channels": 31
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 2198.9186714950047,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-1-1",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "23b0f5c6914869cd0bc1b22e02ae9ca863907e18d61e8236ea7548bd03bcf427",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28400
+          ],
+          "query": [
+            10648,
+            28479
+          ]
+        },
+        "eligible": false,
+        "numeric": "6e4bdfabdfa90ce7317b1714889e924a89aba370f07f35e69b1f12aa3380cb2f",
+        "plan": "5b3fa47dfdbc5cbe0c6101639c438e699ae010d7c78e2a05a9e385c3a93b2617",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 168.12033363799856,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-1-2",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "6abb18047e745e9a31cfb680f2d0125e910b1cb0bfe0c023a7536cfb46f01eb0",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9053,
+            23694
+          ]
+        },
+        "eligible": false,
+        "numeric": "6f1c237f5bb0ad0fd3f7fe0604188d4c5e63a567acb76a9bc331b1d2139cb393",
+        "plan": "0b7ba597b2b406968f0ad352dbc0b4cc7d43fd5340e52a5e9f162b61749914cc",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.6143695260107,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-1-3",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "9c2330e704f960eb9fc1e578b2c48bf7c7af721dae47acd3004db07f1e9a5148",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9056,
+            23703
+          ]
+        },
+        "eligible": false,
+        "numeric": "01600853b3e1f7bf8f50a3f191e96fa4bb06628052440069bb5ef7ac9a38193f",
+        "plan": "98a52f6f599240025b81dc7c9d12dd40c6078c3c2ace5aae98105ed16c0606ad",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.55828688800102,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-1-4",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "d51491dff80e2b136ed65acd6384a4f3ce777d8d354520d8d12ed8c2fcf49a62",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9057,
+            23707
+          ]
+        },
+        "eligible": false,
+        "numeric": "bcb0f9f7e9de3a0421beb48529a248069b867c4fb1d95e6febd370442608e707",
+        "plan": "b3db2371fd3873a8d74d32a7b0ea0fba2c7c151c7f240147cc0072971915dc2a",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.56130934198154,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-1-5",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "f984bd50939651db6dcf031752238b6a474652a8f29501dfc512fa81e7f9066e",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9057,
+            23706
+          ]
+        },
+        "eligible": false,
+        "numeric": "bdaf0dbb65be6550487774cb703f2866077211712be29c44986eb6c31eb3a9d5",
+        "plan": "cefc7d486cbd1850dfaded0cdcfd79d653b998a8b41cea17ae3dee96007ecd0d",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.55350304598687,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-1-6",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "6a6480d2c7e3178c27bf07a6c30f3118d4e1c9b32305d1420a657462a3a1cecb",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9051,
+            23689
+          ]
+        },
+        "eligible": true,
+        "numeric": "331b4bb6f2c5cb5227018a5da8c3740e8ef4226ad5f2979b118b2e78fb2fb73d",
+        "plan": "a6e62de17fdf32b3056c89b212de6a95a54d7254a13f21ff866adf88588c0f63",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.55710326900589,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-1-7",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "56e90eed46bd233c4c45ab61135d7e84edc42ddfaeaaa9fb7ac7e11777c30e1f",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9054,
+            23697
+          ]
+        },
+        "eligible": true,
+        "numeric": "f234b78b5374335eb5c897d1039827b38bc19e7576cb8d01b4c2161312d8f3ef",
+        "plan": "4978484996543a31001bc477daa2ea8cf80b7d553da3ac1c4dc35b07f2f3d3dc",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.90848591501708,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-1-8",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "e1334a4e7c2685195794bc4e08e394b8ed14aa5d0fc7626b77917bdd42d18cdf",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9054,
+            23699
+          ]
+        },
+        "eligible": true,
+        "numeric": "42405fb3785ad7a9ca81886bccf76cad9f37f9b0b2aefa0d10a5c646a19d025b",
+        "plan": "cf4ed849d269a9d202ebf9c15ddea047c1bd1508d25c8b1cd09e806130ebeee1",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.52905704997829,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-2-1",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "73085b146c0e5b2cd0ff6f073ba8ae293f7879b512783c23aca238bc388b1cf2",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9053,
+            23694
+          ]
+        },
+        "eligible": false,
+        "numeric": "afd438781538b492b9fefb0d9f473d9d67d409a1dfc3181887e1c8c69303d68b",
+        "plan": "e367ea4e4780971c45288a04521bfe669e66c717ffa33d30f34d997a59dff743",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.62787783000385,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-2-2",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "52b1b45ac67d176e6ee8d079722763c6d5bb7b81178af5775aa2f76a0d78e8d7",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9055,
+            23700
+          ]
+        },
+        "eligible": false,
+        "numeric": "1b02d5e6df8c6d35d4218b9028fd74a00b09e3505334ad684942cecf851485cc",
+        "plan": "9097ae6bc514ee8b3b1bd7005e4507e326e0ec91b8c9f397fa0077923d0e88cf",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 66.04168408398982,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-2-3",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "4b35bad4852be2b4e10e10d423977719c2158fffce880784b8eb589e08dbd8ed",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9051,
+            23689
+          ]
+        },
+        "eligible": false,
+        "numeric": "dc17657a82e7d3bddba5df9885104fac561db0c7ddf3a0735a44ce2b5c153f1b",
+        "plan": "39e5860c185e65a23497f82d7c580ff9157ff208591394efbf2daadf4847b143",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.51718771198648,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-2-4",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "7b9b30863579018f8edabac46fc558192445c8e231776e714d063fff1450b126",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9051,
+            23689
+          ]
+        },
+        "eligible": true,
+        "numeric": "8859f17996d39bd2838cc7c733734718df1821d1614294be80e83a2c6ef1a712",
+        "plan": "4f4d88e35c190408df0d9751ac813db035a959511df152717cc15b28d086b71e",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.59773408900946,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-2-5",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "a578290328f287b807cda71b621717f7f454967b0a7e1ef7a9a1cfaf2769b660",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9051,
+            23689
+          ]
+        },
+        "eligible": true,
+        "numeric": "38970503d23514277e5782ebda8787e5dee8e0b68ebac24b81e3344e6714b90d",
+        "plan": "7069e1a907dab5fd7b6986f0b8db62918fd3e9fd3d9806f304825dade9eed406",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 66.00848185201176,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-2-6",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "b00d2141ed79a73d18c8a04f1cdb1ed14cc4a1692f76e2961d1c18e57412e32f",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10736,
+            28743
+          ]
+        },
+        "eligible": false,
+        "numeric": "268e560735efc0ecab6bfe110b0d565b6a03c254f05db70dfd10c02e7f720c14",
+        "plan": "4aea4b50bd025e678bd1dabad303a244874e354aca1c627a7479bb02a57e99f5",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 79.8766270460037,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-2-7",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "6b4b613e682b59ace8ecf608dddf8137351306cd8833873638dac27310020f2c",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9053,
+            23696
+          ]
+        },
+        "eligible": false,
+        "numeric": "1c308d999bec6f71f7442b5890a5b5e1dceb0fb2b5461f9c116d76fc8adc0a1f",
+        "plan": "4de629a5037983ace74486875425cf5b0653f35122c5ec06eb18df836eddf39d",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.65228475799086,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-2-8",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "9debc116cbfd0e283c999308362b69cc8d55b004abe40c2a8a48ed17da770a89",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9056,
+            23703
+          ]
+        },
+        "eligible": false,
+        "numeric": "9f9721b14e432d837820ace16562d4be2be364d679504c81875b0ace77fa1b03",
+        "plan": "d8acf45c3e1387c9e321a7e69b507976214f36e39be9c5426786fb076754332b",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.9304527649947,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-2-9",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "80519e86e90c7563d822dc25068b6fc6bba8273a1770666ed0bffa95cf9777cf",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10729,
+            28722
+          ]
+        },
+        "eligible": false,
+        "numeric": "4a6390b4dca5172c6bae34921445a5d4bf772733c300141ece7c0376dd260f25",
+        "plan": "a30d8b4b478e4ccb02223b8908e1b764a3dfcf2b5945db8185207f277eabeb4d",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 79.8140388269967,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-3-1",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "40332a3322aac799bcf6df5dfc55d63dca55cd5d389afebc996352ef5109076e",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10721,
+            28700
+          ]
+        },
+        "eligible": true,
+        "numeric": "feb124b3748040881cc4f15cd09f0dd1c0efc5cf69b37b5194304614f77f776c",
+        "plan": "0d63abf81158d3faadf2cc38b4f545288be5e0db8ed59403a7c7dc564140b9dd",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 79.90872583800228,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-3-10",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "8d2b0dbef33d70f228822b019c2af6afd5a5718207ab8177b9e70a0fddfcd9c4",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9052,
+            23693
+          ]
+        },
+        "eligible": false,
+        "numeric": "dcee225b648ef1507f5adb741f34665ac39e4e29264b714ae978c51b5a591d5f",
+        "plan": "19d4f9043a7e07fa92ad8c45d681ab9a509dee98d9e7ffb1758f2d1d9727f31d",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.91045645502163,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-3-11",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "057b5fccc32b1cd4196d447db18fc85a8b2cfa57f65aa221f55cfe4d681739b1",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28600
+          ],
+          "query": [
+            10720,
+            28696
+          ]
+        },
+        "eligible": false,
+        "numeric": "2c4892adc2608168dc55fb1675cabb873a572473eb6e38df5a647ac742940cf4",
+        "plan": "de450c230035ee358b3877128a88fe587dd171bce0b83b8252d0da6c9bf7d1ca",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 79.81457570599741,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-3-2",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "c39387730e8fe0070a59161ace5107b448d922f2f9075005d199c2e6bf428578",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9056,
+            23703
+          ]
+        },
+        "eligible": true,
+        "numeric": "627816c729a574f66aa585ecb23556c0737a33ea3cdf897dfe9dd65281b3bfaa",
+        "plan": "c6e69ea520972f1cdce117fbb4d8f80cf711a028c35bd8dd734f6653c1e21ecc",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.55363424800453,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-3-3",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "f69dfc9dcb6f37953ae690acf80c3825e0dc584c200e103d2d8baa8f29f780f7",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9056,
+            23703
+          ]
+        },
+        "eligible": false,
+        "numeric": "7ec133c076da54bf538581f1ad2056abd5895de00d4b7454a1e3e7661f836cb6",
+        "plan": "38f0f360273aa7e7fe7db40420989545e8180ad1f8601b111867c821fcef5a26",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.96778261699365,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-3-4",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "081abf32793635d6fd6489b460533fde358d4bf913c7291d58025d12de911ecf",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9050,
+            23687
+          ]
+        },
+        "eligible": true,
+        "numeric": "a432c56f89ce3a11aca46b53ac63bcdc56f94a4b3fb871db508ccf661a99f9f0",
+        "plan": "0b698af442357123e951df5323bcb87a93712ddf57034194b112c5b79303c3ac",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.53570766700432,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-3-5",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "b5887997089aed2c4e8fe23ceeaa5899ca30c7ae6ce4e3580ffb81de6d6b0381",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9052,
+            23691
+          ]
+        },
+        "eligible": true,
+        "numeric": "03d425a22789cf05ebd101055ba2bcfc2baea2bc249f52cb6a71c4f475c1287a",
+        "plan": "2485e4cdcfab966c9bffe2449d3fa8dbdade64145a1c5d70055c749f1a0f4f41",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.53122409398202,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-3-6",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "3243ff7d7fa48b6835fd1c6eb1aed02d1d11a093c299174bf108d1168c03f04f",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10730,
+            28726
+          ]
+        },
+        "eligible": false,
+        "numeric": "a0cf253473b19befe52ce368f6cae16217ef610f91ac0ba3550388c0c3937702",
+        "plan": "583921c346d0973e9865ebbead53293e962c56b89f7ca7285a6d582c7fd39523",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 79.99430496900459,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-3-7",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "a1c798d9d384efa82a053ebda6959a82b4f51898667b671725274e550431f2cd",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10723,
+            28705
+          ]
+        },
+        "eligible": false,
+        "numeric": "bb7b0f1e178b9726d25d5af4748a1d1a3af827ccf4f85bbc8e13718d837afe7d",
+        "plan": "8f8e9b7a612bee56675083e6e872db50157d14dc5168a0c666bfb015d05e1531",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 80.23960507501033,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-3-8",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "0b8c18978d5994e5f36826b192d35fef23fa080dd372ec06265bdc88dd1334ac",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10723,
+            28704
+          ]
+        },
+        "eligible": false,
+        "numeric": "0a52af263a744f7425887dce6804de5f8f59dbe78d541560dfab9ca3241f77cd",
+        "plan": "8583013b6f8435f7f52dbd8789c01eece0e608f0b98500ab386359396b1cf2ce",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 79.76865420100512,
+      "development_exposure": true
+    },
+    {
+      "name": "raw_P",
+      "task": "machine-3-9",
+      "variant": "context_repair_raw_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "36b878a97e7eca71e08673a3a143595693c334dd0c8b0a9e0f7f27d3d9590516",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10726,
+            28713
+          ]
+        },
+        "eligible": true,
+        "numeric": "2a8e50b3a5a7aa65129b90b658601e197893a5c8e92edff08222d9a00eb386cf",
+        "plan": "680bc7bb51a0ffe8922060c959ab96e0feddbbd3769c63370e920b0002ddaa91",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 79.84465499600628,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "PSM",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "46ba14b7885b0354a56c37320f70345ecc9e0770f7b7eea15ab99bd8acf086a6",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            87744
+          ],
+          "query": [
+            23115,
+            87744
+          ]
+        },
+        "eligible": true,
+        "numeric": "20fc91f8ccdca11c5dfe5b264b38ce2f80a40a979eb111ae0e53e0a3ce124e5a",
+        "plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+        "channels": 25
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 158.61222430501948,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "SWAT",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "9b7c35daad0faa7becefafa6287ffd4182675417045ecae9009ec6e4c93e0f40",
+      "input": {
+        "origin": 495000,
+        "panels": {
+          "public": [
+            495611,
+            944856
+          ],
+          "query": [
+            608634,
+            944856
+          ]
+        },
+        "eligible": true,
+        "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+        "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+        "channels": 31
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 1016.9618011649873,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-1-1",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "123e13a58be30f1cec9cf3c1a8ea83f4df82d1f58d2bd2a4ddfc89d1e7bc4d73",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28400
+          ],
+          "query": [
+            10648,
+            28479
+          ]
+        },
+        "eligible": false,
+        "numeric": "6e4bdfabdfa90ce7317b1714889e924a89aba370f07f35e69b1f12aa3380cb2f",
+        "plan": "5b3fa47dfdbc5cbe0c6101639c438e699ae010d7c78e2a05a9e385c3a93b2617",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 79.09942195101758,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-1-2",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "27ca1ac3360a85cd30b76dc9a2c1931a7cd0bb855c1e560f4022f518f5e47940",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9053,
+            23694
+          ]
+        },
+        "eligible": false,
+        "numeric": "6f1c237f5bb0ad0fd3f7fe0604188d4c5e63a567acb76a9bc331b1d2139cb393",
+        "plan": "0b7ba597b2b406968f0ad352dbc0b4cc7d43fd5340e52a5e9f162b61749914cc",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.51905089299544,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-1-3",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "2330b02918dd7b6404f0c6d95be4c4b21c8b8b0d4baa10e46b4f168f21b2d942",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9056,
+            23703
+          ]
+        },
+        "eligible": false,
+        "numeric": "01600853b3e1f7bf8f50a3f191e96fa4bb06628052440069bb5ef7ac9a38193f",
+        "plan": "98a52f6f599240025b81dc7c9d12dd40c6078c3c2ace5aae98105ed16c0606ad",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.57631579699228,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-1-4",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "0ad3128ff9ed99555266249452dde7b971ac553f641d9265ab5d303bfb377beb",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9057,
+            23707
+          ]
+        },
+        "eligible": false,
+        "numeric": "bcb0f9f7e9de3a0421beb48529a248069b867c4fb1d95e6febd370442608e707",
+        "plan": "b3db2371fd3873a8d74d32a7b0ea0fba2c7c151c7f240147cc0072971915dc2a",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.58084137100377,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-1-5",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "1bb80d9c592ae6e65e304b1f062a140144491b415107f9462780be0f8080321f",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9057,
+            23706
+          ]
+        },
+        "eligible": false,
+        "numeric": "bdaf0dbb65be6550487774cb703f2866077211712be29c44986eb6c31eb3a9d5",
+        "plan": "cefc7d486cbd1850dfaded0cdcfd79d653b998a8b41cea17ae3dee96007ecd0d",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.65499845001614,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-1-6",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "611d6ca1a12bb913b00c0b96203cfefa7bcc2089bd182d53d52be8ba8555ae4c",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9051,
+            23689
+          ]
+        },
+        "eligible": true,
+        "numeric": "331b4bb6f2c5cb5227018a5da8c3740e8ef4226ad5f2979b118b2e78fb2fb73d",
+        "plan": "a6e62de17fdf32b3056c89b212de6a95a54d7254a13f21ff866adf88588c0f63",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.56031334600993,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-1-7",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "a88ad7b57b5c7480323d697e26737f2f766ef67804210d61227b5ed43d32a7eb",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9054,
+            23697
+          ]
+        },
+        "eligible": true,
+        "numeric": "f234b78b5374335eb5c897d1039827b38bc19e7576cb8d01b4c2161312d8f3ef",
+        "plan": "4978484996543a31001bc477daa2ea8cf80b7d553da3ac1c4dc35b07f2f3d3dc",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.52081264101434,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-1-8",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "84327426d4d92dd2352aaf050a0af7b5640f9cac6c4f40b3c51b7e7edbf55d35",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9054,
+            23699
+          ]
+        },
+        "eligible": true,
+        "numeric": "42405fb3785ad7a9ca81886bccf76cad9f37f9b0b2aefa0d10a5c646a19d025b",
+        "plan": "cf4ed849d269a9d202ebf9c15ddea047c1bd1508d25c8b1cd09e806130ebeee1",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.65799418097595,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-2-1",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "aa814e78bee5e2324dd6222a781fb63a5619ca4ddcdb9b3d60059ff257863067",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9053,
+            23694
+          ]
+        },
+        "eligible": false,
+        "numeric": "afd438781538b492b9fefb0d9f473d9d67d409a1dfc3181887e1c8c69303d68b",
+        "plan": "e367ea4e4780971c45288a04521bfe669e66c717ffa33d30f34d997a59dff743",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.52524844399886,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-2-2",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "4eea70db9f48012e6a558552fe6f604bbf1ae638eadfddca460bcea6e56ff631",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9055,
+            23700
+          ]
+        },
+        "eligible": false,
+        "numeric": "1b02d5e6df8c6d35d4218b9028fd74a00b09e3505334ad684942cecf851485cc",
+        "plan": "9097ae6bc514ee8b3b1bd7005e4507e326e0ec91b8c9f397fa0077923d0e88cf",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.6008004360192,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-2-3",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "cd49fd17b51969db995753249defad7711e7c1f8fdf9722fa0ddf30f2b02e242",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9051,
+            23689
+          ]
+        },
+        "eligible": false,
+        "numeric": "dc17657a82e7d3bddba5df9885104fac561db0c7ddf3a0735a44ce2b5c153f1b",
+        "plan": "39e5860c185e65a23497f82d7c580ff9157ff208591394efbf2daadf4847b143",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.6252298449981,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-2-4",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "a362eb38d778773fb874978ec3c69c9e9587eea851899cea5c7ad000850d68de",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9051,
+            23689
+          ]
+        },
+        "eligible": true,
+        "numeric": "8859f17996d39bd2838cc7c733734718df1821d1614294be80e83a2c6ef1a712",
+        "plan": "4f4d88e35c190408df0d9751ac813db035a959511df152717cc15b28d086b71e",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.52330026600976,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-2-5",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "a39071d14871bae18f0ce5111a82e735e8c71b7a196a7a86b56bf8c42a856b66",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9051,
+            23689
+          ]
+        },
+        "eligible": true,
+        "numeric": "38970503d23514277e5782ebda8787e5dee8e0b68ebac24b81e3344e6714b90d",
+        "plan": "7069e1a907dab5fd7b6986f0b8db62918fd3e9fd3d9806f304825dade9eed406",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.5226588069927,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-2-6",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "11aefa862879f4ba534a271126a0975ba771776b6ee4fb3c37dafc6fbd345641",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10736,
+            28743
+          ]
+        },
+        "eligible": false,
+        "numeric": "268e560735efc0ecab6bfe110b0d565b6a03c254f05db70dfd10c02e7f720c14",
+        "plan": "4aea4b50bd025e678bd1dabad303a244874e354aca1c627a7479bb02a57e99f5",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 80.00477923400467,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-2-7",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "9d1af7b10ddaf5dcd1c32962ddc79fbc817fae7b777bb0a138304802a53c1e73",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9053,
+            23696
+          ]
+        },
+        "eligible": false,
+        "numeric": "1c308d999bec6f71f7442b5890a5b5e1dceb0fb2b5461f9c116d76fc8adc0a1f",
+        "plan": "4de629a5037983ace74486875425cf5b0653f35122c5ec06eb18df836eddf39d",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.55771551199723,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-2-8",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "56afd6fe89254fdf21a0044d835f9dbabe547154fef703b695a13a1fa6e250bb",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9056,
+            23703
+          ]
+        },
+        "eligible": false,
+        "numeric": "9f9721b14e432d837820ace16562d4be2be364d679504c81875b0ace77fa1b03",
+        "plan": "d8acf45c3e1387c9e321a7e69b507976214f36e39be9c5426786fb076754332b",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.57069293700624,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-2-9",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "d1cc8a7bb7969ee54b007ef97237fc8efce08a6702fe8609f469abf41866c187",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10729,
+            28722
+          ]
+        },
+        "eligible": false,
+        "numeric": "4a6390b4dca5172c6bae34921445a5d4bf772733c300141ece7c0376dd260f25",
+        "plan": "a30d8b4b478e4ccb02223b8908e1b764a3dfcf2b5945db8185207f277eabeb4d",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 79.93883470399305,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-3-1",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "d604b9e059dacb43208fdbc282938277f3f5c46046145ee623c2f6e8b79e6d87",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10721,
+            28700
+          ]
+        },
+        "eligible": true,
+        "numeric": "feb124b3748040881cc4f15cd09f0dd1c0efc5cf69b37b5194304614f77f776c",
+        "plan": "0d63abf81158d3faadf2cc38b4f545288be5e0db8ed59403a7c7dc564140b9dd",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 79.80646134799463,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-3-10",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "3cfb21df39687aa6621e3ff04df576364106042ccab7ca2266eae919c65eef0f",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9052,
+            23693
+          ]
+        },
+        "eligible": false,
+        "numeric": "dcee225b648ef1507f5adb741f34665ac39e4e29264b714ae978c51b5a591d5f",
+        "plan": "19d4f9043a7e07fa92ad8c45d681ab9a509dee98d9e7ffb1758f2d1d9727f31d",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.51794755199808,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-3-11",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "e90acc8faeef0df780a3359b20768bbc6c6855c076fd5e63011ea669f8bdc432",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28600
+          ],
+          "query": [
+            10720,
+            28696
+          ]
+        },
+        "eligible": false,
+        "numeric": "2c4892adc2608168dc55fb1675cabb873a572473eb6e38df5a647ac742940cf4",
+        "plan": "de450c230035ee358b3877128a88fe587dd171bce0b83b8252d0da6c9bf7d1ca",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 79.75716143898899,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-3-2",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "3857bbc74620e464aafe0970a11f22cf4fbd1fc717eed0335726363cdba32c97",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9056,
+            23703
+          ]
+        },
+        "eligible": true,
+        "numeric": "627816c729a574f66aa585ecb23556c0737a33ea3cdf897dfe9dd65281b3bfaa",
+        "plan": "c6e69ea520972f1cdce117fbb4d8f80cf711a028c35bd8dd734f6653c1e21ecc",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.5797292930074,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-3-3",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "bab5ff93285a5c9a5284678abd7cae877ab8f09168014dbf412042588d0cb71d",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9056,
+            23703
+          ]
+        },
+        "eligible": false,
+        "numeric": "7ec133c076da54bf538581f1ad2056abd5895de00d4b7454a1e3e7661f836cb6",
+        "plan": "38f0f360273aa7e7fe7db40420989545e8180ad1f8601b111867c821fcef5a26",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.57582797599025,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-3-4",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "c243fe6b12beceb781be7a9cb96406c55007b08efaac01b65739805f8f7b9217",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9050,
+            23687
+          ]
+        },
+        "eligible": true,
+        "numeric": "a432c56f89ce3a11aca46b53ac63bcdc56f94a4b3fb871db508ccf661a99f9f0",
+        "plan": "0b698af442357123e951df5323bcb87a93712ddf57034194b112c5b79303c3ac",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.51874776597833,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-3-5",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "2633e87c0875043dbbf92708c8f0bf7a0dea836f6dfacc2ee9076b839c65b7ec",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9052,
+            23691
+          ]
+        },
+        "eligible": true,
+        "numeric": "03d425a22789cf05ebd101055ba2bcfc2baea2bc249f52cb6a71c4f475c1287a",
+        "plan": "2485e4cdcfab966c9bffe2449d3fa8dbdade64145a1c5d70055c749f1a0f4f41",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 65.56394708898733,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-3-6",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "e2c842a0428fdf3dba0218aa5e55f36628b42a6b565c09286ba9ed77832a2cd2",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10730,
+            28726
+          ]
+        },
+        "eligible": false,
+        "numeric": "a0cf253473b19befe52ce368f6cae16217ef610f91ac0ba3550388c0c3937702",
+        "plan": "583921c346d0973e9865ebbead53293e962c56b89f7ca7285a6d582c7fd39523",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 79.97888610101654,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-3-7",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "48652535529ea8dd2c08da6ec484b11f35d2678509cf216644086ee0af4bf1fa",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10723,
+            28705
+          ]
+        },
+        "eligible": false,
+        "numeric": "bb7b0f1e178b9726d25d5af4748a1d1a3af827ccf4f85bbc8e13718d837afe7d",
+        "plan": "8f8e9b7a612bee56675083e6e872db50157d14dc5168a0c666bfb015d05e1531",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 79.7693744720018,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-3-8",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "0a0030b7ad8d823ab1251904299641cec6fb988af3977c83651a27283c88c5c7",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10723,
+            28704
+          ]
+        },
+        "eligible": false,
+        "numeric": "0a52af263a744f7425887dce6804de5f8f59dbe78d541560dfab9ca3241f77cd",
+        "plan": "8583013b6f8435f7f52dbd8789c01eece0e608f0b98500ab386359396b1cf2ce",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 79.7790096370154,
+      "development_exposure": true
+    },
+    {
+      "name": "raw",
+      "task": "machine-3-9",
+      "variant": "context_repair_raw",
+      "seed": 2025,
+      "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+      "bank": "384039d1f7c5c43b00ab264220708640f1609fa54cdc22f163b690e761d29896",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10726,
+            28713
+          ]
+        },
+        "eligible": true,
+        "numeric": "2a8e50b3a5a7aa65129b90b658601e197893a5c8e92edff08222d9a00eb386cf",
+        "plan": "680bc7bb51a0ffe8922060c959ab96e0feddbbd3769c63370e920b0002ddaa91",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 79.94453475199407,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_U_PSM_q",
+      "task": "PSM",
+      "variant": "context_repair_repair_U_PSM_q",
+      "seed": 2025,
+      "parent": "9bdf907f10a4e05a0d97c6957492263dde9fe4fa74c813383c1f87b85af84046",
+      "bank": "5d89329cee7ad215127755498f7aadf6cd451f8bd5bd5ae74d34e2185aa89220",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "query": [
+            23115,
+            87744
+          ]
+        },
+        "eligible": true,
+        "numeric": "20fc91f8ccdca11c5dfe5b264b38ce2f80a40a979eb111ae0e53e0a3ce124e5a",
+        "plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+        "channels": 25
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 345.12338998701307,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_U_PSM_h",
+      "task": "PSM",
+      "variant": "context_repair_repair_U_PSM_h",
+      "seed": 2025,
+      "parent": "18950e27ed864545c53f79aa099b103e8bc666a41789bd13b005f1c05659bad7",
+      "bank": "23e74bb05e3afa1db7ea12adc06547173520a06bd6009f96fef4b89cb3e9fc19",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "query": [
+            23115,
+            87744
+          ]
+        },
+        "eligible": true,
+        "numeric": "20fc91f8ccdca11c5dfe5b264b38ce2f80a40a979eb111ae0e53e0a3ce124e5a",
+        "plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+        "channels": 25
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 347.3403981370211,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_U_SWAT_q",
+      "task": "SWAT",
+      "variant": "context_repair_repair_U_SWAT_q",
+      "seed": 2025,
+      "parent": "6bb6929f31bb4ec15ab3950bc6c0faaf719a6246d86fdcc97064e0ca4c44e224",
+      "bank": "116ad4abf7ba4ccbe4b1dfdde62b31324bc69b1514b3529a3637660683c061c5",
+      "input": {
+        "origin": 495000,
+        "panels": {
+          "query": [
+            608634,
+            944856
+          ]
+        },
+        "eligible": true,
+        "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+        "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+        "channels": 31
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 2253.6842829669768,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_U_SWAT_h",
+      "task": "SWAT",
+      "variant": "context_repair_repair_U_SWAT_h",
+      "seed": 2025,
+      "parent": "48bf4771efc33784dfaa220b0a47367d7cd7378eb19f8e4a84e60001f8e03e38",
+      "bank": "de2085f7123bbe8301ba793dddee749562a570c065353e5027a6f55e65bdd6a7",
+      "input": {
+        "origin": 495000,
+        "panels": {
+          "query": [
+            608634,
+            944856
+          ]
+        },
+        "eligible": true,
+        "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+        "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+        "channels": 31
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 2245.043898198026,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_S",
+      "task": "PSM",
+      "variant": "context_repair_repair_S",
+      "seed": 2025,
+      "parent": "5d81129ea87bd282f11cd9ac60b3e3d9524d0dfc68a83da3d406d41259f49f8b",
+      "bank": "f1589329a3d93c3a055f161cfc633cb166eb9f56ddbb857e8002d9c0a2461138",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "query": [
+            23115,
+            87744
+          ]
+        },
+        "eligible": true,
+        "numeric": "20fc91f8ccdca11c5dfe5b264b38ce2f80a40a979eb111ae0e53e0a3ce124e5a",
+        "plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+        "channels": 25
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 345.15081843399093,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_S",
+      "task": "SWAT",
+      "variant": "context_repair_repair_S",
+      "seed": 2025,
+      "parent": "5d81129ea87bd282f11cd9ac60b3e3d9524d0dfc68a83da3d406d41259f49f8b",
+      "bank": "dfd04369f25af6c49afef1a0edb6d507c50412b9327da92dba550ffe6c89d3e8",
+      "input": {
+        "origin": 495000,
+        "panels": {
+          "query": [
+            608634,
+            944856
+          ]
+        },
+        "eligible": true,
+        "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+        "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+        "channels": 31
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 2254.925405080983,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_N_SWAT",
+      "task": "SWAT",
+      "variant": "context_repair_repair_N_SWAT",
+      "seed": 2025,
+      "parent": "a73165416c4253ef751939b5e96aabf01bc0963f513eef247f413904fb1d87ee",
+      "bank": "23188eaa844c55ef3c45a9f8e34be5c8c88de61e472ac02cceab0de33458b43e",
+      "input": {
+        "origin": 495000,
+        "panels": {
+          "query": [
+            608634,
+            944856
+          ]
+        },
+        "eligible": true,
+        "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+        "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+        "channels": 31
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 2240.741689557006,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "PSM",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "ba304d3866130531e2dfe05facf48bf6b758097c4f5530c8d7e702e1ad3aaf8d",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            87744
+          ],
+          "query": [
+            23115,
+            87744
+          ]
+        },
+        "eligible": true,
+        "numeric": "20fc91f8ccdca11c5dfe5b264b38ce2f80a40a979eb111ae0e53e0a3ce124e5a",
+        "plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+        "channels": 25
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 467.62572517298395,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "SWAT",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "bae26e3ac47f1d506fc273d05c22b57fdc194eaf4c97db3c2821050cba1a4cca",
+      "input": {
+        "origin": 495000,
+        "panels": {
+          "public": [
+            495611,
+            944856
+          ],
+          "query": [
+            608634,
+            944856
+          ]
+        },
+        "eligible": true,
+        "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+        "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+        "channels": 31
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 3002.2093324529997,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-1-1",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "0c9dce9122bc3c964b154fe4bf2f2e7a8182b28b5eccc5857b0bd723ac7356bd",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28400
+          ],
+          "query": [
+            10648,
+            28479
+          ]
+        },
+        "eligible": false,
+        "numeric": "6e4bdfabdfa90ce7317b1714889e924a89aba370f07f35e69b1f12aa3380cb2f",
+        "plan": "5b3fa47dfdbc5cbe0c6101639c438e699ae010d7c78e2a05a9e385c3a93b2617",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 233.43950690800557,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-1-2",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "c4c2a4cfc5722b7b0c093dfaadae47d991b27f78e53fe690278e159d5c115a36",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9053,
+            23694
+          ]
+        },
+        "eligible": false,
+        "numeric": "6f1c237f5bb0ad0fd3f7fe0604188d4c5e63a567acb76a9bc331b1d2139cb393",
+        "plan": "0b7ba597b2b406968f0ad352dbc0b4cc7d43fd5340e52a5e9f162b61749914cc",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.67548726598034,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-1-3",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "28550476257d2f893bc53ea55b3294fd5334103410ec8273726f7773344c7148",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9056,
+            23703
+          ]
+        },
+        "eligible": false,
+        "numeric": "01600853b3e1f7bf8f50a3f191e96fa4bb06628052440069bb5ef7ac9a38193f",
+        "plan": "98a52f6f599240025b81dc7c9d12dd40c6078c3c2ace5aae98105ed16c0606ad",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.44952372301486,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-1-4",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "20823031dae8364bc7f11725d3a5ea1027328e88084b66c8fba4a9a20914eb9b",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9057,
+            23707
+          ]
+        },
+        "eligible": false,
+        "numeric": "bcb0f9f7e9de3a0421beb48529a248069b867c4fb1d95e6febd370442608e707",
+        "plan": "b3db2371fd3873a8d74d32a7b0ea0fba2c7c151c7f240147cc0072971915dc2a",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.45621804200346,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-1-5",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "b4f7a295a35c011cf963891c52f19fbcc00fdf8d847a0f1ae5f05054744b6154",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9057,
+            23706
+          ]
+        },
+        "eligible": false,
+        "numeric": "bdaf0dbb65be6550487774cb703f2866077211712be29c44986eb6c31eb3a9d5",
+        "plan": "cefc7d486cbd1850dfaded0cdcfd79d653b998a8b41cea17ae3dee96007ecd0d",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.5348027999862,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-1-6",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "10ec92f5fa4d8ef5dc3eca5f481184cfc963f8cf685f4a863385af31bf18c3d3",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9051,
+            23689
+          ]
+        },
+        "eligible": true,
+        "numeric": "331b4bb6f2c5cb5227018a5da8c3740e8ef4226ad5f2979b118b2e78fb2fb73d",
+        "plan": "a6e62de17fdf32b3056c89b212de6a95a54d7254a13f21ff866adf88588c0f63",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.30277551099425,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-1-7",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "c7c15601494509b598fc6b8cce4a43d218515091a5be2203100b03761624d972",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9054,
+            23697
+          ]
+        },
+        "eligible": true,
+        "numeric": "f234b78b5374335eb5c897d1039827b38bc19e7576cb8d01b4c2161312d8f3ef",
+        "plan": "4978484996543a31001bc477daa2ea8cf80b7d553da3ac1c4dc35b07f2f3d3dc",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.41996071100584,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-1-8",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "0d64b9a8fc33d3f82b33206c42a2289215752b53e0d14e1f7d9974bde4968d3a",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9054,
+            23699
+          ]
+        },
+        "eligible": true,
+        "numeric": "42405fb3785ad7a9ca81886bccf76cad9f37f9b0b2aefa0d10a5c646a19d025b",
+        "plan": "cf4ed849d269a9d202ebf9c15ddea047c1bd1508d25c8b1cd09e806130ebeee1",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.46887521800818,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-2-1",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "0dbca12d8065a81e5173b21e5674a411b0bdc74f6c35330eab653a98a4c1f71f",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9053,
+            23694
+          ]
+        },
+        "eligible": false,
+        "numeric": "afd438781538b492b9fefb0d9f473d9d67d409a1dfc3181887e1c8c69303d68b",
+        "plan": "e367ea4e4780971c45288a04521bfe669e66c717ffa33d30f34d997a59dff743",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.36853952900856,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-2-2",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "b3a735c9aaf3c517cbaae2fec7b0d7367773e2adf9bbf48ada8cbfb1c70e01fa",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9055,
+            23700
+          ]
+        },
+        "eligible": false,
+        "numeric": "1b02d5e6df8c6d35d4218b9028fd74a00b09e3505334ad684942cecf851485cc",
+        "plan": "9097ae6bc514ee8b3b1bd7005e4507e326e0ec91b8c9f397fa0077923d0e88cf",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.41429567697924,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-2-3",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "d84c37a69984a870e1b9be70696be3e65134495c1a7b66361473b906c9eebaa8",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9051,
+            23689
+          ]
+        },
+        "eligible": false,
+        "numeric": "dc17657a82e7d3bddba5df9885104fac561db0c7ddf3a0735a44ce2b5c153f1b",
+        "plan": "39e5860c185e65a23497f82d7c580ff9157ff208591394efbf2daadf4847b143",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.61431069899118,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-2-4",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "ec1ea94a2ea683d3a6bd19f812cb2a0a493e2a6b054add031dbe4773e246fdba",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9051,
+            23689
+          ]
+        },
+        "eligible": true,
+        "numeric": "8859f17996d39bd2838cc7c733734718df1821d1614294be80e83a2c6ef1a712",
+        "plan": "4f4d88e35c190408df0d9751ac813db035a959511df152717cc15b28d086b71e",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.2797737539804,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-2-5",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "64a87ab826624a126baa769ff7dd400b326575d4caf95495a24fe51b537d4633",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9051,
+            23689
+          ]
+        },
+        "eligible": true,
+        "numeric": "38970503d23514277e5782ebda8787e5dee8e0b68ebac24b81e3344e6714b90d",
+        "plan": "7069e1a907dab5fd7b6986f0b8db62918fd3e9fd3d9806f304825dade9eed406",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.37066169898026,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-2-6",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "d4e768ee689c28cab21f8c231ecc1dc3694aa43d3af793765f1567e9424401e9",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10736,
+            28743
+          ]
+        },
+        "eligible": false,
+        "numeric": "268e560735efc0ecab6bfe110b0d565b6a03c254f05db70dfd10c02e7f720c14",
+        "plan": "4aea4b50bd025e678bd1dabad303a244874e354aca1c627a7479bb02a57e99f5",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 236.07068042599712,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-2-7",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "8bfc80d44ce0c52a9c1c1f398a8193e1570e6898dc143b9292ac3b6b37e5ef67",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9053,
+            23696
+          ]
+        },
+        "eligible": false,
+        "numeric": "1c308d999bec6f71f7442b5890a5b5e1dceb0fb2b5461f9c116d76fc8adc0a1f",
+        "plan": "4de629a5037983ace74486875425cf5b0653f35122c5ec06eb18df836eddf39d",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.3518034160079,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-2-8",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "11866b307455f36357865ad3159ecff83140cf951b28901af8e38f740204c681",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9056,
+            23703
+          ]
+        },
+        "eligible": false,
+        "numeric": "9f9721b14e432d837820ace16562d4be2be364d679504c81875b0ace77fa1b03",
+        "plan": "d8acf45c3e1387c9e321a7e69b507976214f36e39be9c5426786fb076754332b",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.44961837300798,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-2-9",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "764fe096e24abf1ec968069b105b210d1ee07995fe43259fb5941ae6562ac998",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10729,
+            28722
+          ]
+        },
+        "eligible": false,
+        "numeric": "4a6390b4dca5172c6bae34921445a5d4bf772733c300141ece7c0376dd260f25",
+        "plan": "a30d8b4b478e4ccb02223b8908e1b764a3dfcf2b5945db8185207f277eabeb4d",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 235.9042046710092,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-3-1",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "0c2f45c53f01e38582a211456f6ced98abd665e0b2f36511b90e7c5526421592",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10721,
+            28700
+          ]
+        },
+        "eligible": true,
+        "numeric": "feb124b3748040881cc4f15cd09f0dd1c0efc5cf69b37b5194304614f77f776c",
+        "plan": "0d63abf81158d3faadf2cc38b4f545288be5e0db8ed59403a7c7dc564140b9dd",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 235.29412121299538,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-3-10",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "256d15aff111e76e79557ed207664f44d45fa74626ab0a9518aec36b85aaa540",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9052,
+            23693
+          ]
+        },
+        "eligible": false,
+        "numeric": "dcee225b648ef1507f5adb741f34665ac39e4e29264b714ae978c51b5a591d5f",
+        "plan": "19d4f9043a7e07fa92ad8c45d681ab9a509dee98d9e7ffb1758f2d1d9727f31d",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.39476892899256,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-3-11",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "6c175833d50cea68830e2cc05ddfaf8d5ed27bd307f510190d8ebfac7206d06c",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28600
+          ],
+          "query": [
+            10720,
+            28696
+          ]
+        },
+        "eligible": false,
+        "numeric": "2c4892adc2608168dc55fb1675cabb873a572473eb6e38df5a647ac742940cf4",
+        "plan": "de450c230035ee358b3877128a88fe587dd171bce0b83b8252d0da6c9bf7d1ca",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 235.6739237520087,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-3-2",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "9d81ff83d2ccf3908b19e49660ee06bb6ad5b09eb350dc74ad3fd5f0c3796f57",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9056,
+            23703
+          ]
+        },
+        "eligible": true,
+        "numeric": "627816c729a574f66aa585ecb23556c0737a33ea3cdf897dfe9dd65281b3bfaa",
+        "plan": "c6e69ea520972f1cdce117fbb4d8f80cf711a028c35bd8dd734f6653c1e21ecc",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.4239630640077,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-3-3",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "f2bcd6c5e975d2d6d9d5ac5dd693b927d932bebcb60970aa9d25a4a11d6480ae",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9056,
+            23703
+          ]
+        },
+        "eligible": false,
+        "numeric": "7ec133c076da54bf538581f1ad2056abd5895de00d4b7454a1e3e7661f836cb6",
+        "plan": "38f0f360273aa7e7fe7db40420989545e8180ad1f8601b111867c821fcef5a26",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.45724743799656,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-3-4",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "e0103b9cbdbf9b23f543a799c33b90d71c371d7dd8fa38daeeaa1e494fd0249b",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9050,
+            23687
+          ]
+        },
+        "eligible": true,
+        "numeric": "a432c56f89ce3a11aca46b53ac63bcdc56f94a4b3fb871db508ccf661a99f9f0",
+        "plan": "0b698af442357123e951df5323bcb87a93712ddf57034194b112c5b79303c3ac",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.55366160502308,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-3-5",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "8d7ca5f53c17d15e9efe4546d2356cb77a064104100547b4fe14b541e527ddb9",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9052,
+            23691
+          ]
+        },
+        "eligible": true,
+        "numeric": "03d425a22789cf05ebd101055ba2bcfc2baea2bc249f52cb6a71c4f475c1287a",
+        "plan": "2485e4cdcfab966c9bffe2449d3fa8dbdade64145a1c5d70055c749f1a0f4f41",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.32946086800075,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-3-6",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "dbf7621cc007b47e76b3258321e50caf8ae6cc87ce493f54f5c8c4686fabde1a",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10730,
+            28726
+          ]
+        },
+        "eligible": false,
+        "numeric": "a0cf253473b19befe52ce368f6cae16217ef610f91ac0ba3550388c0c3937702",
+        "plan": "583921c346d0973e9865ebbead53293e962c56b89f7ca7285a6d582c7fd39523",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 235.60107603200595,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-3-7",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "48e22f977b14e02cab1633e4f85e851fe9e2d9002740cb295ea841fe7c51aca1",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10723,
+            28705
+          ]
+        },
+        "eligible": false,
+        "numeric": "bb7b0f1e178b9726d25d5af4748a1d1a3af827ccf4f85bbc8e13718d837afe7d",
+        "plan": "8f8e9b7a612bee56675083e6e872db50157d14dc5168a0c666bfb015d05e1531",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 235.70655256899772,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-3-8",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "b94ed9b3616ff3cf144c3a578d783dd1a351ce690809ba35ea80af976dc1bbd5",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10723,
+            28704
+          ]
+        },
+        "eligible": false,
+        "numeric": "0a52af263a744f7425887dce6804de5f8f59dbe78d541560dfab9ca3241f77cd",
+        "plan": "8583013b6f8435f7f52dbd8789c01eece0e608f0b98500ab386359396b1cf2ce",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 235.29276381101226,
+      "development_exposure": true
+    },
+    {
+      "name": "repair_P",
+      "task": "machine-3-9",
+      "variant": "context_repair_repair_P",
+      "seed": 2025,
+      "parent": "4ee6b1db6ed0aa87d3a5acb97e2efee0bb211af02d9f695e55053747ae494932",
+      "bank": "ffc17aef400d9817bab12535781b5b39fb3d2fd8f9a8e4c6e4f2355e26ea645d",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10726,
+            28713
+          ]
+        },
+        "eligible": true,
+        "numeric": "2a8e50b3a5a7aa65129b90b658601e197893a5c8e92edff08222d9a00eb386cf",
+        "plan": "680bc7bb51a0ffe8922060c959ab96e0feddbbd3769c63370e920b0002ddaa91",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 235.4778119190014,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "PSM",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "7661ef548db9a2906a925237f65ba0624abc852b83776ace22a5cb2c2cd791f9",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            87744
+          ],
+          "query": [
+            23115,
+            87744
+          ]
+        },
+        "eligible": true,
+        "numeric": "20fc91f8ccdca11c5dfe5b264b38ce2f80a40a979eb111ae0e53e0a3ce124e5a",
+        "plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+        "channels": 25
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 467.80769671400776,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "SWAT",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "c48be6281d73402b15a2578b331464fa0aa27fe01359ff839da6f877edb3e67b",
+      "input": {
+        "origin": 495000,
+        "panels": {
+          "public": [
+            495611,
+            944856
+          ],
+          "query": [
+            608634,
+            944856
+          ]
+        },
+        "eligible": true,
+        "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+        "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+        "channels": 31
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 3012.5972705899912,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-1-1",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "ffd3630f0be273353859a7446253ff786be845f97189a14efd76e9a27011ac6d",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28400
+          ],
+          "query": [
+            10648,
+            28479
+          ]
+        },
+        "eligible": false,
+        "numeric": "6e4bdfabdfa90ce7317b1714889e924a89aba370f07f35e69b1f12aa3380cb2f",
+        "plan": "5b3fa47dfdbc5cbe0c6101639c438e699ae010d7c78e2a05a9e385c3a93b2617",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 233.48184004798532,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-1-2",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "0115d2a2a5d46de8edabef9ac69de32a0ac0b6e23822b5eef5c1fd0d635efbea",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9053,
+            23694
+          ]
+        },
+        "eligible": false,
+        "numeric": "6f1c237f5bb0ad0fd3f7fe0604188d4c5e63a567acb76a9bc331b1d2139cb393",
+        "plan": "0b7ba597b2b406968f0ad352dbc0b4cc7d43fd5340e52a5e9f162b61749914cc",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.32452132101753,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-1-3",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "d9cfcb4adfb71ab184b2a2b6321e389cde9759a0ec6d08b0045247a99f0b47aa",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9056,
+            23703
+          ]
+        },
+        "eligible": false,
+        "numeric": "01600853b3e1f7bf8f50a3f191e96fa4bb06628052440069bb5ef7ac9a38193f",
+        "plan": "98a52f6f599240025b81dc7c9d12dd40c6078c3c2ace5aae98105ed16c0606ad",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.79392627900233,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-1-4",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "f6de5302c9b9f26c1ab7ccb8274da27cc044b35c9dede6885754f862b43c1fba",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9057,
+            23707
+          ]
+        },
+        "eligible": false,
+        "numeric": "bcb0f9f7e9de3a0421beb48529a248069b867c4fb1d95e6febd370442608e707",
+        "plan": "b3db2371fd3873a8d74d32a7b0ea0fba2c7c151c7f240147cc0072971915dc2a",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.45706992098712,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-1-5",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "6e649fb42fe448d17d3c3f45e5e5c22990d7c14c19ec6d6be4c309171f684fd9",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9057,
+            23706
+          ]
+        },
+        "eligible": false,
+        "numeric": "bdaf0dbb65be6550487774cb703f2866077211712be29c44986eb6c31eb3a9d5",
+        "plan": "cefc7d486cbd1850dfaded0cdcfd79d653b998a8b41cea17ae3dee96007ecd0d",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.4936059699976,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-1-6",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "866b2190a33f69b366136b650be4d23aa78b78078e4f3c6fa02f10bd11019774",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9051,
+            23689
+          ]
+        },
+        "eligible": true,
+        "numeric": "331b4bb6f2c5cb5227018a5da8c3740e8ef4226ad5f2979b118b2e78fb2fb73d",
+        "plan": "a6e62de17fdf32b3056c89b212de6a95a54d7254a13f21ff866adf88588c0f63",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.42109059699578,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-1-7",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "196981cc7f6c2e25ea8986b76c06150e4dd31cc9ecc7304dff3b770dfa906402",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9054,
+            23697
+          ]
+        },
+        "eligible": true,
+        "numeric": "f234b78b5374335eb5c897d1039827b38bc19e7576cb8d01b4c2161312d8f3ef",
+        "plan": "4978484996543a31001bc477daa2ea8cf80b7d553da3ac1c4dc35b07f2f3d3dc",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.71577667299425,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-1-8",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "f4c43a4ddc5d42afc1e14ba501d5229a1c19bae380bae86f86b76220a133cb6f",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9054,
+            23699
+          ]
+        },
+        "eligible": true,
+        "numeric": "42405fb3785ad7a9ca81886bccf76cad9f37f9b0b2aefa0d10a5c646a19d025b",
+        "plan": "cf4ed849d269a9d202ebf9c15ddea047c1bd1508d25c8b1cd09e806130ebeee1",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 194.6977874590084,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-2-1",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "47bcef8b6eabc89f6f099cb98029b84eee2490b91bf62bbffea194f559cb7a81",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9053,
+            23694
+          ]
+        },
+        "eligible": false,
+        "numeric": "afd438781538b492b9fefb0d9f473d9d67d409a1dfc3181887e1c8c69303d68b",
+        "plan": "e367ea4e4780971c45288a04521bfe669e66c717ffa33d30f34d997a59dff743",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.52027272302075,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-2-2",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "b0cb293455b87d60062a6b0e3a67317eea3f8a144622fbaa6601b67e4a1258ed",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9055,
+            23700
+          ]
+        },
+        "eligible": false,
+        "numeric": "1b02d5e6df8c6d35d4218b9028fd74a00b09e3505334ad684942cecf851485cc",
+        "plan": "9097ae6bc514ee8b3b1bd7005e4507e326e0ec91b8c9f397fa0077923d0e88cf",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.70343880401924,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-2-3",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "daef585629ac3a066a6b66b04f8d93f278514c72360ef7b81929189cd19c6f3f",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9051,
+            23689
+          ]
+        },
+        "eligible": false,
+        "numeric": "dc17657a82e7d3bddba5df9885104fac561db0c7ddf3a0735a44ce2b5c153f1b",
+        "plan": "39e5860c185e65a23497f82d7c580ff9157ff208591394efbf2daadf4847b143",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 194.55255338500137,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-2-4",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "805bdc66d1f0d9f972e72b9ceffbb3030701c253fd9216ae80af6bd2330b77b7",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9051,
+            23689
+          ]
+        },
+        "eligible": true,
+        "numeric": "8859f17996d39bd2838cc7c733734718df1821d1614294be80e83a2c6ef1a712",
+        "plan": "4f4d88e35c190408df0d9751ac813db035a959511df152717cc15b28d086b71e",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.3158250930137,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-2-5",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "2f27cc2c3e99930b09fb36ad2fd47b9110c3edf5bfc6a847c37cba9006cdea82",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9051,
+            23689
+          ]
+        },
+        "eligible": true,
+        "numeric": "38970503d23514277e5782ebda8787e5dee8e0b68ebac24b81e3344e6714b90d",
+        "plan": "7069e1a907dab5fd7b6986f0b8db62918fd3e9fd3d9806f304825dade9eed406",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.67485639700317,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-2-6",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "a6caed9151423a4ff9791710409d6255f774bb018735a661cd8252892e3edd6c",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10736,
+            28743
+          ]
+        },
+        "eligible": false,
+        "numeric": "268e560735efc0ecab6bfe110b0d565b6a03c254f05db70dfd10c02e7f720c14",
+        "plan": "4aea4b50bd025e678bd1dabad303a244874e354aca1c627a7479bb02a57e99f5",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 237.52852044499014,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-2-7",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "a4475eaa871d4fd3d5a9bc3dc14d09875218e27493aa382fc67faeb309e1b4e7",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9053,
+            23696
+          ]
+        },
+        "eligible": false,
+        "numeric": "1c308d999bec6f71f7442b5890a5b5e1dceb0fb2b5461f9c116d76fc8adc0a1f",
+        "plan": "4de629a5037983ace74486875425cf5b0653f35122c5ec06eb18df836eddf39d",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.40803115000017,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-2-8",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "1211604ba8c945a2f7482a9d1d476184a8af1e449548cea09a514db13c3bfc6a",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9056,
+            23703
+          ]
+        },
+        "eligible": false,
+        "numeric": "9f9721b14e432d837820ace16562d4be2be364d679504c81875b0ace77fa1b03",
+        "plan": "d8acf45c3e1387c9e321a7e69b507976214f36e39be9c5426786fb076754332b",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.70468697798788,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-2-9",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "a618976bd1e8b1b92564ca9c40885f166fbbcb9a139f2a43ed67e9ed00b55528",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10729,
+            28722
+          ]
+        },
+        "eligible": false,
+        "numeric": "4a6390b4dca5172c6bae34921445a5d4bf772733c300141ece7c0376dd260f25",
+        "plan": "a30d8b4b478e4ccb02223b8908e1b764a3dfcf2b5945db8185207f277eabeb4d",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 235.5169494379952,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-3-1",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "77685375d28900b6e7a503247fa71634c4a3b9fde46187eade4cd37b5106a52b",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10721,
+            28700
+          ]
+        },
+        "eligible": true,
+        "numeric": "feb124b3748040881cc4f15cd09f0dd1c0efc5cf69b37b5194304614f77f776c",
+        "plan": "0d63abf81158d3faadf2cc38b4f545288be5e0db8ed59403a7c7dc564140b9dd",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 237.14806065900484,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-3-10",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "a0624ffa121d13e549841f731a353b5edd51fa96707d48aa68636db5d0884af5",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9052,
+            23693
+          ]
+        },
+        "eligible": false,
+        "numeric": "dcee225b648ef1507f5adb741f34665ac39e4e29264b714ae978c51b5a591d5f",
+        "plan": "19d4f9043a7e07fa92ad8c45d681ab9a509dee98d9e7ffb1758f2d1d9727f31d",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.6921689370065,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-3-11",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "7231f71f9490d75b5259b2e9dbba85ddea8c52012a01e56b2cb0c9a2939aff3f",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28600
+          ],
+          "query": [
+            10720,
+            28696
+          ]
+        },
+        "eligible": false,
+        "numeric": "2c4892adc2608168dc55fb1675cabb873a572473eb6e38df5a647ac742940cf4",
+        "plan": "de450c230035ee358b3877128a88fe587dd171bce0b83b8252d0da6c9bf7d1ca",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 235.34010223901714,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-3-2",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "54d3663ee1009a083901095eae006d6c4703295cdabc780de8048d4f940c18dc",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9056,
+            23703
+          ]
+        },
+        "eligible": true,
+        "numeric": "627816c729a574f66aa585ecb23556c0737a33ea3cdf897dfe9dd65281b3bfaa",
+        "plan": "c6e69ea520972f1cdce117fbb4d8f80cf711a028c35bd8dd734f6653c1e21ecc",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 194.70279081299668,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-3-3",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "50da9de74fd6a7ddc8bd55c1a1cdf07b37574d8c1adf4a31166329fa237141e3",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ],
+          "query": [
+            9056,
+            23703
+          ]
+        },
+        "eligible": false,
+        "numeric": "7ec133c076da54bf538581f1ad2056abd5895de00d4b7454a1e3e7661f836cb6",
+        "plan": "38f0f360273aa7e7fe7db40420989545e8180ad1f8601b111867c821fcef5a26",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.7702788639872,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-3-4",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "94786b5f21a8d825ea070e4a830b7cf4438d106184576e24e5509a1bcf06cfa2",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9050,
+            23687
+          ]
+        },
+        "eligible": true,
+        "numeric": "a432c56f89ce3a11aca46b53ac63bcdc56f94a4b3fb871db508ccf661a99f9f0",
+        "plan": "0b698af442357123e951df5323bcb87a93712ddf57034194b112c5b79303c3ac",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 194.63384359001066,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-3-5",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "af6bb98023115ae1f3c4414f72e523196fa2bbd3f37a9dc4dfbe64063096b681",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ],
+          "query": [
+            9052,
+            23691
+          ]
+        },
+        "eligible": true,
+        "numeric": "03d425a22789cf05ebd101055ba2bcfc2baea2bc249f52cb6a71c4f475c1287a",
+        "plan": "2485e4cdcfab966c9bffe2449d3fa8dbdade64145a1c5d70055c749f1a0f4f41",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 193.34155723798904,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-3-6",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "3746f8eb269d8c830042fe3ca225358f10aa2e3ad49fe8aa4745e695c037956c",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10730,
+            28726
+          ]
+        },
+        "eligible": false,
+        "numeric": "a0cf253473b19befe52ce368f6cae16217ef610f91ac0ba3550388c0c3937702",
+        "plan": "583921c346d0973e9865ebbead53293e962c56b89f7ca7285a6d582c7fd39523",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 235.95551534800325,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-3-7",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "5cd5d2c208296431b6e680f10727873e5f6299cccf41633d7062e326a4a6ec5a",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10723,
+            28705
+          ]
+        },
+        "eligible": false,
+        "numeric": "bb7b0f1e178b9726d25d5af4748a1d1a3af827ccf4f85bbc8e13718d837afe7d",
+        "plan": "8f8e9b7a612bee56675083e6e872db50157d14dc5168a0c666bfb015d05e1531",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 236.90560188799282,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-3-8",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "2085af49ed944179e0f68d3f8195c66c5ded12e2df24c41b5fe8a5ddd446919f",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10723,
+            28704
+          ]
+        },
+        "eligible": false,
+        "numeric": "0a52af263a744f7425887dce6804de5f8f59dbe78d541560dfab9ca3241f77cd",
+        "plan": "8583013b6f8435f7f52dbd8789c01eece0e608f0b98500ab386359396b1cf2ce",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 235.36393182899337,
+      "development_exposure": true
+    },
+    {
+      "name": "repair",
+      "task": "machine-3-9",
+      "variant": "context_repair_repair",
+      "seed": 2025,
+      "parent": "bc601d4614ea3c6a6e4581f50616a345aa900bd69f9c9eb45aa5faeb257fb581",
+      "bank": "d6fca46dd15ab04ec1470dc261f364e0abe44ae9d14b65ecc5e9bf92c0dbfd83",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ],
+          "query": [
+            10726,
+            28713
+          ]
+        },
+        "eligible": true,
+        "numeric": "2a8e50b3a5a7aa65129b90b658601e197893a5c8e92edff08222d9a00eb386cf",
+        "plan": "680bc7bb51a0ffe8922060c959ab96e0feddbbd3769c63370e920b0002ddaa91",
+        "channels": 38
+      },
+      "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+      "window": 192,
+      "mask_pairs": 5,
+      "inner_seeds": [
+        821611,
+        821612,
+        821613,
+        821614,
+        821615
+      ],
+      "available": "window endpoint only",
+      "seconds": 235.90217102202587,
+      "development_exposure": true
+    }
+  ]
+}

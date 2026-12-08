@@ -1,0 +1,15 @@
+% Absolute metrics use [0,1]. New and strict paired results use only network seed2025; no training-seed SD is invented. SMD averages all28 device metrics equally. Device dispersion is not seed dispersion. QUERY labels are post-seal explanation only.
+\begin{tabular}{llrrrrrrr}
+\toprule
+endpoint & role & windows & outer & trigger\_rate & mean\_abs\_repair & raw\_hidden\_mse & deployed\_hidden\_mse & raw\_to\_deployed\_prediction\_mae \\
+\midrule
+raw & fit & 256 & 0.233468 & 0.000000 & 0.000000 & 0.221128 & 0.221128 & 0.000000 \\
+raw & select & 256 & 0.076539 & 0.000000 & 0.000000 & 0.064205 & 0.064205 & 0.000000 \\
+repair & fit & 256 & 0.303121 & 0.008891 & 0.024246 & 0.224614 & 0.290769 & 0.015479 \\
+repair & select & 256 & 0.098779 & 0.005381 & 0.008733 & 0.068358 & 0.086432 & 0.008543 \\
+raw\_N\_SWAT & fit & 256 & 0.058775 & 0.000000 & 0.000000 & 0.046458 & 0.046458 & 0.000000 \\
+raw\_N\_SWAT & select & 256 & 0.042518 & 0.000000 & 0.000000 & 0.030210 & 0.030210 & 0.000000 \\
+repair\_N\_SWAT & fit & 256 & 0.109740 & 0.006417 & 0.016141 & 0.066534 & 0.097414 & 0.013461 \\
+repair\_N\_SWAT & select & 256 & 0.048874 & 0.004898 & 0.008606 & 0.044597 & 0.036559 & 0.007908 \\
+\bottomrule
+\end{tabular}
