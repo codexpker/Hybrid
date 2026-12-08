@@ -243,7 +243,7 @@ def publish(source, external, output):
         assert digest(source/f)==sha
     rows=pd.read_csv(source/"absolute.csv",float_precision="round_trip")
     public=rows[rows.panel.eq("public")].copy()
-    query=rows[rows.panel.eq("query") & rows.domain.isin(TARGETS)].copy()
+    query=rows[rows.panel.eq("query")].copy()
     def display_name(r):
         return dict(R0="Original lag_masked R0",raw_P="Raw at P",repair_P="Repair at P",
                     raw="Raw Z",repair="Repair Z").get(r,r)
@@ -263,7 +263,8 @@ def publish(source, external, output):
                        permission=new.name.map(lambda s:"Known target normal + source" if "_N_" in s else
                          "Mixed target + normal source replay" if "_U_" in s else
                          "Shared normal source continuation" if "_S" in s else "Shared normal source"),
-                       training="See model/stage and experiment contract",provenance="Strict seed2025 development pair")
+                       training="Normal TEP+HAI, original preprocessing; see Z/U/S/N permission",
+                       provenance="Strict seed2025 development pair")
         joined=pd.concat(out+[new],ignore_index=True)
         cols=["domain","model","mode","permission","training","training_seeds","seed_scope","entities",
               "context","availability","provenance"]+sum(([k,k+"_sd"] for k in METRICS),[])
@@ -271,8 +272,13 @@ def publish(source, external, output):
 
     from .projection_results import publication_table
     output.mkdir(parents=True,exist_ok=True)
-    publication_table(output,"table1_public",comparison(public,[("public_normal.csv","Target-normal training"),("public_frozen.csv","Pretrained/shared-source frozen")]))
-    publication_table(output,"table2_target",comparison(query,[("mixed_query.csv","Archived mixed-target references")]))
+    exposure="All current targets have prior development exposure. R0 retains its original selected checkpoint."
+    publication_table(output,"table1_public",comparison(public,[("public_normal.csv","Target-normal training"),("public_frozen.csv","Pretrained/shared-source frozen")]), additional_note=exposure)
+    publication_table(output,"table2_target",comparison(query,[("mixed_query.csv","Archived mixed-target references")]), additional_note=exposure)
+    factorial=query[query.name.str.contains("_U_")].copy()
+    factorial["context"]=factorial.name.str.split("_").str[0]
+    factorial["objective"]=np.where(factorial.name.str.endswith("_h"),"Huber","quadratic")
+    table(output,"table3_factorial",factorial[["domain","context","objective",*METRICS]])
     for name,key in (("table2_pairs","paired"),("table3_mechanisms","mechanisms"),
                      ("table3_corrections","corrections"),("normal_target","normal_target"),
                      ("normal_source","normal_source"),("source_curves","source_select_curve")):

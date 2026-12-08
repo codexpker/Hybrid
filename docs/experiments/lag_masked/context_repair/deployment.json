@@ -1,0 +1,16 @@
+{
+  "base_commit": "d7a954fd8d97b332a0475ea17dbe2e52660f84be",
+  "file_hashes": {
+    "context_repair.py": "27c2dbeca4aecac97f4ea730e7774b85e944f879e8c71d50cb4fa769fae4bfa3",
+    "context_repair_run.py": "0c47297fd4b6cbfd198f0a6c3f48346642b6776f8418c61584a917ac764e9fbe",
+    "context_repair_results.py": "3307af7443676b5128f021ac21ceedd14e28e2d5e7bd6b4bed7988ef11cdb9c2",
+    "engine.py": "2d435f6a9b4d634e2e17f1056b7a7be0f80baff9e7ab769d5da009330d0825c7",
+    "model.py": "82ae57b074a9b804fad8318c9b51167ff784ec670184bb8fe79ca83186472ea8",
+    "projection_rng.py": "6da48be935db7ec7a7cdbe9f244837c7dcbbd1b84fc675294172eecaaddb2a4e"
+  },
+  "deployment": "hash-verified file package in existing environment",
+  "cuda": "13.0",
+  "torch": "2.12.0+cu130",
+  "formal_gpu_workers": 4,
+  "device": "NVIDIA A40"
+}

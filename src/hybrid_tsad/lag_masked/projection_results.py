@@ -323,7 +323,7 @@ def collect():
         automatic_report_requires_scientific_review=True,
         files={p.name:digest(p) for p in out.iterdir() if p.is_file() and p.name!='publication_ready.json'}))
 
-def publication_table(output,name,frame):
+def publication_table(output,name,frame,additional_note="Both new source arms selected step0 of their extension; that step inherits the trained common warm model."):
     # Full-precision numeric CSV remains authoritative; compact paper views
     # retain separate historical/current seed scopes and a permissions appendix.
     table(output,name,frame)
@@ -351,7 +351,7 @@ def publication_table(output,name,frame):
           'current matched seed2025 rows have no seed SD. SMD uses all28 device metrics equally. '
           'The CSV retains full precision and the permissions appendix retains preprocessing, '
           'context, available time and exact historical seed scope. Zero seeds means a deterministic fit. No cross-seed strict pairing. '
-          'Both new source arms selected step0 of their extension; that step inherits the trained common warm model.\n\n')
+          + additional_note + '\n\n')
     (output/(name+'.md')).write_text(note+view.to_markdown(index=False)+'\n',encoding='utf-8')
     (output/(name+'.tex')).write_text('% '+note.strip()+'\n'+view.to_latex(index=False,escape=True),encoding='utf-8')
 

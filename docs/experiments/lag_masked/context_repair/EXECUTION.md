@@ -24,6 +24,8 @@ tau_in 和 tau_out 分别是 P 的内层及原外层绝对正常残差的等域 
 
 repair 的实测评分成本约为 raw 的 2.94 倍。每种前向预定约 399 万窗，按单卡测时投影，评分约需合计 9.85 A40 进程小时，训练另约 3 小时，机制/CPU 归约另计。四卡不同作业并行，目前主要依赖为 P → 定标 → 双源续训/同权评分 → 固定目标适配，预计上海时间 12 月 9 日凌晨完成核心运行，按共享卡与设备实际吞吐更新。队列固定 **15 训练、1 定标、134 银行、16 机制作业**，已启动 P，暂无新增检测结论。
 
+12 月 8 日实测共同 P 的两源 SELECT outer＋inner 从 1.050659 降至 0.993727，选第 800 步。唯一标尺为 `tau_in=1.5894843339920044`、`tau_out=1.535717487335205`。两个续训的起始权重与 AdamW 状态在归档上逐项核对为同一个 P。raw 和 repair 均选第 800 步，分别用时 440.62 和 576.54 秒。等源正常 SELECT outer L0 分别从 0.473543 降至 0.468197、从 0.477864 降至 0.471260。P 上同权修正扩大了正常隐藏预测误差，两条分支各自的正常学习均有改善，公共与目标检测尚待完成。[定标](calibration.json) · [同权 P 正常风险](zero_source_risk.json) · [共同起步核验](fork_audit.json)
+
 ```sh
 PYTHONPATH=src python -m hybrid_tsad.lag_masked.context_repair_run --check
 PYTHONPATH=src python -m hybrid_tsad.lag_masked.context_repair_run --status
