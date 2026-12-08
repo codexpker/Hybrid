@@ -1,0 +1,281 @@
+{
+  "rows": [
+    {
+      "cell": "M1",
+      "role": "source0",
+      "shape": [
+        4,
+        192,
+        52
+      ],
+      "parts": {
+        "I": 1.7517939805984497,
+        "T": 1.5537488460540771,
+        "J": 0.14155864715576172,
+        "normal": 0.26516854763031006
+      },
+      "I": 0.24403400719165802,
+      "T": -0.2343595027923584,
+      "cap": 0.6934536099433899,
+      "d_over_a": [
+        0.3327478766441345,
+        0.3525717854499817,
+        0.3824964761734009,
+        0.339828222990036
+      ],
+      "saturation": 0.0,
+      "actual_update_difference_l2": 0.33799660205841064,
+      "group_update_differences": {
+        "encoder": 0.3366060256958008,
+        "head": 0.030628418549895287
+      },
+      "target_comparison_includes_identical_source_replay": false,
+      "optimizer_state": "identical newly created AdamW, zero moments/steps; no historical state claimed",
+      "peak_bytes": 990817280,
+      "seconds": 1.7434605070011457
+    },
+    {
+      "cell": "M1",
+      "role": "source1",
+      "shape": [
+        4,
+        192,
+        79
+      ],
+      "parts": {
+        "I": 0.6373818516731262,
+        "T": 1.9134221076965332,
+        "J": 0.17016325891017914,
+        "normal": 0.2176034152507782
+      },
+      "I": 0.12631677091121674,
+      "T": -0.12493125349283218,
+      "cap": 0.6934536099433899,
+      "d_over_a": [
+        0.16964206099510193,
+        0.18338991701602936,
+        0.18651825189590454,
+        0.18907400965690613
+      ],
+      "saturation": 0.0,
+      "actual_update_difference_l2": 0.3780595362186432,
+      "group_update_differences": {
+        "encoder": 0.37686416506767273,
+        "head": 0.030040092766284943
+      },
+      "target_comparison_includes_identical_source_replay": false,
+      "optimizer_state": "identical newly created AdamW, zero moments/steps; no historical state claimed",
+      "peak_bytes": 1497555456,
+      "seconds": 0.1965598639944801
+    },
+    {
+      "cell": "M1",
+      "role": "PSM_U_FIT",
+      "shape": [
+        4,
+        192,
+        25
+      ],
+      "parts": {
+        "I": 1.2009899616241455,
+        "T": 2.4147162437438965,
+        "J": 0.19108958542346954
+      },
+      "I": 0.21002361178398132,
+      "T": -0.2038079798221588,
+      "cap": 0.6934536099433899,
+      "d_over_a": [
+        0.28844591975212097,
+        0.3114355206489563,
+        0.29695844650268555,
+        0.3146246671676636
+      ],
+      "saturation": 0.0,
+      "actual_update_difference_l2": 0.28246504068374634,
+      "group_update_differences": {
+        "encoder": 0.2819783687591553,
+        "head": 0.016573647037148476
+      },
+      "target_comparison_includes_identical_source_replay": true,
+      "optimizer_state": "identical newly created AdamW, zero moments/steps; no historical state claimed",
+      "peak_bytes": 924756992,
+      "seconds": 0.5704859399993438
+    },
+    {
+      "cell": "M1",
+      "role": "SWAT_U_FIT",
+      "shape": [
+        4,
+        192,
+        31
+      ],
+      "parts": {
+        "I": 0.5069528818130493,
+        "T": 2.742706060409546,
+        "J": 0.2678094208240509
+      },
+      "I": 0.09331054985523224,
+      "T": -0.09274904429912567,
+      "cap": 0.6934536099433899,
+      "d_over_a": [
+        0.12625232338905334,
+        0.13784213364124298,
+        0.13446611166000366,
+        0.13967615365982056
+      ],
+      "saturation": 0.0,
+      "actual_update_difference_l2": 0.30741479992866516,
+      "group_update_differences": {
+        "encoder": 0.3070046901702881,
+        "head": 0.015874367207288742
+      },
+      "target_comparison_includes_identical_source_replay": true,
+      "optimizer_state": "identical newly created AdamW, zero moments/steps; no historical state claimed",
+      "peak_bytes": 961297408,
+      "seconds": 0.6871636209980352
+    },
+    {
+      "cell": "R1",
+      "role": "source0",
+      "shape": [
+        4,
+        192,
+        52
+      ],
+      "parts": {
+        "I": 1.7521955966949463,
+        "T": 1.5552387237548828,
+        "J": 0.14186353981494904,
+        "normal": 0.26540452241897583
+      },
+      "I": 0.24403400719165802,
+      "T": -0.2343595027923584,
+      "cap": 0.6934536099433899,
+      "d_over_a": [
+        0.3327478766441345,
+        0.3525717854499817,
+        0.3824964761734009,
+        0.339828222990036
+      ],
+      "saturation": 0.0,
+      "actual_update_difference_l2": 0.34296685457229614,
+      "group_update_differences": {
+        "encoder": 0.3366060256958008,
+        "head": 0.030628418549895287,
+        "read": 0.05817684903740883
+      },
+      "target_comparison_includes_identical_source_replay": false,
+      "optimizer_state": "identical newly created AdamW, zero moments/steps; no historical state claimed",
+      "peak_bytes": 1802499584,
+      "seconds": 0.37891414799378254
+    },
+    {
+      "cell": "R1",
+      "role": "source1",
+      "shape": [
+        4,
+        192,
+        79
+      ],
+      "parts": {
+        "I": 0.6516053676605225,
+        "T": 1.9350266456604004,
+        "J": 0.1751130074262619,
+        "normal": 0.219813272356987
+      },
+      "I": 0.12631677091121674,
+      "T": -0.12493125349283218,
+      "cap": 0.6934536099433899,
+      "d_over_a": [
+        0.16964206099510193,
+        0.18338991701602936,
+        0.18651825189590454,
+        0.18907400965690613
+      ],
+      "saturation": 0.0,
+      "actual_update_difference_l2": 0.39056524634361267,
+      "group_update_differences": {
+        "encoder": 0.37686416506767273,
+        "head": 0.030040092766284943,
+        "read": 0.09804185479879379
+      },
+      "target_comparison_includes_identical_source_replay": false,
+      "optimizer_state": "identical newly created AdamW, zero moments/steps; no historical state claimed",
+      "peak_bytes": 2939464704,
+      "seconds": 0.28862172599474434
+    },
+    {
+      "cell": "R1",
+      "role": "PSM_U_FIT",
+      "shape": [
+        4,
+        192,
+        25
+      ],
+      "parts": {
+        "I": 1.2050197124481201,
+        "T": 2.423583984375,
+        "J": 0.1927867829799652
+      },
+      "I": 0.21002361178398132,
+      "T": -0.2038079798221588,
+      "cap": 0.6934536099433899,
+      "d_over_a": [
+        0.28844591975212097,
+        0.3114355206489563,
+        0.29695844650268555,
+        0.3146246671676636
+      ],
+      "saturation": 0.0,
+      "actual_update_difference_l2": 0.30037060379981995,
+      "group_update_differences": {
+        "encoder": 0.2819783687591553,
+        "head": 0.016573647037148476,
+        "read": 0.10215679556131363
+      },
+      "target_comparison_includes_identical_source_replay": true,
+      "optimizer_state": "identical newly created AdamW, zero moments/steps; no historical state claimed",
+      "peak_bytes": 1806761472,
+      "seconds": 0.888521197004593
+    },
+    {
+      "cell": "R1",
+      "role": "SWAT_U_FIT",
+      "shape": [
+        4,
+        192,
+        31
+      ],
+      "parts": {
+        "I": 0.5125322341918945,
+        "T": 2.743147373199463,
+        "J": 0.2679823637008667
+      },
+      "I": 0.09331054985523224,
+      "T": -0.09274904429912567,
+      "cap": 0.6934536099433899,
+      "d_over_a": [
+        0.12625232338905334,
+        0.13784213364124298,
+        0.13446611166000366,
+        0.13967615365982056
+      ],
+      "saturation": 0.0,
+      "actual_update_difference_l2": 0.3131360411643982,
+      "group_update_differences": {
+        "encoder": 0.3070046901702881,
+        "head": 0.015874367207288742,
+        "read": 0.05958463251590729
+      },
+      "target_comparison_includes_identical_source_replay": true,
+      "optimizer_state": "identical newly created AdamW, zero moments/steps; no historical state claimed",
+      "peak_bytes": 1879588864,
+      "seconds": 0.8999232229980407
+    }
+  ],
+  "calibration": "e7218123eda8e9d94da74c46140f54404e3d765e68a03aab84a0edd82715dc62",
+  "seconds": 6.479155038003228,
+  "no_probe_update_written_to_training": true,
+  "source_label_permissions": true,
+  "target_labels_read": false
+}

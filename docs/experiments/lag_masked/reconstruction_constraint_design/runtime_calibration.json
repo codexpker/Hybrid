@@ -1,0 +1,3596 @@
+{
+  "a0": 0.6304123401641846,
+  "cap": 0.693453574180603,
+  "warm": "results/lag_masked_v1/models/2025/base/warm/selected.pt",
+  "warm_sha": "29c4e4fe0d23419b308f3ac84ba1ff539570b3953efbbe695968f93e5fcbf199",
+  "count_per_source": 256,
+  "statistical_microbatch": 4,
+  "windows": [
+    {
+      "domain": 0,
+      "record": 0,
+      "end": 191,
+      "mse": 0.7657798528671265,
+      "mask_seed": 704100
+    },
+    {
+      "domain": 0,
+      "record": 1,
+      "end": 191,
+      "mse": 0.8229896426200867,
+      "mask_seed": 704100
+    },
+    {
+      "domain": 0,
+      "record": 2,
+      "end": 191,
+      "mse": 0.8681857585906982,
+      "mask_seed": 704100
+    },
+    {
+      "domain": 0,
+      "record": 3,
+      "end": 191,
+      "mse": 0.8122522234916687,
+      "mask_seed": 704100
+    },
+    {
+      "domain": 0,
+      "record": 4,
+      "end": 191,
+      "mse": 0.7885690331459045,
+      "mask_seed": 704104
+    },
+    {
+      "domain": 0,
+      "record": 5,
+      "end": 191,
+      "mse": 0.8732048273086548,
+      "mask_seed": 704104
+    },
+    {
+      "domain": 0,
+      "record": 6,
+      "end": 191,
+      "mse": 0.8574613928794861,
+      "mask_seed": 704104
+    },
+    {
+      "domain": 0,
+      "record": 7,
+      "end": 191,
+      "mse": 0.7792297601699829,
+      "mask_seed": 704104
+    },
+    {
+      "domain": 0,
+      "record": 8,
+      "end": 191,
+      "mse": 0.8936854600906372,
+      "mask_seed": 704108
+    },
+    {
+      "domain": 0,
+      "record": 9,
+      "end": 191,
+      "mse": 0.9370203614234924,
+      "mask_seed": 704108
+    },
+    {
+      "domain": 0,
+      "record": 10,
+      "end": 191,
+      "mse": 0.7820466756820679,
+      "mask_seed": 704108
+    },
+    {
+      "domain": 0,
+      "record": 11,
+      "end": 191,
+      "mse": 0.886039674282074,
+      "mask_seed": 704108
+    },
+    {
+      "domain": 0,
+      "record": 12,
+      "end": 191,
+      "mse": 0.760685384273529,
+      "mask_seed": 704112
+    },
+    {
+      "domain": 0,
+      "record": 13,
+      "end": 191,
+      "mse": 0.81098473072052,
+      "mask_seed": 704112
+    },
+    {
+      "domain": 0,
+      "record": 14,
+      "end": 191,
+      "mse": 0.9096590876579285,
+      "mask_seed": 704112
+    },
+    {
+      "domain": 0,
+      "record": 15,
+      "end": 191,
+      "mse": 0.7537319660186768,
+      "mask_seed": 704112
+    },
+    {
+      "domain": 0,
+      "record": 16,
+      "end": 191,
+      "mse": 0.8449172973632812,
+      "mask_seed": 704116
+    },
+    {
+      "domain": 0,
+      "record": 17,
+      "end": 191,
+      "mse": 0.8167950510978699,
+      "mask_seed": 704116
+    },
+    {
+      "domain": 0,
+      "record": 18,
+      "end": 191,
+      "mse": 0.7915965914726257,
+      "mask_seed": 704116
+    },
+    {
+      "domain": 0,
+      "record": 19,
+      "end": 191,
+      "mse": 0.7989002466201782,
+      "mask_seed": 704116
+    },
+    {
+      "domain": 0,
+      "record": 0,
+      "end": 216,
+      "mse": 0.7773225903511047,
+      "mask_seed": 704120
+    },
+    {
+      "domain": 0,
+      "record": 1,
+      "end": 216,
+      "mse": 0.8078976273536682,
+      "mask_seed": 704120
+    },
+    {
+      "domain": 0,
+      "record": 2,
+      "end": 216,
+      "mse": 0.8670429587364197,
+      "mask_seed": 704120
+    },
+    {
+      "domain": 0,
+      "record": 3,
+      "end": 216,
+      "mse": 0.8596408367156982,
+      "mask_seed": 704120
+    },
+    {
+      "domain": 0,
+      "record": 4,
+      "end": 216,
+      "mse": 0.797044038772583,
+      "mask_seed": 704124
+    },
+    {
+      "domain": 0,
+      "record": 5,
+      "end": 216,
+      "mse": 0.8507676124572754,
+      "mask_seed": 704124
+    },
+    {
+      "domain": 0,
+      "record": 6,
+      "end": 216,
+      "mse": 0.8429915904998779,
+      "mask_seed": 704124
+    },
+    {
+      "domain": 0,
+      "record": 7,
+      "end": 216,
+      "mse": 0.7682263255119324,
+      "mask_seed": 704124
+    },
+    {
+      "domain": 0,
+      "record": 8,
+      "end": 216,
+      "mse": 0.8642988204956055,
+      "mask_seed": 704128
+    },
+    {
+      "domain": 0,
+      "record": 9,
+      "end": 216,
+      "mse": 0.9292504787445068,
+      "mask_seed": 704128
+    },
+    {
+      "domain": 0,
+      "record": 10,
+      "end": 216,
+      "mse": 0.7904921770095825,
+      "mask_seed": 704128
+    },
+    {
+      "domain": 0,
+      "record": 11,
+      "end": 216,
+      "mse": 0.8679675459861755,
+      "mask_seed": 704128
+    },
+    {
+      "domain": 0,
+      "record": 12,
+      "end": 216,
+      "mse": 0.744541347026825,
+      "mask_seed": 704132
+    },
+    {
+      "domain": 0,
+      "record": 13,
+      "end": 216,
+      "mse": 0.8142701387405396,
+      "mask_seed": 704132
+    },
+    {
+      "domain": 0,
+      "record": 14,
+      "end": 216,
+      "mse": 0.9205306768417358,
+      "mask_seed": 704132
+    },
+    {
+      "domain": 0,
+      "record": 15,
+      "end": 216,
+      "mse": 0.7323770523071289,
+      "mask_seed": 704132
+    },
+    {
+      "domain": 0,
+      "record": 16,
+      "end": 219,
+      "mse": 0.825379490852356,
+      "mask_seed": 704136
+    },
+    {
+      "domain": 0,
+      "record": 17,
+      "end": 219,
+      "mse": 0.8187448978424072,
+      "mask_seed": 704136
+    },
+    {
+      "domain": 0,
+      "record": 18,
+      "end": 219,
+      "mse": 0.8266557455062866,
+      "mask_seed": 704136
+    },
+    {
+      "domain": 0,
+      "record": 19,
+      "end": 219,
+      "mse": 0.7843875288963318,
+      "mask_seed": 704136
+    },
+    {
+      "domain": 0,
+      "record": 0,
+      "end": 242,
+      "mse": 0.7551761269569397,
+      "mask_seed": 704140
+    },
+    {
+      "domain": 0,
+      "record": 1,
+      "end": 242,
+      "mse": 0.7894237637519836,
+      "mask_seed": 704140
+    },
+    {
+      "domain": 0,
+      "record": 2,
+      "end": 242,
+      "mse": 0.8957666158676147,
+      "mask_seed": 704140
+    },
+    {
+      "domain": 0,
+      "record": 3,
+      "end": 242,
+      "mse": 0.8444877862930298,
+      "mask_seed": 704140
+    },
+    {
+      "domain": 0,
+      "record": 4,
+      "end": 242,
+      "mse": 0.7884424924850464,
+      "mask_seed": 704144
+    },
+    {
+      "domain": 0,
+      "record": 5,
+      "end": 242,
+      "mse": 0.8129265904426575,
+      "mask_seed": 704144
+    },
+    {
+      "domain": 0,
+      "record": 6,
+      "end": 242,
+      "mse": 0.796238362789154,
+      "mask_seed": 704144
+    },
+    {
+      "domain": 0,
+      "record": 7,
+      "end": 242,
+      "mse": 0.77378910779953,
+      "mask_seed": 704144
+    },
+    {
+      "domain": 0,
+      "record": 8,
+      "end": 242,
+      "mse": 0.9187905788421631,
+      "mask_seed": 704148
+    },
+    {
+      "domain": 0,
+      "record": 9,
+      "end": 242,
+      "mse": 0.9024693369865417,
+      "mask_seed": 704148
+    },
+    {
+      "domain": 0,
+      "record": 10,
+      "end": 242,
+      "mse": 0.7914312481880188,
+      "mask_seed": 704148
+    },
+    {
+      "domain": 0,
+      "record": 11,
+      "end": 242,
+      "mse": 0.8703091144561768,
+      "mask_seed": 704148
+    },
+    {
+      "domain": 0,
+      "record": 12,
+      "end": 242,
+      "mse": 0.7709790468215942,
+      "mask_seed": 704152
+    },
+    {
+      "domain": 0,
+      "record": 13,
+      "end": 242,
+      "mse": 0.8565019369125366,
+      "mask_seed": 704152
+    },
+    {
+      "domain": 0,
+      "record": 14,
+      "end": 242,
+      "mse": 0.9031842947006226,
+      "mask_seed": 704152
+    },
+    {
+      "domain": 0,
+      "record": 15,
+      "end": 242,
+      "mse": 0.7423306703567505,
+      "mask_seed": 704152
+    },
+    {
+      "domain": 0,
+      "record": 16,
+      "end": 247,
+      "mse": 0.8253689408302307,
+      "mask_seed": 704156
+    },
+    {
+      "domain": 0,
+      "record": 17,
+      "end": 247,
+      "mse": 0.7998759150505066,
+      "mask_seed": 704156
+    },
+    {
+      "domain": 0,
+      "record": 18,
+      "end": 247,
+      "mse": 0.8434776067733765,
+      "mask_seed": 704156
+    },
+    {
+      "domain": 0,
+      "record": 19,
+      "end": 247,
+      "mse": 0.8176726698875427,
+      "mask_seed": 704156
+    },
+    {
+      "domain": 0,
+      "record": 0,
+      "end": 268,
+      "mse": 0.7443428039550781,
+      "mask_seed": 704160
+    },
+    {
+      "domain": 0,
+      "record": 1,
+      "end": 268,
+      "mse": 0.8159356713294983,
+      "mask_seed": 704160
+    },
+    {
+      "domain": 0,
+      "record": 2,
+      "end": 268,
+      "mse": 0.8669005036354065,
+      "mask_seed": 704160
+    },
+    {
+      "domain": 0,
+      "record": 3,
+      "end": 268,
+      "mse": 0.8380852937698364,
+      "mask_seed": 704160
+    },
+    {
+      "domain": 0,
+      "record": 4,
+      "end": 268,
+      "mse": 0.7787827849388123,
+      "mask_seed": 704164
+    },
+    {
+      "domain": 0,
+      "record": 5,
+      "end": 268,
+      "mse": 0.8364704847335815,
+      "mask_seed": 704164
+    },
+    {
+      "domain": 0,
+      "record": 6,
+      "end": 268,
+      "mse": 0.8211157321929932,
+      "mask_seed": 704164
+    },
+    {
+      "domain": 0,
+      "record": 7,
+      "end": 268,
+      "mse": 0.7669774293899536,
+      "mask_seed": 704164
+    },
+    {
+      "domain": 0,
+      "record": 8,
+      "end": 268,
+      "mse": 0.9304872155189514,
+      "mask_seed": 704168
+    },
+    {
+      "domain": 0,
+      "record": 9,
+      "end": 268,
+      "mse": 0.844424307346344,
+      "mask_seed": 704168
+    },
+    {
+      "domain": 0,
+      "record": 10,
+      "end": 268,
+      "mse": 0.7919975519180298,
+      "mask_seed": 704168
+    },
+    {
+      "domain": 0,
+      "record": 11,
+      "end": 268,
+      "mse": 0.8669188022613525,
+      "mask_seed": 704168
+    },
+    {
+      "domain": 0,
+      "record": 12,
+      "end": 268,
+      "mse": 0.8056596517562866,
+      "mask_seed": 704172
+    },
+    {
+      "domain": 0,
+      "record": 13,
+      "end": 268,
+      "mse": 0.8340381979942322,
+      "mask_seed": 704172
+    },
+    {
+      "domain": 0,
+      "record": 14,
+      "end": 268,
+      "mse": 0.8878733515739441,
+      "mask_seed": 704172
+    },
+    {
+      "domain": 0,
+      "record": 15,
+      "end": 268,
+      "mse": 0.7236453294754028,
+      "mask_seed": 704172
+    },
+    {
+      "domain": 0,
+      "record": 16,
+      "end": 275,
+      "mse": 0.8156222701072693,
+      "mask_seed": 704176
+    },
+    {
+      "domain": 0,
+      "record": 17,
+      "end": 275,
+      "mse": 0.8387250900268555,
+      "mask_seed": 704176
+    },
+    {
+      "domain": 0,
+      "record": 18,
+      "end": 275,
+      "mse": 0.8366338610649109,
+      "mask_seed": 704176
+    },
+    {
+      "domain": 0,
+      "record": 19,
+      "end": 275,
+      "mse": 0.7982313632965088,
+      "mask_seed": 704176
+    },
+    {
+      "domain": 0,
+      "record": 0,
+      "end": 293,
+      "mse": 0.7625563144683838,
+      "mask_seed": 704180
+    },
+    {
+      "domain": 0,
+      "record": 1,
+      "end": 293,
+      "mse": 0.8359230160713196,
+      "mask_seed": 704180
+    },
+    {
+      "domain": 0,
+      "record": 2,
+      "end": 293,
+      "mse": 0.946101188659668,
+      "mask_seed": 704180
+    },
+    {
+      "domain": 0,
+      "record": 3,
+      "end": 293,
+      "mse": 0.8549093008041382,
+      "mask_seed": 704180
+    },
+    {
+      "domain": 0,
+      "record": 4,
+      "end": 293,
+      "mse": 0.7807552218437195,
+      "mask_seed": 704184
+    },
+    {
+      "domain": 0,
+      "record": 5,
+      "end": 293,
+      "mse": 0.8454098701477051,
+      "mask_seed": 704184
+    },
+    {
+      "domain": 0,
+      "record": 6,
+      "end": 293,
+      "mse": 0.8098278641700745,
+      "mask_seed": 704184
+    },
+    {
+      "domain": 0,
+      "record": 7,
+      "end": 293,
+      "mse": 0.7909097075462341,
+      "mask_seed": 704184
+    },
+    {
+      "domain": 0,
+      "record": 8,
+      "end": 293,
+      "mse": 0.9211550951004028,
+      "mask_seed": 704188
+    },
+    {
+      "domain": 0,
+      "record": 9,
+      "end": 293,
+      "mse": 0.8845919370651245,
+      "mask_seed": 704188
+    },
+    {
+      "domain": 0,
+      "record": 10,
+      "end": 293,
+      "mse": 0.826481282711029,
+      "mask_seed": 704188
+    },
+    {
+      "domain": 0,
+      "record": 11,
+      "end": 293,
+      "mse": 0.9110890030860901,
+      "mask_seed": 704188
+    },
+    {
+      "domain": 0,
+      "record": 12,
+      "end": 293,
+      "mse": 0.8286768794059753,
+      "mask_seed": 704192
+    },
+    {
+      "domain": 0,
+      "record": 13,
+      "end": 293,
+      "mse": 0.8598300218582153,
+      "mask_seed": 704192
+    },
+    {
+      "domain": 0,
+      "record": 14,
+      "end": 293,
+      "mse": 0.8882783055305481,
+      "mask_seed": 704192
+    },
+    {
+      "domain": 0,
+      "record": 15,
+      "end": 293,
+      "mse": 0.7308222651481628,
+      "mask_seed": 704192
+    },
+    {
+      "domain": 0,
+      "record": 16,
+      "end": 303,
+      "mse": 0.842548668384552,
+      "mask_seed": 704196
+    },
+    {
+      "domain": 0,
+      "record": 17,
+      "end": 303,
+      "mse": 0.8435952663421631,
+      "mask_seed": 704196
+    },
+    {
+      "domain": 0,
+      "record": 18,
+      "end": 303,
+      "mse": 0.8081501126289368,
+      "mask_seed": 704196
+    },
+    {
+      "domain": 0,
+      "record": 19,
+      "end": 303,
+      "mse": 0.8245556354522705,
+      "mask_seed": 704196
+    },
+    {
+      "domain": 0,
+      "record": 0,
+      "end": 319,
+      "mse": 0.7920527458190918,
+      "mask_seed": 704200
+    },
+    {
+      "domain": 0,
+      "record": 1,
+      "end": 319,
+      "mse": 0.8687092661857605,
+      "mask_seed": 704200
+    },
+    {
+      "domain": 0,
+      "record": 2,
+      "end": 319,
+      "mse": 0.9002649188041687,
+      "mask_seed": 704200
+    },
+    {
+      "domain": 0,
+      "record": 3,
+      "end": 319,
+      "mse": 0.8699514865875244,
+      "mask_seed": 704200
+    },
+    {
+      "domain": 0,
+      "record": 4,
+      "end": 319,
+      "mse": 0.7595022320747375,
+      "mask_seed": 704204
+    },
+    {
+      "domain": 0,
+      "record": 5,
+      "end": 319,
+      "mse": 0.8173583745956421,
+      "mask_seed": 704204
+    },
+    {
+      "domain": 0,
+      "record": 6,
+      "end": 319,
+      "mse": 0.8202752470970154,
+      "mask_seed": 704204
+    },
+    {
+      "domain": 0,
+      "record": 7,
+      "end": 319,
+      "mse": 0.8080334663391113,
+      "mask_seed": 704204
+    },
+    {
+      "domain": 0,
+      "record": 8,
+      "end": 319,
+      "mse": 0.9574613571166992,
+      "mask_seed": 704208
+    },
+    {
+      "domain": 0,
+      "record": 9,
+      "end": 319,
+      "mse": 0.9268581867218018,
+      "mask_seed": 704208
+    },
+    {
+      "domain": 0,
+      "record": 10,
+      "end": 319,
+      "mse": 0.8120567798614502,
+      "mask_seed": 704208
+    },
+    {
+      "domain": 0,
+      "record": 11,
+      "end": 319,
+      "mse": 0.8796007037162781,
+      "mask_seed": 704208
+    },
+    {
+      "domain": 0,
+      "record": 12,
+      "end": 319,
+      "mse": 0.8524686694145203,
+      "mask_seed": 704212
+    },
+    {
+      "domain": 0,
+      "record": 13,
+      "end": 319,
+      "mse": 0.8915604948997498,
+      "mask_seed": 704212
+    },
+    {
+      "domain": 0,
+      "record": 14,
+      "end": 319,
+      "mse": 0.8739209175109863,
+      "mask_seed": 704212
+    },
+    {
+      "domain": 0,
+      "record": 15,
+      "end": 319,
+      "mse": 0.7635111212730408,
+      "mask_seed": 704212
+    },
+    {
+      "domain": 0,
+      "record": 16,
+      "end": 331,
+      "mse": 0.8087734580039978,
+      "mask_seed": 704216
+    },
+    {
+      "domain": 0,
+      "record": 17,
+      "end": 331,
+      "mse": 0.8717515468597412,
+      "mask_seed": 704216
+    },
+    {
+      "domain": 0,
+      "record": 18,
+      "end": 331,
+      "mse": 0.8370380997657776,
+      "mask_seed": 704216
+    },
+    {
+      "domain": 0,
+      "record": 19,
+      "end": 331,
+      "mse": 0.851337730884552,
+      "mask_seed": 704216
+    },
+    {
+      "domain": 0,
+      "record": 0,
+      "end": 345,
+      "mse": 0.7866125106811523,
+      "mask_seed": 704220
+    },
+    {
+      "domain": 0,
+      "record": 1,
+      "end": 345,
+      "mse": 0.8783291578292847,
+      "mask_seed": 704220
+    },
+    {
+      "domain": 0,
+      "record": 2,
+      "end": 345,
+      "mse": 0.8797360062599182,
+      "mask_seed": 704220
+    },
+    {
+      "domain": 0,
+      "record": 3,
+      "end": 345,
+      "mse": 0.8352715969085693,
+      "mask_seed": 704220
+    },
+    {
+      "domain": 0,
+      "record": 4,
+      "end": 345,
+      "mse": 0.7736616134643555,
+      "mask_seed": 704224
+    },
+    {
+      "domain": 0,
+      "record": 5,
+      "end": 345,
+      "mse": 0.8152477741241455,
+      "mask_seed": 704224
+    },
+    {
+      "domain": 0,
+      "record": 6,
+      "end": 345,
+      "mse": 0.8060304522514343,
+      "mask_seed": 704224
+    },
+    {
+      "domain": 0,
+      "record": 7,
+      "end": 345,
+      "mse": 0.7832387685775757,
+      "mask_seed": 704224
+    },
+    {
+      "domain": 0,
+      "record": 8,
+      "end": 345,
+      "mse": 0.9005174040794373,
+      "mask_seed": 704228
+    },
+    {
+      "domain": 0,
+      "record": 9,
+      "end": 345,
+      "mse": 0.8479479551315308,
+      "mask_seed": 704228
+    },
+    {
+      "domain": 0,
+      "record": 10,
+      "end": 345,
+      "mse": 0.820894718170166,
+      "mask_seed": 704228
+    },
+    {
+      "domain": 0,
+      "record": 11,
+      "end": 345,
+      "mse": 0.9195603728294373,
+      "mask_seed": 704228
+    },
+    {
+      "domain": 0,
+      "record": 12,
+      "end": 345,
+      "mse": 0.8391689658164978,
+      "mask_seed": 704232
+    },
+    {
+      "domain": 0,
+      "record": 13,
+      "end": 345,
+      "mse": 0.8592296838760376,
+      "mask_seed": 704232
+    },
+    {
+      "domain": 0,
+      "record": 14,
+      "end": 345,
+      "mse": 0.8861254453659058,
+      "mask_seed": 704232
+    },
+    {
+      "domain": 0,
+      "record": 15,
+      "end": 345,
+      "mse": 0.7757400870323181,
+      "mask_seed": 704232
+    },
+    {
+      "domain": 0,
+      "record": 16,
+      "end": 359,
+      "mse": 0.8238869905471802,
+      "mask_seed": 704236
+    },
+    {
+      "domain": 0,
+      "record": 17,
+      "end": 359,
+      "mse": 0.8967338800430298,
+      "mask_seed": 704236
+    },
+    {
+      "domain": 0,
+      "record": 18,
+      "end": 359,
+      "mse": 0.8233200311660767,
+      "mask_seed": 704236
+    },
+    {
+      "domain": 0,
+      "record": 19,
+      "end": 359,
+      "mse": 0.857153594493866,
+      "mask_seed": 704236
+    },
+    {
+      "domain": 0,
+      "record": 0,
+      "end": 370,
+      "mse": 0.7764285206794739,
+      "mask_seed": 704240
+    },
+    {
+      "domain": 0,
+      "record": 1,
+      "end": 370,
+      "mse": 0.9069679379463196,
+      "mask_seed": 704240
+    },
+    {
+      "domain": 0,
+      "record": 2,
+      "end": 370,
+      "mse": 0.822790801525116,
+      "mask_seed": 704240
+    },
+    {
+      "domain": 0,
+      "record": 3,
+      "end": 370,
+      "mse": 0.7788723707199097,
+      "mask_seed": 704240
+    },
+    {
+      "domain": 0,
+      "record": 4,
+      "end": 370,
+      "mse": 0.7495154738426208,
+      "mask_seed": 704244
+    },
+    {
+      "domain": 0,
+      "record": 5,
+      "end": 370,
+      "mse": 0.8189471364021301,
+      "mask_seed": 704244
+    },
+    {
+      "domain": 0,
+      "record": 6,
+      "end": 370,
+      "mse": 0.7811155319213867,
+      "mask_seed": 704244
+    },
+    {
+      "domain": 0,
+      "record": 7,
+      "end": 370,
+      "mse": 0.8001405000686646,
+      "mask_seed": 704244
+    },
+    {
+      "domain": 0,
+      "record": 8,
+      "end": 370,
+      "mse": 0.8334395885467529,
+      "mask_seed": 704248
+    },
+    {
+      "domain": 0,
+      "record": 9,
+      "end": 370,
+      "mse": 0.8108065724372864,
+      "mask_seed": 704248
+    },
+    {
+      "domain": 0,
+      "record": 10,
+      "end": 370,
+      "mse": 0.7735088467597961,
+      "mask_seed": 704248
+    },
+    {
+      "domain": 0,
+      "record": 11,
+      "end": 370,
+      "mse": 0.8570511937141418,
+      "mask_seed": 704248
+    },
+    {
+      "domain": 0,
+      "record": 12,
+      "end": 370,
+      "mse": 0.8227317929267883,
+      "mask_seed": 704252
+    },
+    {
+      "domain": 0,
+      "record": 13,
+      "end": 370,
+      "mse": 0.8443493843078613,
+      "mask_seed": 704252
+    },
+    {
+      "domain": 0,
+      "record": 14,
+      "end": 370,
+      "mse": 0.8570536971092224,
+      "mask_seed": 704252
+    },
+    {
+      "domain": 0,
+      "record": 15,
+      "end": 370,
+      "mse": 0.7633535265922546,
+      "mask_seed": 704252
+    },
+    {
+      "domain": 0,
+      "record": 16,
+      "end": 387,
+      "mse": 0.8230036497116089,
+      "mask_seed": 704256
+    },
+    {
+      "domain": 0,
+      "record": 17,
+      "end": 387,
+      "mse": 0.9205645322799683,
+      "mask_seed": 704256
+    },
+    {
+      "domain": 0,
+      "record": 18,
+      "end": 387,
+      "mse": 0.7986539006233215,
+      "mask_seed": 704256
+    },
+    {
+      "domain": 0,
+      "record": 19,
+      "end": 387,
+      "mse": 0.8439406752586365,
+      "mask_seed": 704256
+    },
+    {
+      "domain": 0,
+      "record": 0,
+      "end": 396,
+      "mse": 0.7601439952850342,
+      "mask_seed": 704260
+    },
+    {
+      "domain": 0,
+      "record": 1,
+      "end": 396,
+      "mse": 0.9086260795593262,
+      "mask_seed": 704260
+    },
+    {
+      "domain": 0,
+      "record": 2,
+      "end": 396,
+      "mse": 0.7853049635887146,
+      "mask_seed": 704260
+    },
+    {
+      "domain": 0,
+      "record": 3,
+      "end": 396,
+      "mse": 0.7955271601676941,
+      "mask_seed": 704260
+    },
+    {
+      "domain": 0,
+      "record": 4,
+      "end": 396,
+      "mse": 0.7553063035011292,
+      "mask_seed": 704264
+    },
+    {
+      "domain": 0,
+      "record": 5,
+      "end": 396,
+      "mse": 0.831179141998291,
+      "mask_seed": 704264
+    },
+    {
+      "domain": 0,
+      "record": 6,
+      "end": 396,
+      "mse": 0.78331059217453,
+      "mask_seed": 704264
+    },
+    {
+      "domain": 0,
+      "record": 7,
+      "end": 396,
+      "mse": 0.8282437324523926,
+      "mask_seed": 704264
+    },
+    {
+      "domain": 0,
+      "record": 8,
+      "end": 396,
+      "mse": 0.848189115524292,
+      "mask_seed": 704268
+    },
+    {
+      "domain": 0,
+      "record": 9,
+      "end": 396,
+      "mse": 0.7918099761009216,
+      "mask_seed": 704268
+    },
+    {
+      "domain": 0,
+      "record": 10,
+      "end": 396,
+      "mse": 0.7631260752677917,
+      "mask_seed": 704268
+    },
+    {
+      "domain": 0,
+      "record": 11,
+      "end": 396,
+      "mse": 0.8381025791168213,
+      "mask_seed": 704268
+    },
+    {
+      "domain": 0,
+      "record": 12,
+      "end": 396,
+      "mse": 0.8135266304016113,
+      "mask_seed": 704272
+    },
+    {
+      "domain": 0,
+      "record": 13,
+      "end": 396,
+      "mse": 0.8927404880523682,
+      "mask_seed": 704272
+    },
+    {
+      "domain": 0,
+      "record": 14,
+      "end": 396,
+      "mse": 0.8308767676353455,
+      "mask_seed": 704272
+    },
+    {
+      "domain": 0,
+      "record": 15,
+      "end": 396,
+      "mse": 0.7613023519515991,
+      "mask_seed": 704272
+    },
+    {
+      "domain": 0,
+      "record": 16,
+      "end": 415,
+      "mse": 0.7979727387428284,
+      "mask_seed": 704276
+    },
+    {
+      "domain": 0,
+      "record": 17,
+      "end": 415,
+      "mse": 0.9081079363822937,
+      "mask_seed": 704276
+    },
+    {
+      "domain": 0,
+      "record": 18,
+      "end": 415,
+      "mse": 0.8044635057449341,
+      "mask_seed": 704276
+    },
+    {
+      "domain": 0,
+      "record": 19,
+      "end": 415,
+      "mse": 0.8405050039291382,
+      "mask_seed": 704276
+    },
+    {
+      "domain": 0,
+      "record": 0,
+      "end": 422,
+      "mse": 0.7758665680885315,
+      "mask_seed": 704280
+    },
+    {
+      "domain": 0,
+      "record": 1,
+      "end": 422,
+      "mse": 0.9795321226119995,
+      "mask_seed": 704280
+    },
+    {
+      "domain": 0,
+      "record": 2,
+      "end": 422,
+      "mse": 0.8246046304702759,
+      "mask_seed": 704280
+    },
+    {
+      "domain": 0,
+      "record": 3,
+      "end": 422,
+      "mse": 0.7823815941810608,
+      "mask_seed": 704280
+    },
+    {
+      "domain": 0,
+      "record": 4,
+      "end": 422,
+      "mse": 0.7807158827781677,
+      "mask_seed": 704284
+    },
+    {
+      "domain": 0,
+      "record": 5,
+      "end": 422,
+      "mse": 0.8320402503013611,
+      "mask_seed": 704284
+    },
+    {
+      "domain": 0,
+      "record": 6,
+      "end": 422,
+      "mse": 0.7948416471481323,
+      "mask_seed": 704284
+    },
+    {
+      "domain": 0,
+      "record": 7,
+      "end": 422,
+      "mse": 0.8027607798576355,
+      "mask_seed": 704284
+    },
+    {
+      "domain": 0,
+      "record": 8,
+      "end": 422,
+      "mse": 0.8424829244613647,
+      "mask_seed": 704288
+    },
+    {
+      "domain": 0,
+      "record": 9,
+      "end": 422,
+      "mse": 0.789334237575531,
+      "mask_seed": 704288
+    },
+    {
+      "domain": 0,
+      "record": 10,
+      "end": 422,
+      "mse": 0.8277943134307861,
+      "mask_seed": 704288
+    },
+    {
+      "domain": 0,
+      "record": 11,
+      "end": 422,
+      "mse": 0.7936363816261292,
+      "mask_seed": 704288
+    },
+    {
+      "domain": 0,
+      "record": 12,
+      "end": 422,
+      "mse": 0.8092421293258667,
+      "mask_seed": 704292
+    },
+    {
+      "domain": 0,
+      "record": 13,
+      "end": 422,
+      "mse": 0.8655213713645935,
+      "mask_seed": 704292
+    },
+    {
+      "domain": 0,
+      "record": 14,
+      "end": 422,
+      "mse": 0.8669697046279907,
+      "mask_seed": 704292
+    },
+    {
+      "domain": 0,
+      "record": 15,
+      "end": 422,
+      "mse": 0.7410802245140076,
+      "mask_seed": 704292
+    },
+    {
+      "domain": 0,
+      "record": 16,
+      "end": 443,
+      "mse": 0.8138973116874695,
+      "mask_seed": 704296
+    },
+    {
+      "domain": 0,
+      "record": 17,
+      "end": 443,
+      "mse": 0.9620042443275452,
+      "mask_seed": 704296
+    },
+    {
+      "domain": 0,
+      "record": 18,
+      "end": 443,
+      "mse": 0.7937798500061035,
+      "mask_seed": 704296
+    },
+    {
+      "domain": 0,
+      "record": 19,
+      "end": 443,
+      "mse": 0.8783318996429443,
+      "mask_seed": 704296
+    },
+    {
+      "domain": 0,
+      "record": 0,
+      "end": 447,
+      "mse": 0.7978396415710449,
+      "mask_seed": 704300
+    },
+    {
+      "domain": 0,
+      "record": 1,
+      "end": 447,
+      "mse": 0.9274230599403381,
+      "mask_seed": 704300
+    },
+    {
+      "domain": 0,
+      "record": 2,
+      "end": 447,
+      "mse": 0.8622632026672363,
+      "mask_seed": 704300
+    },
+    {
+      "domain": 0,
+      "record": 3,
+      "end": 447,
+      "mse": 0.8385747671127319,
+      "mask_seed": 704300
+    },
+    {
+      "domain": 0,
+      "record": 4,
+      "end": 447,
+      "mse": 0.8324611186981201,
+      "mask_seed": 704304
+    },
+    {
+      "domain": 0,
+      "record": 5,
+      "end": 447,
+      "mse": 0.8735078573226929,
+      "mask_seed": 704304
+    },
+    {
+      "domain": 0,
+      "record": 6,
+      "end": 447,
+      "mse": 0.7900596857070923,
+      "mask_seed": 704304
+    },
+    {
+      "domain": 0,
+      "record": 7,
+      "end": 447,
+      "mse": 0.8394749164581299,
+      "mask_seed": 704304
+    },
+    {
+      "domain": 0,
+      "record": 8,
+      "end": 447,
+      "mse": 0.8578165769577026,
+      "mask_seed": 704308
+    },
+    {
+      "domain": 0,
+      "record": 9,
+      "end": 447,
+      "mse": 0.841817319393158,
+      "mask_seed": 704308
+    },
+    {
+      "domain": 0,
+      "record": 10,
+      "end": 447,
+      "mse": 0.8322286605834961,
+      "mask_seed": 704308
+    },
+    {
+      "domain": 0,
+      "record": 11,
+      "end": 447,
+      "mse": 0.8063393831253052,
+      "mask_seed": 704308
+    },
+    {
+      "domain": 0,
+      "record": 12,
+      "end": 447,
+      "mse": 0.8218814134597778,
+      "mask_seed": 704312
+    },
+    {
+      "domain": 0,
+      "record": 13,
+      "end": 447,
+      "mse": 0.848538339138031,
+      "mask_seed": 704312
+    },
+    {
+      "domain": 0,
+      "record": 14,
+      "end": 447,
+      "mse": 0.8580946326255798,
+      "mask_seed": 704312
+    },
+    {
+      "domain": 0,
+      "record": 15,
+      "end": 447,
+      "mse": 0.7702502608299255,
+      "mask_seed": 704312
+    },
+    {
+      "domain": 0,
+      "record": 16,
+      "end": 471,
+      "mse": 0.8502764701843262,
+      "mask_seed": 704316
+    },
+    {
+      "domain": 0,
+      "record": 17,
+      "end": 471,
+      "mse": 0.9554881453514099,
+      "mask_seed": 704316
+    },
+    {
+      "domain": 0,
+      "record": 18,
+      "end": 471,
+      "mse": 0.8002727031707764,
+      "mask_seed": 704316
+    },
+    {
+      "domain": 0,
+      "record": 19,
+      "end": 471,
+      "mse": 0.8279227614402771,
+      "mask_seed": 704316
+    },
+    {
+      "domain": 0,
+      "record": 0,
+      "end": 473,
+      "mse": 0.7866297364234924,
+      "mask_seed": 704320
+    },
+    {
+      "domain": 0,
+      "record": 1,
+      "end": 473,
+      "mse": 1.002136468887329,
+      "mask_seed": 704320
+    },
+    {
+      "domain": 0,
+      "record": 2,
+      "end": 473,
+      "mse": 0.8394859433174133,
+      "mask_seed": 704320
+    },
+    {
+      "domain": 0,
+      "record": 3,
+      "end": 473,
+      "mse": 0.8496578931808472,
+      "mask_seed": 704320
+    },
+    {
+      "domain": 0,
+      "record": 4,
+      "end": 473,
+      "mse": 0.8431022763252258,
+      "mask_seed": 704324
+    },
+    {
+      "domain": 0,
+      "record": 5,
+      "end": 473,
+      "mse": 0.8384861946105957,
+      "mask_seed": 704324
+    },
+    {
+      "domain": 0,
+      "record": 6,
+      "end": 473,
+      "mse": 0.8550335764884949,
+      "mask_seed": 704324
+    },
+    {
+      "domain": 0,
+      "record": 7,
+      "end": 473,
+      "mse": 0.8444494009017944,
+      "mask_seed": 704324
+    },
+    {
+      "domain": 0,
+      "record": 8,
+      "end": 473,
+      "mse": 0.8491567373275757,
+      "mask_seed": 704328
+    },
+    {
+      "domain": 0,
+      "record": 9,
+      "end": 473,
+      "mse": 0.8523022532463074,
+      "mask_seed": 704328
+    },
+    {
+      "domain": 0,
+      "record": 10,
+      "end": 473,
+      "mse": 0.8019155859947205,
+      "mask_seed": 704328
+    },
+    {
+      "domain": 0,
+      "record": 11,
+      "end": 473,
+      "mse": 0.8435731530189514,
+      "mask_seed": 704328
+    },
+    {
+      "domain": 0,
+      "record": 12,
+      "end": 473,
+      "mse": 0.8244337439537048,
+      "mask_seed": 704332
+    },
+    {
+      "domain": 0,
+      "record": 13,
+      "end": 473,
+      "mse": 0.8210026025772095,
+      "mask_seed": 704332
+    },
+    {
+      "domain": 0,
+      "record": 14,
+      "end": 473,
+      "mse": 0.8501074314117432,
+      "mask_seed": 704332
+    },
+    {
+      "domain": 0,
+      "record": 15,
+      "end": 473,
+      "mse": 0.7886667847633362,
+      "mask_seed": 704332
+    },
+    {
+      "domain": 0,
+      "record": 16,
+      "end": 499,
+      "mse": 0.8602134585380554,
+      "mask_seed": 704336
+    },
+    {
+      "domain": 0,
+      "record": 17,
+      "end": 499,
+      "mse": 0.8706852793693542,
+      "mask_seed": 704336
+    },
+    {
+      "domain": 0,
+      "record": 18,
+      "end": 499,
+      "mse": 0.7830069661140442,
+      "mask_seed": 704336
+    },
+    {
+      "domain": 0,
+      "record": 19,
+      "end": 499,
+      "mse": 0.8386169672012329,
+      "mask_seed": 704336
+    },
+    {
+      "domain": 0,
+      "record": 0,
+      "end": 499,
+      "mse": 0.8213266134262085,
+      "mask_seed": 704340
+    },
+    {
+      "domain": 0,
+      "record": 1,
+      "end": 499,
+      "mse": 1.0237133502960205,
+      "mask_seed": 704340
+    },
+    {
+      "domain": 0,
+      "record": 2,
+      "end": 499,
+      "mse": 0.8648367524147034,
+      "mask_seed": 704340
+    },
+    {
+      "domain": 0,
+      "record": 3,
+      "end": 499,
+      "mse": 0.8213006258010864,
+      "mask_seed": 704340
+    },
+    {
+      "domain": 0,
+      "record": 4,
+      "end": 499,
+      "mse": 0.8469813466072083,
+      "mask_seed": 704344
+    },
+    {
+      "domain": 0,
+      "record": 5,
+      "end": 499,
+      "mse": 0.8518790602684021,
+      "mask_seed": 704344
+    },
+    {
+      "domain": 0,
+      "record": 6,
+      "end": 499,
+      "mse": 0.8405225872993469,
+      "mask_seed": 704344
+    },
+    {
+      "domain": 0,
+      "record": 7,
+      "end": 499,
+      "mse": 0.8541746735572815,
+      "mask_seed": 704344
+    },
+    {
+      "domain": 0,
+      "record": 8,
+      "end": 499,
+      "mse": 0.8306934833526611,
+      "mask_seed": 704348
+    },
+    {
+      "domain": 0,
+      "record": 9,
+      "end": 499,
+      "mse": 0.91693514585495,
+      "mask_seed": 704348
+    },
+    {
+      "domain": 0,
+      "record": 10,
+      "end": 499,
+      "mse": 0.846409022808075,
+      "mask_seed": 704348
+    },
+    {
+      "domain": 0,
+      "record": 11,
+      "end": 499,
+      "mse": 0.8880380392074585,
+      "mask_seed": 704348
+    },
+    {
+      "domain": 0,
+      "record": 12,
+      "end": 499,
+      "mse": 0.8694252967834473,
+      "mask_seed": 704352
+    },
+    {
+      "domain": 0,
+      "record": 13,
+      "end": 499,
+      "mse": 0.7898858785629272,
+      "mask_seed": 704352
+    },
+    {
+      "domain": 0,
+      "record": 14,
+      "end": 499,
+      "mse": 0.8719800710678101,
+      "mask_seed": 704352
+    },
+    {
+      "domain": 0,
+      "record": 15,
+      "end": 499,
+      "mse": 0.7507514953613281,
+      "mask_seed": 704352
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 191,
+      "mse": 0.20777194201946259,
+      "mask_seed": 714100
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 191,
+      "mse": 0.19189831614494324,
+      "mask_seed": 714100
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 1890,
+      "mse": 0.1689014881849289,
+      "mask_seed": 714100
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 3959,
+      "mse": 0.14301697909832,
+      "mask_seed": 714100
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 3589,
+      "mse": 0.16490674018859863,
+      "mask_seed": 714104
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 7728,
+      "mse": 0.12387476861476898,
+      "mask_seed": 714104
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 5288,
+      "mse": 0.12616707384586334,
+      "mask_seed": 714104
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 11496,
+      "mse": 0.13748522102832794,
+      "mask_seed": 714104
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 6988,
+      "mse": 0.16060253977775574,
+      "mask_seed": 714108
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 15265,
+      "mse": 0.150593101978302,
+      "mask_seed": 714108
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 8687,
+      "mse": 0.15860432386398315,
+      "mask_seed": 714108
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 19033,
+      "mse": 0.19730862975120544,
+      "mask_seed": 714108
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 10386,
+      "mse": 0.18292702734470367,
+      "mask_seed": 714112
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 22802,
+      "mse": 0.15101085603237152,
+      "mask_seed": 714112
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 12085,
+      "mse": 0.18263369798660278,
+      "mask_seed": 714112
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 26571,
+      "mse": 0.12305517494678497,
+      "mask_seed": 714112
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 13785,
+      "mse": 0.11815784126520157,
+      "mask_seed": 714116
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 30339,
+      "mse": 0.18622130155563354,
+      "mask_seed": 714116
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 15484,
+      "mse": 0.15021397173404694,
+      "mask_seed": 714116
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 34108,
+      "mse": 0.17865636944770813,
+      "mask_seed": 714116
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 17183,
+      "mse": 0.1334247887134552,
+      "mask_seed": 714120
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 37876,
+      "mse": 0.1642373651266098,
+      "mask_seed": 714120
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 18883,
+      "mse": 0.14776886999607086,
+      "mask_seed": 714120
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 41645,
+      "mse": 0.25092801451683044,
+      "mask_seed": 714120
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 20582,
+      "mse": 0.16946670413017273,
+      "mask_seed": 714124
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 45413,
+      "mse": 0.17368753254413605,
+      "mask_seed": 714124
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 22281,
+      "mse": 0.2154516726732254,
+      "mask_seed": 714124
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 49182,
+      "mse": 0.15366756916046143,
+      "mask_seed": 714124
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 23980,
+      "mse": 0.16963990032672882,
+      "mask_seed": 714128
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 52951,
+      "mse": 0.18050435185432434,
+      "mask_seed": 714128
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 25680,
+      "mse": 0.1540583223104477,
+      "mask_seed": 714128
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 56719,
+      "mse": 0.27000242471694946,
+      "mask_seed": 714128
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 27379,
+      "mse": 0.1477910429239273,
+      "mask_seed": 714132
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 60488,
+      "mse": 0.1621323823928833,
+      "mask_seed": 714132
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 29078,
+      "mse": 0.11345962435007095,
+      "mask_seed": 714132
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 64256,
+      "mse": 0.20331530272960663,
+      "mask_seed": 714132
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 30778,
+      "mse": 0.5371793508529663,
+      "mask_seed": 714136
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 68025,
+      "mse": 0.17484086751937866,
+      "mask_seed": 714136
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 32477,
+      "mse": 0.2683729827404022,
+      "mask_seed": 714136
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 71793,
+      "mse": 0.20230552554130554,
+      "mask_seed": 714136
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 34176,
+      "mse": 0.20113275945186615,
+      "mask_seed": 714140
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 75562,
+      "mse": 0.2027662992477417,
+      "mask_seed": 714140
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 35875,
+      "mse": 0.23601236939430237,
+      "mask_seed": 714140
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 79331,
+      "mse": 0.142735555768013,
+      "mask_seed": 714140
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 37575,
+      "mse": 0.16548307240009308,
+      "mask_seed": 714144
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 83099,
+      "mse": 0.21628375351428986,
+      "mask_seed": 714144
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 39274,
+      "mse": 0.1828032284975052,
+      "mask_seed": 714144
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 86868,
+      "mse": 0.1979188323020935,
+      "mask_seed": 714144
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 40973,
+      "mse": 0.14662542939186096,
+      "mask_seed": 714148
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 90636,
+      "mse": 0.11976524442434311,
+      "mask_seed": 714148
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 42673,
+      "mse": 0.1503065675497055,
+      "mask_seed": 714148
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 94405,
+      "mse": 0.19505053758621216,
+      "mask_seed": 714148
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 44372,
+      "mse": 0.16211752593517303,
+      "mask_seed": 714152
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 98173,
+      "mse": 0.12108561396598816,
+      "mask_seed": 714152
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 46071,
+      "mse": 0.15361517667770386,
+      "mask_seed": 714152
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 101942,
+      "mse": 0.15369725227355957,
+      "mask_seed": 714152
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 47770,
+      "mse": 0.13937143981456757,
+      "mask_seed": 714156
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 105711,
+      "mse": 0.15762057900428772,
+      "mask_seed": 714156
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 49470,
+      "mse": 0.17111611366271973,
+      "mask_seed": 714156
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 109479,
+      "mse": 0.18198354542255402,
+      "mask_seed": 714156
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 51169,
+      "mse": 0.14783833920955658,
+      "mask_seed": 714160
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 113248,
+      "mse": 0.19621071219444275,
+      "mask_seed": 714160
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 52868,
+      "mse": 0.16890031099319458,
+      "mask_seed": 714160
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 117016,
+      "mse": 0.194741353392601,
+      "mask_seed": 714160
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 54568,
+      "mse": 0.19141103327274323,
+      "mask_seed": 714164
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 120785,
+      "mse": 0.1355798989534378,
+      "mask_seed": 714164
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 56267,
+      "mse": 0.16285517811775208,
+      "mask_seed": 714164
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 124553,
+      "mse": 0.5323723554611206,
+      "mask_seed": 714164
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 57966,
+      "mse": 0.17924585938453674,
+      "mask_seed": 714168
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 128322,
+      "mse": 0.3230224549770355,
+      "mask_seed": 714168
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 59665,
+      "mse": 0.1232600063085556,
+      "mask_seed": 714168
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 132091,
+      "mse": 0.1595902293920517,
+      "mask_seed": 714168
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 61365,
+      "mse": 0.17300939559936523,
+      "mask_seed": 714172
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 135859,
+      "mse": 0.1574319303035736,
+      "mask_seed": 714172
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 63064,
+      "mse": 0.13067281246185303,
+      "mask_seed": 714172
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 139628,
+      "mse": 0.18693982064723969,
+      "mask_seed": 714172
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 64763,
+      "mse": 0.1674254834651947,
+      "mask_seed": 714176
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 143396,
+      "mse": 0.19987651705741882,
+      "mask_seed": 714176
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 66463,
+      "mse": 0.15273602306842804,
+      "mask_seed": 714176
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 147165,
+      "mse": 0.1460081934928894,
+      "mask_seed": 714176
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 68162,
+      "mse": 0.14075757563114166,
+      "mask_seed": 714180
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 150933,
+      "mse": 0.1298711746931076,
+      "mask_seed": 714180
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 69861,
+      "mse": 0.15750300884246826,
+      "mask_seed": 714180
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 154702,
+      "mse": 0.1973104327917099,
+      "mask_seed": 714180
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 71560,
+      "mse": 0.19461259245872498,
+      "mask_seed": 714184
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 158471,
+      "mse": 0.28460222482681274,
+      "mask_seed": 714184
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 73260,
+      "mse": 0.16452021896839142,
+      "mask_seed": 714184
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 162239,
+      "mse": 0.16468223929405212,
+      "mask_seed": 714184
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 74959,
+      "mse": 0.16056999564170837,
+      "mask_seed": 714188
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 166008,
+      "mse": 0.15999755263328552,
+      "mask_seed": 714188
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 76658,
+      "mse": 0.14399583637714386,
+      "mask_seed": 714188
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 169776,
+      "mse": 0.1575407087802887,
+      "mask_seed": 714188
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 78358,
+      "mse": 0.1674208790063858,
+      "mask_seed": 714192
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 173545,
+      "mse": 0.16945800185203552,
+      "mask_seed": 714192
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 80057,
+      "mse": 0.18270640075206757,
+      "mask_seed": 714192
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 177314,
+      "mse": 0.12236453592777252,
+      "mask_seed": 714192
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 81756,
+      "mse": 0.16321198642253876,
+      "mask_seed": 714196
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 181082,
+      "mse": 0.1400136500597,
+      "mask_seed": 714196
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 83455,
+      "mse": 0.15259328484535217,
+      "mask_seed": 714196
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 184851,
+      "mse": 0.14644165337085724,
+      "mask_seed": 714196
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 85155,
+      "mse": 0.1659965217113495,
+      "mask_seed": 714200
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 188619,
+      "mse": 0.11338985711336136,
+      "mask_seed": 714200
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 86854,
+      "mse": 0.17050957679748535,
+      "mask_seed": 714200
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 192388,
+      "mse": 0.17188823223114014,
+      "mask_seed": 714200
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 88553,
+      "mse": 0.10580882430076599,
+      "mask_seed": 714204
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 196156,
+      "mse": 0.14036686718463898,
+      "mask_seed": 714204
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 90253,
+      "mse": 0.17990842461585999,
+      "mask_seed": 714204
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 199925,
+      "mse": 0.13494984805583954,
+      "mask_seed": 714204
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 91952,
+      "mse": 0.15253210067749023,
+      "mask_seed": 714208
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 203694,
+      "mse": 0.19253022968769073,
+      "mask_seed": 714208
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 93651,
+      "mse": 0.16750386357307434,
+      "mask_seed": 714208
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 207462,
+      "mse": 0.16630570590496063,
+      "mask_seed": 714208
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 95350,
+      "mse": 0.1609547883272171,
+      "mask_seed": 714212
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 211231,
+      "mse": 0.34316328167915344,
+      "mask_seed": 714212
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 97050,
+      "mse": 0.14215941727161407,
+      "mask_seed": 714212
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 214999,
+      "mse": 0.21343600749969482,
+      "mask_seed": 714212
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 98749,
+      "mse": 0.10573264956474304,
+      "mask_seed": 714216
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 218768,
+      "mse": 0.18492108583450317,
+      "mask_seed": 714216
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 100448,
+      "mse": 0.14658664166927338,
+      "mask_seed": 714216
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 222536,
+      "mse": 0.13942445814609528,
+      "mask_seed": 714216
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 102148,
+      "mse": 0.15035255253314972,
+      "mask_seed": 714220
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 226305,
+      "mse": 0.18822555243968964,
+      "mask_seed": 714220
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 103847,
+      "mse": 0.15478362143039703,
+      "mask_seed": 714220
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 230074,
+      "mse": 0.16919775307178497,
+      "mask_seed": 714220
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 105546,
+      "mse": 0.18675586581230164,
+      "mask_seed": 714224
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 233842,
+      "mse": 0.2021823525428772,
+      "mask_seed": 714224
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 107245,
+      "mse": 0.19823294878005981,
+      "mask_seed": 714224
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 237611,
+      "mse": 0.20572629570960999,
+      "mask_seed": 714224
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 108945,
+      "mse": 0.16241149604320526,
+      "mask_seed": 714228
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 241379,
+      "mse": 0.13741005957126617,
+      "mask_seed": 714228
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 110644,
+      "mse": 0.10059861093759537,
+      "mask_seed": 714228
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 245148,
+      "mse": 0.17902404069900513,
+      "mask_seed": 714228
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 112343,
+      "mse": 0.1360732913017273,
+      "mask_seed": 714232
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 248916,
+      "mse": 0.16242535412311554,
+      "mask_seed": 714232
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 114042,
+      "mse": 0.11081185936927795,
+      "mask_seed": 714232
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 252685,
+      "mse": 0.20870786905288696,
+      "mask_seed": 714232
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 115742,
+      "mse": 0.14977875351905823,
+      "mask_seed": 714236
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 256454,
+      "mse": 0.17461949586868286,
+      "mask_seed": 714236
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 117441,
+      "mse": 0.16625499725341797,
+      "mask_seed": 714236
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 260222,
+      "mse": 0.16365018486976624,
+      "mask_seed": 714236
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 119140,
+      "mse": 0.1561494618654251,
+      "mask_seed": 714240
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 263991,
+      "mse": 0.16532526910305023,
+      "mask_seed": 714240
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 120840,
+      "mse": 0.2722223997116089,
+      "mask_seed": 714240
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 267759,
+      "mse": 0.17273660004138947,
+      "mask_seed": 714240
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 122539,
+      "mse": 0.23415015637874603,
+      "mask_seed": 714244
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 271528,
+      "mse": 0.14164994657039642,
+      "mask_seed": 714244
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 124238,
+      "mse": 0.1443551778793335,
+      "mask_seed": 714244
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 275296,
+      "mse": 0.13639485836029053,
+      "mask_seed": 714244
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 125937,
+      "mse": 0.12453392148017883,
+      "mask_seed": 714248
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 279065,
+      "mse": 0.20645959675312042,
+      "mask_seed": 714248
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 127637,
+      "mse": 0.14779819548130035,
+      "mask_seed": 714248
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 282834,
+      "mse": 0.5015607476234436,
+      "mask_seed": 714248
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 129336,
+      "mse": 0.15861105918884277,
+      "mask_seed": 714252
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 286602,
+      "mse": 0.1938260793685913,
+      "mask_seed": 714252
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 131035,
+      "mse": 0.148503839969635,
+      "mask_seed": 714252
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 290371,
+      "mse": 0.18020939826965332,
+      "mask_seed": 714252
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 132735,
+      "mse": 0.15450137853622437,
+      "mask_seed": 714256
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 294139,
+      "mse": 0.13872890174388885,
+      "mask_seed": 714256
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 134434,
+      "mse": 0.14374125003814697,
+      "mask_seed": 714256
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 297908,
+      "mse": 0.35103726387023926,
+      "mask_seed": 714256
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 136133,
+      "mse": 0.14669941365718842,
+      "mask_seed": 714260
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 301676,
+      "mse": 0.1851283758878708,
+      "mask_seed": 714260
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 137832,
+      "mse": 0.14983344078063965,
+      "mask_seed": 714260
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 305445,
+      "mse": 0.18120071291923523,
+      "mask_seed": 714260
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 139532,
+      "mse": 0.14530231058597565,
+      "mask_seed": 714264
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 309214,
+      "mse": 0.1617574840784073,
+      "mask_seed": 714264
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 141231,
+      "mse": 0.15927733480930328,
+      "mask_seed": 714264
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 312982,
+      "mse": 0.14738152921199799,
+      "mask_seed": 714264
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 142930,
+      "mse": 0.1649082899093628,
+      "mask_seed": 714268
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 316751,
+      "mse": 0.1833675652742386,
+      "mask_seed": 714268
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 144630,
+      "mse": 0.10079100728034973,
+      "mask_seed": 714268
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 320519,
+      "mse": 0.17797963321208954,
+      "mask_seed": 714268
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 146329,
+      "mse": 0.15448732674121857,
+      "mask_seed": 714272
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 324288,
+      "mse": 0.17285852134227753,
+      "mask_seed": 714272
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 148028,
+      "mse": 0.2157375067472458,
+      "mask_seed": 714272
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 328057,
+      "mse": 0.20481906831264496,
+      "mask_seed": 714272
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 149727,
+      "mse": 0.14167089760303497,
+      "mask_seed": 714276
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 331825,
+      "mse": 0.14813044667243958,
+      "mask_seed": 714276
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 151427,
+      "mse": 0.17300698161125183,
+      "mask_seed": 714276
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 335594,
+      "mse": 0.19386892020702362,
+      "mask_seed": 714276
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 153126,
+      "mse": 0.16686885058879852,
+      "mask_seed": 714280
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 339362,
+      "mse": 0.13133175671100616,
+      "mask_seed": 714280
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 154825,
+      "mse": 0.18597321212291718,
+      "mask_seed": 714280
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 343131,
+      "mse": 0.15609963238239288,
+      "mask_seed": 714280
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 156525,
+      "mse": 0.22576405107975006,
+      "mask_seed": 714284
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 346899,
+      "mse": 0.17041970789432526,
+      "mask_seed": 714284
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 158224,
+      "mse": 0.1440245509147644,
+      "mask_seed": 714284
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 350668,
+      "mse": 0.18456856906414032,
+      "mask_seed": 714284
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 159923,
+      "mse": 0.17728622257709503,
+      "mask_seed": 714288
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 354437,
+      "mse": 0.21985997259616852,
+      "mask_seed": 714288
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 161622,
+      "mse": 0.15889263153076172,
+      "mask_seed": 714288
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 358205,
+      "mse": 0.15398715436458588,
+      "mask_seed": 714288
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 163322,
+      "mse": 0.1628822237253189,
+      "mask_seed": 714292
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 361974,
+      "mse": 0.184020534157753,
+      "mask_seed": 714292
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 165021,
+      "mse": 0.20275090634822845,
+      "mask_seed": 714292
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 365742,
+      "mse": 0.1655430942773819,
+      "mask_seed": 714292
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 166720,
+      "mse": 0.15074129402637482,
+      "mask_seed": 714296
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 369511,
+      "mse": 0.15871161222457886,
+      "mask_seed": 714296
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 168420,
+      "mse": 0.1834179162979126,
+      "mask_seed": 714296
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 373279,
+      "mse": 0.18335074186325073,
+      "mask_seed": 714296
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 170119,
+      "mse": 0.1537817120552063,
+      "mask_seed": 714300
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 377048,
+      "mse": 0.16724379360675812,
+      "mask_seed": 714300
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 171818,
+      "mse": 0.14428481459617615,
+      "mask_seed": 714300
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 380817,
+      "mse": 0.18809790909290314,
+      "mask_seed": 714300
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 173517,
+      "mse": 0.1606311798095703,
+      "mask_seed": 714304
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 384585,
+      "mse": 0.14573250710964203,
+      "mask_seed": 714304
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 175217,
+      "mse": 0.16213758289813995,
+      "mask_seed": 714304
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 388354,
+      "mse": 0.1920359581708908,
+      "mask_seed": 714304
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 176916,
+      "mse": 0.18025927245616913,
+      "mask_seed": 714308
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 392122,
+      "mse": 0.1636846512556076,
+      "mask_seed": 714308
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 178615,
+      "mse": 0.16303114593029022,
+      "mask_seed": 714308
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 395891,
+      "mse": 0.1478157788515091,
+      "mask_seed": 714308
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 180315,
+      "mse": 0.15362249314785004,
+      "mask_seed": 714312
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 399659,
+      "mse": 0.2078123837709427,
+      "mask_seed": 714312
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 182014,
+      "mse": 0.17209245264530182,
+      "mask_seed": 714312
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 403428,
+      "mse": 0.15291661024093628,
+      "mask_seed": 714312
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 183713,
+      "mse": 0.14656886458396912,
+      "mask_seed": 714316
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 407197,
+      "mse": 0.1151062399148941,
+      "mask_seed": 714316
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 185412,
+      "mse": 0.19831246137619019,
+      "mask_seed": 714316
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 410965,
+      "mse": 0.17513756453990936,
+      "mask_seed": 714316
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 187112,
+      "mse": 0.14372697472572327,
+      "mask_seed": 714320
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 414734,
+      "mse": 0.1810353398323059,
+      "mask_seed": 714320
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 188811,
+      "mse": 0.19745850563049316,
+      "mask_seed": 714320
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 418502,
+      "mse": 0.1449994295835495,
+      "mask_seed": 714320
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 190510,
+      "mse": 0.16022297739982605,
+      "mask_seed": 714324
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 422271,
+      "mse": 0.20508931577205658,
+      "mask_seed": 714324
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 192210,
+      "mse": 0.14022530615329742,
+      "mask_seed": 714324
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 426039,
+      "mse": 0.19926147162914276,
+      "mask_seed": 714324
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 193909,
+      "mse": 0.15903407335281372,
+      "mask_seed": 714328
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 429808,
+      "mse": 0.18006271123886108,
+      "mask_seed": 714328
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 195608,
+      "mse": 0.15516631305217743,
+      "mask_seed": 714328
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 433577,
+      "mse": 0.19022639095783234,
+      "mask_seed": 714328
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 197307,
+      "mse": 0.12950186431407928,
+      "mask_seed": 714332
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 437345,
+      "mse": 0.15303492546081543,
+      "mask_seed": 714332
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 199007,
+      "mse": 0.16153520345687866,
+      "mask_seed": 714332
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 441114,
+      "mse": 0.15186910331249237,
+      "mask_seed": 714332
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 200706,
+      "mse": 0.10709596425294876,
+      "mask_seed": 714336
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 444882,
+      "mse": 0.14950451254844666,
+      "mask_seed": 714336
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 202405,
+      "mse": 0.13476358354091644,
+      "mask_seed": 714336
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 448651,
+      "mse": 0.18388594686985016,
+      "mask_seed": 714336
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 204105,
+      "mse": 0.17036251723766327,
+      "mask_seed": 714340
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 452419,
+      "mse": 0.1823255866765976,
+      "mask_seed": 714340
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 205804,
+      "mse": 0.14254070818424225,
+      "mask_seed": 714340
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 456188,
+      "mse": 0.1580413281917572,
+      "mask_seed": 714340
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 207503,
+      "mse": 0.1452822983264923,
+      "mask_seed": 714344
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 459957,
+      "mse": 0.1995614767074585,
+      "mask_seed": 714344
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 209202,
+      "mse": 0.18430063128471375,
+      "mask_seed": 714344
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 463725,
+      "mse": 0.20766866207122803,
+      "mask_seed": 714344
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 210902,
+      "mse": 0.19978247582912445,
+      "mask_seed": 714348
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 467494,
+      "mse": 0.1928977519273758,
+      "mask_seed": 714348
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 212601,
+      "mse": 0.17231254279613495,
+      "mask_seed": 714348
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 471262,
+      "mse": 0.1579161286354065,
+      "mask_seed": 714348
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 214300,
+      "mse": 0.15681205689907074,
+      "mask_seed": 714352
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 475031,
+      "mse": 0.30243954062461853,
+      "mask_seed": 714352
+    },
+    {
+      "domain": 1,
+      "record": 0,
+      "end": 216000,
+      "mse": 0.15976817905902863,
+      "mask_seed": 714352
+    },
+    {
+      "domain": 1,
+      "record": 1,
+      "end": 478800,
+      "mse": 0.22076711058616638,
+      "mask_seed": 714352
+    }
+  ],
+  "seconds": 1.1014256040070904,
+  "permission": "normal SOURCE FIT only; common warm model, fixed once"
+}
