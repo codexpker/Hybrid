@@ -1,0 +1,60 @@
+{
+  "cell": "M1",
+  "parent_sha": "aea3317fdd6bb8c12060fed96cd98197f7ba3941bddd6abfb03b1d01f77155c7",
+  "rows": [
+    {
+      "task": "PSM",
+      "losses": {
+        "False": {
+          "target_J": 0.000669227447360754,
+          "preclip_norm": 0.25415489077568054,
+          "snapshot_no_gradient": true
+        },
+        "True": {
+          "target_J": 0.000669227447360754,
+          "preclip_norm": 0.4016666114330292,
+          "snapshot_no_gradient": true
+        }
+      },
+      "update_difference_groups": {
+        "encoder": 0.026637200266122818,
+        "head": 0.0014515450457111
+      },
+      "source_gradient_norm": 0.25415492057800293,
+      "target_gradient_norm": 0.17520302534103394,
+      "source_target_cosine": 0.7416029572486877,
+      "identical_source_plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "identical_target_plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+      "Adam_lr": 0.0001,
+      "Adam_state": "identical fresh zero moments/steps; copies discarded; no formal update replayed"
+    },
+    {
+      "task": "SWAT",
+      "losses": {
+        "False": {
+          "target_J": 5.34269493073225e-05,
+          "preclip_norm": 0.25415489077568054,
+          "snapshot_no_gradient": true
+        },
+        "True": {
+          "target_J": 5.34269493073225e-05,
+          "preclip_norm": 0.4636424779891968,
+          "snapshot_no_gradient": true
+        }
+      },
+      "update_difference_groups": {
+        "encoder": 0.02929130755364895,
+        "head": 0.0015099584124982357
+      },
+      "source_gradient_norm": 0.25415492057800293,
+      "target_gradient_norm": 0.2580699324607849,
+      "source_target_cosine": 0.6385875344276428,
+      "identical_source_plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "identical_target_plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+      "Adam_lr": 0.0001,
+      "Adam_state": "identical fresh zero moments/steps; copies discarded; no formal update replayed"
+    }
+  ],
+  "no_formal_weights_written": true,
+  "query_labels_read": false
+}
