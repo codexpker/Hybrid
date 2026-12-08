@@ -10,6 +10,8 @@
 
 当前完成一次[正常重构范围约束的设计收敛](docs/experiments/lag_masked/reconstruction_constraint_design/README.md)：核对IGAD正式论文与作者公开集成代码，定义同一遮挡模型的当前副本约束及不把混合目标逐窗当作正常重构标签的U。已交付完整合同、四格匹配计划、成本边界和CPU可微/退化反例检查；尚无新检测成绩或原创性证明。没有启动正式源训练、U/F、种子、目标评分或GPU队列，不替换现有工作模型和外部主表。
 
+12月8日已按新指令[实际执行该合同的单种子核心包](docs/experiments/lag_masked/reconstruction_constraint_design/EXECUTION.md)：旧M0/R0初态和计划相容、真实源a0已冻结，两条新源训练正在并行；90U、两个共享S、210银行和原机制按依赖继续。本段更新前述12月7日“未执行”的历史状态，尚未形成新检测结论，不新增N/F、种子或坐标消融。
+
 历史对照：已完成完整4c父模型内的边际保持 rank2 创新相关开发：正常源 NLL 改善，PSM 公共 AP 有小幅正项，但 SWaT/SMD AP 下降，正确变量对应未超过固定打乱。双域 U 比自身 Z/S 略好；尚不足替换工作父模型。[完整结果](docs/experiments/innovation_correlation/RESULTS.md) · [模型定义](docs/experiments/innovation_correlation/METHOD.md) · [三张开发表](docs/experiments/innovation_correlation/TABLES.md)。不自动追加 F、种子或新矩阵。
 
 此前已完成跨背景代理检测对象与目标时间配对的固定开发包。新共享 logit 的公共 Z 明显弱于工作父模型；PSM 的关系模型 U 有局部目标贡献，SWaT 未超过源续训 S，整体检测与机制优势尚未建立。[本轮结果](docs/experiments/source_discrimination/cross_background/RESULTS.md) · [唯一模型定义](docs/experiments/source_discrimination/cross_background/METHOD.md) · [复现入口](docs/experiments/source_discrimination/cross_background/REPRODUCTION.md)。4c907711、receiver_response_gap、C880 及旧资产继续保留；本版不包含 F、SMD U、额外种子或坐标消融。
