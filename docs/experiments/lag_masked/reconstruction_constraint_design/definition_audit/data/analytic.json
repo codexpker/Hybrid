@@ -1,0 +1,49 @@
+{
+  "rho": 0.8,
+  "covariance": [
+    [
+      1.0,
+      0.8
+    ],
+    [
+      0.8,
+      1.0
+    ]
+  ],
+  "f_matrix": [
+    [
+      0.0,
+      0.8
+    ],
+    [
+      0.8,
+      0.0
+    ]
+  ],
+  "f_squared_matrix": [
+    [
+      0.6400000000000001,
+      0.0
+    ],
+    [
+      0.0,
+      0.6400000000000001
+    ]
+  ],
+  "optimal_mse_per_coordinate": [
+    0.35999999999999993,
+    0.3599999999999999
+  ],
+  "composition_squared_distance_expectation": 0.46079999999999993,
+  "completion_hiding_coordinate_1": [
+    [
+      0.0,
+      0.8
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "completion_idempotent": true
+}

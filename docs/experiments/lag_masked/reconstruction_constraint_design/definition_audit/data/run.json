@@ -1,0 +1,144 @@
+{
+  "device": "cuda:0",
+  "gpu": "NVIDIA A40",
+  "torch_version": "2.12.0+cu130",
+  "cuda_build": "13.0",
+  "dtype": "float32",
+  "cuda_matmul_tf32": false,
+  "microbatch": 4,
+  "panel_count": 128,
+  "dropout_seed_bases": [
+    821000,
+    821001,
+    821002,
+    821003,
+    821004,
+    821005,
+    821006,
+    821007
+  ],
+  "gradient_dropout_seeds": [
+    821000,
+    821001,
+    821002,
+    821003
+  ],
+  "a0": 0.6304123401641846,
+  "checkpoint_identities": {
+    "warm": {
+      "artifact": "results/lag_masked_v1/models/2025/base/warm/selected.pt",
+      "sha256": "29c4e4fe0d23419b308f3ac84ba1ff539570b3953efbbe695968f93e5fcbf199",
+      "step": 3800,
+      "arm": "base",
+      "archived_adam_present": true
+    },
+    "M0": {
+      "artifact": "results/lag_masked_v1/models/2025/base/source/selected.pt",
+      "sha256": "ecebecb1bdd9944d23a5aaa2209cc6f570718032039a6d356ce803da16e35ebe",
+      "step": 3800,
+      "arm": "base",
+      "archived_adam_present": true
+    },
+    "R0": {
+      "artifact": "results/lag_masked_v1/models/2025/full/source/selected.pt",
+      "sha256": "8759a9d62191be7e87aee22aff71adf64a312a677303a38ab8ec2e56e55eb787",
+      "step": 4000,
+      "arm": "full",
+      "archived_adam_present": true
+    },
+    "M1": {
+      "artifact": "results/lag_masked_projection_v1/M1/models/2025/base/source/final.pt",
+      "sha256": "263b953afd484ded19c4ca733af01e19ce75cd450c6403599384b9696da28880",
+      "step": 4000,
+      "arm": "base",
+      "archived_adam_present": true
+    },
+    "R1": {
+      "artifact": "results/lag_masked_projection_v1/R1/models/2025/full/source/final.pt",
+      "sha256": "6f6e916cc34cf7988cb90a55bacb1a0f09c93027167ea7fd9390bcddc7654285",
+      "step": 4000,
+      "arm": "full",
+      "archived_adam_present": true
+    }
+  },
+  "peaks": {
+    "M1": {
+      "peak": {
+        "step": 3800,
+        "select": 144.54824123008578,
+        "TEP_loss": 145.49655265060125,
+        "HAI_loss": 143.5999298095703,
+        "TEP_mse": 145.48416173598346,
+        "HAI_mse": 143.5874800682068,
+        "seconds": 2027.3853867610014
+      },
+      "available": [
+        {
+          "file": "final.pt",
+          "step": 4000
+        },
+        {
+          "file": "initial.pt",
+          "step": 0
+        },
+        {
+          "file": "latest.pt",
+          "step": 4000
+        },
+        {
+          "file": "selected.pt",
+          "step": 0
+        }
+      ],
+      "peak_checkpoint_available": false
+    },
+    "R1": {
+      "peak": {
+        "step": 3800,
+        "select": 3.0155946969145946,
+        "TEP_loss": 2.1967186020869836,
+        "HAI_loss": 3.8344707917422056,
+        "TEP_mse": 2.1844416721194397,
+        "HAI_mse": 3.8186181019991636,
+        "seconds": 4034.600099074989
+      },
+      "available": [
+        {
+          "file": "final.pt",
+          "step": 4000
+        },
+        {
+          "file": "initial.pt",
+          "step": 0
+        },
+        {
+          "file": "latest.pt",
+          "step": 4000
+        },
+        {
+          "file": "selected.pt",
+          "step": 0
+        }
+      ],
+      "peak_checkpoint_available": false
+    }
+  },
+  "sources": [
+    "TEP normal",
+    "HAI normal"
+  ],
+  "split": [
+    "fit",
+    "select"
+  ],
+  "source_files_sha256": {
+    "projection_definition_audit_821bc8d.py": "00739161757014282c7822acc107f0288d9d13e0d6d04e1f1c38e18287baef93",
+    "model.py": "82ae57b074a9b804fad8318c9b51167ff784ec670184bb8fe79ca83186472ea8",
+    "projection_contract.py": "851f3050bfe84fddbde3c34c71aa8ceaa1c755392a4fba6495e27341e62c6374"
+  },
+  "final_checkpoints_byte_unchanged": true,
+  "rng_and_modes_restored": true,
+  "optimizer_steps": 0,
+  "target_access": false,
+  "elapsed_seconds": 52.147119676999864
+}
