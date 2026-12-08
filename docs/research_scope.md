@@ -17,7 +17,7 @@
 | 12 月 7–8 日 | 保留源读取重构增量的混合适配 | 12月7日完成：31个U/S均2000步，60份QUERY、31份函数交换和31份原机制封存。PSM/SWaT主要恢复部分退化，AP仍未胜自身Z/S；SMD28相对Z/S四项宏均值略正，AP中位差略负且原U四项更好。仅保留功能对照，不设默认U；原弱变化、machine-3-4延迟负项及全部事件保留。无新源/N/F/种子，不启动下一矩阵。[一页判断](experiments/lag_masked/retained_increment/CONCLUSION.md) · [完整结果](experiments/lag_masked/retained_increment/RESULTS.md) |
 | 12 月 7 日 | 正常重构范围约束的一次方法设计收敛 | 已完成：解决本轮“训练约束怎样对应混合输入与原部署分数”的定义问题；新增检测证据为0，仅CPU图/隔离和退化反例核验；IGAD式范围约束能否改善真实排序、时频/关系必要性和混合净收益仍未获支持；下一项若经后续授权执行，将用完整MMA/读取×原目标/同约束四格、同Z普通U及S区分已有约束、读取和目标数据的作用。本轮不启动正式作业，不扩展候选，不顺延11—12日节点。[合同与边界](experiments/lag_masked/reconstruction_constraint_design/README.md) |
 | 12 月 9–10 日 | 冻结证据与研究正文 | 原矩阵三组表图、证据和判断已于12月7日整理；当前授权的外部补齐与权限对照另列上行，后续将实际结果纳入研究正文，不用排版完成代替方法成熟度。[证据入口](experiments/lag_masked/TABLES.md) |
-| 12 月 8 日起 | 固定正常范围约束单种子核心开发 | 执行中：18:09全部94个正式训练端点完成，92个U/S的独立Z初态及空Adam状态已逐项核验；源正常SELECT均选0，固定4000步终点保留。目标随机流修复前五次尝试与成本独立归档。四卡依实测负载并行，继续补齐210银行、原机制及CPU整组评价；尚无新检测裁定，不将训练完成等同方法成立。不执行N/F/其他种子/坐标，不顺延11—12日节点。[实际执行](experiments/lag_masked/reconstruction_constraint_design/EXECUTION.md) |
+| 12 月 8 日 | 固定正常范围约束单种子核心开发 | 已完成：94 个正式训练端点、210 份评分银行、94 个机制端点。两条源正常 SELECT 均选第 0 步。R1 约束 U 的三域 AP 均低于自身 Z 与同 Z 普通 U，SWaT 对共享 S 有局部收益。该约束不纳入当前完整方法。N/F、额外种子和坐标消融在本轮范围之外。11—12 日节点照旧。[整组判断与表格](experiments/lag_masked/reconstruction_constraint_design/core_results/RESULTS.md) |
 | 12 月 11 日 | 导师审阅 | 原定节点保留。 |
 | 12 月 12 日 | 阶段总结 | 按实测贡献判断方法成熟度。 |
 

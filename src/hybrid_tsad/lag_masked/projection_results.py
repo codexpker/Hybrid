@@ -182,7 +182,7 @@ def collect():
                 if c in ('M1','R1'):
                     cp=path(c)/'selected.pt' if mode=='Z' else path(c,mode,None if mode=='S' else task)/'final.pt'
                     assert cfg['parent']==digest(cp)
-                receipts.append(p);descriptors.append((c,task,mode,folder));identities.append(dict(cell=c,task=task,mode=mode,**cfg))
+                receipts.append(p);descriptors.append((c,task,mode,folder));identities.append(dict(cfg,cell=c,task=task,mode=mode))
     with ProcessPoolExecutor(max_workers=6) as pool:list(pool.map(measure,receipts))
     out=ROOT/'published';out.mkdir(parents=True,exist_ok=True);rows=[];events=[];distributions=[]
     source_diagnostics(out)
@@ -362,7 +362,12 @@ def publish_from_csv(source,external,output):
     assert source.resolve()!=output.resolve(),'Never overwrite sealed input CSV'
     ready=json.loads((source/'publication_ready.json').read_text())
     assert ready['complete'] and ready['formal_seed']==2025
-    for name,sha in ready['files'].items():assert digest(source/name)==sha,name
+    # The public package preserves evaluation CSVs and seal JSON. Rendered
+    # copies of large per-device tables are optional and can be regenerated.
+    for name,sha in ready['files'].items():
+        candidate=source/name
+        if candidate.suffix in ('.csv','.json') or candidate.exists():
+            assert candidate.is_file() and digest(candidate)==sha,name
     entity=pd.read_csv(source/'entity.csv',float_precision='round_trip')
     axes=pd.read_csv(external/'axis_registry.csv',float_precision='round_trip')
     for (panel,task),g in entity.groupby(['panel','task']):
@@ -371,7 +376,9 @@ def publish_from_csv(source,external,output):
         for key in ('start','stop','positives'):
             assert g[key].eq(axis.iloc[0][key]).all(),(panel,task,key)
     output.mkdir(parents=True,exist_ok=True)
-    for f in source.glob('*.csv'):
+    for name in ready['files']:
+        f=source/name
+        if f.suffix!='.csv':continue
         table(output,f.stem,pd.read_csv(f,dtype={'bank':str,'parent':str},float_precision='round_trip'))
     absolutes=pd.read_csv(source/'absolute.csv',float_precision='round_trip')
     names={'M0':'Complete MMA, original objective','R0':'Lag-masked, original objective',
@@ -400,6 +407,18 @@ def publish_from_csv(source,external,output):
     query=pd.concat([preserved[2],current[current.panel.eq('query')]],ignore_index=True)
     publication_table(output,'table1_external_and_core',public)
     publication_table(output,'table2_external_and_core',query)
+
+    mechanism=pd.read_csv(source/'mechanisms.csv',float_precision='round_trip')
+    rows=[]
+    for (cell,endpoint),g in mechanism.groupby(['cell','endpoint_name']):
+        # Compact per-endpoint macro summary. Raw CSV preserves every bank,
+        # lag/noise combination and both local/system diagnostics.
+        comparison=g['comparison'].mask(g.noise.eq(.1)&g['comparison'].eq('propagated-clean'),'legal-platform-clean')
+        for (unit,contrast),part in g.assign(comparison=comparison).groupby(['unit','comparison']):
+            rows.append(dict(cell=cell,endpoint=endpoint,unit=unit,comparison=contrast,
+                              strata=len(part),AUC_macro=part.AUC.mean(),AUC_min=part.AUC.min(),
+                              AUC_max=part.AUC.max()))
+    table(output,'table4_mechanism_summary',rows)
     write(output/'csv_publication.json',dict(source_manifest=digest(source/'publication_ready.json'),
         axes=digest(external/'axis_registry.csv'),no_forward_or_training=True,
         external={f:digest(external/f) for f in ['public_normal.csv','public_frozen.csv','mixed_query.csv']},

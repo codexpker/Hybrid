@@ -1,0 +1,11 @@
+{
+  "source_manifest": "a8bbef21a961bc1812559746844c41956bb8497cc9a1da436b36eda0e7a17024",
+  "axes": "7ea0e5edfdb1d6fdf6afb9df720739514f3e8af2c0982042488be6e475c3a5e9",
+  "no_forward_or_training": true,
+  "external": {
+    "public_normal.csv": "e4143d41eaa4b6e53f8353860bd249a0ffcd070127230ddb27057a5d0cd2ef61",
+    "public_frozen.csv": "007a285b54290f02757cae928959ba3fc4d40c1375f9a796ccb6ce2760596968",
+    "mixed_query.csv": "cd055189a1aa56def905ea7abc588ba31204fb807f78d3c5fc4ce91141239e30"
+  },
+  "note": "Historical three-seed rows and current one-seed rows retain separate identities; no strict cross-seed pairing. CATCH native-tail intersection supplements remain separate."
+}

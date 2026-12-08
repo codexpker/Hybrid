@@ -1,0 +1,19 @@
+% Absolute metrics use [0,1]. New and strict paired results use only network seed2025; no training-seed SD is invented. SMD averages all28 device metrics equally. Device dispersion is not seed dispersion. QUERY labels are post-seal explanation only.
+\begin{tabular}{lllrrlllrrrr}
+\toprule
+panel & domain & model & seed & devices & permission & preprocessing & availability & AP & ROC-AUC & VUS-PR & VUS-ROC \\
+\midrule
+public & PSM & M0\_Z & 2025 & 1 & shared normal source Z & unchanged frozen preprocessing; original input/scaler binding & W192 window endpoint; five fixed complementary masks & 0.441687 & 0.614717 & 0.482033 & 0.657382 \\
+public & PSM & M1\_Z & 2025 & 1 & shared normal source Z & unchanged frozen preprocessing; original input/scaler binding & W192 window endpoint; five fixed complementary masks & 0.444471 & 0.613884 & 0.484368 & 0.657599 \\
+public & PSM & R0\_Z & 2025 & 1 & shared normal source Z & unchanged frozen preprocessing; original input/scaler binding & W192 window endpoint; five fixed complementary masks & 0.471272 & 0.645761 & 0.522316 & 0.690911 \\
+public & PSM & R1\_Z & 2025 & 1 & shared normal source Z & unchanged frozen preprocessing; original input/scaler binding & W192 window endpoint; five fixed complementary masks & 0.444471 & 0.613884 & 0.484368 & 0.657599 \\
+public & SMD & M0\_Z & 2025 & 28 & shared normal source Z & unchanged frozen preprocessing; original input/scaler binding & W192 window endpoint; five fixed complementary masks & 0.449978 & 0.838207 & 0.483116 & 0.894891 \\
+public & SMD & M1\_Z & 2025 & 28 & shared normal source Z & unchanged frozen preprocessing; original input/scaler binding & W192 window endpoint; five fixed complementary masks & 0.447071 & 0.834955 & 0.477017 & 0.892055 \\
+public & SMD & R0\_Z & 2025 & 28 & shared normal source Z & unchanged frozen preprocessing; original input/scaler binding & W192 window endpoint; five fixed complementary masks & 0.450010 & 0.859823 & 0.511119 & 0.901674 \\
+public & SMD & R1\_Z & 2025 & 28 & shared normal source Z & unchanged frozen preprocessing; original input/scaler binding & W192 window endpoint; five fixed complementary masks & 0.447071 & 0.834955 & 0.477017 & 0.892055 \\
+public & SWaT & M0\_Z & 2025 & 1 & shared normal source Z & unchanged frozen preprocessing; original input/scaler binding & W192 window endpoint; five fixed complementary masks & 0.718508 & 0.816313 & 0.517796 & 0.706551 \\
+public & SWaT & M1\_Z & 2025 & 1 & shared normal source Z & unchanged frozen preprocessing; original input/scaler binding & W192 window endpoint; five fixed complementary masks & 0.718837 & 0.816993 & 0.520685 & 0.710937 \\
+public & SWaT & R0\_Z & 2025 & 1 & shared normal source Z & unchanged frozen preprocessing; original input/scaler binding & W192 window endpoint; five fixed complementary masks & 0.708789 & 0.823162 & 0.471154 & 0.682610 \\
+public & SWaT & R1\_Z & 2025 & 1 & shared normal source Z & unchanged frozen preprocessing; original input/scaler binding & W192 window endpoint; five fixed complementary masks & 0.718837 & 0.816993 & 0.520685 & 0.710937 \\
+\bottomrule
+\end{tabular}

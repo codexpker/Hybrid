@@ -6,11 +6,9 @@
 
 当前完整模型的目标学习可能改变实际读取重构增量，即使read参数固定。固定源encoder/read/head后，以学生基础重构加停止梯度的源重构差值进行适配，原MMA损失和学生embedding评分不变。[完整定义与匹配结果](../../docs/experiments/lag_masked/retained_increment/RESULTS.md)显示：这种操作能挽回PSM/SWaT的部分AP退化，但尚未形成两域AP净适配；SMD28有小幅宏平均目标收益，同时设备中位AP差略负，并低于原U四项。固定增量仍不保证系统延迟能力保持，弱变化仍缺支持。因此该规则保留为功能对照，不作为默认适配或独立贡献；源公共Z及既有F保持原身份。混合目标数据是否有用须同时比较自身Z、同权限S、原U和完整MMA U，不能仅用正常重构下降判断。
 
-## 已定义、尚未执行的正常重构范围约束候选
+## 正常重构范围约束的固定开发比较
 
-执行状态更新（12月8日）：该定义现已进入[固定核心开发](../../docs/experiments/lag_masked/reconstruction_constraint_design/EXECUTION.md)，真实标尺和两条源训练已启动；以下“未执行”保留为12月7日定义冻结时的状态。本文尚不将运行中候选写成已验证方法。
-
-本轮仅完成[设计合同](../../docs/experiments/lag_masked/reconstruction_constraint_design/CONTRACT.md)，不将它写成已验证主方法。借鉴IGAD当前副本的幂等/收紧梯度结构，在完整遮挡算子上保持真实正常源的重构锚定；混合U只施加输出范围约束，不把目标原观测直接当正常自重构标签。复制的是每步当前模型，不是旧源教师；固定源FIT收紧标尺、确定mask复合和混合目标语义是明确的项目适配，非官方逐式复现或原创公式主张。部署仍沿原五mask评分。恒等/常数及异常稳定点反例均保留；范围约束有效性、时频/关系独立贡献和U净收益尚待最小四臂及同Z普通U/S证据。本轮不执行源/U/F/种子/目标评分，旧结果与外部主表保持不变。
+[设计合同](../../docs/experiments/lag_masked/reconstruction_constraint_design/CONTRACT.md)借鉴 IGAD 当前副本的幂等与收紧梯度结构，使用真实正常源约束完整遮挡模型的重构，混合 U 的目标项为函数输出范围约束。正式结果沿用原五组 mask 的异常分数。12 月 8 日完成正常源端匹配训练及三域 U/S。正常 SELECT 在 M1 与 R1 均选中共同 warm 初态，第 4,000 步的正常风险较高。R1 约束 U 的 AP 在三域均低于自身 Z 和同 Z 普通自重构 U。它在 SWaT 对共享 S 有局部收益，原八点弱变化表现仍接近随机。证据支持将该规则作为开发对照保留。[整组结果](../../docs/experiments/lag_masked/reconstruction_constraint_design/core_results/RESULTS.md)
 
 以下保留此前方法和资产的历史身份。4c907711 为工作参照，新候选不复用它的分数冒充新结果。
 

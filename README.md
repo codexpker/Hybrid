@@ -8,9 +8,7 @@
 
 已完成[保留源读取重构增量的固定适配](docs/experiments/lag_masked/retained_increment/RESULTS.md)：31个seed2025 U/S、全部SMD28、函数交换和原机制均已运行。冻结完整源函数确实固定Delta，PSM/SWaT主要挽回退化；SMD相对Z/S有小幅、不均匀的宏收益，但原完整U四项更好。规则仅保留为功能对照，不设为默认U，不自动扩展训练。[一页判断](docs/experiments/lag_masked/retained_increment/CONCLUSION.md) · [数学合同](docs/experiments/lag_masked/retained_increment/PROTOCOL.md)。外部Z保持原身份，旧F不拼接为新版本。
 
-当前完成一次[正常重构范围约束的设计收敛](docs/experiments/lag_masked/reconstruction_constraint_design/README.md)：核对IGAD正式论文与作者公开集成代码，定义同一遮挡模型的当前副本约束及不把混合目标逐窗当作正常重构标签的U。已交付完整合同、四格匹配计划、成本边界和CPU可微/退化反例检查；尚无新检测成绩或原创性证明。没有启动正式源训练、U/F、种子、目标评分或GPU队列，不替换现有工作模型和外部主表。
-
-12月8日已按新指令[实际执行该合同的单种子核心包](docs/experiments/lag_masked/reconstruction_constraint_design/EXECUTION.md)：旧M0/R0初态和计划相容、真实源a0已冻结，两条新源训练正在并行；90U、两个共享S、210银行和原机制按依赖继续。本段更新前述12月7日“未执行”的历史状态，尚未形成新检测结论，不新增N/F、种子或坐标消融。
+12月8日完成[正常重构范围约束的固定单种子比较](docs/experiments/lag_masked/reconstruction_constraint_design/core_results/RESULTS.md)。两个新源臂的正常 SELECT 均选共同 warm 初态。R1 约束 U 对 SWaT 的共享源续训有局部收益，三域 AP 均低于自身 Z 与同 Z 普通 U。此约束保留为开发对照。[外部位置与四组投稿表](docs/experiments/lag_masked/reconstruction_constraint_design/core_results/TABLES.md) · [定义、训练及复现](docs/experiments/lag_masked/reconstruction_constraint_design/README.md)
 
 历史对照：已完成完整4c父模型内的边际保持 rank2 创新相关开发：正常源 NLL 改善，PSM 公共 AP 有小幅正项，但 SWaT/SMD AP 下降，正确变量对应未超过固定打乱。双域 U 比自身 Z/S 略好；尚不足替换工作父模型。[完整结果](docs/experiments/innovation_correlation/RESULTS.md) · [模型定义](docs/experiments/innovation_correlation/METHOD.md) · [三张开发表](docs/experiments/innovation_correlation/TABLES.md)。不自动追加 F、种子或新矩阵。
 
