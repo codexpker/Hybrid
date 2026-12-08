@@ -1,13 +1,39 @@
 """Post-seal CPU collection for the registered projection experiment."""
-import argparse,json,time
+import argparse,json,time,os
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
 from scipy.stats import rankdata
-from .projection_run import ROOT,SEED,arm,path,jobs
-from .data import Target,tasks,digest,write
 from .retained_results import table
+from .external_comparison import sha as digest
+
+# Keep publication from public CSV independent of private training assets.
+ROOT=Path('results/lag_masked_projection_v1')
+SEED=2025
+
+def arm(cell):return 'base' if cell=='M1' else 'full'
+
+def path(cell,mode='source',task=None):
+    return ROOT/cell/'models'/str(SEED)/arm(cell)/(mode+('_'+task if task else ''))
+
+def jobs():
+    from .projection_run import jobs as resolve
+    return resolve()
+
+def Target(task):
+    from .data import Target as resolve
+    return resolve(task)
+
+def tasks():
+    from .data import tasks as resolve
+    return resolve()
+
+def write(file,value):
+    file=Path(file);file.parent.mkdir(parents=True,exist_ok=True)
+    temporary=file.with_name(file.name+f'.{os.getpid()}.tmp')
+    temporary.write_text(json.dumps(value,indent=2,allow_nan=False),encoding='utf-8')
+    os.replace(temporary,file)
 
 METRICS=['AP','ROC_AUC','VUS_PR','VUS_ROC']
 
@@ -257,8 +283,62 @@ def collect():
         automatic_report_requires_scientific_review=True,
         files={p.name:digest(p) for p in out.iterdir() if p.is_file() and p.name!='publication_ready.json'}))
 
+def publish_from_csv(source,external,output):
+    """CSV-only tables; retain original axes, training rights and seed scopes."""
+    source,external,output=map(Path,(source,external,output))
+    assert source.resolve()!=output.resolve(),'Never overwrite sealed input CSV'
+    ready=json.loads((source/'publication_ready.json').read_text())
+    assert ready['complete'] and ready['formal_seed']==2025
+    for name,sha in ready['files'].items():assert digest(source/name)==sha,name
+    entity=pd.read_csv(source/'entity.csv',float_precision='round_trip')
+    axes=pd.read_csv(external/'axis_registry.csv',float_precision='round_trip')
+    for (panel,task),g in entity.groupby(['panel','task']):
+        axis=axes[axes.panel.eq(panel)&axes.task.eq(task)]
+        assert len(axis)==1
+        for key in ('start','stop','positives'):
+            assert g[key].eq(axis.iloc[0][key]).all(),(panel,task,key)
+    output.mkdir(parents=True,exist_ok=True)
+    for f in source.glob('*.csv'):
+        table(output,f.stem,pd.read_csv(f,dtype={'bank':str,'parent':str},float_precision='round_trip'))
+    absolutes=pd.read_csv(source/'absolute.csv',float_precision='round_trip')
+    names={'M0':'Complete MMA, original objective','R0':'Lag-masked, original objective',
+           'M1':'Complete MMA, range constraint','R1':'Lag-masked, range constraint'}
+    new=[]
+    for row in absolutes.to_dict('records'):
+        cell,mode=row['model'].split('_',1)
+        new.append(dict(domain=row['domain'],model=names[cell],mode=mode,panel=row['panel'],
+            permission=row['permission'],training=row['permission']+'; inherited lawful target-normal scaler statistics; no new target calibration',
+            training_seeds=1,seed_scope='Matched development network seed2025',
+            entities=row['devices'],context='W192/P16; d64/3; common_channel',availability=row['availability'],
+            **{k:row[k] for k in METRICS},**{k+'_sd':np.nan for k in METRICS},
+            provenance='This fixed core package, '+row['model']))
+    current=pd.DataFrame(new)
+    preserved=[]
+    for file,rights in [('public_normal.csv','target known-normal training'),
+                        ('public_frozen.csv','pretrained/shared-source frozen'),
+                        ('mixed_query.csv','mixed-target context references')]:
+        f=external/file;v=pd.read_csv(f,float_precision='round_trip')
+        keep=['domain','model','mode','panel','training_seeds','seed_scope','entities','context','availability']+sum(([k,k+'_sd'] for k in METRICS),[])
+        v=v[keep].copy();v['permission']=rights+'; see original per-row training permissions'
+        original=pd.read_csv(f,float_precision='round_trip');v['training']=original['training']
+        v['provenance']='Archived external table '+file
+        preserved.append(v)
+    public=pd.concat([preserved[0],preserved[1],current[current.panel.eq('public')]],ignore_index=True)
+    query=pd.concat([preserved[2],current[current.panel.eq('query')]],ignore_index=True)
+    table(output,'table1_external_and_core',public)
+    table(output,'table2_external_and_core',query)
+    write(output/'csv_publication.json',dict(source_manifest=digest(source/'publication_ready.json'),
+        axes=digest(external/'axis_registry.csv'),no_forward_or_training=True,
+        external={f:digest(external/f) for f in ['public_normal.csv','public_frozen.csv','mixed_query.csv']},
+        note='Historical three-seed rows and current one-seed rows retain separate identities; no strict cross-seed pairing. CATCH native-tail intersection supplements remain separate.'))
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--wait',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--wait',action='store_true')
+    p.add_argument('--publish-from',type=Path);p.add_argument('--external',type=Path);p.add_argument('--output',type=Path)
+    a=p.parse_args()
+    if a.publish_from:
+        if not (a.external and a.output):p.error('CSV publication requires --external and --output')
+        publish_from_csv(a.publish_from,a.external,a.output);raise SystemExit(0)
     if a.wait:
         while not all(Path(j['output']).exists() for j in jobs()):
             if list((ROOT/'queue').glob('*.failed.json')):raise RuntimeError('Repair registered failures before finalizing')
