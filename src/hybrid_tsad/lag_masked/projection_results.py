@@ -37,6 +37,46 @@ def write(file,value):
 
 METRICS=['AP','ROC_AUC','VUS_PR','VUS_ROC']
 
+def validate_training():
+    """New artifacts only: exact independent Z starts and fresh target Adam."""
+    import torch
+    from .model import MaskedDetector
+    started=time.perf_counter();rows=[]
+    calibration=json.loads((ROOT/'calibration.json').read_text())
+    for cell in ('M1','R1'):
+        parent=path(cell)/'selected.pt';source=torch.load(parent,map_location='cpu',weights_only=False)
+        source_done=json.loads((path(cell)/'done.json').read_text())
+        curve=json.loads((path(cell)/'curve.json').read_text())
+        assert source['step']==min(curve,key=lambda r:r['select'])['step']
+        assert source_done['selected_sha']==digest(parent)
+        for p in sorted((ROOT/cell/'models'/str(SEED)/arm(cell)).glob('*/done.json')):
+            meta=json.loads(p.read_text());initial=torch.load(p.parent/'initial.pt',map_location='cpu',weights_only=False)
+            final=torch.load(p.parent/'final.pt',map_location='cpu',weights_only=False)
+            source_stage=meta['mode']=='source';budget=4000 if source_stage else 2000
+            assert meta['steps']==final['step']==budget and initial['step']==0
+            assert meta['seed']==SEED and meta['a0']==calibration['a0'] and not meta['query_labels_read']
+            assert not initial['optimizer']['state']
+            group=initial['optimizer']['param_groups'];assert len(group)==1
+            assert group[0]['lr']==(1e-3 if source_stage else 1e-4) and group[0]['weight_decay']==1e-4
+            model=MaskedDetector(arm(cell));model.load_state_dict(initial['model'])
+            assert len(group[0]['params'])==len(list(model.parameters()))
+            assert sum(v.numel() for v in model.parameters())==meta['parameters']
+            assert all(v.requires_grad for v in model.parameters())
+            for v in final['model'].values():
+                if v.is_floating_point():assert torch.isfinite(v).all()
+            if not source_stage:
+                assert meta['parent_sha']==digest(parent)
+                assert initial['model'].keys()==source['model'].keys()
+                assert all(torch.equal(v,source['model'][k]) for k,v in initial['model'].items())
+            rows.append(dict(cell=cell,endpoint=p.parent.name,steps=budget,parameters=meta['parameters'],
+                initial_sha=digest(p.parent/'initial.pt'),final_sha=digest(p.parent/'final.pt'),
+                source_selected_sha=digest(parent),initial_optimizer_empty=True,
+                exact_source_start=(not source_stage),all_main_parameters_in_optimizer=True,final_weights_finite=True))
+    assert len(rows)==94
+    write(ROOT/'training_seal_audit.json',dict(rows=rows,training=94,seed=SEED,
+        query_labels_read=False,device='CPU; checkpoint inspection only',seconds=time.perf_counter()-started))
+    return len(rows)
+
 def validate_references():
     """No labels: archived banks/weights/plans must still match current inputs."""
     from . import engine
@@ -366,9 +406,10 @@ def publish_from_csv(source,external,output):
         note='Historical three-seed rows and current one-seed rows retain separate identities; no strict cross-seed pairing. CATCH native-tail intersection supplements remain separate.'))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--wait',action='store_true')
+    p=argparse.ArgumentParser();p.add_argument('--wait',action='store_true');p.add_argument('--audit-training',action='store_true')
     p.add_argument('--publish-from',type=Path);p.add_argument('--external',type=Path);p.add_argument('--output',type=Path)
     a=p.parse_args()
+    if a.audit_training:print(validate_training());raise SystemExit(0)
     if a.publish_from:
         if not (a.external and a.output):p.error('CSV publication requires --external and --output')
         publish_from_csv(a.publish_from,a.external,a.output);raise SystemExit(0)
