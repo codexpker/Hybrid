@@ -19,7 +19,7 @@ METRICS = ["AP","ROC_AUC","VUS_PR","VUS_ROC"]
 TARGETS = ("PSM","SWAT")
 
 
-def mechanism(name):
+def mechanism(name, *, checkpoint=None, output_root=None):
     import torch
     from . import context_repair as C
     from .context_repair_run import is_repair, open_model, thresholds, weights
@@ -27,7 +27,7 @@ def mechanism(name):
     from .mechanism import generate, regime
     from .model import evaluation_masks
 
-    cp = weights(name)
+    cp = checkpoint if checkpoint is not None else weights(name)
     model, _ = open_model(cp)
     tau_in, _ = thresholds()
     repair = is_repair(name)
@@ -110,7 +110,7 @@ def mechanism(name):
                   for edit,x in values.items()}
         compare(result,(("violation","propagated"),("propagated","clean")),
                 dict(bank=bank,lag=8,noise=.1,endpoint=191,window_start=0))
-    dst = ROOT/"mechanisms"/name
+    dst = (ROOT if output_root is None else output_root)/"mechanisms"/name
     dst.mkdir(parents=True,exist_ok=True)
     pd.DataFrame(metrics).to_csv(dst/"metrics.csv",index=False)
     pd.DataFrame(corrections).to_csv(dst/"corrections.csv",index=False)

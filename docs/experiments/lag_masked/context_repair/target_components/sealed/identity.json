@@ -1,0 +1,989 @@
+{
+  "preflight": {
+    "parent_sha": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+    "tolerance": 2e-06,
+    "model_parameters": 180533,
+    "settings": {
+      "PSM_U": {
+        "parent": "results/lag_masked_context_repair_v1/models/raw/selected.pt",
+        "parent_sha": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+        "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+        "target_plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+        "task": "PSM",
+        "mode": "U",
+        "seed": 2025,
+        "repair": false,
+        "tau_in": 1.5894843339920044,
+        "tau_out": null,
+        "loss_max": 0.0,
+        "gradient_max": 0.0,
+        "adamw_update_max": 0.0,
+        "original_clip_norm": 3.3853819370269775,
+        "new_clip_norm": 3.3853819370269775,
+        "direct_loss_derivatives": {
+          "10": [
+            1.0,
+            0.0
+          ],
+          "01": [
+            0.0,
+            0.004999999888241291
+          ]
+        },
+        "mask_trace": {
+          "target": [
+            "2b6c87ceda5b427a97f3f370b412fa1bcfb6b7768a4253823f1498ebf9103086",
+            "3f66d1fb473f5b9cdb1af5a189b4cd90b803797a9b0f577767aadb520674b56f",
+            "4ef2525724d3b4f42371cc58144939c2ed1d38b8199c49b524db783ff21e0d39",
+            "2c81e0eb211e09cf3ae68558475b101a634e2e7f4f45d9ef897b759d8804ff0a"
+          ],
+          "source0": [
+            "2e2ff8a24ca31304fddc0715e919aad1235b145615080b5144c96c7656d118b0",
+            "edca37a2724a4844bdd7ab332f736612e4b464753988d8b38df95dfa857cd484"
+          ],
+          "source1": [
+            "fb5d00b5e6fc4941e6ea47b8f82f587b9fa401be37be9cc9a80342aa86cdd064",
+            "6bcc7823be942dca6542b5368876a9c8ad2c1178c174fa82608421b7b02201f7"
+          ]
+        },
+        "profiling_seconds": {
+          "10": 0.4065729200083297,
+          "01": 0.35802338799112476
+        },
+        "prior_initial_sha": "1e0d8ebacc76bfbec29b2197f9b53e9b0bc6b0ef670c6b36c5bb35ca0ed6b9c6",
+        "state_sha": "1cdd07a922b1a627e58b87de2320748d6d3f9a6ef9507cb673e523820746367b",
+        "endpoint_initial": {
+          "10": "d5649f3de611313df144691cb1f3d87e132f99689b29a559407c17a0ca849617",
+          "01": "38c6ed152d9000f000e88aa6fc960942d180bcca399656032ea0dd67e8eab457"
+        }
+      },
+      "SWAT_U": {
+        "parent": "results/lag_masked_context_repair_v1/models/raw/selected.pt",
+        "parent_sha": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+        "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+        "target_plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+        "task": "SWAT",
+        "mode": "U",
+        "seed": 2025,
+        "repair": false,
+        "tau_in": 1.5894843339920044,
+        "tau_out": null,
+        "loss_max": 0.0,
+        "gradient_max": 0.0,
+        "adamw_update_max": 0.0,
+        "original_clip_norm": 14.906965255737305,
+        "new_clip_norm": 14.906965255737305,
+        "direct_loss_derivatives": {
+          "10": [
+            1.0,
+            0.0
+          ],
+          "01": [
+            0.0,
+            0.004999999888241291
+          ]
+        },
+        "mask_trace": {
+          "target": [
+            "14b651756646cef83bb585ce12053995ddc7f427f88d0fc32a20c335c2b8b57a",
+            "36d1fbdd397a24e439dcf90a418829e584a5a7518f681c875c99fedde6aaa973",
+            "def5a1c48ce6fedb430ada9ad0e34468ea052fed4bbedb4d65fbdd42dcfd50f6",
+            "92ccd91cb139ab654a9b7a7a35fc9b3515de57bab260b19725668e9107919644"
+          ],
+          "source0": [
+            "2e2ff8a24ca31304fddc0715e919aad1235b145615080b5144c96c7656d118b0",
+            "edca37a2724a4844bdd7ab332f736612e4b464753988d8b38df95dfa857cd484"
+          ],
+          "source1": [
+            "fb5d00b5e6fc4941e6ea47b8f82f587b9fa401be37be9cc9a80342aa86cdd064",
+            "6bcc7823be942dca6542b5368876a9c8ad2c1178c174fa82608421b7b02201f7"
+          ]
+        },
+        "profiling_seconds": {
+          "10": 0.4100547880225349,
+          "01": 0.36460371999419294
+        },
+        "prior_initial_sha": "43eafa3a276a75f66b0b5ed57fc34a413d65877092dbf5eb5ab71a35bd30daa9",
+        "state_sha": "1cdd07a922b1a627e58b87de2320748d6d3f9a6ef9507cb673e523820746367b",
+        "endpoint_initial": {
+          "10": "df81d03ad076eddc6ed07f0d13aa95fcdb6e508e2b88c0e3d3fb7e519835b107",
+          "01": "188f15f73a694f0b0b10232c9f51e03bc80461650d6c0e2a73a0c2cff3723df7"
+        }
+      },
+      "SWAT_N": {
+        "parent": "results/lag_masked_context_repair_v1/models/raw/selected.pt",
+        "parent_sha": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+        "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+        "target_plan": "b1963e17cd7b7ba1bea18ff3e624829af76c35ca0a176f3658fb13726e95f8d7",
+        "task": "SWAT",
+        "mode": "N",
+        "seed": 2025,
+        "repair": false,
+        "tau_in": 1.5894843339920044,
+        "tau_out": null,
+        "loss_max": 0.0,
+        "gradient_max": 0.0,
+        "adamw_update_max": 0.0,
+        "original_clip_norm": 0.7438235878944397,
+        "new_clip_norm": 0.7438235878944397,
+        "direct_loss_derivatives": {
+          "10": [
+            1.0,
+            0.0
+          ],
+          "01": [
+            0.0,
+            0.004999999888241291
+          ]
+        },
+        "mask_trace": {
+          "target": [
+            "14b651756646cef83bb585ce12053995ddc7f427f88d0fc32a20c335c2b8b57a",
+            "36d1fbdd397a24e439dcf90a418829e584a5a7518f681c875c99fedde6aaa973",
+            "def5a1c48ce6fedb430ada9ad0e34468ea052fed4bbedb4d65fbdd42dcfd50f6",
+            "92ccd91cb139ab654a9b7a7a35fc9b3515de57bab260b19725668e9107919644"
+          ],
+          "source0": [
+            "2e2ff8a24ca31304fddc0715e919aad1235b145615080b5144c96c7656d118b0",
+            "edca37a2724a4844bdd7ab332f736612e4b464753988d8b38df95dfa857cd484"
+          ],
+          "source1": [
+            "fb5d00b5e6fc4941e6ea47b8f82f587b9fa401be37be9cc9a80342aa86cdd064",
+            "6bcc7823be942dca6542b5368876a9c8ad2c1178c174fa82608421b7b02201f7"
+          ]
+        },
+        "profiling_seconds": {
+          "10": 0.40387130100862123,
+          "01": 0.3514359529945068
+        },
+        "prior_initial_sha": "d2b262b3dc30b02a26e1519b3d2a6e3b6830429d0fc795135acf6cd9608e941b",
+        "state_sha": "1cdd07a922b1a627e58b87de2320748d6d3f9a6ef9507cb673e523820746367b",
+        "endpoint_initial": {
+          "10": "6a63a3cad8732071cc907453a8e8d6b32c87c023124f82705a806fc8c99a31b9",
+          "01": "ef665a95a4dcc59ee6ca429b3212d0d4a98f1ff0aaa82e4ff9141cb2ed37d4a7"
+        }
+      }
+    },
+    "code": "ff55f6ca8b778c93ed7f92027f6a25541791e924dcc139934beec3e44469348c",
+    "target_labels_read": false
+  },
+  "endpoints": {
+    "PSM_U_10": {
+      "checkpoints": {
+        "parent": "results/lag_masked_context_repair_v1/models/raw/selected.pt",
+        "parent_sha": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+        "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+        "target_plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+        "task": "PSM",
+        "mode": "U",
+        "seed": 2025,
+        "repair": false,
+        "tau_in": 1.5894843339920044,
+        "tau_out": null,
+        "component_arm": "10",
+        "steps": 2000,
+        "state_sha": "a7f2e834166809afd108c790d0f350264596d3db59710ee308b6389590a9e9ab",
+        "checkpoints": {
+          "0": "d5649f3de611313df144691cb1f3d87e132f99689b29a559407c17a0ca849617",
+          "200": "cd08e21c651eefffdbbb09410cb00367f60a8cf8367261e07e4b5a89cfa73466",
+          "1000": "f3779821d66dd9e9a89eb54a389f0cc2342a03c5837ca2ce63f7db6aa7628ea9",
+          "2000": "8c65faa7cb8933a33c8d4517036e6212ae7e64e0478d9754e7f4f8d90f760758"
+        },
+        "final_sha": "8c65faa7cb8933a33c8d4517036e6212ae7e64e0478d9754e7f4f8d90f760758",
+        "seconds": 748.6669029890036,
+        "target_labels_read": false
+      },
+      "score": {
+        "name": "PSM_U_10",
+        "task": "PSM",
+        "variant": "target_components_PSM_U_10",
+        "seed": 2025,
+        "parent": "8c65faa7cb8933a33c8d4517036e6212ae7e64e0478d9754e7f4f8d90f760758",
+        "bank": "6ac4ba92f5cd191587ea54a9f2642747c2d7d954025dbfa7fb94d34b09cbd515",
+        "diagnostic_bank": "2f7ee412a13b30dc95834b1295397f6a69c622243a60fcb8e53bbec6c73ca440",
+        "input": {
+          "origin": 0,
+          "panels": {
+            "query": [
+              23115,
+              87744
+            ]
+          },
+          "eligible": true,
+          "numeric": "20fc91f8ccdca11c5dfe5b264b38ce2f80a40a979eb111ae0e53e0a3ce124e5a",
+          "plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+          "channels": 25
+        },
+        "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+        "window": 192,
+        "mask_pairs": 5,
+        "available": "window endpoint only",
+        "replayed_exact_formula_max_error": 0.0,
+        "replayed_points": 181,
+        "score_batch": 64,
+        "seconds": 213.6671199760167,
+        "development_exposure": true
+      },
+      "mechanism": {
+        "name": "PSM_U_10",
+        "checkpoint": "8c65faa7cb8933a33c8d4517036e6212ae7e64e0478d9754e7f4f8d90f760758",
+        "scores": "5a8b8563909b6d67560bf9adec905f63e21d28efe3abb40b1e3bf2863c96a40f",
+        "development_exposure": true,
+        "positions_unknown_in_system": true,
+        "rows": 120,
+        "seconds": 66.61135981799453
+      },
+      "normal_function_bank": "2c7dfbe837eae03ab573b4468a845dcaea2f058416f523f9ba8d279139065c67"
+    },
+    "PSM_U_01": {
+      "checkpoints": {
+        "parent": "results/lag_masked_context_repair_v1/models/raw/selected.pt",
+        "parent_sha": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+        "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+        "target_plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+        "task": "PSM",
+        "mode": "U",
+        "seed": 2025,
+        "repair": false,
+        "tau_in": 1.5894843339920044,
+        "tau_out": null,
+        "component_arm": "01",
+        "steps": 2000,
+        "state_sha": "25a3a10da2ce42f9e74390f3bec216911931101eb655baeec8d9c35a40b2d97e",
+        "checkpoints": {
+          "0": "38c6ed152d9000f000e88aa6fc960942d180bcca399656032ea0dd67e8eab457",
+          "200": "b86c641292e0ca36f0c6da1abfe9e1af0352d87f484a176df00019fbe4c59ce4",
+          "1000": "429714d26005adb8111f4cb104f9520b372639aec53fa3bb7efd455ec4800b98",
+          "2000": "fc3a4249d245cccdfc54e3863d7fd95fadb32b470e65d74be778a2b73a6d57e5"
+        },
+        "final_sha": "fc3a4249d245cccdfc54e3863d7fd95fadb32b470e65d74be778a2b73a6d57e5",
+        "seconds": 751.7177198410209,
+        "target_labels_read": false
+      },
+      "score": {
+        "name": "PSM_U_01",
+        "task": "PSM",
+        "variant": "target_components_PSM_U_01",
+        "seed": 2025,
+        "parent": "fc3a4249d245cccdfc54e3863d7fd95fadb32b470e65d74be778a2b73a6d57e5",
+        "bank": "0db5abddf70de02a8c531c88913827f4a82072ca82c788e25bda11b369bfc5d5",
+        "diagnostic_bank": "540c39a86083afd7a0270ff53576bdc6d058576ece3b7cb9307d95532a08bd96",
+        "input": {
+          "origin": 0,
+          "panels": {
+            "query": [
+              23115,
+              87744
+            ]
+          },
+          "eligible": true,
+          "numeric": "20fc91f8ccdca11c5dfe5b264b38ce2f80a40a979eb111ae0e53e0a3ce124e5a",
+          "plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+          "channels": 25
+        },
+        "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+        "window": 192,
+        "mask_pairs": 5,
+        "available": "window endpoint only",
+        "replayed_exact_formula_max_error": 0.0,
+        "replayed_points": 181,
+        "score_batch": 64,
+        "seconds": 214.37392412201734,
+        "development_exposure": true
+      },
+      "mechanism": {
+        "name": "PSM_U_01",
+        "checkpoint": "fc3a4249d245cccdfc54e3863d7fd95fadb32b470e65d74be778a2b73a6d57e5",
+        "scores": "64fcf45c208b067c8b841a3cf68b315821f2aa8c4ffd3884b010df148c4aca13",
+        "development_exposure": true,
+        "positions_unknown_in_system": true,
+        "rows": 120,
+        "seconds": 66.05547894199844
+      },
+      "normal_function_bank": "8eb40b40e537f18afc95e3f993fbc572dbf4ef518cc3ff257a867082ce146289"
+    },
+    "SWAT_U_10": {
+      "checkpoints": {
+        "parent": "results/lag_masked_context_repair_v1/models/raw/selected.pt",
+        "parent_sha": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+        "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+        "target_plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+        "task": "SWAT",
+        "mode": "U",
+        "seed": 2025,
+        "repair": false,
+        "tau_in": 1.5894843339920044,
+        "tau_out": null,
+        "component_arm": "10",
+        "steps": 2000,
+        "state_sha": "286c89c6f52b5042e61808a82db70ef56e04a795fea02949153daa00d45abef0",
+        "checkpoints": {
+          "0": "df81d03ad076eddc6ed07f0d13aa95fcdb6e508e2b88c0e3d3fb7e519835b107",
+          "200": "f025d45c1fe037defe6d65e78e039bc098a1751891e9a5abbac5493ae47e2fa2",
+          "1000": "044743e1702dde9ad589b42dc15224c74b3b0e9e209a7c5661e9796185f85313",
+          "2000": "912a2012959f2f7cb7602a397e4f671238aa8db1fd921b3e89935f61232501d5"
+        },
+        "final_sha": "912a2012959f2f7cb7602a397e4f671238aa8db1fd921b3e89935f61232501d5",
+        "seconds": 877.9278512599994,
+        "target_labels_read": false
+      },
+      "score": {
+        "name": "SWAT_U_10",
+        "task": "SWAT",
+        "variant": "target_components_SWAT_U_10",
+        "seed": 2025,
+        "parent": "912a2012959f2f7cb7602a397e4f671238aa8db1fd921b3e89935f61232501d5",
+        "bank": "13d77e0471bdc3f7620a15f059a8f89b7f9a87d528525f53d70b7a77a16c2735",
+        "diagnostic_bank": "a7511d66abdaf5d456c4626f841e43b017cdac7335b669fe5d331c7242a57e9e",
+        "input": {
+          "origin": 495000,
+          "panels": {
+            "query": [
+              608634,
+              944856
+            ]
+          },
+          "eligible": true,
+          "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+          "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+          "channels": 31
+        },
+        "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+        "window": 192,
+        "mask_pairs": 5,
+        "available": "window endpoint only",
+        "replayed_exact_formula_max_error": 0.0,
+        "replayed_points": 158,
+        "score_batch": 64,
+        "seconds": 2109.116438276018,
+        "development_exposure": true
+      },
+      "mechanism": {
+        "name": "SWAT_U_10",
+        "checkpoint": "912a2012959f2f7cb7602a397e4f671238aa8db1fd921b3e89935f61232501d5",
+        "scores": "2332a78bf28b1325e7fbdd74136b62332ce13dd7dd4387df5d45834f1818f2c3",
+        "development_exposure": true,
+        "positions_unknown_in_system": true,
+        "rows": 120,
+        "seconds": 68.31008419499267
+      },
+      "normal_function_bank": "979732dcbf3e539f152f0d11b6bc46d25156cfeb25a8c7c8d8c11b4ba90f0c3c"
+    },
+    "SWAT_U_01": {
+      "checkpoints": {
+        "parent": "results/lag_masked_context_repair_v1/models/raw/selected.pt",
+        "parent_sha": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+        "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+        "target_plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+        "task": "SWAT",
+        "mode": "U",
+        "seed": 2025,
+        "repair": false,
+        "tau_in": 1.5894843339920044,
+        "tau_out": null,
+        "component_arm": "01",
+        "steps": 2000,
+        "state_sha": "add3c5750efba91eebe25e0d5d7ab6a59518c9d6db4ff94e150b48e8817909e4",
+        "checkpoints": {
+          "0": "188f15f73a694f0b0b10232c9f51e03bc80461650d6c0e2a73a0c2cff3723df7",
+          "200": "c45a223b61ca0f2244088a3e8383a356ca8e54e058a964f421e328fcb0ff7263",
+          "1000": "54ba8061cc935057e480adb689d781e7b37a91ccfdb1f157bcd45ff573e99915",
+          "2000": "6f327aa648179b48b13a19d1aa0bdf31979a8e419fa43f4288fbf3e4d8b5505d"
+        },
+        "final_sha": "6f327aa648179b48b13a19d1aa0bdf31979a8e419fa43f4288fbf3e4d8b5505d",
+        "seconds": 714.7930316580168,
+        "target_labels_read": false
+      },
+      "score": {
+        "name": "SWAT_U_01",
+        "task": "SWAT",
+        "variant": "target_components_SWAT_U_01",
+        "seed": 2025,
+        "parent": "6f327aa648179b48b13a19d1aa0bdf31979a8e419fa43f4288fbf3e4d8b5505d",
+        "bank": "702dd721f8cd18108d1131b2a4acaf1fbe43a9c22d3538a50b052043ed8985f8",
+        "diagnostic_bank": "ff8b649adca40d4eb6535e576d249570b352e40e8844e3cacc68bee8cd5872d2",
+        "input": {
+          "origin": 495000,
+          "panels": {
+            "query": [
+              608634,
+              944856
+            ]
+          },
+          "eligible": true,
+          "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+          "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+          "channels": 31
+        },
+        "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+        "window": 192,
+        "mask_pairs": 5,
+        "available": "window endpoint only",
+        "replayed_exact_formula_max_error": 0.0,
+        "replayed_points": 158,
+        "score_batch": 64,
+        "seconds": 902.2043253329757,
+        "development_exposure": true
+      },
+      "mechanism": {
+        "name": "SWAT_U_01",
+        "checkpoint": "6f327aa648179b48b13a19d1aa0bdf31979a8e419fa43f4288fbf3e4d8b5505d",
+        "scores": "53ccd43db59714f1a693bd3c9920ed8cd072d62b77950021436064f7bba30847",
+        "development_exposure": true,
+        "positions_unknown_in_system": true,
+        "rows": 120,
+        "seconds": 69.06058454498998
+      },
+      "normal_function_bank": "331324b65f1b24d844ee21ed28463715ab6f606ab643985da701e6de9a690472"
+    },
+    "SWAT_N_10": {
+      "checkpoints": {
+        "parent": "results/lag_masked_context_repair_v1/models/raw/selected.pt",
+        "parent_sha": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+        "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+        "target_plan": "b1963e17cd7b7ba1bea18ff3e624829af76c35ca0a176f3658fb13726e95f8d7",
+        "task": "SWAT",
+        "mode": "N",
+        "seed": 2025,
+        "repair": false,
+        "tau_in": 1.5894843339920044,
+        "tau_out": null,
+        "component_arm": "10",
+        "steps": 2000,
+        "state_sha": "a8194f4e18f2eed15fbd66863fc14d72d0aa5ce22a954f19cbd549e4ce97a99e",
+        "checkpoints": {
+          "0": "6a63a3cad8732071cc907453a8e8d6b32c87c023124f82705a806fc8c99a31b9",
+          "200": "348b1d5728fd07dc3919aabeb7ccdccb9f72597a271cff345987ce5d8401b6b6",
+          "1000": "edd2161711917b81521496e63c370387c6742f74f4a2ae55b397d571db9c9fbf",
+          "2000": "75d3e78202b4bcde337be2593a289347833ba34772d9a7b5a7c954bb4c4fc3c3"
+        },
+        "final_sha": "75d3e78202b4bcde337be2593a289347833ba34772d9a7b5a7c954bb4c4fc3c3",
+        "seconds": 717.4929437059909,
+        "target_labels_read": false
+      },
+      "score": {
+        "name": "SWAT_N_10",
+        "task": "SWAT",
+        "variant": "target_components_SWAT_N_10",
+        "seed": 2025,
+        "parent": "75d3e78202b4bcde337be2593a289347833ba34772d9a7b5a7c954bb4c4fc3c3",
+        "bank": "81ba1107d701f6a3bc49a27dca2c77737534bd6bf3a048f34e9f1339890bc953",
+        "diagnostic_bank": "f6c31e89cc76e1ec7127264cbb16ca9478669a4a568bb9c99deff7e8aa3ca817",
+        "input": {
+          "origin": 495000,
+          "panels": {
+            "query": [
+              608634,
+              944856
+            ]
+          },
+          "eligible": true,
+          "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+          "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+          "channels": 31
+        },
+        "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+        "window": 192,
+        "mask_pairs": 5,
+        "available": "window endpoint only",
+        "replayed_exact_formula_max_error": 0.0,
+        "replayed_points": 158,
+        "score_batch": 64,
+        "seconds": 1446.48792008101,
+        "development_exposure": true
+      },
+      "mechanism": {
+        "name": "SWAT_N_10",
+        "checkpoint": "75d3e78202b4bcde337be2593a289347833ba34772d9a7b5a7c954bb4c4fc3c3",
+        "scores": "5fc698795aee789d12079b9260c4538e3c431b9258a7553d04a48da5da963626",
+        "development_exposure": true,
+        "positions_unknown_in_system": true,
+        "rows": 120,
+        "seconds": 67.14203450802597
+      },
+      "normal_function_bank": "f022e61e6af2b10db428a0f78f6e918beaa92f99517cf102b7397d05bdea906c"
+    },
+    "SWAT_N_01": {
+      "checkpoints": {
+        "parent": "results/lag_masked_context_repair_v1/models/raw/selected.pt",
+        "parent_sha": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+        "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+        "target_plan": "b1963e17cd7b7ba1bea18ff3e624829af76c35ca0a176f3658fb13726e95f8d7",
+        "task": "SWAT",
+        "mode": "N",
+        "seed": 2025,
+        "repair": false,
+        "tau_in": 1.5894843339920044,
+        "tau_out": null,
+        "component_arm": "01",
+        "steps": 2000,
+        "state_sha": "d8bdcc3ecd1f5cca984331f6aa2bdc3d27350fbf49b4abf6c689df02578b9333",
+        "checkpoints": {
+          "0": "ef665a95a4dcc59ee6ca429b3212d0d4a98f1ff0aaa82e4ff9141cb2ed37d4a7",
+          "200": "355d79a2dc94f4b5f413cfbbd2f5fd7924be5c1e93592d13e64bb3e249d29634",
+          "1000": "00777cb17592e88f98f1a6922304817fb83a82a7ade17d104b4c242a07cd1243",
+          "2000": "f90feb7001c8667fac383b85b0c686a5411c9e536d0e45b5f2bebd5063ff3e0e"
+        },
+        "final_sha": "f90feb7001c8667fac383b85b0c686a5411c9e536d0e45b5f2bebd5063ff3e0e",
+        "seconds": 721.4098510509939,
+        "target_labels_read": false
+      },
+      "score": {
+        "name": "SWAT_N_01",
+        "task": "SWAT",
+        "variant": "target_components_SWAT_N_01",
+        "seed": 2025,
+        "parent": "f90feb7001c8667fac383b85b0c686a5411c9e536d0e45b5f2bebd5063ff3e0e",
+        "bank": "8a8e3aa7f08a35245e3b93bf82b42f254602bde8a23265182733755471d70c5b",
+        "diagnostic_bank": "832aa4437e00b5b10910f01676f2fffdf8220d15e5b51bfc6f145b815f2f1f97",
+        "input": {
+          "origin": 495000,
+          "panels": {
+            "query": [
+              608634,
+              944856
+            ]
+          },
+          "eligible": true,
+          "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+          "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+          "channels": 31
+        },
+        "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+        "window": 192,
+        "mask_pairs": 5,
+        "available": "window endpoint only",
+        "replayed_exact_formula_max_error": 0.0,
+        "replayed_points": 158,
+        "score_batch": 64,
+        "seconds": 1488.1385135790042,
+        "development_exposure": true
+      },
+      "mechanism": {
+        "name": "SWAT_N_01",
+        "checkpoint": "f90feb7001c8667fac383b85b0c686a5411c9e536d0e45b5f2bebd5063ff3e0e",
+        "scores": "c8b1668b68528cde9ad078363d4586c224abad49abfbc9a95b9237d5db70841c",
+        "development_exposure": true,
+        "positions_unknown_in_system": true,
+        "rows": 120,
+        "seconds": 68.47272868599975
+      },
+      "normal_function_bank": "e633093fb1b2949049004081285086b3e4a06e6e9e89845f13131487b7d4f795"
+    }
+  },
+  "old_controls": {
+    "PSM_U_Z": {
+      "score": {
+        "name": "raw",
+        "task": "PSM",
+        "variant": "context_repair_raw",
+        "seed": 2025,
+        "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+        "bank": "46ba14b7885b0354a56c37320f70345ecc9e0770f7b7eea15ab99bd8acf086a6",
+        "input": {
+          "origin": 0,
+          "panels": {
+            "public": [
+              611,
+              87744
+            ],
+            "query": [
+              23115,
+              87744
+            ]
+          },
+          "eligible": true,
+          "numeric": "20fc91f8ccdca11c5dfe5b264b38ce2f80a40a979eb111ae0e53e0a3ce124e5a",
+          "plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+          "channels": 25
+        },
+        "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+        "window": 192,
+        "mask_pairs": 5,
+        "inner_seeds": [
+          821611,
+          821612,
+          821613,
+          821614,
+          821615
+        ],
+        "available": "window endpoint only",
+        "seconds": 158.61222430501948,
+        "development_exposure": true
+      },
+      "mechanism": {
+        "name": "raw",
+        "checkpoint": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+        "scores": "34fa9039e295a87531fff4f7687c9f3330f739531369626259fd1b0be3e0b205",
+        "development_exposure": true,
+        "positions_unknown_in_system": true,
+        "rows": 120
+      }
+    },
+    "PSM_U_00": {
+      "score": {
+        "name": "raw_S",
+        "task": "PSM",
+        "variant": "context_repair_raw_S",
+        "seed": 2025,
+        "parent": "1642a38d3ebd0bced71f6263aa8abc2993066152c3ea7ee99e85a9fc07302557",
+        "bank": "f68deba7c635644f47ac453a835e21f9eac05774cfc880ac0a197d19c302d84f",
+        "input": {
+          "origin": 0,
+          "panels": {
+            "query": [
+              23115,
+              87744
+            ]
+          },
+          "eligible": true,
+          "numeric": "20fc91f8ccdca11c5dfe5b264b38ce2f80a40a979eb111ae0e53e0a3ce124e5a",
+          "plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+          "channels": 25
+        },
+        "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+        "window": 192,
+        "mask_pairs": 5,
+        "inner_seeds": [
+          821611,
+          821612,
+          821613,
+          821614,
+          821615
+        ],
+        "available": "window endpoint only",
+        "seconds": 117.1153978589864,
+        "development_exposure": true
+      },
+      "mechanism": {
+        "name": "raw_S",
+        "checkpoint": "1642a38d3ebd0bced71f6263aa8abc2993066152c3ea7ee99e85a9fc07302557",
+        "scores": "7663ae8c4d8941991210b39862041d5abc2111528fdbe9fcd0706a972ca9747f",
+        "development_exposure": true,
+        "positions_unknown_in_system": true,
+        "rows": 120
+      }
+    },
+    "PSM_U_11": {
+      "score": {
+        "name": "raw_U_PSM_q",
+        "task": "PSM",
+        "variant": "context_repair_raw_U_PSM_q",
+        "seed": 2025,
+        "parent": "a4a8053d3e7c550ad9dfe5375e0cafa3cc4b944b7a384e2062272aa5a60dcdbd",
+        "bank": "d04f41a254cfb1f495796e2e42dd2147f471370c75817158cd28debb7f2d8f54",
+        "input": {
+          "origin": 0,
+          "panels": {
+            "query": [
+              23115,
+              87744
+            ]
+          },
+          "eligible": true,
+          "numeric": "20fc91f8ccdca11c5dfe5b264b38ce2f80a40a979eb111ae0e53e0a3ce124e5a",
+          "plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+          "channels": 25
+        },
+        "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+        "window": 192,
+        "mask_pairs": 5,
+        "inner_seeds": [
+          821611,
+          821612,
+          821613,
+          821614,
+          821615
+        ],
+        "available": "window endpoint only",
+        "seconds": 117.61510989299859,
+        "development_exposure": true
+      },
+      "mechanism": {
+        "name": "raw_U_PSM_q",
+        "checkpoint": "a4a8053d3e7c550ad9dfe5375e0cafa3cc4b944b7a384e2062272aa5a60dcdbd",
+        "scores": "327ce731183410b215e1432c8656821b27762cb37cf4ad3e76cc0f4ce9ae42ac",
+        "development_exposure": true,
+        "positions_unknown_in_system": true,
+        "rows": 120
+      }
+    },
+    "SWAT_U_Z": {
+      "score": {
+        "name": "raw",
+        "task": "SWAT",
+        "variant": "context_repair_raw",
+        "seed": 2025,
+        "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+        "bank": "9b7c35daad0faa7becefafa6287ffd4182675417045ecae9009ec6e4c93e0f40",
+        "input": {
+          "origin": 495000,
+          "panels": {
+            "public": [
+              495611,
+              944856
+            ],
+            "query": [
+              608634,
+              944856
+            ]
+          },
+          "eligible": true,
+          "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+          "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+          "channels": 31
+        },
+        "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+        "window": 192,
+        "mask_pairs": 5,
+        "inner_seeds": [
+          821611,
+          821612,
+          821613,
+          821614,
+          821615
+        ],
+        "available": "window endpoint only",
+        "seconds": 1016.9618011649873,
+        "development_exposure": true
+      },
+      "mechanism": {
+        "name": "raw",
+        "checkpoint": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+        "scores": "34fa9039e295a87531fff4f7687c9f3330f739531369626259fd1b0be3e0b205",
+        "development_exposure": true,
+        "positions_unknown_in_system": true,
+        "rows": 120
+      }
+    },
+    "SWAT_U_00": {
+      "score": {
+        "name": "raw_S",
+        "task": "SWAT",
+        "variant": "context_repair_raw_S",
+        "seed": 2025,
+        "parent": "1642a38d3ebd0bced71f6263aa8abc2993066152c3ea7ee99e85a9fc07302557",
+        "bank": "3d119bd657a2f012d76c27c05ae6fa6c85b0d947a0c84391c6c536dcc030147d",
+        "input": {
+          "origin": 495000,
+          "panels": {
+            "query": [
+              608634,
+              944856
+            ]
+          },
+          "eligible": true,
+          "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+          "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+          "channels": 31
+        },
+        "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+        "window": 192,
+        "mask_pairs": 5,
+        "inner_seeds": [
+          821611,
+          821612,
+          821613,
+          821614,
+          821615
+        ],
+        "available": "window endpoint only",
+        "seconds": 761.241214181995,
+        "development_exposure": true
+      },
+      "mechanism": {
+        "name": "raw_S",
+        "checkpoint": "1642a38d3ebd0bced71f6263aa8abc2993066152c3ea7ee99e85a9fc07302557",
+        "scores": "7663ae8c4d8941991210b39862041d5abc2111528fdbe9fcd0706a972ca9747f",
+        "development_exposure": true,
+        "positions_unknown_in_system": true,
+        "rows": 120
+      }
+    },
+    "SWAT_U_11": {
+      "score": {
+        "name": "raw_U_SWAT_q",
+        "task": "SWAT",
+        "variant": "context_repair_raw_U_SWAT_q",
+        "seed": 2025,
+        "parent": "adb5961b93cde5005307390c6ce17935ffd6623f0ec5879d2767026a31d388e0",
+        "bank": "e062d71fc066dd37f79a8ad346607c80da74cec5524f3ac6a06e32ba691d5ede",
+        "input": {
+          "origin": 495000,
+          "panels": {
+            "query": [
+              608634,
+              944856
+            ]
+          },
+          "eligible": true,
+          "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+          "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+          "channels": 31
+        },
+        "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+        "window": 192,
+        "mask_pairs": 5,
+        "inner_seeds": [
+          821611,
+          821612,
+          821613,
+          821614,
+          821615
+        ],
+        "available": "window endpoint only",
+        "seconds": 763.9745829899912,
+        "development_exposure": true
+      },
+      "mechanism": {
+        "name": "raw_U_SWAT_q",
+        "checkpoint": "adb5961b93cde5005307390c6ce17935ffd6623f0ec5879d2767026a31d388e0",
+        "scores": "cab0f3fdc750f1645ff6254d6bc87c0775e4028b541fed72826023352689d8e2",
+        "development_exposure": true,
+        "positions_unknown_in_system": true,
+        "rows": 120
+      }
+    },
+    "SWAT_N_Z": {
+      "score": {
+        "name": "raw",
+        "task": "SWAT",
+        "variant": "context_repair_raw",
+        "seed": 2025,
+        "parent": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+        "bank": "9b7c35daad0faa7becefafa6287ffd4182675417045ecae9009ec6e4c93e0f40",
+        "input": {
+          "origin": 495000,
+          "panels": {
+            "public": [
+              495611,
+              944856
+            ],
+            "query": [
+              608634,
+              944856
+            ]
+          },
+          "eligible": true,
+          "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+          "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+          "channels": 31
+        },
+        "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+        "window": 192,
+        "mask_pairs": 5,
+        "inner_seeds": [
+          821611,
+          821612,
+          821613,
+          821614,
+          821615
+        ],
+        "available": "window endpoint only",
+        "seconds": 1016.9618011649873,
+        "development_exposure": true
+      },
+      "mechanism": {
+        "name": "raw",
+        "checkpoint": "e1800cd21a4bc91735848ef3ecacf969e002602ee70e6089d39d16bfa46bfe20",
+        "scores": "34fa9039e295a87531fff4f7687c9f3330f739531369626259fd1b0be3e0b205",
+        "development_exposure": true,
+        "positions_unknown_in_system": true,
+        "rows": 120
+      }
+    },
+    "SWAT_N_00": {
+      "score": {
+        "name": "raw_S",
+        "task": "SWAT",
+        "variant": "context_repair_raw_S",
+        "seed": 2025,
+        "parent": "1642a38d3ebd0bced71f6263aa8abc2993066152c3ea7ee99e85a9fc07302557",
+        "bank": "3d119bd657a2f012d76c27c05ae6fa6c85b0d947a0c84391c6c536dcc030147d",
+        "input": {
+          "origin": 495000,
+          "panels": {
+            "query": [
+              608634,
+              944856
+            ]
+          },
+          "eligible": true,
+          "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+          "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+          "channels": 31
+        },
+        "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+        "window": 192,
+        "mask_pairs": 5,
+        "inner_seeds": [
+          821611,
+          821612,
+          821613,
+          821614,
+          821615
+        ],
+        "available": "window endpoint only",
+        "seconds": 761.241214181995,
+        "development_exposure": true
+      },
+      "mechanism": {
+        "name": "raw_S",
+        "checkpoint": "1642a38d3ebd0bced71f6263aa8abc2993066152c3ea7ee99e85a9fc07302557",
+        "scores": "7663ae8c4d8941991210b39862041d5abc2111528fdbe9fcd0706a972ca9747f",
+        "development_exposure": true,
+        "positions_unknown_in_system": true,
+        "rows": 120
+      }
+    },
+    "SWAT_N_11": {
+      "score": {
+        "name": "raw_N_SWAT",
+        "task": "SWAT",
+        "variant": "context_repair_raw_N_SWAT",
+        "seed": 2025,
+        "parent": "f412558244accadf1ce4c2a1db622627b0b92f3ca69e6464e91570e82571efa5",
+        "bank": "81867c3d3fd8f416bcb89e993de7d4fb601d384a675448f6d6af683ab8a38f21",
+        "input": {
+          "origin": 495000,
+          "panels": {
+            "query": [
+              608634,
+              944856
+            ]
+          },
+          "eligible": true,
+          "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+          "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+          "channels": 31
+        },
+        "calibration": "115f4d28b95b40d60938bb74f28966d4e4bd4d6b3076886fbd8667f4f3dbd96b",
+        "window": 192,
+        "mask_pairs": 5,
+        "inner_seeds": [
+          821611,
+          821612,
+          821613,
+          821614,
+          821615
+        ],
+        "available": "window endpoint only",
+        "seconds": 764.0700931700121,
+        "development_exposure": true
+      },
+      "mechanism": {
+        "name": "raw_N_SWAT",
+        "checkpoint": "f412558244accadf1ce4c2a1db622627b0b92f3ca69e6464e91570e82571efa5",
+        "scores": "28dbd32fda198c0e80435fe8d0bf6a5fbf2c6da56719ee381e0d31993426b6e5",
+        "development_exposure": true,
+        "positions_unknown_in_system": true,
+        "rows": 120
+      }
+    }
+  },
+  "axis_sha": "7ea0e5edfdb1d6fdf6afb9df720739514f3e8af2c0982042488be6e475c3a5e9",
+  "collection_seconds": 4.424260277010035,
+  "training_seed": 2025,
+  "no_new_public_z": true,
+  "scorer_reads_labels": false
+}

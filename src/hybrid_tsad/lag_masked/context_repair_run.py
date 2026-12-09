@@ -129,7 +129,20 @@ def correction_stats(model, x, mask, out):
                 raw_to_deployed_prediction_mae=float((raw-out["reconstruction"]).abs().mean()))
 
 
-def fit_batch(model, x, repair, tau_in, *, normal, weight, inner_seed, tau_out=None, preserve_outer=False):
+def target_component_loss(out, terms):
+    if terms == (1, 1):
+        return out["mse"] + .005 * out["patch"]
+    if terms == (1, 0):
+        return out["mse"]
+    if terms == (0, 1):
+        return .005 * out["patch"]
+    raise ValueError(terms)
+
+
+def fit_batch(model, x, repair, tau_in, *, normal, weight, inner_seed, tau_out=None,
+              preserve_outer=False, target_terms=None, trace=None):
+    if target_terms is not None and (normal or repair or tau_out is not None):
+        raise ValueError("Component deletion is defined for the raw quadratic target only")
     metrics = []
     for offset in range(0, len(x), MICRO):
         batch = x[offset:offset+MICRO]
@@ -137,13 +150,20 @@ def fit_batch(model, x, repair, tau_in, *, normal, weight, inner_seed, tau_out=N
         order = C.priorities(mask, inner_seed + offset)
         out = C.forward(model, batch, mask, order, tau_in, repair=repair, inner=normal, tau_out=tau_out)
         risk = out["loss"] + out["inner"] if normal else out["loss"]
+        if target_terms is not None:
+            risk = target_component_loss(out, target_terms)
+        if trace is not None:
+            trace.append(C_hash(mask.detach().cpu().numpy()))
         (risk * weight * len(batch) / len(x)).backward()
         if preserve_outer and offset + MICRO < len(x):
             # Preserve the original outer-mask draw sequence between micros.
             # The legacy Dropout draws consume RNG on disposable zeros only.
             preserve_normal_dropout_rng(model, batch, mask)
-        metrics.append(dict(risk=float(risk.detach()), outer=float(out["outer_l0"].detach()),
-                            mse=float(out["mse"].detach()), inner=float(out["inner"].detach()) if normal else None))
+        row = dict(risk=float(risk.detach()), outer=float(out["outer_l0"].detach()),
+                   mse=float(out["mse"].detach()), inner=float(out["inner"].detach()) if normal else None)
+        if target_terms is not None:
+            row["patch"] = float(out["patch"].detach())
+        metrics.append(row)
     return {key: float(np.mean([row[key] for row in metrics])) if metrics[0][key] is not None else None
             for key in metrics[0]}
 
