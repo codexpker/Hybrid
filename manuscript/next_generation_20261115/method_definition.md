@@ -37,3 +37,5 @@ The bounded [frozen-representation readability diagnostic](../../docs/experiment
 完整基础、原加法读取和范围恢复匹配正常源初始化及优化权限。固定坐标、自身与零滞后四臂检验新增读取的信息来源。正常拟合、固定权重干预和表示范数各承担解释证据，联合判别与迁移的判断以公开四指标、同轴 Z/S/U/N/F 与原机制为依据。
 
 幅度界在匹配训练和目标更新后成立，重构头与读后方向仍有学习自由度。公共 PSM、SMD 相对完整 MMA 的四指标均升，PSM 对原加法的 AP 变化很小。SMD 相对原加法的 AP 增加 0.018834，另外三项下降。SWaT 正常 N 的 AP 损失部分收回，仍低于自身 Z 和匹配基础 N。混合 U 在两域均未同时改善自身 Z 和共享 S，F 的事件与源初始化增量限于 PSM。弱变化与系统延迟未建立独立增量。合法 value 置换、固定坐标以及跨变量对照的结论依其各自证据范围解释。该实验支持归档范围控制的实际影响，统一方法贡献仍需检测和目标学习的进一步证据。[数学定义](../../docs/experiments/lag_masked/range_restoration/METHOD.md) · [整组结果](../../docs/experiments/lag_masked/range_restoration/RESULTS.md)
+
+固定 C 的匹配重复确认了 PSM 与 SMD28 相对 MMA 的四指标公共增量，SWaT 仍有指标代价。C 相对加法读取在三个目标均有重复 AP 增量，其他指标须按目标和种子解释。SMD28 的同版混合 U 四指标均高于自身 Z、同曝光 S 和匹配 MMA U。SMD10 的少事件适配有宏平均增量，设备配对显示事件作用集中，源初始化效应覆盖更多设备。完整 QUERY 的合法 value 置换未支持正确 K/V 对应的稳定 AP 优势。原弱变化、额外时滞与合法平台保留各自的机制证据和边界。适配比较的训练种子为 2025。[固定方法的三种子和同版 SMD 证据](../../docs/experiments/lag_masked/range_restoration/confirmation/RESULTS.md)

@@ -228,8 +228,9 @@ def publish(source,external,out):
     data=frame(source/"entity.csv")
     def emit(name,rows,scope):
         shown = pd.DataFrame(rows)
-        if "cohort" in shown:
-            shown["cohort"]=shown.cohort.replace({"SWAT":"SWaT"})
+        for column in ("domain", "cohort"):
+            if column in shown:
+                shown[column] = shown[column].replace({"SWAT": "SWaT"})
         return table(out,name,shown,note=scope+" Metrics use [0,1]. QUERY labels are opened after sealing.\n\n")
 
     source_scope="Source A–G statistics use matched seeds 2025, 2026 and 2027. SD is over network seeds after equal-device SMD28 averaging."
