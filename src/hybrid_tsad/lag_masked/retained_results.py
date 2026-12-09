@@ -39,7 +39,7 @@ CONTRASTS = [("retained_U", "source_Z"), ("retained_U", "retained_S"),
              ("retained_U", "old_full_U"), ("retained_U", "base_U")]
 
 
-def table(output, name, rows):
+def table(output, name, rows, *, note=None):
     frame = rows if isinstance(rows, pd.DataFrame) else pd.DataFrame(rows)
     frame.to_csv(output / (name + ".csv"), index=False)
     show = frame.copy()
@@ -47,9 +47,10 @@ def table(output, name, rows):
         if key in show:
             show[key] = show[key].replace({"SWAT": "SWaT"})
     show = show.rename(columns={"ROC_AUC": "ROC-AUC", "VUS_PR": "VUS-PR", "VUS_ROC": "VUS-ROC"})
-    note = ("Absolute metrics use [0,1]. New and strict paired results use only network seed2025; "
-            "no training-seed SD is invented. SMD averages all28 device metrics equally. "
-            "Device dispersion is not seed dispersion. QUERY labels are post-seal explanation only.\n\n")
+    if note is None:
+        note = ("Absolute metrics use [0,1]. New and strict paired results use only network seed2025; "
+                "no training-seed SD is invented. SMD averages all28 device metrics equally. "
+                "Device dispersion is not seed dispersion. QUERY labels are post-seal explanation only.\n\n")
     (output / (name + ".md")).write_text(note + show.to_markdown(index=False, floatfmt=".6f") + "\n", encoding="utf-8")
     latex = "% " + note.strip().replace("\n", " ") + "\n" + show.to_latex(
         index=False, escape=True, float_format=lambda value: f"{value:.6f}")
