@@ -278,7 +278,7 @@ def dispatch(action,arm,mode,task):
     elif action=="score":
         E.score_target(SEED,arm,mode,task,batch=64,experiment=RUN)
     else:
-        from .range_restoration_results import diagnose
+        from .range_restoration_diagnostics import diagnose
         diagnose(arm,mode,task)
 
 
