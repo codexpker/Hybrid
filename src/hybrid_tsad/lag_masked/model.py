@@ -10,6 +10,14 @@ from .vendor.contrast import PatchMixerContrastEncoder, contrastive_loss
 
 W, P, N, D = 192, 16, 12, 64
 LAGS = (0, 1, 2, 4, 8, 16, 32)
+RANGE_EPS = 1e-4
+
+
+def restore_read_range(encoded, increment):
+    combined = encoded + increment
+    reference = encoded.square().sum(-1, keepdim=True) + RANGE_EPS
+    magnitude = combined.square().sum(-1, keepdim=True) + RANGE_EPS
+    return combined * torch.sqrt(reference / magnitude)
 
 def mask_pair(batch, channels, generator=None, device="cpu"):
     """Independent per-channel six-of-twelve masks, native MMA random policy."""
@@ -41,7 +49,8 @@ class LagRead(nn.Module):
         self.register_buffer("index", index.clamp(min=0))
         self.register_buffer("inside", (index>=0).all(-1))
 
-    def forward(self, hidden, visible, valid, alpha_override=None, break_kv=False, details=False):
+    def forward(self, hidden, visible, valid, alpha_override=None, break_kv=False,
+                details=False, permute_legal_value=False):
         # hidden B,C,N,D; raw visible and valid B,C,W. No original patch argument.
         b,c,_,_ = hidden.shape
         # Self control removes peer information from the order context as well as K/V.
@@ -78,6 +87,13 @@ class LagRead(nn.Module):
             val = val.roll(1,dims=-2)
         q = self.query(hidden).permute(0,2,1,3)[:,:,None]+self.band[None,None,:,None,:]
         legal = visibility.any(-1).permute(0,2,1,3).flatten(-2)
+        permutation_counts = None
+        if permute_legal_value:
+            if self.arm != "full" or break_kv:
+                raise ValueError("Fixed legal permutation is a separate full-read intervention")
+            from .attribution import legal_permutation
+            val, permutation_counts = legal_permutation(
+                {"value": val, "visibility": visibility, "legal": legal})
         if self.arm=="lag0":
             legal = legal & (torch.arange(c*len(LAGS),device=legal.device)%len(LAGS)==0)
         allow = legal[:,:,None,None,:].expand(-1,-1,4,c,-1)
@@ -92,15 +108,19 @@ class LagRead(nn.Module):
         if details:
             logits = q@key.mT/4
             attn = logits.masked_fill(~allow,-1e9).softmax(-1)*allow
-            return delta,dict(alpha=alpha,attention=attn,legal=allow,delta=delta)
+            return delta,dict(alpha=alpha,attention=attn,legal=allow,delta=delta,
+                              permutation_counts=permutation_counts)
         return delta
 
 class MaskedDetector(nn.Module):
-    def __init__(self, arm="base"):
+    def __init__(self, arm="base", *, restore_range=False):
         super().__init__()
         if arm not in ("base","full","alpha0","alpha1","self","lag0"):
             raise ValueError(arm)
         self.arm=arm
+        self.restore_range = restore_range
+        if restore_range:
+            self.model_type = "range_restored"
         cfg=PatchDetectorConfig(window_length=W,patch_length=P,d_model=D,num_layers=3,
             num_channels=1,mode="common_channel",dropout=.2,instance_normalization=False,
             remove_anomaly=False,device="cpu")
@@ -118,7 +138,11 @@ class MaskedDetector(nn.Module):
             valid=(~mask)[...,None].expand(-1,-1,-1,P).flatten(-2)
             out=self.read(hidden,visible,valid,details=details,**intervention)
             delta,info=out if details else (out,{})
-            hidden=hidden+delta
+            if details:
+                info["encoded"] = hidden
+            hidden = restore_read_range(hidden, delta) if self.restore_range else hidden + delta
+            if details:
+                info["head_input"] = hidden
         return self.head(hidden),info
 
     def forward(self,x,mask=None,details=False,loss=True,**intervention):

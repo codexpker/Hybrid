@@ -29,3 +29,9 @@ That archived round trained a shared native detector initialized only from compa
 That archived authorized package comprised two source fits, public Z on PSM/SWaT/SMD28, four PSM/SWaT U and two shared S. It completed on 4 December 2026, ahead of the 5 December development milestone. The [results](../../docs/experiments/source_discrimination/cross_background/RESULTS.md) do not support replacing the working parent: new public Z is substantially worse, while PSM R-U has only a limited same-version positive and SWaT R-U does not exceed S. No new SMD U/F, extra seed, coordinate ablation or claim of complete-method maturity is made. [Earlier native definition](method_definition_native_archived.md) and all historical models remain archived under their own identities.
 
 The bounded [frozen-representation readability diagnostic](../../docs/experiments/source_discrimination/cross_background/readability/CONCLUSION.md) completed on 4 December. Known-location probes show limited signal, while unknown-location probes remain weak. This does not promote R/G to the main method or change any model definition. The working parent remains4c; this diagnostic ends without starting a new model or adaptation package.
+
+## 读取后的表示范围与重构证据
+
+共享 MMA 编码器将每个可见视图映射至归一化表示。基于原时间轴对齐的分数阶读取提供变量关系信息，但直接相加允许重构头依赖新的幅度范围。已有 SWaT 正常学习中，重构误差下降和事件证据衰减同时发生。将同视图的读取后表示缩放至编码器范围，检验幅度变化是否参与这一退化。该操作保留分子梯度、合并表示的方向、原滞后候选与重构头。残差和 patch 偏离仍使用同一原观测和五组固定遮挡评分。源和目标阶段沿用重构与原生 patch 训练，少事件阶段保留统一分数的事件排序。
+
+完整基础、原加法读取和范围恢复匹配正常源初始化及优化权限。固定坐标、自身与零滞后四臂检验新增读取的信息来源。正常拟合、固定权重干预和表示范数各承担解释证据，联合判别与迁移的判断以公开四指标、同轴 Z/S/U/N/F 与原机制为依据。目前核验通过，单种子固定矩阵执行中。[公式与范围](../../docs/experiments/lag_masked/range_restoration/METHOD.md)

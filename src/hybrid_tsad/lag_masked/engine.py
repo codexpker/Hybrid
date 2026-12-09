@@ -39,7 +39,7 @@ def load(path):
     if z.get("model_type")=="retained_increment":
         from .retained_model import RetainedIncrementDetector
         m=RetainedIncrementDetector(MaskedDetector("full")).cuda()
-    else:m=MaskedDetector(z["arm"]).cuda()
+    else:m=MaskedDetector(z["arm"],restore_range=z.get("model_type")=="range_restored").cuda()
     m.load_state_dict(z["model"])
     return m,z
 
@@ -56,17 +56,19 @@ def source_loss(model,src,panel,domain,micro=4):
             vals.append([len(x),out["loss"].item(),out["mse"].item(),out["contrast"].item()])
     a=np.asarray(vals);return (a[:,0,None]*a[:,1:]).sum(0)/a[:,0].sum()
 
-def train_source(seed,arm,stage="source",micro=4):
+def train_source(seed,arm,stage="source",micro=4,*,experiment=None):
     if stage not in ("warm","source") or (stage=="warm" and arm!="base"):
         raise ValueError((arm,stage))
-    dst=model_path(seed,arm,stage)
+    dst=model_path(seed,arm,stage) if experiment is None else experiment.endpoint(arm,stage)
     if (dst/"done.json").exists():return
     configure(seed);src=Source()
-    initial=MaskedDetector(arm).cuda()
+    initial=(MaskedDetector(arm) if experiment is None else experiment.model(arm)).cuda()
     parent=None;parent_step=0
     if stage!="warm":
         parent=model_path(seed,"base","warm")/"selected.pt"
         if not parent.exists():raise FileNotFoundError(parent)
+        if experiment is not None:
+            experiment.verify_warm(parent)
         base,parent_config=load(parent)
         parent_step=parent_config["step"]
         result=initial.load_state_dict(base.state_dict(),strict=False)
@@ -101,7 +103,7 @@ def train_source(seed,arm,stage="source",micro=4):
             save(dst/"latest.pt",m,optimizer,step,parent=str(parent),plan=sha)
             print(json.dumps(dict(seed=seed,arm=arm,stage=stage,**row)),flush=True)
             if step==4000:break
-        m.train();optimizer.zero_grad(set_to_none=True)
+        m.train(experiment is None);optimizer.zero_grad(set_to_none=True)
         fitvals=[]
         for d in range(2):
             for j in range(0,16,micro):
@@ -125,15 +127,24 @@ def train_source(seed,arm,stage="source",micro=4):
           selected_composed_step=parent_step+selected["step"],seconds=time.perf_counter()-start,
           parameters=sum(p.numel() for p in m.parameters())))
 
-def fit_batch(m,x,coefficient,micro=4):
+def fit_batch(m,x,coefficient,micro=4,*,eval_training=False):
     total=0.
     for j in range(0,len(x),micro):
-        out=m(x[j:j+micro]);w=coefficient*len(x[j:j+micro])/len(x)
-        (w*out["loss"]).backward();total+=float(out["loss"].detach())*len(x[j:j+micro])/len(x)
+        batch=x[j:j+micro]
+        if eval_training:
+            from .projection_rng import preserve_normal_dropout_rng
+            mask=mask_pair(len(batch),batch.shape[-1],device=batch.device)
+            out=m(batch,mask)
+        else:
+            out=m(batch)
+        w=coefficient*len(batch)/len(x)
+        (w*out["loss"]).backward();total+=float(out["loss"].detach())*len(batch)/len(x)
+        if eval_training and j+micro<len(x):
+            preserve_normal_dropout_rng(m,batch,mask)
     return total
 
-def fit_scale(seed,arm,m,src):
-    p=model_path(seed,arm)/"rank_scale.json"
+def fit_scale(seed,arm,m,src,*,source_folder=None):
+    p=(source_folder if source_folder is not None else model_path(seed,arm))/"rank_scale.json"
     if p.exists():return json.loads(p.read_text())["scale"]
     m.eval();scores=[]
     with torch.no_grad():
@@ -149,17 +160,21 @@ def fit_scale(seed,arm,m,src):
                  permission="normal SOURCE FIT only",definition="unscaled MAD, lower bound 1e-6"))
     return scale
 
-def train_target(seed,arm,mode,task=None,micro=4,update_rule="all"):
-    dst=model_path(seed,arm,mode,task,update_rule)
+def train_target(seed,arm,mode,task=None,micro=4,update_rule="all",*,experiment=None):
+    if experiment is not None and update_rule!="all":
+        raise ValueError("Range experiment uses ordinary whole-network updates")
+    dst=(model_path(seed,arm,mode,task,update_rule) if experiment is None
+         else experiment.endpoint(arm,mode,task))
     if (dst/"done.json").exists():return
     configure(seed+44000);src=Source()
     if mode not in ("U","S","N","scratch_N","F","normal_support","scratch_F"):
         raise ValueError(mode)
-    parent=model_path(seed,arm)/"selected.pt"
+    source_folder=model_path(seed,arm) if experiment is None else experiment.endpoint(arm,"source")
+    parent=source_folder/"selected.pt"
     scale=None
     if mode in ("scratch_F","scratch_N"):
         # No project network or learned project score statistic is loaded.
-        configure(seed);m=MaskedDetector(arm).cuda()
+        configure(seed);m=(MaskedDetector(arm) if experiment is None else experiment.model(arm)).cuda()
         initialization=f"random architecture seed{seed}; no project network pretraining"
         # Scratch F must use its OWN lawful SOURCE FIT score scale.
         if mode=="scratch_F":
@@ -175,7 +190,7 @@ def train_target(seed,arm,mode,task=None,micro=4,update_rule="all"):
     else:
         m,_=load(parent)
         initialization=f"source checkpoint {digest(parent)}"
-        if mode in ("F","normal_support"):scale=fit_scale(seed,arm,m,src)
+        if mode in ("F","normal_support"):scale=fit_scale(seed,arm,m,src,source_folder=source_folder)
     if update_rule=="freeze_read":
         if (seed,arm)!=(2025,"full") or mode not in ("N","U","S") or (mode!="S" and task not in ("PSM","SWAT")):
             raise ValueError("Frozen-read contract permits only the five registered endpoints")
@@ -218,18 +233,18 @@ def train_target(seed,arm,mode,task=None,micro=4,update_rule="all"):
         monitor=RetainedMonitor(m,opt,src,target,dst,parent,mode)
         monitor.begin(begin)
     for step in range(begin,count):
-        m.train();opt.zero_grad(set_to_none=True);losses={}
+        m.train(experiment is None);opt.zero_grad(set_to_none=True);losses={}
         torch.manual_seed(seed*1000000+step*10)
         if mode!="S":
             key="copy" if is_f else "u"
             x=(gather(nfit,normal_plan[step]) if mode in ("N","scratch_N")
                else target.get(target.plan[key][step]))
-            losses["target"]=fit_batch(m,x,1.,micro)
+            losses["target"]=fit_batch(m,x,1.,micro,eval_training=experiment is not None)
         for d in range(2):
             # Source masking/dropout is identical in U and S even when target forward is removed.
             torch.manual_seed(seed*1000000+step*10+d+1)
             x=torch.as_tensor(src.windows(d,plan[f"id{d}"][step],plan[f"end{d}"][step]),device="cuda")
-            losses[f"source{d}"]=fit_batch(m,x,.5,micro)
+            losses[f"source{d}"]=fit_batch(m,x,.5,micro,eval_training=experiment is not None)
         if mode in ("F","scratch_F"):
             # Five fixed pairs, dropout disabled: exactly the deployed masked score.
             m.eval();terms=[]
@@ -253,6 +268,8 @@ def train_target(seed,arm,mode,task=None,micro=4,update_rule="all"):
             save(dst/"latest.pt",m,opt,step+1,parent=initialization,reference_z=str(parent),plan=sha,rank_scale=scale)
     save(dst/"final.pt",m,opt,count,parent=initialization,reference_z=str(parent),plan=sha,rank_scale=scale)
     if monitor is not None:monitor.finish(count)
+    if nselect is not None:
+        normal_diagnostic(m,nfit,nselect,dst,micro)
     write(dst/"done.json",dict(seed=seed,arm=arm,mode=mode,task=task,steps=count,
              parent=(digest(parent) if mode not in ("scratch_F","scratch_N") else digest(dst/"initial.pt")),
              reference_z=digest(parent),initialization=initialization,
@@ -260,8 +277,6 @@ def train_target(seed,arm,mode,task=None,micro=4,update_rule="all"):
              checkpoint=digest(dst/"final.pt"),target_labels_read=False,
              update_rule=update_rule,
              support_qualification=target.f_qualification if is_f else None))
-    if nselect is not None:
-        normal_diagnostic(m,nfit,nselect,dst,micro)
 
 def normal_diagnostic(m,fit,select,dst,micro):
     m.eval();rows=[]
@@ -273,13 +288,17 @@ def normal_diagnostic(m,fit,select,dst,micro):
                 rows.append(dict(role=name,count=len(batch),mse=float(o["mse"]),loss=float(o["loss"])))
     write(dst/"normal_diagnostic.json",rows)
 
-def score_target(seed,arm,stage,task,batch=16,intervention=None,update_rule="all"):
+def score_target(seed,arm,stage,task,batch=16,intervention=None,update_rule="all",*,experiment=None):
     target=Target(task);intervention=intervention or {}
     name=stage+("_"+next(iter(intervention)) if intervention else "")
-    dst=run_root(update_rule)/"banks"/str(seed)/arm/task/name
+    dst=(run_root(update_rule)/"banks"/str(seed)/arm/task/name if experiment is None
+         else experiment.bank(arm,task,name))
     if (dst/"receipt.json").exists():return
-    path=(model_path(seed,arm)/"selected.pt" if stage=="Z" else
-          model_path(seed,arm,stage,None if stage=="S" else task,update_rule)/"final.pt")
+    if experiment is None:
+        path=(model_path(seed,arm)/"selected.pt" if stage=="Z" else
+              model_path(seed,arm,stage,None if stage=="S" else task,update_rule)/"final.pt")
+    else:
+        path=experiment.checkpoint(arm,stage,task)
     m,_=load(path);m.eval();out={};start=time.perf_counter()
     # Union public/QUERY numeric footprints. Includes QUERY tails cropped out of public axis.
     score_panels=(target.panels if stage in ("Z","N","scratch_N") else
@@ -290,6 +309,9 @@ def score_target(seed,arm,stage,task,batch=16,intervention=None,update_rule="all
         for e in range(lo,hi,batch):
             ends=np.arange(e,min(e+batch,hi))
             whole[e-lo:e-lo+len(ends)]=m.score(target.get(ends),**intervention).cpu().numpy()
+            if experiment is not None and (e-lo)%(batch*512)==0 and e>lo:
+                print(json.dumps(dict(task=task,arm=arm,stage=stage,windows=e-lo,total=hi-lo,
+                                      seconds=time.perf_counter()-start)),flush=True)
     assert np.isfinite(whole).all()
     for panel,(a,b) in score_panels.items():
         out[f"{stage}_{panel}"]=whole[a-lo:b-lo]

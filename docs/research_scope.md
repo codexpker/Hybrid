@@ -21,6 +21,7 @@
 | 12 月 8 日 | 遮挡算子与正常 train/eval 风险的训练定义核验 | 已完成：高斯反例否定最优遮挡预测必应满足全位置复合幂等。五份封存权重的 eval 重构逐值一致，M1/R1 的 HAI 终点显示可重复的同窗风险分离。Dropout 开关解释封存状态上的模式差异，历史振荡成因未定。本项只计训练定义核验，不计新方法或投稿成熟度进展。[报告、原始表和复现](experiments/lag_masked/reconstruction_constraint_design/definition_audit/REPORT.md) |
 | 12 月 8–9 日 | 逐视图上下文修正与局部稳健学习固定开发 | 12 月 9 日完成。15 个训练端点、134 份评分银行、16 个机制端点全数封存。修正在 SWaT 有局部作用，Huber 在四个同上下文单元均无增量。预指定完整候选的两域 AP 低于自身 Z 与 S，弱变化与时滞机制未见明确增量。保留原工作版本，11 日审阅和 12 日总结照旧。[唯一执行记录与整组判断](experiments/lag_masked/context_repair/EXECUTION.md) · [三组表](experiments/lag_masked/context_repair/TABLES.md) |
 | 12 月 9–10 日 | 目标损失分项训练裁决 | 12 月 9 日完成六个固定端点及原轴评价。裁决 B：SWaT 正常 N 仅重构时，正常 SELECT MSE 从 0.072315 降至 0.039590，QUERY AP 从 0.773748 降至 0.590568。仅 patch 在 PSM 和 SWaT 混合 U 略高于共享 S，保留为单种子分项证据。原弱变化和系统延迟近似不变。11 日审阅、12 日总结按原定节点。[报告与三组表](experiments/lag_masked/context_repair/target_components/REPORT.md) |
+| 12 月 9–10 日 | 读取后表示范围恢复 | 12 月 9 日通过真实批次核验并启动。七条源续训与 26 条双域目标/共享续训端点固定，全部 SMD28 只新增公共评分。零读取前向差为 0，匹配编码器梯度差 4.66e−9。[合同与队列](experiments/lag_masked/range_restoration/METHOD.md) |
 | 12 月 11 日 | 导师审阅 | 原定节点保留。 |
 | 12 月 12 日 | 阶段总结 | 按实测贡献判断方法成熟度。 |
 

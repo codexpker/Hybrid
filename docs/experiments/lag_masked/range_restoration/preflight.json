@@ -1,0 +1,62 @@
+{
+  "parent_sha": "29c4e4fe0d23419b308f3ac84ba1ff539570b3953efbbe695968f93e5fcbf199",
+  "source_plan": "a518abb8fc3fdaaf2c6e9d8ca8171a4398d4eba1dc72df77063070c2532b17ba",
+  "adapt_plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+  "F_support": {
+    "PSM": {
+      "normal_support": [
+        512,
+        1024
+      ],
+      "normal_label_points": 512,
+      "legal_W192_normal_ends": 321,
+      "event_unchanged": true,
+      "original_plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+      "support_sha": "06ea4b98e53defc29e999067649bb7715920310f81b37a9b55382f66ba597a2d",
+      "new_plan_sha": "203413231b95dd8e138bd46e25aa75a39a29d4c0af31ad6ca4b94c082ade7452"
+    },
+    "SWAT": {
+      "normal_support": [
+        495512,
+        496024
+      ],
+      "normal_label_points": 512,
+      "legal_W192_normal_ends": 321,
+      "event_unchanged": true,
+      "original_plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+      "support_sha": "3861a00f1027e8a56e5f18ec0e55e00c25331ae6bc73312ad60c67d9340b9a4c",
+      "new_plan_sha": "7543a6ef0fe797c56dfc78bf7003c3dd464748c5cb56f27e3babc5c3ce7f77d8"
+    }
+  },
+  "initial_reconstruction_max": 0.0,
+  "initial_score_max": 0.0,
+  "encoder_gradient_max": 4.6566128730773926e-09,
+  "read_output_gradient": 0.009723233059048653,
+  "read_value_subsequent_gradient": 0.02797616831958294,
+  "read_value_actual_update": 0.0007441490888595581,
+  "max_norm_squared_excess": 9.5367431640625e-07,
+  "near_zero_gradient_max": 789.5004272460938,
+  "hidden_truth_isolated": true,
+  "empty_read_exact": true,
+  "benchmark": {
+    "A": {
+      "source_step_seconds": 0.1400142190104816,
+      "U_step_seconds": 0.13451176951639354,
+      "F_step_seconds": 0.7646095110103488,
+      "SWAT_score_windows_per_second": 1032.1916796187213
+    },
+    "B": {
+      "source_step_seconds": 0.254664533000323,
+      "U_step_seconds": 0.26549686399812344,
+      "F_step_seconds": 1.5079746679984964,
+      "SWAT_score_windows_per_second": 452.5072768502148
+    },
+    "C": {
+      "source_step_seconds": 0.2558918924914906,
+      "U_step_seconds": 0.275695992007968,
+      "F_step_seconds": 1.501668385026278,
+      "SWAT_score_windows_per_second": 449.0025503534818
+    }
+  },
+  "code": "da3281cc15be125423b5808701e0b55a292e6e4d64b64ac01397834b77edc67c"
+}
