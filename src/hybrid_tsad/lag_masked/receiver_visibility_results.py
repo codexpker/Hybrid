@@ -4,6 +4,7 @@ import argparse
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from .external_comparison import sha
@@ -14,6 +15,39 @@ from .target_component_results import read
 
 DOCS = Path("docs/experiments/lag_masked/range_restoration/receiver_visibility")
 ARM = "C_receiver_conditioned"
+
+
+def paired_mechanism_scores(files):
+    from .receiver_visibility import BANKS, COMPARISONS, paired_auc, quantiles
+
+    rng = np.random.default_rng(2026121009)
+    rows = []
+    for bank, _, _ in BANKS:
+        samples = rng.integers(96, size=(2000, 96))
+        # The same base index is resampled across pulse strata and methods.
+        for scenario, pairs, prefixes in (
+                ("pulse", COMPARISONS, [f"{bank}_{lag}_{noise}" for lag in (4, 8, 16) for noise in (.04, .4)]),
+                ("platform", (("violation", "propagated"), ("propagated", "clean")), [f"{bank}_platform"])):
+            for pos, neg in pairs:
+                for other in ("C", "A", "group_mean"):
+                    results = []
+                    for prefix in prefixes:
+                        names = [f"{prefix}_{edit}_system" for edit in (pos, neg)]
+                        a, b = (files[ARM][name] for name in names)
+                        c, d = (files[other][name] for name in names)
+                        delta = (a - b) - (c - d)
+                        original = np.arange(96)
+                        results.append((paired_auc(a, b, original) - paired_auc(c, d, original),
+                                        paired_auc(a, b, samples) - paired_auc(c, d, samples),
+                                        delta.mean(), delta[samples].mean(1)))
+                    auc_lo, auc_hi = quantiles(np.mean([r[1] for r in results], axis=0))
+                    margin_lo, margin_hi = quantiles(np.mean([r[3] for r in results], axis=0))
+                    rows.append(dict(bank=bank, scenario=scenario, comparison=f"{pos}-{neg}",
+                        contrast=f"receiver-conditioned C minus {other}",
+                        AUC_delta=np.mean([r[0] for r in results]), AUC_lo=auc_lo, AUC_hi=auc_hi,
+                        paired_margin_delta=np.mean([r[2] for r in results]),
+                        margin_lo=margin_lo, margin_hi=margin_hi))
+    return pd.DataFrame(rows)
 
 
 def collect():
@@ -35,7 +69,7 @@ def collect():
     raw = tuple(jobs())
     assert len(raw) == 35
     selected = sha(REVISION.checkpoint(ARM, "Z"))
-    paths, mechanisms, timings, identities = [], [], [], {}
+    paths, mechanisms, timings, identities, mechanism_scores = [], [], [], {}, {}
     checks = read(ROOT / "preflight.json")
     assert checks["reuse_A"] == sha(RUN.checkpoint("A", "Z")) and checks["frozen_C"] == sha(RUN.checkpoint("C", "Z"))
     for job, output, _ in raw:
@@ -63,6 +97,8 @@ def collect():
             rows = frame(output.with_name("metrics.csv")).assign(arm=arm, seed=seed)
             assert len(rows) == 80
             mechanisms.append(rows)
+            with np.load(output.with_name("scores.npz")) as bank:
+                mechanism_scores[arm] = {key: bank[key] for key in bank if key.endswith("_system")}
     assert len(paths) == 30 and len(mechanisms) == 4
     with ProcessPoolExecutor(max_workers=8) as pool:
         observed = pool.map(score_metrics, [(p, original, catch) for p in paths])
@@ -74,6 +110,7 @@ def collect():
     published.mkdir(exist_ok=True)
     for name, rows in (("entity", pd.concat([reference, new], ignore_index=True)),
                        ("mechanisms", pd.concat(mechanisms, ignore_index=True)),
+                       ("mechanism_pairs", paired_mechanism_scores(mechanism_scores)),
                        ("timing", pd.DataFrame(timings))):
         rows.to_csv(published / f"{name}.csv", index=False)
     write(published / "identity.json", dict(checks=checks, jobs=identities, checkpoint=selected))
@@ -114,6 +151,8 @@ def publish(source, destination):
                                   as_index=False)[["AUC", "paired_mean", "win"]].mean()
     table(destination, "mechanisms", summary, note="Same two fixed banks and original edit strengths. "
           "Known-receiver outcomes are diagnostic. Each learned model uses its own deployed score.\n\n")
+    table(destination, "mechanism_pairs", frame(source / "mechanism_pairs.csv"), note="Paired system-score "
+          "differences. Percentile intervals resample shared base records, not masks.\n\n")
 
 
 if __name__ == "__main__":

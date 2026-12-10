@@ -1,0 +1,1156 @@
+{
+  "checks": {
+    "source_plan": "a518abb8fc3fdaaf2c6e9d8ca8171a4398d4eba1dc72df77063070c2532b17ba",
+    "parent_warm": "29c4e4fe0d23419b308f3ac84ba1ff539570b3953efbbe695968f93e5fcbf199",
+    "reuse_A": "64e48f40ba2fd5002e38bacf6d7bd47c8bd5ab7ba1f7b223f508f50de3d390d5",
+    "frozen_C": "f1a721c7a2c6550aca4008ed382600dc5fbbb1e56335d54ea3a1691d85d7baa0",
+    "checks": [
+      {
+        "reconstruction": 1.0728836059570312e-06,
+        "gradient": 4.470348358154297e-07,
+        "own_hidden_isolation_exact": true
+      },
+      {
+        "reconstruction": 7.152557373046875e-07,
+        "gradient": 7.729977369308472e-08,
+        "own_hidden_isolation_exact": true
+      }
+    ],
+    "train_timing": [
+      {
+        "domain": 0,
+        "channels": 52,
+        "micro_batch": 4,
+        "forward_backward_seconds": 0.151449665989882,
+        "cuda_peak_bytes": 1741569024
+      },
+      {
+        "domain": 1,
+        "channels": 79,
+        "micro_batch": 4,
+        "forward_backward_seconds": 0.23584895332654318,
+        "cuda_peak_bytes": 4047690752
+      }
+    ],
+    "inference": [
+      {
+        "task": "PSM",
+        "model": "C",
+        "channels": 25,
+        "batch": 32,
+        "five_mask_windows_s": 536.1788522367793
+      },
+      {
+        "task": "PSM",
+        "model": "receiver",
+        "channels": 25,
+        "batch": 32,
+        "five_mask_windows_s": 299.3654212235547
+      },
+      {
+        "task": "SWAT",
+        "model": "C",
+        "channels": 31,
+        "batch": 32,
+        "five_mask_windows_s": 436.16057382996496
+      },
+      {
+        "task": "SWAT",
+        "model": "receiver",
+        "channels": 31,
+        "batch": 32,
+        "five_mask_windows_s": 253.56887493375564
+      },
+      {
+        "task": "machine-1-1",
+        "model": "C",
+        "channels": 38,
+        "batch": 32,
+        "five_mask_windows_s": 346.8226575153373
+      },
+      {
+        "task": "machine-1-1",
+        "model": "receiver",
+        "channels": 38,
+        "batch": 32,
+        "five_mask_windows_s": 202.91468940053502
+      }
+    ],
+    "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+  },
+  "jobs": {
+    "fit_2025_C_receiver_conditioned_source": {
+      "seed": 2025,
+      "arm": "C_receiver_conditioned",
+      "stage": "source",
+      "steps": 4000,
+      "selected": 4000,
+      "selected_sha": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "plan": "a518abb8fc3fdaaf2c6e9d8ca8171a4398d4eba1dc72df77063070c2532b17ba",
+      "parent": "results/lag_masked_v1/models/2025/base/warm/selected.pt",
+      "parent_selected_step": 3800,
+      "selected_composed_step": 7800,
+      "seconds": 6253.897531204973,
+      "parameters": 180533
+    },
+    "score_2025_C_receiver_conditioned_Z_PSM": {
+      "task": "PSM",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "f16e5705e9f7a54f6103046bc66ea273d72deae79f697007d8845152201d3a8c",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            87744
+          ]
+        },
+        "eligible": true,
+        "numeric": "20fc91f8ccdca11c5dfe5b264b38ce2f80a40a979eb111ae0e53e0a3ce124e5a",
+        "plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+        "channels": 25
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": {
+        "normal_support": [
+          512,
+          1024
+        ],
+        "normal_label_points": 512,
+        "legal_W192_normal_ends": 321,
+        "event_unchanged": true,
+        "original_plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+        "support_sha": "06ea4b98e53defc29e999067649bb7715920310f81b37a9b55382f66ba597a2d",
+        "new_plan_sha": "203413231b95dd8e138bd46e25aa75a39a29d4c0af31ad6ca4b94c082ade7452"
+      },
+      "seconds": 283.74864763300866,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_SWAT": {
+      "task": "SWAT",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "217754264e4bbcf3837326c2e665800f33176f6213f3d5bd98f45969ddcc89ef",
+      "input": {
+        "origin": 495000,
+        "panels": {
+          "public": [
+            495611,
+            944856
+          ]
+        },
+        "eligible": true,
+        "numeric": "e197198c25da16af393192e228d0bd45af9932716a00c0ff16dc5737686295e8",
+        "plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+        "channels": 31
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": {
+        "normal_support": [
+          495512,
+          496024
+        ],
+        "normal_label_points": 512,
+        "legal_W192_normal_ends": 321,
+        "event_unchanged": true,
+        "original_plan": "08be410dbd4e488e72af32e103676320a3d953f0739668fc8164009e27195c09",
+        "support_sha": "3861a00f1027e8a56e5f18ec0e55e00c25331ae6bc73312ad60c67d9340b9a4c",
+        "new_plan_sha": "7543a6ef0fe797c56dfc78bf7003c3dd464748c5cb56f27e3babc5c3ce7f77d8"
+      },
+      "seconds": 1730.0728942879941,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-1-1": {
+      "task": "machine-1-1",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "45282f474848916a72c6773f4bf15b4d30810ae6eb2d3cc2166d29ae997c85a8",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28400
+          ]
+        },
+        "eligible": false,
+        "numeric": "6e4bdfabdfa90ce7317b1714889e924a89aba370f07f35e69b1f12aa3380cb2f",
+        "plan": "5b3fa47dfdbc5cbe0c6101639c438e699ae010d7c78e2a05a9e385c3a93b2617",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": null,
+      "seconds": 137.1851701589767,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-1-2": {
+      "task": "machine-1-2",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "a37776352ca4fc053e1532aa36d29803d061b84a9ef5cb9e6f0bae6273e94820",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ]
+        },
+        "eligible": false,
+        "numeric": "6f1c237f5bb0ad0fd3f7fe0604188d4c5e63a567acb76a9bc331b1d2139cb393",
+        "plan": "0b7ba597b2b406968f0ad352dbc0b4cc7d43fd5340e52a5e9f162b61749914cc",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": null,
+      "seconds": 111.6190404840163,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-1-3": {
+      "task": "machine-1-3",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "64bc41215ae0290546d46e185a48f4214b86e8a05614e61e0c76372b2e636c61",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ]
+        },
+        "eligible": false,
+        "numeric": "01600853b3e1f7bf8f50a3f191e96fa4bb06628052440069bb5ef7ac9a38193f",
+        "plan": "98a52f6f599240025b81dc7c9d12dd40c6078c3c2ace5aae98105ed16c0606ad",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": null,
+      "seconds": 111.47730861796299,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-1-4": {
+      "task": "machine-1-4",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "d960191856c72882d103510a5e70b693d647e0a6873c981d16d7388e964f8be0",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ]
+        },
+        "eligible": false,
+        "numeric": "bcb0f9f7e9de3a0421beb48529a248069b867c4fb1d95e6febd370442608e707",
+        "plan": "b3db2371fd3873a8d74d32a7b0ea0fba2c7c151c7f240147cc0072971915dc2a",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": null,
+      "seconds": 110.36170392000349,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-1-5": {
+      "task": "machine-1-5",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "2cafe99f57e1878e13a969cf7ab8807a60b5e46f3322f803dfd7b3cb4bab8dd1",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ]
+        },
+        "eligible": false,
+        "numeric": "bdaf0dbb65be6550487774cb703f2866077211712be29c44986eb6c31eb3a9d5",
+        "plan": "cefc7d486cbd1850dfaded0cdcfd79d653b998a8b41cea17ae3dee96007ecd0d",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": null,
+      "seconds": 110.90688243496697,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-1-6": {
+      "task": "machine-1-6",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "48a2de3926825bc9a11061c28f02bd3f2222126ec3b2c8798fd7829ef9949051",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ]
+        },
+        "eligible": true,
+        "numeric": "331b4bb6f2c5cb5227018a5da8c3740e8ef4226ad5f2979b118b2e78fb2fb73d",
+        "plan": "a6e62de17fdf32b3056c89b212de6a95a54d7254a13f21ff866adf88588c0f63",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": {
+        "normal_support": [
+          658,
+          1170
+        ],
+        "normal_label_points": 512,
+        "legal_W192_normal_ends": 321,
+        "event_unchanged": true,
+        "original_plan": "a6e62de17fdf32b3056c89b212de6a95a54d7254a13f21ff866adf88588c0f63",
+        "support_sha": "3f673e173dc755a51ee2622558d409d6fa4be02c10fae6a1c637fb2015762aa7",
+        "new_plan_sha": "d6be8c584f5ef8e3f8af623fc0e5a8f8695793eb21e64025bd10f12447ee935f"
+      },
+      "seconds": 111.80187309900066,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-1-7": {
+      "task": "machine-1-7",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "83aa4456eb3da1d85a9a580f41f0cc752d90b6e7a053c2d3c384e2f2bfa5f808",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ]
+        },
+        "eligible": true,
+        "numeric": "f234b78b5374335eb5c897d1039827b38bc19e7576cb8d01b4c2161312d8f3ef",
+        "plan": "4978484996543a31001bc477daa2ea8cf80b7d553da3ac1c4dc35b07f2f3d3dc",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": {
+        "normal_support": [
+          858,
+          1370
+        ],
+        "normal_label_points": 512,
+        "legal_W192_normal_ends": 321,
+        "event_unchanged": true,
+        "original_plan": "4978484996543a31001bc477daa2ea8cf80b7d553da3ac1c4dc35b07f2f3d3dc",
+        "support_sha": "881b6def22df1c3437a1ba87144999f3c0234a0089f90b6ecbefd016bec0cc7d",
+        "new_plan_sha": "90259191e41f0cef85ffdd66845925e9e3b50b307bf3d6741b36484266a904a3"
+      },
+      "seconds": 110.66703193500871,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-1-8": {
+      "task": "machine-1-8",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "9a1433155f8b5f14b00bc47348f916b6839f5bc5d554337c3e3370ed7331d5c2",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ]
+        },
+        "eligible": true,
+        "numeric": "42405fb3785ad7a9ca81886bccf76cad9f37f9b0b2aefa0d10a5c646a19d025b",
+        "plan": "cf4ed849d269a9d202ebf9c15ddea047c1bd1508d25c8b1cd09e806130ebeee1",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": {
+        "normal_support": [
+          1081,
+          1593
+        ],
+        "normal_label_points": 512,
+        "legal_W192_normal_ends": 321,
+        "event_unchanged": true,
+        "original_plan": "cf4ed849d269a9d202ebf9c15ddea047c1bd1508d25c8b1cd09e806130ebeee1",
+        "support_sha": "96f9ca411c3739110e8e944fa85335dcf533faaba327e06204e2b7ee32656717",
+        "new_plan_sha": "16ae5ab69f4f1d8a309f15056a3fba65aaeafde177e3c1852811905be237ffa2"
+      },
+      "seconds": 111.2931267459644,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-2-1": {
+      "task": "machine-2-1",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "fb3b987504e9435c3f9d4f45da04d65e9f491494f1daa671daa3b3eac9bd5079",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ]
+        },
+        "eligible": false,
+        "numeric": "afd438781538b492b9fefb0d9f473d9d67d409a1dfc3181887e1c8c69303d68b",
+        "plan": "e367ea4e4780971c45288a04521bfe669e66c717ffa33d30f34d997a59dff743",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": null,
+      "seconds": 111.63576681999257,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-2-2": {
+      "task": "machine-2-2",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "7d4db99f4d7b269e9e83f43a0b043f106cca91f63d9344ff3b5f137007ce4db6",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ]
+        },
+        "eligible": false,
+        "numeric": "1b02d5e6df8c6d35d4218b9028fd74a00b09e3505334ad684942cecf851485cc",
+        "plan": "9097ae6bc514ee8b3b1bd7005e4507e326e0ec91b8c9f397fa0077923d0e88cf",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": null,
+      "seconds": 113.27216340100858,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-2-3": {
+      "task": "machine-2-3",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "f0bd8cfc371d9b242bfb5d1334a7c014fd9267bc3b497d4e2c098a78f57089ab",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ]
+        },
+        "eligible": false,
+        "numeric": "dc17657a82e7d3bddba5df9885104fac561db0c7ddf3a0735a44ce2b5c153f1b",
+        "plan": "39e5860c185e65a23497f82d7c580ff9157ff208591394efbf2daadf4847b143",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": null,
+      "seconds": 109.72524601599434,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-2-4": {
+      "task": "machine-2-4",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "8fc45d151b0dc4782b8bf5563c3e6443be12d41223329b17254c63c42c3f049f",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ]
+        },
+        "eligible": true,
+        "numeric": "8859f17996d39bd2838cc7c733734718df1821d1614294be80e83a2c6ef1a712",
+        "plan": "4f4d88e35c190408df0d9751ac813db035a959511df152717cc15b28d086b71e",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": {
+        "normal_support": [
+          1016,
+          1528
+        ],
+        "normal_label_points": 512,
+        "legal_W192_normal_ends": 321,
+        "event_unchanged": true,
+        "original_plan": "4f4d88e35c190408df0d9751ac813db035a959511df152717cc15b28d086b71e",
+        "support_sha": "952c6c5bf4f94e923f99c071599c65759fe426e8cb054ff0a4f0ecf28b70a2a1",
+        "new_plan_sha": "0201aab5916b6467bcc3bdbdbebd9c2ad492125fcd935076d558513a49b7f860"
+      },
+      "seconds": 111.37158432800788,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-2-5": {
+      "task": "machine-2-5",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "423c5024451ff3d2dfa3874368bfaae0dbce1023abe8c94e0faafd2b5c480685",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ]
+        },
+        "eligible": true,
+        "numeric": "38970503d23514277e5782ebda8787e5dee8e0b68ebac24b81e3344e6714b90d",
+        "plan": "7069e1a907dab5fd7b6986f0b8db62918fd3e9fd3d9806f304825dade9eed406",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": {
+        "normal_support": [
+          512,
+          1024
+        ],
+        "normal_label_points": 512,
+        "legal_W192_normal_ends": 321,
+        "event_unchanged": true,
+        "original_plan": "7069e1a907dab5fd7b6986f0b8db62918fd3e9fd3d9806f304825dade9eed406",
+        "support_sha": "9ee3c3c3f810096b4006071f2a498b017070e24cc913d225f8401c240e639691",
+        "new_plan_sha": "c358678468f89c010adef42b6e4e29c4f16e11e2aab5f46f3ae3162871a89e3d"
+      },
+      "seconds": 110.82136923901271,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-2-6": {
+      "task": "machine-2-6",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "44373d7db5893679048731c586188133a2781d6692694e53422e66fe91d4bc34",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ]
+        },
+        "eligible": false,
+        "numeric": "268e560735efc0ecab6bfe110b0d565b6a03c254f05db70dfd10c02e7f720c14",
+        "plan": "4aea4b50bd025e678bd1dabad303a244874e354aca1c627a7479bb02a57e99f5",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": null,
+      "seconds": 136.45733342698077,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-2-7": {
+      "task": "machine-2-7",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "11fb6a395ba39f7a57cd90d2a3b8ca6899e65c54b4847740fd1cc240985dae22",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ]
+        },
+        "eligible": false,
+        "numeric": "1c308d999bec6f71f7442b5890a5b5e1dceb0fb2b5461f9c116d76fc8adc0a1f",
+        "plan": "4de629a5037983ace74486875425cf5b0653f35122c5ec06eb18df836eddf39d",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": null,
+      "seconds": 111.09308998199413,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-2-8": {
+      "task": "machine-2-8",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "0e9ba8e53d6faf3f7f4d08560c3a8d59e475d673eee8ef738deba796a3acc02d",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ]
+        },
+        "eligible": false,
+        "numeric": "9f9721b14e432d837820ace16562d4be2be364d679504c81875b0ace77fa1b03",
+        "plan": "d8acf45c3e1387c9e321a7e69b507976214f36e39be9c5426786fb076754332b",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": null,
+      "seconds": 110.3032983810408,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-2-9": {
+      "task": "machine-2-9",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "c04121cf057d7605e270be72808a79441b8f48267f87bfec449d3a0184ecd125",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ]
+        },
+        "eligible": false,
+        "numeric": "4a6390b4dca5172c6bae34921445a5d4bf772733c300141ece7c0376dd260f25",
+        "plan": "a30d8b4b478e4ccb02223b8908e1b764a3dfcf2b5945db8185207f277eabeb4d",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": null,
+      "seconds": 138.7799752150313,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-3-1": {
+      "task": "machine-3-1",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "832ac8cb1efee683931096ecf0d9e1651b56f685ef00dc8df7ae493cbdc0b00f",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ]
+        },
+        "eligible": true,
+        "numeric": "feb124b3748040881cc4f15cd09f0dd1c0efc5cf69b37b5194304614f77f776c",
+        "plan": "0d63abf81158d3faadf2cc38b4f545288be5e0db8ed59403a7c7dc564140b9dd",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": {
+        "normal_support": [
+          512,
+          1024
+        ],
+        "normal_label_points": 512,
+        "legal_W192_normal_ends": 321,
+        "event_unchanged": true,
+        "original_plan": "0d63abf81158d3faadf2cc38b4f545288be5e0db8ed59403a7c7dc564140b9dd",
+        "support_sha": "6c31b86e7a79963305fbb73324c76783cf782ced9c621a0bbbd49ea4365f4e0e",
+        "new_plan_sha": "8d062f412f4a6fd13f4e9c08b1b760a3fea77ce3e4ccf2dc6557bdb44cb7cf2e"
+      },
+      "seconds": 134.7511547410395,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-3-10": {
+      "task": "machine-3-10",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "18c93f39371b9132ae629716351ca32758374d3a6bbff53f86b7cf4ca6f51418",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ]
+        },
+        "eligible": false,
+        "numeric": "dcee225b648ef1507f5adb741f34665ac39e4e29264b714ae978c51b5a591d5f",
+        "plan": "19d4f9043a7e07fa92ad8c45d681ab9a509dee98d9e7ffb1758f2d1d9727f31d",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": null,
+      "seconds": 111.36557440902106,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-3-11": {
+      "task": "machine-3-11",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "88be2811ac3d13db891cca450b067585bb7a6b74942ed24c6eed4151dc87a8fd",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28600
+          ]
+        },
+        "eligible": false,
+        "numeric": "2c4892adc2608168dc55fb1675cabb873a572473eb6e38df5a647ac742940cf4",
+        "plan": "de450c230035ee358b3877128a88fe587dd171bce0b83b8252d0da6c9bf7d1ca",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": null,
+      "seconds": 132.7888232860132,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-3-2": {
+      "task": "machine-3-2",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "790e4345ec702b6db935b5d9fd2cf6fe1112b8afc300d86d277496b2c8753879",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ]
+        },
+        "eligible": true,
+        "numeric": "627816c729a574f66aa585ecb23556c0737a33ea3cdf897dfe9dd65281b3bfaa",
+        "plan": "c6e69ea520972f1cdce117fbb4d8f80cf711a028c35bd8dd734f6653c1e21ecc",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": {
+        "normal_support": [
+          512,
+          1024
+        ],
+        "normal_label_points": 512,
+        "legal_W192_normal_ends": 321,
+        "event_unchanged": true,
+        "original_plan": "c6e69ea520972f1cdce117fbb4d8f80cf711a028c35bd8dd734f6653c1e21ecc",
+        "support_sha": "77a5f25b64b58923900d104200d8220112fd9dca4c87c06b8ccd9556dc83ed46",
+        "new_plan_sha": "2d36d5bd0bd944f5fe2c9e8cc2be57c1be7484e3ad1291c5898849eedb02bbf6"
+      },
+      "seconds": 111.26604743802454,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-3-3": {
+      "task": "machine-3-3",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "80e9c36db62a168e8cdbc0262d30999b7cc33f22c15b72549f8a74c2c2ce3a89",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23616
+          ]
+        },
+        "eligible": false,
+        "numeric": "7ec133c076da54bf538581f1ad2056abd5895de00d4b7454a1e3e7661f836cb6",
+        "plan": "38f0f360273aa7e7fe7db40420989545e8180ad1f8601b111867c821fcef5a26",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": null,
+      "seconds": 111.20323508494766,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-3-4": {
+      "task": "machine-3-4",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "415fe2c72a5dfbc57f86232261fa579b4bd635d43145682747c22f2d9d27b78a",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ]
+        },
+        "eligible": true,
+        "numeric": "a432c56f89ce3a11aca46b53ac63bcdc56f94a4b3fb871db508ccf661a99f9f0",
+        "plan": "0b698af442357123e951df5323bcb87a93712ddf57034194b112c5b79303c3ac",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": {
+        "normal_support": [
+          512,
+          1024
+        ],
+        "normal_label_points": 512,
+        "legal_W192_normal_ends": 321,
+        "event_unchanged": true,
+        "original_plan": "0b698af442357123e951df5323bcb87a93712ddf57034194b112c5b79303c3ac",
+        "support_sha": "700b0c27fa69ef75864cb5af5fa3694605dc1ae188965daf09c23bc4d4675bcf",
+        "new_plan_sha": "c9aaf8f30152908fd131a67ecf54c5a711ac2eef2db27a7e73d9bacb9dd92b33"
+      },
+      "seconds": 113.56464386399603,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-3-5": {
+      "task": "machine-3-5",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "be71422486d94e1eb16c53cd7a694bf9a60f53954684528e0138e2180f1e52d9",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            23600
+          ]
+        },
+        "eligible": true,
+        "numeric": "03d425a22789cf05ebd101055ba2bcfc2baea2bc249f52cb6a71c4f475c1287a",
+        "plan": "2485e4cdcfab966c9bffe2449d3fa8dbdade64145a1c5d70055c749f1a0f4f41",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": {
+        "normal_support": [
+          512,
+          1024
+        ],
+        "normal_label_points": 512,
+        "legal_W192_normal_ends": 321,
+        "event_unchanged": true,
+        "original_plan": "2485e4cdcfab966c9bffe2449d3fa8dbdade64145a1c5d70055c749f1a0f4f41",
+        "support_sha": "e1045b804f95c445f696cdf2bdfefa25773890f01e2b78fb1cecb2925bc32617",
+        "new_plan_sha": "46b826a745f3a3186ac485d68be9ceebf0343303e1880abe9e3d831f30d1ee75"
+      },
+      "seconds": 113.90083508298267,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-3-6": {
+      "task": "machine-3-6",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "a573e81ea9337f94f8d05054a16918a94d65b91c6c3ada783bc53aec0475ffa3",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ]
+        },
+        "eligible": false,
+        "numeric": "a0cf253473b19befe52ce368f6cae16217ef610f91ac0ba3550388c0c3937702",
+        "plan": "583921c346d0973e9865ebbead53293e962c56b89f7ca7285a6d582c7fd39523",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": null,
+      "seconds": 134.64587934099836,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-3-7": {
+      "task": "machine-3-7",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "70fd54eaa5a8acd6d428d869f5db234440be6ab6ec82bd98379425bc5f43aaaf",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ]
+        },
+        "eligible": false,
+        "numeric": "bb7b0f1e178b9726d25d5af4748a1d1a3af827ccf4f85bbc8e13718d837afe7d",
+        "plan": "8f8e9b7a612bee56675083e6e872db50157d14dc5168a0c666bfb015d05e1531",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": null,
+      "seconds": 135.17556656099623,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-3-8": {
+      "task": "machine-3-8",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "e371d44b79a62fad7c2638930dcadbe49381487912c1bcf2498b243081b4a165",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ]
+        },
+        "eligible": false,
+        "numeric": "0a52af263a744f7425887dce6804de5f8f59dbe78d541560dfab9ca3241f77cd",
+        "plan": "8583013b6f8435f7f52dbd8789c01eece0e608f0b98500ab386359396b1cf2ce",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": null,
+      "seconds": 135.1944972909987,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "score_2025_C_receiver_conditioned_Z_machine-3-9": {
+      "task": "machine-3-9",
+      "seed": 2025,
+      "variant": "lag_masked_C_receiver_conditioned_Z",
+      "parent": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "bank": "b89a531cbed81a8103fb0842267d10654eb162e9c0f410d2f938cab42d9f5919",
+      "input": {
+        "origin": 0,
+        "panels": {
+          "public": [
+            611,
+            28608
+          ]
+        },
+        "eligible": true,
+        "numeric": "2a8e50b3a5a7aa65129b90b658601e197893a5c8e92edff08222d9a00eb386cf",
+        "plan": "680bc7bb51a0ffe8922060c959ab96e0feddbbd3769c63370e920b0002ddaa91",
+        "channels": 38
+      },
+      "checkpoint": "results/lag_masked_receiver_visibility_v1/models/C_receiver_conditioned/source/selected.pt",
+      "intervention": {},
+      "update_rule": "all",
+      "support_qualification": {
+        "normal_support": [
+          512,
+          1024
+        ],
+        "normal_label_points": 512,
+        "legal_W192_normal_ends": 321,
+        "event_unchanged": true,
+        "original_plan": "680bc7bb51a0ffe8922060c959ab96e0feddbbd3769c63370e920b0002ddaa91",
+        "support_sha": "0795e91070177c3a01df1ec05d424d031fc22703125115b2d637f674439ccf2c",
+        "new_plan_sha": "339ddf198b0c7878f8b6b9e1a84e868ffcfee37f5505c2aa91ee560a015ac2ea"
+      },
+      "seconds": 138.69720008102013,
+      "window": 192,
+      "available": "window endpoint only",
+      "mask_pairs": 5,
+      "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+    },
+    "mechanism_2025_A_Z": {
+      "seed": 2025,
+      "arm": "A",
+      "stage": "Z",
+      "task": null,
+      "intervention": {},
+      "checkpoint": "64e48f40ba2fd5002e38bacf6d7bd47c8bd5ab7ba1f7b223f508f50de3d390d5",
+      "scores": "66f8f9f58636233aeae0854f42ac5d2668972b8455e67d25fb559f444aa65a9f",
+      "footprint": 192,
+      "endpoint": 191,
+      "earlier_endpoint120": "NA: insufficient W192 input; old results archived",
+      "development_exposure": true,
+      "known_identity_used_in_deployment": false
+    },
+    "mechanism_2025_C_Z": {
+      "seed": 2025,
+      "arm": "C",
+      "stage": "Z",
+      "task": null,
+      "intervention": {},
+      "checkpoint": "f1a721c7a2c6550aca4008ed382600dc5fbbb1e56335d54ea3a1691d85d7baa0",
+      "scores": "b7d09ab4f61064a1f9a52b57e933d49e7657785317d16588fa44a568371a5c96",
+      "footprint": 192,
+      "endpoint": 191,
+      "earlier_endpoint120": "NA: insufficient W192 input; old results archived",
+      "development_exposure": true,
+      "known_identity_used_in_deployment": false
+    },
+    "mechanism_2025_group_mean_Z": {
+      "seed": 2025,
+      "arm": "group_mean",
+      "stage": "Z",
+      "task": null,
+      "intervention": {},
+      "checkpoint": "a08806b4ad1d581499030989d69f026053fed028bc578ad88d04235fba091af0",
+      "scores": "e35e05a4d9bc52eb81f2073a74a4ce9e928a382fc6bb7a02f59206c1bea23f1b",
+      "footprint": 192,
+      "endpoint": 191,
+      "earlier_endpoint120": "NA: insufficient W192 input; old results archived",
+      "development_exposure": true,
+      "known_identity_used_in_deployment": false
+    },
+    "mechanism_2025_C_receiver_conditioned_Z": {
+      "seed": 2025,
+      "arm": "C_receiver_conditioned",
+      "stage": "Z",
+      "task": null,
+      "intervention": {},
+      "checkpoint": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc",
+      "scores": "5dd4be2459e72af122d78379b9bbaf8496da7bd22b7dea1aeb9ca48f2bce5093",
+      "footprint": 192,
+      "endpoint": 191,
+      "earlier_endpoint120": "NA: insufficient W192 input; old results archived",
+      "development_exposure": true,
+      "known_identity_used_in_deployment": false
+    }
+  },
+  "checkpoint": "39550ef1392f2fe5f2e7f3598bb680e9cf9db966efc0db3da33e598bf2e46ccc"
+}
