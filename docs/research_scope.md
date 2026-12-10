@@ -23,6 +23,7 @@
 | 12 月 9–10 日 | 目标损失分项训练裁决 | 12 月 9 日完成六个固定端点及原轴评价。裁决 B：SWaT 正常 N 仅重构时，正常 SELECT MSE 从 0.072315 降至 0.039590，QUERY AP 从 0.773748 降至 0.590568。仅 patch 在 PSM 和 SWaT 混合 U 略高于共享 S，保留为单种子分项证据。原弱变化和系统延迟近似不变。11 日审阅、12 日总结按原定节点。[报告与三组表](experiments/lag_masked/context_repair/target_components/REPORT.md) |
 | 12 月 9–10 日 | 读取后表示范围恢复 | 12 月 9 日完成固定单种子包。接口幅度约束成立，SWaT 正常 N 回收部分加法读取 AP 损失。PSM、SMD 公共比较保留相对完整 MMA 的收益，独立时频/lag 机制和混合学习的完整证据仍不足。双域 F 的事件与初始化效应方向相反。11 日审阅、12 日阶段总结保持。[实测与三组表](experiments/lag_masked/range_restoration/RESULTS.md) |
 | 12 月 9 日晚–10 日 | 固定 C 的源端匹配重复与 SMD 同版目标验证 | 12 月 10 日完成。PSM、SMD28 相对完整 MMA 的四指标增量在新增种子重复。SMD28 混合 U 四项超过自身 Z、S 与 A-U。SMD10 的 F 事件效应集中，源初始化覆盖更多设备。SWaT、弱变化、系统延迟和正确 value 对应的边界仍保留。[整组实测与三组表](experiments/lag_masked/range_restoration/confirmation/RESULTS.md) |
+| 12 月 10 日 | 固定 C 的混合 U 三种子重复及组内 value 训练对照 | C 登记为当前研发主体。固定 120 个普通 U、4 个共享 S、3 个源对照。源对照和适配并行；既有 N/F 保持 seed2025 身份。[复现合同](experiments/lag_masked/range_restoration/u_repeats/METHOD.md) |
 | 12 月 11 日 | 导师审阅 | 原定节点保留。 |
 | 12 月 12 日 | 阶段总结 | 按实测贡献判断方法成熟度。 |
 

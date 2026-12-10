@@ -204,14 +204,14 @@ def jobs():
         yield ("mechanism",seed,arm,"Z",None),dest,run.endpoint(arm,"source")/"done.json"
 
 
-def worker(device):
+def worker(device, *, root=ROOT, schedule=jobs, module=__spec__.name):
     import fcntl
     import os
     import subprocess
 
-    queue = ROOT/"queue"
+    queue = root/"queue"
     queue.mkdir(parents=True, exist_ok=True)
-    listed = tuple(jobs())
+    listed = tuple(schedule())
     with (queue/f"GPU{device}.lock").open("a+") as card:
         fcntl.flock(card, fcntl.LOCK_EX|fcntl.LOCK_NB)
         while True:
@@ -231,7 +231,7 @@ def worker(device):
                     rec=dict(job=name,gpu=device,pid=os.getpid(),started=start)
                     write(queue/f"GPU{device}.json",rec)
                     with (queue/(name+".log")).open("a") as log:
-                        result=subprocess.run([sys.executable,"-m",__spec__.name,
+                        result=subprocess.run([sys.executable,"-m",module,
                             *[str(x) for x in job if x is not None]],stdout=log,stderr=subprocess.STDOUT)
                     done=dict(**rec,seconds=time.time()-start,returncode=result.returncode,produced=output.exists())
                     write(queue/(name+".run.json"),done)

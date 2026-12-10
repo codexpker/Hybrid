@@ -1,4 +1,6 @@
-# 当前执行定义：滞后对齐的分数阶时频掩码模型
+# 当前研发主体：范围恢复的滞后对齐分数阶时频掩码模型 C
+
+多变量检测既需要保留真实滞后与耦合，也需要避免新增读取通过表示幅度改变重构头的工作范围。C 对同视图、原时间轴对齐的分数阶读取实施范围恢复，沿用完整 MMA 的正常源学习、普通目标重放及固定五组遮挡窗末评分。正文以[完整数学定义](../../docs/experiments/lag_masked/range_restoration/METHOD.md)与[三种子公开证据](../../docs/experiments/lag_masked/range_restoration/confirmation/RESULTS.md)为入口，组织外部比较、同版目标学习、结构和机制三组实验。[当前三种子 U 与组内 value 对照合同](../../docs/experiments/lag_masked/range_restoration/u_repeats/METHOD.md)用于区分源端增量、源续训和额外目标数据，并检验组内变量特异绑定。C 的研发身份与上线和投稿判断独立。原 R0、A、B 及下列历史实验保留原身份。
 
 12 月 5 日进入用户指定的单一新候选。[完整数学定义](../../docs/experiments/lag_masked/METHOD.md)与[固定训练/评价合同](../../docs/experiments/lag_masked/PROTOCOL.md)为当前入口。MMA 实际完整编码器、互补遮挡、共享重构头及原生 patch 对比项已接入；共同分数阶坐标仅作用于同视图可见、原时间轴对齐的候选。部署固定五组互补遮挡下末点绝对残差加共享嵌入余弦偏离的变量平均。三组固定实验及三种子重复已于12月7日完成，[完整证据与判断](../../docs/experiments/lag_masked/RESULTS.md)和[表图](../../docs/experiments/lag_masked/TABLES.md)为当前入口。PSM源检测/事件监督有局部支持，但弱变化、独立时频/关系/lag和跨域U/F优势尚未建立；不据矩阵完成宣称方法成立，也不自动替换4c工作参照或追加训练。
 

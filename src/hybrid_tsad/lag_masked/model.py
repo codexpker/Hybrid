@@ -19,6 +19,24 @@ def restore_read_range(encoded, increment):
     magnitude = combined.square().sum(-1, keepdim=True) + RANGE_EPS
     return combined * torch.sqrt(reference / magnitude)
 
+
+def group_mean_values(value, visibility):
+    """Replace each value by its mean within the same lag and full visibility."""
+    batch, channels, patches, lags, _ = visibility.shape
+    # Each P-point lag slice covers at most two P-aligned masking blocks.
+    # The two endpoint bits therefore encode the full pattern at fixed patch/lag.
+    pattern = visibility[..., 0].long() + 2 * visibility[..., -1].long()
+    pattern = pattern.permute(0, 2, 3, 1)
+    membership = (pattern[..., None, :] == torch.arange(1, 4, device=value.device)[:, None]).to(value.dtype)
+    count = membership.sum(-1, keepdim=True)
+    values = value.unflatten(-2, (channels, lags)).permute(0, 1, 4, 2, 3, 5)
+    means = (membership.unsqueeze(3) @ values) / count.clamp_min(1).unsqueeze(3)
+    grouped = membership.mT.unsqueeze(3) @ means
+    singleton = (membership.mT @ count).unsqueeze(3) <= 1
+    grouped = torch.where(singleton, values, grouped)
+    return grouped.permute(0, 1, 3, 4, 2, 5).reshape(batch, patches, 4, channels * lags, -1)
+
+
 def mask_pair(batch, channels, generator=None, device="cpu"):
     """Independent per-channel six-of-twelve masks, native MMA random policy."""
     noise = torch.rand(batch, channels, N, generator=generator, device=device)
@@ -82,6 +100,8 @@ class LagRead(nn.Module):
         token = torch.cat((coef,vis.to(visible.dtype),lag,h),-1).flatten(3,4)
         key = self.key(token)+self.band[None,None,:,None,:]
         val = self.value(token)
+        if self.arm == "group_mean":
+            val = group_mean_values(val, visibility)
         # The intervention disrupts key/value association only, never joint variable relabeling.
         if break_kv:
             val = val.roll(1,dims=-2)
@@ -115,7 +135,7 @@ class LagRead(nn.Module):
 class MaskedDetector(nn.Module):
     def __init__(self, arm="base", *, restore_range=False):
         super().__init__()
-        if arm not in ("base","full","alpha0","alpha1","self","lag0"):
+        if arm not in ("base","full","alpha0","alpha1","self","lag0","group_mean"):
             raise ValueError(arm)
         self.arm=arm
         self.restore_range = restore_range

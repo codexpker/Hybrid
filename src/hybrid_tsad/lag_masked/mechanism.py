@@ -26,7 +26,8 @@ def evidence(m,x,batch=16,**kwargs):
         local.append(ll.cpu().numpy())
     return np.concatenate(system),np.concatenate(local)
 
-def run(seed,arm,stage="Z",task=None,intervention=None,update_rule="all",*,checkpoint=None,output=None):
+def run(seed,arm,stage="Z",task=None,intervention=None,update_rule="all",*,checkpoint=None,output=None,
+        observer=None):
     intervention=intervention or {}
     name=(stage if task is None else stage+"_"+task)
     if intervention:name+="_"+next(iter(intervention))
@@ -49,7 +50,11 @@ def run(seed,arm,stage="Z",task=None,intervention=None,update_rule="all",*,check
                     records=[generate(first+i,lag,noise,edit,n=generated_length) for i in range(96)]
                     x=torch.as_tensor(np.stack([a[0][-192:] for a in records]),device="cuda")
                     ids=np.asarray([a[2] for a in records])
-                    sys,loc=evidence(m,x,**intervention)
+                    if observer is None:
+                        sys,loc=evidence(m,x,**intervention)
+                    else:
+                        senders=np.asarray([a[1] for a in records])
+                        sys,loc=observer(m,x,senders,ids,bank,lag,noise,edit)
                     result[edit]=(sys,loc[np.arange(len(x)),ids])
                     scores[f"{bank}_{lag}_{noise}_{edit}_system"]=sys
                     scores[f"{bank}_{lag}_{noise}_{edit}_variables"]=loc
@@ -60,10 +65,16 @@ def run(seed,arm,stage="Z",task=None,intervention=None,update_rule="all",*,check
                             count=len(a),AUC=roc_auc_score(np.r_[np.ones(len(a)),np.zeros(len(b))],np.r_[a,b]),
                             paired_mean=float((a-b).mean()),paired_median=float(np.median(a-b)),
                             win=float(np.mean(a>b)),endpoint=generated_length-1,window_start=generated_length-192))
-        bank_data,ids=regime(platform_seed,96)
+        platform=regime(platform_seed,96,identities=observer is not None)
+        bank_data,ids=platform[:2]
+        if observer is not None:
+            senders=platform[2].eq(0).long().argmax(-1).cpu().numpy()
         result={}
         for edit,x in bank_data.items():
-            sy,lo=evidence(m,x,**intervention)
+            if observer is None:
+                sy,lo=evidence(m,x,**intervention)
+            else:
+                sy,lo=observer(m,x,senders,ids.cpu().numpy(),bank,8,.1,edit)
             result[edit]=(sy,lo[np.arange(len(x)),ids.cpu().numpy()])
             scores[f"{bank}_platform_{edit}_system"]=sy
             scores[f"{bank}_platform_{edit}_variables"]=lo
@@ -79,4 +90,5 @@ def run(seed,arm,stage="Z",task=None,intervention=None,update_rule="all",*,check
     write(dst/"receipt.json",dict(seed=seed,arm=arm,stage=stage,task=task,intervention=intervention,checkpoint=digest(path),
          scores=digest(dst/"scores.npz"),footprint=192,endpoint=191,
          earlier_endpoint120="NA: insufficient W192 input; old results archived",
-         development_exposure=True,known_identity_used_in_deployment=False))
+         development_exposure=True,known_identity_used_in_deployment=False,
+         **(observer.seal(dst) if observer is not None else {})))
