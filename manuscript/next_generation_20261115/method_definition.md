@@ -2,7 +2,13 @@
 
 多变量检测既需要保留真实滞后与耦合，也需要避免新增读取通过表示幅度改变重构头的工作范围。C 对同视图、原时间轴对齐的分数阶读取实施范围恢复，沿用完整 MMA 的正常源学习、普通目标重放及固定五组遮挡窗末评分。正文以[完整数学定义](../../docs/experiments/lag_masked/range_restoration/METHOD.md)与[三种子公开证据](../../docs/experiments/lag_masked/range_restoration/confirmation/RESULTS.md)为入口，组织外部比较、同版目标学习、结构和机制三组实验。[当前三种子 U 与组内 value 对照合同](../../docs/experiments/lag_masked/range_restoration/u_repeats/METHOD.md)用于区分源端增量、源续训和额外目标数据，并检验组内变量特异绑定。C 的研发身份与上线和投稿判断独立。原 R0、A、B 及下列历史实验保留原身份。
 
-12 月 5 日进入用户指定的单一新候选。[完整数学定义](../../docs/experiments/lag_masked/METHOD.md)与[固定训练/评价合同](../../docs/experiments/lag_masked/PROTOCOL.md)为当前入口。MMA 实际完整编码器、互补遮挡、共享重构头及原生 patch 对比项已接入；共同分数阶坐标仅作用于同视图可见、原时间轴对齐的候选。部署固定五组互补遮挡下末点绝对残差加共享嵌入余弦偏离的变量平均。三组固定实验及三种子重复已于12月7日完成，[完整证据与判断](../../docs/experiments/lag_masked/RESULTS.md)和[表图](../../docs/experiments/lag_masked/TABLES.md)为当前入口。PSM源检测/事件监督有局部支持，但弱变化、独立时频/关系/lag和跨域U/F优势尚未建立；不据矩阵完成宣称方法成立，也不自动替换4c工作参照或追加训练。
+模型对每个外层遮挡视图先在原时间轴取合法 lag 切片，再在同一 patch 的共同分数阶坐标下读取变量响应。若 MMA 编码为 \(e\)、读取为 \(r\)，重构头输入为 \((e+r)\sqrt{(\|e\|^2+10^{-4})/(\|e+r\|^2+10^{-4})}\)。每个隐藏位置只使用它在相应视图中的预测。源端等权学习 TEP、HAI 的重构与原生 patch 对比目标。U 加入固定目标曝光，S 保留相同源曝光作为对照。事件 F 从各自 Z 独立适配，使用同一部署分数排序。公开表分列训练权限，目标表分列训练种子与设备，机制表区分系统分数和已知接收变量诊断。
+
+三种子公开检测支持 C 在 PSM、SMD 相对完整 MMA 的四项增量，SWaT 保留代价。三种子同版目标比较显示，SMD28 的普通 U 相对 C-Z、同曝光 C-S 与 A-U 均有重复的四指标提升，额外目标数据的 AP 交互为 +0.003439。PSM 的 C-U 优于 A-U，AP 三种子均低于 C-S。SWaT 混合学习随指标取舍。少事件支持仍为 seed2025，SMD 事件收益集中于少数设备。组内均值匹配对照保留多变量信息和组间选择，C 在 SMD 公共检测和固定平台违例上具有增量。原弱变化与额外延迟尚无系统增量。以上结论限于已有开发暴露的目标和机制银行。[最终三组结果与逐机依据](../../docs/experiments/lag_masked/range_restoration/u_repeats/RESULTS.md)
+
+## 历史版本和研究对照
+
+原 R0 的[完整数学定义](../../docs/experiments/lag_masked/METHOD.md)、[固定训练与评价](../../docs/experiments/lag_masked/PROTOCOL.md)、[结果](../../docs/experiments/lag_masked/RESULTS.md)与[表图](../../docs/experiments/lag_masked/TABLES.md)保留。R0 的 PSM 源检测与事件监督有局部支持，弱变化、独立时频与滞后以及跨域 U/F 优势尚缺证据。4c 保留为历史工作参照。
 
 ## 目标学习的源读取函数保持检验
 

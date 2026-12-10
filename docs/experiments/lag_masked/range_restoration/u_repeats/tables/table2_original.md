@@ -1,0 +1,22 @@
+SMD is an equal-device macro within seed. SD is over matched network seeds. QUERY labels are post-seal only.
+
+| domain   | arm   | mode   | training                                             |       AP |   ROC-AUC |   VUS-PR |   VUS-ROC |    AP_sd |   ROC_AUC_sd |   VUS_PR_sd |   VUS_ROC_sd |   training_seeds |   devices |
+|:---------|:------|:-------|:-----------------------------------------------------|---------:|----------:|---------:|----------:|---------:|-------------:|------------:|-------------:|-----------------:|----------:|
+| PSM      | A     | S      | Source-only continuation                             | 0.432777 |  0.643705 | 0.474844 |  0.684672 | 0.006018 |     0.002853 |    0.005155 |     0.002573 |                3 |         1 |
+| PSM      | A     | U      | Mixed U-FIT plus normal source replay                | 0.453065 |  0.669465 | 0.496291 |  0.711887 | 0.001333 |     0.002224 |    0.000719 |     0.002318 |                3 |         1 |
+| PSM      | A     | Z      | Normal TEP+HAI source; existing target preprocessing | 0.435585 |  0.645382 | 0.476887 |  0.685852 | 0.002342 |     0.004650 |    0.003774 |     0.003681 |                3 |         1 |
+| PSM      | C     | S      | Source-only continuation                             | 0.502304 |  0.699117 | 0.547320 |  0.738966 | 0.004543 |     0.001336 |    0.010704 |     0.002979 |                3 |         1 |
+| PSM      | C     | U      | Mixed U-FIT plus normal source replay                | 0.488673 |  0.694818 | 0.540402 |  0.737761 | 0.005444 |     0.007463 |    0.007891 |     0.007427 |                3 |         1 |
+| PSM      | C     | Z      | Normal TEP+HAI source; existing target preprocessing | 0.495402 |  0.692648 | 0.541259 |  0.733180 | 0.005604 |     0.002039 |    0.008209 |     0.002959 |                3 |         1 |
+| SMD      | A     | S      | Source-only continuation                             | 0.499547 |  0.842849 | 0.528946 |  0.899896 | 0.002223 |     0.001427 |    0.002533 |     0.001194 |                3 |        28 |
+| SMD      | A     | U      | Mixed U-FIT plus normal source replay                | 0.510030 |  0.852603 | 0.542665 |  0.907218 | 0.001708 |     0.001378 |    0.001422 |     0.000523 |                3 |        28 |
+| SMD      | A     | Z      | Normal TEP+HAI source; existing target preprocessing | 0.499102 |  0.842883 | 0.527504 |  0.899953 | 0.002150 |     0.000626 |    0.001124 |     0.000530 |                3 |        28 |
+| SMD      | C     | S      | Source-only continuation                             | 0.513720 |  0.852466 | 0.546269 |  0.908097 | 0.002161 |     0.004044 |    0.002592 |     0.001665 |                3 |        28 |
+| SMD      | C     | U      | Mixed U-FIT plus normal source replay                | 0.527642 |  0.867825 | 0.566316 |  0.917573 | 0.001839 |     0.001227 |    0.001711 |     0.002008 |                3 |        28 |
+| SMD      | C     | Z      | Normal TEP+HAI source; existing target preprocessing | 0.515319 |  0.850894 | 0.548491 |  0.907186 | 0.003377 |     0.002951 |    0.004524 |     0.001396 |                3 |        28 |
+| SWaT     | A     | S      | Source-only continuation                             | 0.785216 |  0.849309 | 0.654458 |  0.788945 | 0.000562 |     0.001110 |    0.010951 |     0.013876 |                3 |         1 |
+| SWaT     | A     | U      | Mixed U-FIT plus normal source replay                | 0.782504 |  0.848103 | 0.658807 |  0.793937 | 0.000399 |     0.000526 |    0.001576 |     0.002060 |                3 |         1 |
+| SWaT     | A     | Z      | Normal TEP+HAI source; existing target preprocessing | 0.786139 |  0.852001 | 0.658635 |  0.796230 | 0.002140 |     0.004039 |    0.008989 |     0.009486 |                3 |         1 |
+| SWaT     | C     | S      | Source-only continuation                             | 0.784646 |  0.853794 | 0.641851 |  0.762332 | 0.003302 |     0.007511 |    0.001794 |     0.005631 |                3 |         1 |
+| SWaT     | C     | U      | Mixed U-FIT plus normal source replay                | 0.784910 |  0.849401 | 0.645195 |  0.773840 | 0.003764 |     0.001423 |    0.006300 |     0.014196 |                3 |         1 |
+| SWaT     | C     | Z      | Normal TEP+HAI source; existing target preprocessing | 0.784844 |  0.854311 | 0.637296 |  0.759876 | 0.004709 |     0.008533 |    0.006213 |     0.008275 |                3 |         1 |

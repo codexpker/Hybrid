@@ -1,0 +1,25 @@
+% SMD is an equal-device macro within seed. SD is over matched network seeds. QUERY labels are post-seal only.
+\begin{tabular}{llllrrrrrrrrrr}
+\toprule
+domain & arm & mode & training & AP & ROC-AUC & VUS-PR & VUS-ROC & AP\_sd & ROC\_AUC\_sd & VUS\_PR\_sd & VUS\_ROC\_sd & training\_seeds & devices \\
+\midrule
+PSM & A & S & Source-only continuation & 0.432777 & 0.643705 & 0.474844 & 0.684672 & 0.006018 & 0.002853 & 0.005155 & 0.002573 & 3 & 1 \\
+PSM & A & U & Mixed U-FIT plus normal source replay & 0.453065 & 0.669465 & 0.496291 & 0.711887 & 0.001333 & 0.002224 & 0.000719 & 0.002318 & 3 & 1 \\
+PSM & A & Z & Normal TEP+HAI source; existing target preprocessing & 0.435585 & 0.645382 & 0.476887 & 0.685852 & 0.002342 & 0.004650 & 0.003774 & 0.003681 & 3 & 1 \\
+PSM & C & S & Source-only continuation & 0.502304 & 0.699117 & 0.547320 & 0.738966 & 0.004543 & 0.001336 & 0.010704 & 0.002979 & 3 & 1 \\
+PSM & C & U & Mixed U-FIT plus normal source replay & 0.488673 & 0.694818 & 0.540402 & 0.737761 & 0.005444 & 0.007463 & 0.007891 & 0.007427 & 3 & 1 \\
+PSM & C & Z & Normal TEP+HAI source; existing target preprocessing & 0.495402 & 0.692648 & 0.541259 & 0.733180 & 0.005604 & 0.002039 & 0.008209 & 0.002959 & 3 & 1 \\
+SMD & A & S & Source-only continuation & 0.500285 & 0.843074 & 0.530263 & 0.900188 & 0.002219 & 0.001441 & 0.002546 & 0.001203 & 3 & 28 \\
+SMD & A & U & Mixed U-FIT plus normal source replay & 0.510808 & 0.852891 & 0.543880 & 0.907525 & 0.001708 & 0.001383 & 0.001424 & 0.000524 & 3 & 28 \\
+SMD & A & Z & Normal TEP+HAI source; existing target preprocessing & 0.499839 & 0.843113 & 0.528808 & 0.900244 & 0.002150 & 0.000645 & 0.001149 & 0.000541 & 3 & 28 \\
+SMD & C & S & Source-only continuation & 0.514547 & 0.852760 & 0.547633 & 0.908482 & 0.002258 & 0.004036 & 0.002649 & 0.001669 & 3 & 28 \\
+SMD & C & U & Mixed U-FIT plus normal source replay & 0.528505 & 0.868162 & 0.567827 & 0.917972 & 0.001795 & 0.001189 & 0.001415 & 0.001971 & 3 & 28 \\
+SMD & C & Z & Normal TEP+HAI source; existing target preprocessing & 0.516103 & 0.851166 & 0.549989 & 0.907549 & 0.003407 & 0.002944 & 0.004576 & 0.001391 & 3 & 28 \\
+SWaT & A & S & Source-only continuation & 0.785724 & 0.849730 & 0.655358 & 0.789566 & 0.000568 & 0.001109 & 0.011138 & 0.013854 & 3 & 1 \\
+SWaT & A & U & Mixed U-FIT plus normal source replay & 0.783042 & 0.848542 & 0.660401 & 0.794712 & 0.000390 & 0.000525 & 0.002189 & 0.002232 & 3 & 1 \\
+SWaT & A & Z & Normal TEP+HAI source; existing target preprocessing & 0.786640 & 0.852419 & 0.659329 & 0.796858 & 0.002145 & 0.004038 & 0.007499 & 0.009107 & 3 & 1 \\
+SWaT & C & S & Source-only continuation & 0.785102 & 0.854188 & 0.641826 & 0.762740 & 0.003263 & 0.007454 & 0.001835 & 0.005759 & 3 & 1 \\
+SWaT & C & U & Mixed U-FIT plus normal source replay & 0.785532 & 0.849867 & 0.646656 & 0.774726 & 0.003842 & 0.001416 & 0.006310 & 0.014189 & 3 & 1 \\
+SWaT & C & Z & Normal TEP+HAI source; existing target preprocessing & 0.785297 & 0.854683 & 0.638712 & 0.760496 & 0.004700 & 0.008432 & 0.006854 & 0.008173 & 3 & 1 \\
+\bottomrule
+\end{tabular}
