@@ -25,8 +25,9 @@
 | 12 月 9 日晚–10 日 | 固定 C 的源端匹配重复与 SMD 同版目标验证 | 12 月 10 日完成。PSM、SMD28 相对完整 MMA 的四指标增量在新增种子重复。SMD28 混合 U 四项超过自身 Z、S 与 A-U。SMD10 的 F 事件效应集中，源初始化覆盖更多设备。SWaT、弱变化、系统延迟和正确 value 对应的边界仍保留。[整组实测与三组表](experiments/lag_masked/range_restoration/confirmation/RESULTS.md) |
 | 12 月 10 日 | 固定 C 的混合 U 三种子重复及组内 value 训练对照 | 当日完成。SMD28 的 C-U 相对 Z、S 和 A-U 四指标三种子均正，PSM 的 C-U AP 三种子均低于 C-S，SWaT 按指标保留取舍。组内特定绑定支持 SMD 公共和固定平台违例的增量。原弱变化、额外延迟尚无系统增量。既有 N/F 维持 seed2025。[三组表与审阅判断](experiments/lag_masked/range_restoration/u_repeats/RESULTS.md) |
 | 12 月 10 日 | 条件预测与信息可见性四格辨识、单一修订及 C 正文 | 当日完成。解析参照的系统延迟 AUC 增量在两个同过程银行重复。条件遮挡独立版本保留 SMD 公开检测，并未改善原系统延迟断点，继续保留 C。完整 MMA 经等价核验复用。审阅稿已据封存 C 三种子结果重建。[四格诊断](experiments/lag_masked/range_restoration/receiver_visibility/DIAGNOSIS.md) · [独立修订结果](experiments/lag_masked/range_restoration/receiver_visibility/RESULTS.md) · [审阅入口](../manuscript/next_generation_20261115/README.md) |
-| 12 月 11 日 | 导师审阅 | 以完整 C、三种子证据及明确的弱变化和额外延迟边界为主。 |
-| 12 月 12 日 | 阶段总结 | [实测阶段判断](experiments/lag_masked/range_restoration/receiver_visibility/RESULTS.md#审阅和阶段总结)保留 C 的重复公开与 SMD 混合收益，同时明确弱变化、额外延迟和跨域适配的缺口。 |
+| 12 月 10 日 | 冻结 C 的配平传播时序辨识和完整方法正文 | 四格结果已收口。原延迟差可由末点幅度分离，C 在两个配平银行的系统 AUC 均约为 0.50。正常关系条件残差仍可区分，合法历史相关定位与训练读取存在差距。正文已将动机、完整方法、证据与边界连贯组织。[机制结果](experiments/lag_masked/range_restoration/propagation_timing/RESULTS.md) · [论文入口](../manuscript/next_generation_20261115/README.md) |
+| 12 月 11 日 | 导师审阅 | 审阅稿已备好，以完整 C、三种子结果、适配权限以及弱变化和配平延迟证据为主体。[完整审阅稿](../manuscript/next_generation_20261115/lag_aligned_frft_advisor_review.pdf) · [一页贡献与边界](../manuscript/next_generation_20261115/CONTRIBUTIONS.md) |
+| 12 月 12 日 | 阶段总结 | 以已完成的 PSM/SMD 公共增量、SMD 混合收益与配平时序复核为依据，保留弱变化、额外延迟和跨域适配的缺口，汇总审阅意见。 |
 
 12 月 2 日已完成正常参考与关系可信度修订、三种子公开 Z/N、完整 SMD28 混合更新及合格十台 F。正常预测的外推错误得到修复；SWaT 的检测增量主要来自正常水平参考。弱异常、额外延迟和有效混合迁移仍缺少支持。12 月 11 日与 12 月 12 日节点保持。[本轮证据](experiments/native_normal_reference/RESULTS.md)
 

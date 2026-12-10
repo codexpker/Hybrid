@@ -1,6 +1,6 @@
-# Range-restored fractional lag reading for multivariate time-series anomaly detection
+# Lag-Aligned Fractional Fourier Representations for Multivariate Time-Series Anomaly Detection
 
-[Current C manuscript](draft.md) · [11 December advisor review PDF](range_c_advisor_review.pdf) · [Active method definition](method_definition.md) · [Three experiment groups and device results](../../docs/experiments/lag_masked/range_restoration/u_repeats/RESULTS.md) · [Receiver visibility diagnosis](../../docs/experiments/lag_masked/range_restoration/receiver_visibility/DIAGNOSIS.md).
+[Current C manuscript](draft.md) · [11 December advisor review PDF](lag_aligned_frft_advisor_review.pdf) · [One-page contribution summary](CONTRIBUTIONS.md) · [Active method definition](method_definition.md) · [Three experiment groups and device results](../../docs/experiments/lag_masked/range_restoration/u_repeats/RESULTS.md) · [Balanced timing diagnosis](../../docs/experiments/lag_masked/range_restoration/propagation_timing/RESULTS.md) · [Receiver visibility diagnosis](../../docs/experiments/lag_masked/range_restoration/receiver_visibility/DIAGNOSIS.md).
 
 Build the current draft, its figure files and the advisor PDF from sealed CSVs:
 
@@ -8,9 +8,11 @@ Build the current draft, its figure files and the advisor PDF from sealed CSVs:
 python scripts/build_range_c_review.py --output /path/to/review-directory --pdf
 ```
 
-The build writes `draft.md`, `figures/` and `range_c_review.pdf`. Use `--refresh-source` to also refresh the tracked Markdown tables and figures. Markdown generation uses pandas, tabulate and matplotlib. PDF generation adds Pandoc and Tectonic.
+The build writes `draft.md`, SVG and PDF figures under `figures/`, and `range_c_review.pdf`. Use `--refresh-source` to also refresh the tracked Markdown tables and vector figures. Markdown generation uses pandas, tabulate and matplotlib. PDF generation adds Pandoc, Citeproc, [the bibliography](references.bib) and Tectonic.
 
 ## Archived manuscripts and builds
+
+The [preceding C review PDF](range_c_advisor_review.pdf) and [pinned draft](https://github.com/codexpker/Hybrid/blob/f39cf5513e1c7b852db6273ab0029e44186381d9/manuscript/next_generation_20261115/draft.md) preserve the previous text and visibility diagnostic.
 
 The [R/G proxy-classification draft](draft_cross_background_rg_archived.md), the older `draft.tex` and previously generated PDFs keep their historical model identities. The [C880 comparison](../../docs/experiments/source_discrimination/C880_RESULTS.md), [propagation-consistency draft](draft_propagation_consistency.md), [innovation draft](draft_structured_innovation.md), and [protected parent draft](draft_protected_peer_state.md) remain available.
 

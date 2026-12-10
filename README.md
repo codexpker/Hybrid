@@ -1,6 +1,6 @@
 # Hybrid TSAD 独立研究工程
 
-当前研发主模型为[范围恢复的分数阶滞后读取 C](docs/experiments/lag_masked/range_restoration/METHOD.md)。[导师审阅稿与构建入口](manuscript/next_generation_20261115/README.md) · [三种子公开、同版适配与机制结果](docs/experiments/lag_masked/range_restoration/u_repeats/RESULTS.md) · [接收变量可见性诊断与固定修订合同](docs/experiments/lag_masked/range_restoration/receiver_visibility/PROTOCOL.md)。当前证据支持 PSM、SMD 的公共检测增量及 SMD 混合 U 收益。少事件 F 为 seed2025。SWaT 指标代价、PSM 的 U−S 负项及弱变化与额外延迟的系统级缺口仍保留。
+当前研发主模型为[范围恢复的分数阶滞后读取 C](docs/experiments/lag_masked/range_restoration/METHOD.md)。相对完整 MMA，PSM、SMD 的公开增量在三种子重复。SMD 的混合 U 也超过了同曝光源续训。少事件 F 使用 seed2025。SWaT 有指标代价，PSM 的 U−S 为负。配平末点幅度后，两套记录的系统时序辨别均接近随机，八点弱变化也仍缺少系统证据。[导师审阅稿与构建入口](manuscript/next_generation_20261115/README.md) · [三组正式实验](docs/experiments/lag_masked/range_restoration/u_repeats/RESULTS.md) · [配平传播时序诊断](docs/experiments/lag_masked/range_restoration/propagation_timing/RESULTS.md)
 
 原滞后对齐掩码 R0 的[定义](docs/experiments/lag_masked/METHOD.md)、[三组矩阵](docs/experiments/lag_masked/RESULTS.md)、[表图](docs/experiments/lag_masked/TABLES.md)和[复建入口](docs/experiments/lag_masked/REPRODUCTION.md)保留原身份。以下为历史研发记录。
 
