@@ -1,0 +1,44 @@
+Fixed C scoring embedding. Means across lag/noise strata. Exact strata and paired record bootstrap intervals are in sealed/strata.csv.
+
+| bank                    | scenario   | comparison           | cell            |   clean_mse |   system_auc |   receiver_auc |   system_pair_delta |   receiver_pair_delta |
+|:------------------------|:-----------|:---------------------|:----------------|------------:|-------------:|---------------:|--------------------:|----------------------:|
+| same_process_repeat     | platform   | propagated-clean     | C_original      |    0.214289 |     0.771050 |       0.598416 |            0.172299 |              0.237837 |
+| same_process_repeat     | platform   | propagated-clean     | C_peer          |    0.212606 |     0.681315 |       0.514214 |            0.129124 |              0.155625 |
+| same_process_repeat     | platform   | propagated-clean     | normal_original |    0.114245 |     1.000000 |       0.935004 |            0.921679 |              0.518479 |
+| same_process_repeat     | platform   | propagated-clean     | normal_peer     |    0.020566 |     1.000000 |       0.465929 |            0.640147 |             -0.006109 |
+| same_process_repeat     | platform   | violation-propagated | C_original      |    0.214289 |     0.554145 |       0.546441 |            0.041453 |              0.268280 |
+| same_process_repeat     | platform   | violation-propagated | C_peer          |    0.212606 |     0.576714 |       0.557075 |            0.048615 |              0.292692 |
+| same_process_repeat     | platform   | violation-propagated | normal_original |    0.114245 |     0.876519 |       0.998264 |            0.265686 |              1.831267 |
+| same_process_repeat     | platform   | violation-propagated | normal_peer     |    0.020566 |     0.988824 |       1.000000 |            0.468930 |              3.225749 |
+| same_process_repeat     | pulse      | delay-propagated     | C_original      |    0.870813 |     0.609158 |       0.744774 |            0.081636 |              0.652655 |
+| same_process_repeat     | pulse      | delay-propagated     | C_peer          |    0.869351 |     0.607729 |       0.744285 |            0.080889 |              0.646866 |
+| same_process_repeat     | pulse      | delay-propagated     | normal_original |    0.493062 |     0.650788 |       0.885417 |            0.098539 |              0.754628 |
+| same_process_repeat     | pulse      | delay-propagated     | normal_peer     |    0.128674 |     0.686650 |       0.939905 |            0.112163 |              0.836287 |
+| same_process_repeat     | pulse      | propagated-clean     | C_original      |    0.870813 |     0.547255 |       0.619159 |            0.033665 |              0.217501 |
+| same_process_repeat     | pulse      | propagated-clean     | C_peer          |    0.869351 |     0.543728 |       0.609465 |            0.031172 |              0.198735 |
+| same_process_repeat     | pulse      | propagated-clean     | normal_original |    0.493062 |     0.521719 |       0.580621 |            0.012142 |              0.093687 |
+| same_process_repeat     | pulse      | propagated-clean     | normal_peer     |    0.128674 |     0.486183 |       0.480921 |           -0.006586 |             -0.011362 |
+| same_process_repeat     | pulse      | weak-clean           | C_original      |    0.870813 |     0.500072 |       0.501646 |            0.000297 |              0.002305 |
+| same_process_repeat     | pulse      | weak-clean           | C_peer          |    0.869351 |     0.500054 |       0.501881 |            0.000215 |              0.001696 |
+| same_process_repeat     | pulse      | weak-clean           | normal_original |    0.493062 |     0.501881 |       0.508608 |            0.001230 |              0.008956 |
+| same_process_repeat     | pulse      | weak-clean           | normal_peer     |    0.128674 |     0.503074 |       0.522732 |            0.001973 |              0.014218 |
+| sealed_warmup_discarded | platform   | propagated-clean     | C_original      |    0.215142 |     0.764431 |       0.592448 |            0.186488 |              0.186939 |
+| sealed_warmup_discarded | platform   | propagated-clean     | C_peer          |    0.213285 |     0.683702 |       0.545139 |            0.147393 |              0.087233 |
+| sealed_warmup_discarded | platform   | propagated-clean     | normal_original |    0.113807 |     1.000000 |       0.949544 |            0.922923 |              0.595147 |
+| sealed_warmup_discarded | platform   | propagated-clean     | normal_peer     |    0.020987 |     0.999783 |       0.467882 |            0.650586 |             -0.005817 |
+| sealed_warmup_discarded | platform   | violation-propagated | C_original      |    0.215142 |     0.512478 |       0.599392 |           -0.002020 |              0.162929 |
+| sealed_warmup_discarded | platform   | violation-propagated | C_peer          |    0.213285 |     0.531467 |       0.552626 |            0.013889 |              0.213277 |
+| sealed_warmup_discarded | platform   | violation-propagated | normal_original |    0.113807 |     0.842231 |       0.997070 |            0.246106 |              1.675283 |
+| sealed_warmup_discarded | platform   | violation-propagated | normal_peer     |    0.020987 |     0.984701 |       1.000000 |            0.468371 |              3.203644 |
+| sealed_warmup_discarded | pulse      | delay-propagated     | C_original      |    0.862319 |     0.622631 |       0.761701 |            0.089398 |              0.706625 |
+| sealed_warmup_discarded | pulse      | delay-propagated     | C_peer          |    0.861201 |     0.621347 |       0.759856 |            0.088535 |              0.699911 |
+| sealed_warmup_discarded | pulse      | delay-propagated     | normal_original |    0.490963 |     0.656702 |       0.893645 |            0.102371 |              0.785130 |
+| sealed_warmup_discarded | pulse      | delay-propagated     | normal_peer     |    0.128055 |     0.692021 |       0.957411 |            0.113448 |              0.848062 |
+| sealed_warmup_discarded | pulse      | propagated-clean     | C_original      |    0.862319 |     0.564815 |       0.652959 |            0.043683 |              0.286703 |
+| sealed_warmup_discarded | pulse      | propagated-clean     | C_peer          |    0.861201 |     0.561777 |       0.641927 |            0.041175 |              0.263858 |
+| sealed_warmup_discarded | pulse      | propagated-clean     | normal_original |    0.490963 |     0.527959 |       0.607187 |            0.016588 |              0.131843 |
+| sealed_warmup_discarded | pulse      | propagated-clean     | normal_peer     |    0.128055 |     0.485804 |       0.480505 |           -0.006507 |             -0.010202 |
+| sealed_warmup_discarded | pulse      | weak-clean           | C_original      |    0.862319 |     0.502875 |       0.506836 |            0.001355 |              0.010480 |
+| sealed_warmup_discarded | pulse      | weak-clean           | C_peer          |    0.861201 |     0.502586 |       0.506348 |            0.001188 |              0.009016 |
+| sealed_warmup_discarded | pulse      | weak-clean           | normal_original |    0.490963 |     0.504268 |       0.517361 |            0.002286 |              0.017608 |
+| sealed_warmup_discarded | pulse      | weak-clean           | normal_peer     |    0.128055 |     0.505263 |       0.557219 |            0.002768 |              0.020729 |

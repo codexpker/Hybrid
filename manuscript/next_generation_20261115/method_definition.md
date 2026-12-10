@@ -6,6 +6,8 @@
 
 三种子公开检测支持 C 在 PSM、SMD 相对完整 MMA 的四项增量，SWaT 保留代价。三种子同版目标比较显示，SMD28 的普通 U 相对 C-Z、同曝光 C-S 与 A-U 均有重复的四指标提升，额外目标数据的 AP 交互为 +0.003439。PSM 的 C-U 优于 A-U，AP 三种子均低于 C-S。SWaT 混合学习随指标取舍。少事件支持仍为 seed2025，SMD 事件收益集中于少数设备。组内均值匹配对照保留多变量信息和组间选择，C 在 SMD 公共检测和固定平台违例上具有增量。原弱变化与额外延迟尚无系统增量。以上结论限于已有开发暴露的目标和机制银行。[最终三组结果与逐机依据](../../docs/experiments/lag_masked/range_restoration/u_repeats/RESULTS.md)
 
+固定 C embedding 的四格进一步区分了可用 peer 与冻结预测器能否利用它。两份同过程银行上，开放 peer 将已知正常生成过程参照的系统延迟 AUC 提高约 0.035，冻结 C 的同权结果近零。原八点弱变化的系统证据仍不足。接收变量条件遮挡的独立开发采用新输出身份，C 的同版目标适配结果保留原身份。[四格诊断](../../docs/experiments/lag_masked/range_restoration/receiver_visibility/DIAGNOSIS.md)
+
 ## 历史版本和研究对照
 
 原 R0 的[完整数学定义](../../docs/experiments/lag_masked/METHOD.md)、[固定训练与评价](../../docs/experiments/lag_masked/PROTOCOL.md)、[结果](../../docs/experiments/lag_masked/RESULTS.md)与[表图](../../docs/experiments/lag_masked/TABLES.md)保留。R0 的 PSM 源检测与事件监督有局部支持，弱变化、独立时频与滞后以及跨域 U/F 优势尚缺证据。4c 保留为历史工作参照。

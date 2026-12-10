@@ -173,6 +173,9 @@ class MaskedDetector(nn.Module):
         one,a=self.view(x,mask,details,**intervention)
         two,b=self.view(x,~mask,details,**intervention)
         recon=torch.where(mask[...,None],one,two)
+        return self.outputs(x, recon, loss, views=(a,b))
+
+    def outputs(self, x, recon, loss, views=()):
         patches=x.transpose(1,2).unflatten(-1,(N,P))
         # Original embeddings exist solely in the loss/score reference AFTER prediction.
         original=self.encoder.patch_embedding(patches)
@@ -180,7 +183,7 @@ class MaskedDetector(nn.Module):
         cosine=F.cosine_similarity(original,predicted,dim=-1,eps=1e-8)
         local=(patches-recon).abs()+(1-cosine)[...,None]
         result={"score":local[:,:,-1,-1].mean(1),"local":local,
-                "reconstruction":recon,"views":(a,b)}
+                "reconstruction":recon,"views":views}
         if loss:
             rec=(patches-recon).square().mean()
             contrast=contrastive_loss(predicted,original,x.shape[0],x.shape[2])

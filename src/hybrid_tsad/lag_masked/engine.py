@@ -39,6 +39,9 @@ def load(path):
     if z.get("model_type")=="retained_increment":
         from .retained_model import RetainedIncrementDetector
         m=RetainedIncrementDetector(MaskedDetector("full")).cuda()
+    elif z.get("model_type")=="receiver_conditioned_range":
+        from .receiver_conditioned import ReceiverConditioned
+        m=ReceiverConditioned().cuda()
     else:m=MaskedDetector(z["arm"],restore_range=z.get("model_type")=="range_restored").cuda()
     m.load_state_dict(z["model"])
     return m,z
@@ -288,7 +291,7 @@ def normal_diagnostic(m,fit,select,dst,micro):
                 rows.append(dict(role=name,count=len(batch),mse=float(o["mse"]),loss=float(o["loss"])))
     write(dst/"normal_diagnostic.json",rows)
 
-def score_target(seed,arm,stage,task,batch=16,intervention=None,update_rule="all",*,experiment=None):
+def score_target(seed,arm,stage,task,batch=16,intervention=None,update_rule="all",*,experiment=None,public_only=False):
     target=Target(task);intervention=intervention or {}
     name=stage+("_"+next(iter(intervention)) if intervention else "")
     dst=(run_root(update_rule)/"banks"/str(seed)/arm/task/name if experiment is None
@@ -303,6 +306,10 @@ def score_target(seed,arm,stage,task,batch=16,intervention=None,update_rule="all
     # Union public/QUERY numeric footprints. Includes QUERY tails cropped out of public axis.
     score_panels=(target.panels if stage in ("Z","N","scratch_N") else
                   {"query":target.panels["query"]})
+    if public_only:
+        if stage != "Z":
+            raise ValueError("The fixed public-only comparison uses frozen Z.")
+        score_panels = {"public": score_panels["public"]}
     lo=min(x[0] for x in score_panels.values());hi=max(x[1] for x in score_panels.values())
     whole=np.empty(hi-lo,dtype="float32")
     with torch.inference_mode():

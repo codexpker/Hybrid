@@ -1,0 +1,79 @@
+{
+  "source_plan": "a518abb8fc3fdaaf2c6e9d8ca8171a4398d4eba1dc72df77063070c2532b17ba",
+  "parent_warm": "29c4e4fe0d23419b308f3ac84ba1ff539570b3953efbbe695968f93e5fcbf199",
+  "reuse_A": "64e48f40ba2fd5002e38bacf6d7bd47c8bd5ab7ba1f7b223f508f50de3d390d5",
+  "frozen_C": "f1a721c7a2c6550aca4008ed382600dc5fbbb1e56335d54ea3a1691d85d7baa0",
+  "checks": [
+    {
+      "reconstruction": 1.0728836059570312e-06,
+      "gradient": 4.470348358154297e-07,
+      "own_hidden_isolation_exact": true
+    },
+    {
+      "reconstruction": 7.152557373046875e-07,
+      "gradient": 7.729977369308472e-08,
+      "own_hidden_isolation_exact": true
+    }
+  ],
+  "train_timing": [
+    {
+      "domain": 0,
+      "channels": 52,
+      "micro_batch": 4,
+      "forward_backward_seconds": 0.151449665989882,
+      "cuda_peak_bytes": 1741569024
+    },
+    {
+      "domain": 1,
+      "channels": 79,
+      "micro_batch": 4,
+      "forward_backward_seconds": 0.23584895332654318,
+      "cuda_peak_bytes": 4047690752
+    }
+  ],
+  "inference": [
+    {
+      "task": "PSM",
+      "model": "C",
+      "channels": 25,
+      "batch": 32,
+      "five_mask_windows_s": 536.1788522367793
+    },
+    {
+      "task": "PSM",
+      "model": "receiver",
+      "channels": 25,
+      "batch": 32,
+      "five_mask_windows_s": 299.3654212235547
+    },
+    {
+      "task": "SWAT",
+      "model": "C",
+      "channels": 31,
+      "batch": 32,
+      "five_mask_windows_s": 436.16057382996496
+    },
+    {
+      "task": "SWAT",
+      "model": "receiver",
+      "channels": 31,
+      "batch": 32,
+      "five_mask_windows_s": 253.56887493375564
+    },
+    {
+      "task": "machine-1-1",
+      "model": "C",
+      "channels": 38,
+      "batch": 32,
+      "five_mask_windows_s": 346.8226575153373
+    },
+    {
+      "task": "machine-1-1",
+      "model": "receiver",
+      "channels": 38,
+      "batch": 32,
+      "five_mask_windows_s": 202.91468940053502
+    }
+  ],
+  "code": "eb9d31857796a8095d5dd4a7114c7065a0eaf47167877e0cb286cf6464b8ace3"
+}

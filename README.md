@@ -1,6 +1,8 @@
 # Hybrid TSAD 独立研究工程
 
-当前固定候选：[滞后对齐分数阶掩码模型](docs/experiments/lag_masked/METHOD.md)。2026年12月7日已完成同一版本的三种子公开、Z/U/S/N/F及固定消融矩阵。[完整判断](docs/experiments/lag_masked/RESULTS.md) · [三组投稿式表图](docs/experiments/lag_masked/TABLES.md) · [复建入口](docs/experiments/lag_masked/REPRODUCTION.md)。PSM源检测及事件监督有可重复局部收益，SMD有指标取舍；稳定弱异常、独立时频/关系/lag贡献与跨域U/F优势尚未建立。固定包结束，不自动替换4c工作参照，不启动下一套模型或新PDF，全部旧资产保留。
+当前研发主模型为[范围恢复的分数阶滞后读取 C](docs/experiments/lag_masked/range_restoration/METHOD.md)。[导师审阅稿与构建入口](manuscript/next_generation_20261115/README.md) · [三种子公开、同版适配与机制结果](docs/experiments/lag_masked/range_restoration/u_repeats/RESULTS.md) · [接收变量可见性诊断与固定修订合同](docs/experiments/lag_masked/range_restoration/receiver_visibility/PROTOCOL.md)。当前证据支持 PSM、SMD 的公共检测增量及 SMD 混合 U 收益。少事件 F 为 seed2025。SWaT 指标代价、PSM 的 U−S 负项及弱变化与额外延迟的系统级缺口仍保留。
+
+原滞后对齐掩码 R0 的[定义](docs/experiments/lag_masked/METHOD.md)、[三组矩阵](docs/experiments/lag_masked/RESULTS.md)、[表图](docs/experiments/lag_masked/TABLES.md)和[复建入口](docs/experiments/lag_masked/REPRODUCTION.md)保留原身份。以下为历史研发记录。
 
 最近完成[冻结权重归因](docs/experiments/lag_masked/attribution/REPORT.md)：SWaT正常N的主要退化发生于新增读取的重构增量，主要不是评分embedding漂移；这不是已训练完成的修复。旧正式矩阵保持，该归因轮没有新增训练或部署版本选择。
 

@@ -1,6 +1,18 @@
-# Detecting short structured departures from normal multivariate propagation
+# Range-restored fractional lag reading for multivariate time-series anomaly detection
 
-[Active manuscript](draft.md) · [Fixed C880 public/U/source-only comparison](../../docs/experiments/source_discrimination/C880_RESULTS.md) · [Live normal-density learning](../../docs/experiments/source_discrimination/METHOD.md) · [Source-only dose supplement](../../docs/experiments/source_discrimination/DOSE_RESULTS.md) · [Source and mixed-learning results](../../docs/experiments/source_discrimination/RESULTS.md) · [Reproduction](../../docs/experiments/source_discrimination/REPRODUCTION.md). The [propagation-consistency draft](draft_propagation_consistency.md), [innovation draft](draft_structured_innovation.md) and [protected parent draft](draft_protected_peer_state.md) retain their original model and result identities.
+[Current C manuscript](draft.md) · [11 December advisor review PDF](range_c_advisor_review.pdf) · [Active method definition](method_definition.md) · [Three experiment groups and device results](../../docs/experiments/lag_masked/range_restoration/u_repeats/RESULTS.md) · [Receiver visibility diagnosis](../../docs/experiments/lag_masked/range_restoration/receiver_visibility/DIAGNOSIS.md).
+
+Build the current draft, its figure files and the advisor PDF from sealed CSVs:
+
+```sh
+python scripts/build_range_c_review.py --output /path/to/review-directory --pdf
+```
+
+The build writes `draft.md`, `figures/` and `range_c_review.pdf`. Use `--refresh-source` to also refresh the tracked Markdown tables and figures. Markdown generation uses pandas, tabulate and matplotlib. PDF generation adds Pandoc and Tectonic.
+
+## Archived manuscripts and builds
+
+The [R/G proxy-classification draft](draft_cross_background_rg_archived.md), the older `draft.tex` and previously generated PDFs keep their historical model identities. The [C880 comparison](../../docs/experiments/source_discrimination/C880_RESULTS.md), [propagation-consistency draft](draft_propagation_consistency.md), [innovation draft](draft_structured_innovation.md), and [protected parent draft](draft_protected_peer_state.md) remain available.
 
 ## Archived history-conditioned TimeRadar
 
@@ -18,7 +30,7 @@ The [review PDF](history_context_review.pdf), [frozen English source](draft_geom
 
 [Formal tables](../../docs/experiments/timeradar_history_formal/TABLES.md) · [Paired evidence](../../docs/experiments/timeradar_history_formal/paired_summary.csv) · [Reproduction and asset access](../../docs/experiments/timeradar_history_formal/REPRODUCTION.md) · [Active schedule](../../docs/research_scope.md)
 
-The provided build entry reconstructs the manuscript tables, architecture, result figures and both PDFs from the repository source and frozen CSVs.
+The historical build below reconstructs the earlier TimeRadar review from its frozen CSVs.
 
 ```bash
 python scripts/build_history_review.py --output /path/to/empty-review-directory --pdf
