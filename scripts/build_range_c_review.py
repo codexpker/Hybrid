@@ -12,6 +12,7 @@ import pandas as pd
 import numpy as np
 import shutil
 from range_c_main_tables import publication_panels, markdown, latex
+from range_c_paper_supplement import WORK
 
 ROOT = Path(__file__).resolve().parents[1]
 DRAFT = ROOT / "manuscript/next_generation_20261115/draft.md"
@@ -187,10 +188,32 @@ def effect_plot(output):
     vector_figure(fig, output, "range_c_adaptation")
 
 
+def repeated_targets():
+    paired = pd.read_csv(WORK/"target_paired_summary.csv")
+    rows = []
+    for d in ("PSM","SWaT","SMD"):
+        at = paired[(paired.domain==d)&(paired.panel=="PUBLIC")].set_index("contrast")
+        init = ["MMA N source init minus random init", "Ours N source init minus random init"]
+        if set(init).issubset(at.index):
+            a,c = at.loc[init,"AP"]
+            rows.append(f"On {d}, changing only the initialization from random to multi-source "
+                        f"changes target-only public AP by {a:+.4f} for complete MMA and {c:+.4f} for the proposed model.")
+        at = paired[(paired.domain==d)&(paired.panel=="QUERY")].set_index("contrast")
+        keys = ["C-F minus C-Z","C-F minus C-normal_support","C-F minus A-F","C-F minus C-scratch_F"]
+        if set(keys).issubset(at.index):
+            z,s,a,r = at.loc[keys,"AP"]
+            rows.append(f"On the fixed {d} event cohort, the proposed F changes QUERY AP by {z:+.4f} "
+                        f"from its own Z, {s:+.4f} from normal support, {a:+.4f} from complete MMA F, "
+                        f"and {r:+.4f} from random-init F.")
+    return ("**Matched initialization and event repeats.** " + " ".join(rows) +
+            " Each reported contrast uses three seeds and the full eligible cohort. "
+            "[Paired four-metric estimates and completion status](../../docs/experiments/lag_masked/range_restoration/paper_completion/STATUS.md)")
+
+
 def document():
     text = DRAFT.read_text(encoding="utf-8")
     for name, body in (("public", public()), ("adaptation", adaptation()), ("structure", structure()),
-                       ("timing", balanced_timing())):
+                       ("timing", balanced_timing()),("target_repeats", repeated_targets())):
         pattern = rf"(<!-- BEGIN GENERATED {name} -->)\n.*?(<!-- END GENERATED {name} -->)"
         text, count = re.subn(pattern, lambda m: f"{m[1]}\n\n{body}\n\n{m[2]}", text, flags=re.DOTALL)
         if count != 1:

@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-11T03:41:44.547929+00:00",
+  "elapsed_wall_hours": 1.096175287299686,
+  "planned_models": 516,
+  "trained": 33,
+  "N_banks": 16,
+  "support_banks": 14,
+  "external_banks": 90,
+  "planned_external": 90,
+  "measured_training_process_hours": 2.1063806948322354,
+  "measured_core_scoring_process_hours": 1.54665031385608,
+  "median_training_seconds": {
+    "A_N": 237.5279998179758,
+    "A_scratch_F": 179.7815360870154,
+    "C_N": 290.0827866040054,
+    "A_F": 179.72628083251766,
+    "A_normal_support": 84.09771630048635,
+    "C_F": 289.0336655229912,
+    "C_normal_support": 100.1341437070223,
+    "C_scratch_F": 288.3760333760001
+  },
+  "median_scoring_seconds_per_window": {
+    "A": 0.0007945808968412582,
+    "C": 0.001798799970647742
+  },
+  "estimated_remaining_wall_hours": 10.493952084499323,
+  "estimate_basis": "Static four-way queue. Median observed fit time per arm/stage and scoring time per window per arm. Includes ongoing jobs at full predicted duration. Extrapolation to SMD throughput is provisional."
+}
