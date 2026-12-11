@@ -29,4 +29,23 @@
 | [DCdetector](https://github.com/DAMO-DI-ML/KDD2023-DCdetector/tree/9d107cae518ef24ee2eb2ad1b92107cdcd09ea10) | 有作者代码。固定补充集合中的关联类由 Anomaly Transformer 覆盖，本次未复现 DCdetector 的双分支对比训练。 |
 | [MTAD-GAT 社区实现](https://github.com/ML4ITS/mtad-gat-pytorch/tree/a3719416527d57e0e364f9b489c5368ade1bc8e7) | 仓库自述为受原论文启发的社区实现；已选作者实现 GDN 覆盖显式变量关系。未把该仓库作为作者原始实验。 |
 
-已有官方 TimeRadar Z 与项目续训 TimeRadar 骨干分列。旧 LEFT 的目标正常父模型、离线可用时间以及 SMD 覆盖与统一 U 有差异。已有外部银行和共同轴审查见[权限及资产记录](../../external_comparison/RESULTS.md)。
+已有官方 TimeRadar Z 与项目续训 TimeRadar 骨干分列。多源 LEFT 的双域及 SMD28 历史银行已恢复。按各任务共同 QUERY 从原分数重算，保留最多 191 点的回顾式可用时间、维度专用权重及不同源训练权限。[补充复核](left/RESULTS.md)。已有外部银行和共同轴审查见[权限及资产记录](../../external_comparison/RESULTS.md)。
+
+
+## 复用身份与已登记范围
+
+| 资产 | 本轮使用方式 | 兼容性及范围 |
+|---|---|---|
+| A/C 三种子 SOURCE SELECT | 直接作为冻结 Z 或预训练初始化 | 读取原 range_restoration、confirmation 权重，按种子匹配；全部保留 |
+| A/C 原三种子 Z/S/U | 原公共及 QUERY 银行 | 原完整 SMD28，评分、遮挡和点轴不变；作为表二主参照 |
+| seed2025 A/C F 与正常支持、C 随机 F | 直接复用 | 原 PSM/SWaT/SMD10 事件与 W192 支持资格；不重新拟合 |
+| 两个新增种子的 F、正常支持及随机 F | 固定 240 步 | 全部从对应 Z 或同架构随机态独立开始；事件和正常支持固定 |
+| seed2025 MMA 随机 F | 补齐旧缺项 | 12 个合格任务，补独立初始化对照 |
+| 旧 MMA/原读取 N | 只作已注明身份的历史参照 | 部分含源重放或不同父模型，不能作为本轮目标单独正常训练 |
+| 新 A/C 目标单独 N | 从源或随机初始化，2,000 步 | 同 FIT/SELECT、曝光、mask、优化器和选权，全部 30 任务、三个种子 |
+| 外部已封存 MMA、TimeRadar、TimeRCD、DADA、LEFT、PCA、CATCH | 从兼容银行复算或直接复用同轴结果 | 各自的训练权限、上下文、归一化与可用时间保留；CATCH 单列覆盖交集 |
+| 多源 LEFT 历史 Z/U | 原银行恢复与 CPU 重算 | 完整三域，含 SMD28；原生 W192 离线分数与当前 C 窗末分数区别见 identity.csv |
+
+逐端点检查使用 range_paper_inventory.py，完全只读。该检查验证源权重、初态参数、优化器起点、所用采样计划与评分摘要，对模型选择和已封存正式分数没有写入作用。
+
+所有新增结果以代码、数据、权重、选权和评分银行身份为准。阶段补充不改变 C 的架构、部署评分或已有正式结果。服务器完成报告进程只在 360 个正常训练、156 个少事件补项和 90 个外部端点均得到指标后生成完整分母的最终表，日志位于 results/lag_masked_range_paper_v1/logs/reporting.log。其输出保留在同一运行目录的 reporting 子目录，桌面端入口 scripts/finalize_range_c_paper.py 负责随后同步和构建稿件。

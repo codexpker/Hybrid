@@ -5,6 +5,7 @@ import subprocess
 
 import pandas as pd
 from range_c_paper_supplement import collect
+from range_c_left_tables import panels as left_panels
 
 ROOT = Path(__file__).resolve().parents[1]
 TABLES = ROOT / "docs/experiments/lag_masked/range_restoration/u_repeats/tables"
@@ -75,12 +76,15 @@ def publication_panels():
     new_public,new_query,_ = collect()
     first=pd.concat([first,pd.DataFrame(new_public)],ignore_index=True)
     second=pd.concat([second,pd.DataFrame(new_query)],ignore_index=True)
+    left=left_panels()
+    if not left.empty:
+        second=pd.concat([second,left],ignore_index=True)
     return first, second, structure
 
 
 NOTES = (
     "All metrics increase with performance. Main-axis ranks are within each permission panel; the CATCH panel uses its own intersection. PSM and SWaT each contribute one entity, SMD 28. Mean and sample SD appear where repeated. Window, score availability and scaling permissions are given in the full-precision CSV and the manuscript.",
-    "All scores use isolated QUERY. Z/S/U use three seeds and all 28 SMD devices. The separate seed-2025 support panel uses PSM, SWaT and the ten predetermined eligible SMD devices. Missing cells are unavailable under this protocol. The archived N diagnostic uses source replay and is distinct from the target-only initialization factorial.",
+    "All scores use isolated QUERY. Main Z/S/U uses three seeds and all 28 SMD devices; F panels use the ten predetermined eligible SMD devices. New repeated panels appear only with complete cohort coverage. The archived N diagnostic includes source replay, while the target-only initialization factorial has none. The separate LEFT panel is seed 2025 on common time indices; its retrospective W192 scores can arrive 191 samples after a point, and its source pools, model widths and exposure differ. All entries and denominators are recorded in the long CSV.",
     "Each entry is the mean and sample SD across three paired training seeds with the same source optimizer, inputs and scoring. SMD aggregates all 28 devices equally within each seed. Matched differences and per-device results are stored with the source registries.",
 )
 TITLES = ("Public comparison by training permission", "Target adaptation on isolated QUERY",

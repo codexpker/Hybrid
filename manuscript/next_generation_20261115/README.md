@@ -2,6 +2,8 @@
 
 [Current C manuscript](draft.md) · [Unified advisor review PDF](lag_aligned_frft_unified_review.pdf) · [Publication tables and real-event analysis](../../docs/experiments/lag_masked/range_restoration/paper_completion/RESULTS.md) · [One-page contribution summary](CONTRIBUTIONS.md) · [Active method definition](method_definition.md) · [Three experiment groups and device results](../../docs/experiments/lag_masked/range_restoration/u_repeats/RESULTS.md) · [Balanced timing diagnosis](../../docs/experiments/lag_masked/range_restoration/propagation_timing/RESULTS.md) · [Receiver visibility diagnosis](../../docs/experiments/lag_masked/range_restoration/receiver_visibility/DIAGNOSIS.md).
 
+[Matched target-normal initialization and fixed-event repeats](../../docs/experiments/lag_masked/range_restoration/paper_completion/STATUS.md) · [Recovered multi-source LEFT adaptation](../../docs/experiments/lag_masked/range_restoration/paper_completion/left/RESULTS.md) · [Current scientific judgment](../../docs/experiments/lag_masked/range_restoration/paper_completion/JUDGMENT.md).
+
 Build the current draft, its figure files and the advisor PDF from sealed CSVs:
 
 ```sh

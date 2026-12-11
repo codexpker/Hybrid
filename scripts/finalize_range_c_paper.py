@@ -56,8 +56,13 @@ def sync(host, expected, publish):
         if ref!=expected:
             raise RuntimeError("Remote advanced; complete snapshot retained at "+str(snapshot))
     shutil.copy2(snapshot,ROOT/WORK/"entity.csv")
+    remote_command="cd /home/a312/tsad_research && OMP_NUM_THREADS=1 PYTHONPATH=tmp/native_fraction/src /home/a312/miniconda3/envs/pytorch/bin/python -m hybrid_tsad.lag_masked.range_paper_inventory"
+    run(["ssh","-o","BatchMode=yes",host,remote_command])
+    run(["scp","-q",host+":"+REMOTE_ROOT+"/asset_inventory.csv",str(ROOT/WORK/"asset_inventory.csv")])
     run([sys.executable,"-X","utf8","scripts/range_c_paper_status.py","--require-complete"])
+    run([sys.executable,"-X","utf8","scripts/range_c_left_tables.py"])
     run([sys.executable,"-X","utf8","scripts/range_c_main_tables.py",str(WORK/"tables"),"--pdf"])
+    run([sys.executable,"-X","utf8","scripts/range_c_paper_judgment.py"])
     run([sys.executable,"-X","utf8","scripts/build_range_c_review.py","--refresh-source","--pdf","--output",str(temp)])
     shutil.copy2(temp/"range_c_review.pdf",ROOT/DOC)
     # Include the final measured cost of the project queue.
