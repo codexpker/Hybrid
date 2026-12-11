@@ -97,7 +97,7 @@ def normal_error(x, perm, lag):
     return np.abs(x[:, -1] - reference)
 
 
-def localize_history(x, visible, receiver, sender, lag):
+def localize_history(x, visible, receiver, sender, lag, *, scores=False):
     proposals = []
     support = None
     for candidate, shift in itertools.product(range(x.shape[-1]), LAGS):
@@ -111,12 +111,14 @@ def localize_history(x, visible, receiver, sender, lag):
         if len(a) >= 16 and a.std() > 0 and b.std() > 0:
             proposals.append((abs(np.corrcoef(a,b)[0,1]), candidate, shift))
     proposals.sort(key=lambda t: (-t[0], t[1], t[2]))
+    if scores:
+        return {(c, l): corr for corr, c, l in proposals}
     rank = next((i for i, (_, c, l) in enumerate(proposals, 1) if (c,l)==(sender,lag)), None)
     return rank, support, len(proposals)
 
 
 @torch.inference_mode()
-def locate(model, normal, perm, lag):
+def locate(model, normal, perm, lag, *, common_audit=False):
     """History and attention evaluated in the same receiver-hidden clean view."""
     rows = []
     for start in range(0, len(normal), 16):
@@ -156,15 +158,41 @@ def locate(model, normal, perm, lag):
             global_rank = 1 + lower.sum(1) + .5*(tied.sum(1)-1)
             sender_rank = 1 + ((same>value[:,None]) & same_legal).sum(1) + .5*(((same==value[:,None]) & same_legal).sum(1)-1)
             numeric = torch.stack((allowed,value,global_rank,sender_rank,shared_spread),dim=1).cpu().numpy()
+            if common_audit:
+                weights = weighted.cpu().numpy()
+                valid = legal[:,0].cpu().numpy()
             patches = fixed.cpu().numpy()
             for row, (s,r) in enumerate(zip(send,receive,strict=True)):
                 seen = np.repeat(patches != patches[r,-1],P,axis=-1)
                 history_rank, pairs, n = localize_history(normal[start+row],seen,r,s,lag)
                 is_legal, mass, all_rank, lag_rank, spread = numeric[row]
-                rows.append(dict(record=start+row,mask=ordinal,legal=bool(is_legal),
+                record = dict(record=start+row,mask=ordinal,legal=bool(is_legal),
                     complete_lag_point=bool(seen[s,W-1-lag]),history_pairs=pairs,history_candidates=n,
                     history_rank=history_rank,attention_mass=mass,attention_rank=all_rank if is_legal else None,
-                    attention_same_sender_lag_rank=lag_rank if is_legal else None,shared_context_spread=spread))
+                    attention_same_sender_lag_rank=lag_rank if is_legal else None,shared_context_spread=spread)
+                if common_audit:
+                    candidate = (s,lag)
+                    history = localize_history(normal[start+row],seen,r,s,lag,scores=True)
+                    all_weights = {(c,l): float(weights[row,j])
+                                   for j,(c,l) in enumerate(itertools.product(range(a.shape[-1]),LAGS))
+                                   if c != r and valid[row,j]}
+                    common = history.keys() & all_weights.keys()
+                    within_sender = {k for k in common if k[0] == s}
+                    def rank(values, keys):
+                        if candidate not in keys:
+                            return None
+                        reference = values[candidate]
+                        return 1+sum(values[k]>reference for k in keys)+.5*sum(
+                            values[k]==reference for k in keys if k!=candidate)
+                    record.update(legal_nonself=len(all_weights), common_candidates=len(common),
+                        sender_common_candidates=len(within_sender),
+                        attention_legal_nonself_rank=rank(all_weights,all_weights),
+                        attention_sender_legal_rank=rank(all_weights,{k for k in all_weights if k[0]==s}),
+                        history_common_rank=rank(history,common),
+                        attention_common_rank=rank(all_weights,common),
+                        history_sender_common_rank=rank(history,within_sender),
+                        attention_sender_common_rank=rank(all_weights,within_sender))
+                rows.append(record)
     return rows
 
 
@@ -236,9 +264,36 @@ def run(shard, analytic_only=False):
           scores=len(scores),localization=len(diagnostics),mask_pairs=5,tolerance=TOL))
 
 
+def audit_localization():
+    from .engine import configure, load
+    from .range_confirmation import ConfirmationRun
+    from .range_restoration import RUN
+    from ..native_fraction.receiver_probe import generate
+
+    configure(2025)
+    rows = []
+    for seed in SEEDS:
+        run = RUN if seed == 2025 else ConfirmationRun(seed)
+        model,_ = load(run.checkpoint("C","Z"))
+        model.eval()
+        for bank, base, _ in BANKS:
+            for lag,noise in CONDITIONS:
+                clean = np.stack([generate(base+j,lag,noise,n=384)[0][-W:] for j in range(RECORDS)])
+                perm = np.stack([normal_permutation(base+j,lag,noise) for j in range(RECORDS)])
+                rows.extend(dict(seed=seed,bank=bank,lag=lag,noise=noise,**row)
+                            for row in locate(model,clean,perm,lag,common_audit=True))
+    root = ROOT / "common_candidates"
+    root.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_csv(root/"records.csv.gz",index=False,compression={"method":"gzip","mtime":0})
+
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--shard",type=int,default=0,choices=range(4))
     parser.add_argument("--analytic-only",action="store_true")
+    parser.add_argument("--common-candidates",action="store_true")
     args = parser.parse_args()
-    run(args.shard, args.analytic_only)
+    if args.common_candidates:
+        audit_localization()
+    else:
+        run(args.shard, args.analytic_only)

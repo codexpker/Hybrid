@@ -9,6 +9,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
+import numpy as np
+import shutil
+from range_c_main_tables import publication_panels, markdown, latex
 
 ROOT = Path(__file__).resolve().parents[1]
 DRAFT = ROOT / "manuscript/next_generation_20261115/draft.md"
@@ -37,58 +40,14 @@ def columns(data, metadata, metrics=METRICS):
 
 
 def public():
-    frame = load("table1_original").replace({"domain": {"SWAT": "SWaT"}})
-    source = frame[frame.model.isin(list(MODELS)[:2])]
-    pretrained = frame[frame.model.isin(("TimeRadar (official pretrained)", "TimeRCD", "DADA"))]
-    normal = frame[frame.model.isin(("PCA", "LEFT"))]
-    overlap = load("table1_CATCH_common").replace({"domain": {"SWAT": "SWaT"}})
-    overlap = overlap[overlap.model.isin(("Complete range-restored reading", "CATCH"))]
-    panels = (
-        ("Normal source training, original public axis", source),
-        ("Frozen external pretraining, original public axis", pretrained),
-        ("Target-normal training, original public axis", normal),
-        ("CATCH coverage intersection, separate public axis", overlap),
-    )
-    rendered = []
-    for title, part in panels:
-        x = part.assign(model=part.model.replace(MODELS)).sort_values(["domain", "model"])
-        if title.startswith("CATCH"):
-            x["Permission"] = x.model.map({"CATCH": "Target normal",
-                                         "Proposed": "Normal source"})
-        metadata = ("Data", "Method", "Units")
-        if title.startswith("CATCH"):
-            metadata += ("Permission",)
-        x = x.rename(columns={"domain": "Data", "model": "Method", "entities": "Units"})
-        rendered.append(f"**{title}**\n\n" + columns(x, metadata))
-    return ("<!-- TABLE PAGE -->\n\n**Table 1a. Public detection by training permission.**\n\n"
-            + "\n\n".join(rendered[:3])
-            + "\n\n<!-- TABLE PAGE -->\n\n**Table 1b. CATCH common-axis comparison.**\n\n"
-            + rendered[3])
+    return markdown(publication_panels()[0], 1)
 
 
 def adaptation():
-    zsu = load("table2_original").replace({"domain": {"SWAT": "SWaT"}})
-    zsu = zsu.sort_values(["domain", "arm", "mode"]).rename(columns={
-        "domain": "Data", "arm": "Model", "mode": "Setting", "devices": "Units"})
-    zsu["Model"] = zsu.Model.replace({"A":"MMA","C":"Proposed"})
-    f = load("table2_query_seed2025")
-    f = f[f.arm.eq("C") & ~f.cohort.eq("SMD28") & f["mode"].isin(
-        ("N", "Z", "S", "U", "F", "normal_support", "scratch_F"))].copy()
-    f["cohort"] = f.cohort.replace({"SMD10": "SMD"})
-    f["mode"] = f["mode"].replace({"normal_support": "Normal support", "scratch_F": "Random-init F"})
-    f = f.rename(columns={"cohort": "Data", "mode": "Setting", "devices": "Units"})
-    return ("<!-- TABLE PAGE -->\n\n**Table 2. Same-QUERY Z/S/U, three paired seeds.**\n\n" + columns(zsu, ("Data", "Model", "Setting", "Units")) +
-            "\n\n**Few-shot cohort and known-normal diagnostic, seed 2025.**\n\n" +
-            columns(f, ("Data", "Setting", "Units")))
+    return markdown(publication_panels()[1], 2)
 
 
 def structure():
-    x = load("table3_structure_original").replace({"domain": {"SWAT": "SWaT"}})
-    x["contrast"] = x.contrast.replace({
-        "C minus A": "C − MMA", "C minus B": "C − add", "C minus D": "C − time",
-        "C minus E": "C − Fourier", "C minus F": "C − self", "C minus G": "C − lag 0",
-        "C minus group mean": "C − group mean"})
-    x = x.rename(columns={"domain": "Data", "contrast": "Source-matched contrast"})
     m = load("table3_mechanisms").query("arm in ['A','C','group_mean'] and unit=='system'").copy()
     m["comparison"] = (m.scenario + " " + m.comparison).map({
         "platform propagated-clean": "Legitimate platform vs. clean",
@@ -99,8 +58,7 @@ def structure():
     assert m.comparison.notna().all()
     m = m.replace({"arm": {"A": "MMA", "C": "Proposed", "group_mean": "Group mean"}}).rename(
         columns={"comparison": "System comparison", "arm": "Method"})
-    return ("<!-- TABLE PAGE -->\n\n**Table 3. Source-matched structural controls and system mechanism checks.**\n\n" +
-            columns(x, ("Data", "Source-matched contrast")) + "\n\n**Original fixed mechanism records**\n\n" +
+    return (markdown(publication_panels()[2], 3) + "\n\n**Original fixed mechanism records**\n\n" +
             columns(m, ("System comparison", "Method"), ("AUC",)))
 
 
@@ -139,30 +97,54 @@ def vector_figure(fig, output, name):
 
 
 def architecture(output):
-    fig, ax = plt.subplots(figsize=(11.2, 5.3))
-    ax.set(xlim=(0, 11.2), ylim=(0, 5.3))
-    ax.axis("off")
-    def box(x, y, label, color):
-        ax.text(x, y, label, ha="center", va="center", fontsize=9, color="#142636",
-                bbox={"boxstyle": "round,pad=.45", "facecolor": color, "edgecolor": "#82a0ad"})
-    def arrow(a, b):
-        ax.annotate("", b, a, arrowprops={"arrowstyle": "->", "color": "#315568", "lw": 1.1})
-    box(1.05, 3.62, "Arrived window\n192 samples × channels", "#f2f5f8")
-    box(3.00, 3.62, "Complementary masks\n6 / 12 patches per channel", "#f2f5f8")
-    box(5.35, 4.55, "Shared MMA encoder\nVisible-view embeddings", "#dcecf2")
-    box(5.35, 2.70, "Visible lag slices\nOriginal time axis", "#e4f0e8")
-    box(7.35, 2.70, "Common patch order\nDiscrete FrFT bands", "#e4f0e8")
-    box(7.78, 4.55, "Receiver query and masked\nsender × lag attention", "#dcecf2")
-    box(10.12, 4.55, "Range restoration\nShared reconstruction head", "#dcecf2")
-    box(9.73, 2.70, "Merge masked predictions\nOne estimate per position", "#f2f5f8")
-    box(4.1, .82, "Absolute endpoint residual\nOriginal and predicted patch cosine", "#f2f5f8")
-    box(8.75, .82, "Mean over channels\nand five mask pairs", "#f2f5f8")
-    for a, b in [((1.98,3.62),(2.09,3.62)), ((4.0,3.79),(4.64,4.40)), ((4.0,3.45),(4.67,2.87)),
-                 ((6.2,2.70),(6.47,2.70)), ((6.24,4.55),(6.85,4.55)), ((5.8,4.33),(7.04,2.93)),
-                 ((7.77,2.93),(7.78,4.32)), ((8.76,4.55),(9.1,4.55)),
-                 ((10.12,4.32),(9.81,2.94)), ((8.82,2.53),(4.87,1.05)), ((1.05,3.40),(3.34,1.05)),
-                 ((5.4,.82),(7.72,.82))]:
-        arrow(a, b)
+    fig, axes = plt.subplots(2, 3, figsize=(13, 6.7), layout="constrained")
+    ax, lag, bands, kv, restore, score = axes.flat
+    blue, teal, orange = "#356a85", "#1e847c", "#c85d37"
+    t = np.arange(192)
+    x = np.array([.6*np.sin((t-6*c)/11)+.23*np.cos(t/4+c) for c in range(3)])
+    for c,row in enumerate(x):
+        hide=np.roll(np.repeat([0,1,1,0,0,1,0,1,1,0,1,0],16),16*c).astype(bool)
+        ax.plot(t,2*c+row,color="#c4cdd2",lw=1)
+        ax.plot(t,np.where(hide,np.nan,2*c+row),color=blue,lw=1.6)
+    ax.set(title="1   Complementary patch views",xlim=(0,192),yticks=[0,2,4],
+           yticklabels=["c1","c2","c3"],xlabel="Sample in W192 (gray = hidden in this view)")
+    for i, offset in enumerate([0,4,16,32]):
+        ix=144-offset+np.arange(16)
+        lag.plot(t,1.5*i+x[1]*.55,color="#c4cdd2",lw=.8)
+        lag.plot(ix,1.5*i+x[1,ix]*.55,color=teal,lw=3)
+    lag.set(title="2   Align sender on sample axis",xlim=(100,163),yticks=np.arange(4)*1.5,
+            yticklabels=["lag 0","lag 4","lag 16","lag 32"],xlabel="Visible samples from each 16-point slice")
+    ix=np.arange(16)
+    bands.bar(ix-.18,np.cos(ix/3),width=.36,color=blue,label="Real")
+    bands.bar(ix+.18,np.sin(ix/3),width=.36,color=orange,label="Imaginary")
+    for k in [3.5,7.5,11.5]: bands.axvline(k,color="#999",ls=":",lw=.7)
+    bands.legend(fontsize=7,loc="lower left",ncol=2)
+    bands.set(title="3   Shared fractional coordinate",xlabel="Four bands at the patch's learned order",
+              yticks=[],xticks=[1.5,5.5,9.5,13.5],xticklabels=["1","2","3","4"])
+    att=np.array([[.07,.1,.26,.4,np.nan,.09,.04],[.24,.08,np.nan,.14,.16,.22,.11],
+                  [np.nan,.25,.15,.15,.1,.1,.2]])
+    kv.imshow(att/np.nansum(att),aspect="auto",cmap="Blues",interpolation="nearest")
+    kv.set(title="4   Receiver Q × sender K",xlabel="Lag • blank = unavailable",ylabel="Weights on V",
+           xticks=np.arange(7),xticklabels=["0","1","2","4","8","16","32"],yticks=[0,1,2],
+           yticklabels=["sender 1","sender 2","sender 3"])
+    angle=np.linspace(0,2*np.pi,200)
+    restore.plot(np.cos(angle),np.sin(angle),":",lw=1,color="#89959b")
+    for vec,label,col in [((.8,.6),"e",blue),((1.55,.5),"e+r",orange),((.952,.307),"h",teal)]:
+        restore.annotate("",vec,(0,0),arrowprops=dict(arrowstyle="-|>",color=col,lw=2))
+        restore.text(vec[0]+.03,vec[1]+.04,label,color=col)
+    restore.set(title="5   Restore encoder scale",aspect="equal",xlim=(-1.12,1.95),ylim=(-1.12,1.12),
+                xlabel="Head reads h along the updated direction",xticks=[],yticks=[])
+    ix=np.arange(144,192)
+    score.plot(ix,x[0,ix],label="Observed",color=blue)
+    prediction=x[0,ix]-.12*np.cos(ix/6)-.6*np.exp(-((ix-190)/4)**2)
+    score.plot(ix,prediction,"--",label="Stitched prediction",color=teal)
+    score.vlines(191,x[0,-1],prediction[-1],color=orange,lw=3)
+    score.set(title="6   Window-end detection",xlabel="|residual| + patch cosine deviation",yticks=[])
+    score.legend(fontsize=7,loc="upper left")
+    for a in axes.flat:
+        a.title.set_fontsize(11)
+        a.spines[["top","right"]].set_visible(False)
+        a.tick_params(labelsize=8)
     vector_figure(fig, output, "range_c_architecture")
 
 
@@ -240,6 +222,9 @@ def main():
         target = (DRAFT.parent / href).resolve()
         if not target.exists():
             raise FileNotFoundError(target)
+        if target.suffix == ".png":
+            shutil.copy2(target, figures/target.name)
+            return f"[{label}](figures/{target.name})"
         return f"[{label}](https://github.com/codexpker/Hybrid/blob/codex/latest/{target.relative_to(ROOT).as_posix()})"
     built = re.sub(r"\[([^\]\n]+)\]\(([^\n)]+)\)", portable, text)
     path = output / "draft.md"
@@ -247,10 +232,25 @@ def main():
     if args.pdf:
         printable = built.replace("<!-- TABLE PAGE -->", "\\clearpage")
         printable = re.sub(r"(figures/range_c_[a-z]+)\.svg",r"\1.pdf",printable)
+        for number,(name,frame) in enumerate(zip(("public","adaptation","structure"),publication_panels()),1):
+            pattern = rf"(<!-- BEGIN GENERATED {name} -->).*?(?=\*\*Original fixed mechanism records\*\*|<!-- END GENERATED {name} -->)"
+            fence = chr(96)*3
+            block = "\n\n"+fence+"{=latex}\n\\clearpage\\noindent\\rotatebox{90}{\\begin{minipage}{0.96\\textheight}\n"+latex(frame,number)+"\\end{minipage}}\\clearpage\n"+fence+"\n\n"
+            printable = re.sub(pattern,lambda m:m[1]+block,printable,flags=re.DOTALL)
+        (output/"tables.sty.tex").write_text(r"\usepackage{booktabs,graphicx}",encoding="utf-8")
         (output/"draft.print.md").write_text(printable,encoding="utf-8")
         subprocess.run(["pandoc", "draft.print.md", "--pdf-engine=tectonic", "--citeproc",
-                        "--bibliography",str(DRAFT.parent/"references.bib"),"-V","geometry:margin=0.68in",
+                        "-H","tables.sty.tex","--bibliography",str(DRAFT.parent/"references.bib"),"-V","geometry:margin=0.68in",
                         "-V","fontsize=10pt","-o","range_c_review.pdf"],cwd=output,check=True)
+        import fitz
+        paper = output/"range_c_review.pdf"
+        with fitz.open(paper) as pdf:
+            for page in pdf:
+                # The three tabular pages alone use the rotated minipage above.
+                if page.get_text().lstrip().startswith(("Table 1. Public comparison by", "Table 2. Target adaptation on", "Table 3. Absolute structural")):
+                    page.set_rotation(90)
+            pdf.save(output/"oriented.pdf",garbage=3,deflate=True)
+        (output/"oriented.pdf").replace(paper)
 
 
 if __name__ == "__main__":

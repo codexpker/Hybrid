@@ -36,7 +36,7 @@ We use $W=192$, patch length $P=16$, and $M=W/P=12$ patches. For each draw, $m_{
 
 Each view's shared encoder is the complete MMA 16-to-64 patch projection followed by three common-channel patch/feature Mixer layers. The parameters are shared across variables and channel counts, without dataset or sensor identity parameters. Let $e_{c,p}$ be its 64-dimensional output at channel $c$ and patch $p$.
 
-![Architecture of the proposed detector. Each view independently constructs its physically aligned, visible sender tokens. Complementary predictions are joined before reducing reconstruction evidence to the endpoint score.](figures/range_c_architecture.svg)
+![Architecture of the proposed detector. Schematic traces, coefficients and attention weights illustrate the operations. Each view independently constructs its physically aligned, visible sender tokens. Complementary predictions are joined before reducing reconstruction evidence to the endpoint score.](figures/range_c_architecture.svg)
 
 ### 4.2 A common fractional coordinate for physically aligned observations
 
@@ -88,7 +88,7 @@ The objectives average over windows. Original hidden samples enter only after pr
 
 Source pretraining uses equal weights on normal TEP and HAI. Each seed first learns a common MMA warm start, followed by matched 4,000-step continuations. AdamW uses a source learning rate of $10^{-3}$, weight decay $10^{-4}$, and gradient norm clipping at 1. Z freezes the normal SOURCE SELECT checkpoint, selected at step 0 and every 200 steps on the balanced normal objective. Ties retain the earlier point.
 
-For mixed unlabeled use, $L_U=L_T+\tfrac12L_{\mathrm{TEP}}+\tfrac12L_{\mathrm{HAI}}$. The target term is the same reconstruction objective on mixed U-FIT windows. Source-only S uses the identical source indices, masks, weights, and optimizer rule with the target term removed. Both use 2,000 steps and learning rate $10^{-4}$. N uses known-normal target FIT with the source replay retained. These permissions are distinct.
+For mixed unlabeled use, $L_U=L_T+\tfrac12L_{\mathrm{TEP}}+\tfrac12L_{\mathrm{HAI}}$. The target term is the same reconstruction objective on mixed U-FIT windows. Source-only S uses the identical source indices, masks, weights, and optimizer rule with the target term removed. Both use 2,000 steps and learning rate $10^{-4}$. The archived N diagnostic updates on known-normal target FIT with source replay. A separate initialization experiment trains only on known-normal target FIT from either random weights or the source checkpoint. It holds target exposure and the normal SELECT rule fixed and gives both initializations zero source replay.
 
 Few-shot F uses $L_F=L_{\mathrm{normal\ support}}+\tfrac12 L_\mathrm{TEP}+\tfrac12 L_\mathrm{HAI}+L_\mathrm{rank}$. For a support event window $X_i^+$ and matched normal $X_i^-$,
 $$
@@ -116,64 +116,63 @@ Table 1 reports absolute performance and separates source-trained, pretrained, a
 
 <!-- BEGIN GENERATED public -->
 
-<!-- TABLE PAGE -->
+**Table 1. Public comparison by training permission.**
 
-**Table 1a. Public detection by training permission.**
+All metrics increase with performance. Main-axis ranks are within each permission panel; the CATCH panel uses its own intersection. PSM and SWaT each contribute one entity, SMD 28. Mean and sample SD appear where repeated. Window, score availability and scaling permissions are given in the full-precision CSV and the manuscript.
 
-**Normal source training, original public axis**
+**Project multi-source, frozen**
 
-| Data   | Method       | Units   | AP              | ROC-AUC         | VUS-PR          | VUS-ROC         |
-|:-------|:-------------|:--------|:----------------|:----------------|:----------------|:----------------|
-| PSM    | Complete MMA | 1       | 0.4424 ± 0.0036 | 0.6156 ± 0.0055 | 0.4789 ± 0.0038 | 0.6565 ± 0.0047 |
-| PSM    | Proposed     | 1       | 0.4851 ± 0.0014 | 0.6527 ± 0.0033 | 0.5270 ± 0.0040 | 0.6957 ± 0.0026 |
-| SMD    | Complete MMA | 28      | 0.4542 ± 0.0008 | 0.8403 ± 0.0005 | 0.4867 ± 0.0016 | 0.8962 ± 0.0004 |
-| SMD    | Proposed     | 28      | 0.4774 ± 0.0027 | 0.8617 ± 0.0025 | 0.5177 ± 0.0036 | 0.9120 ± 0.0024 |
-| SWaT   | Complete MMA | 1       | 0.7193 ± 0.0017 | 0.8176 ± 0.0017 | 0.5211 ± 0.0091 | 0.7101 ± 0.0076 |
-| SWaT   | Proposed     | 1       | 0.7173 ± 0.0043 | 0.8176 ± 0.0061 | 0.4939 ± 0.0067 | 0.6770 ± 0.0078 |
+| Method   | PSM AP                 | PSM ROC-AUC            | PSM VUS-PR             | PSM VUS-ROC            | SWaT AP                | SWaT ROC-AUC        | SWaT VUS-PR            | SWaT VUS-ROC           | SMD AP                 | SMD ROC-AUC            | SMD VUS-PR             | SMD VUS-ROC            |
+|:---------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:--------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|
+| MMA      | <u>0.4424 ± 0.0036</u> | <u>0.6156 ± 0.0055</u> | <u>0.4789 ± 0.0038</u> | <u>0.6565 ± 0.0047</u> | **0.7193 ± 0.0017**    | **0.8176 ± 0.0017** | **0.5211 ± 0.0091**    | **0.7101 ± 0.0076**    | <u>0.4542 ± 0.0008</u> | <u>0.8403 ± 0.0005</u> | <u>0.4867 ± 0.0016</u> | <u>0.8962 ± 0.0004</u> |
+| Ours     | **0.4851 ± 0.0014**    | **0.6527 ± 0.0033**    | **0.5270 ± 0.0040**    | **0.6957 ± 0.0026**    | <u>0.7173 ± 0.0043</u> | **0.8176 ± 0.0061** | <u>0.4939 ± 0.0067</u> | <u>0.6770 ± 0.0078</u> | **0.4774 ± 0.0027**    | **0.8617 ± 0.0025**    | **0.5177 ± 0.0036**    | **0.9120 ± 0.0024**    |
 
-**Frozen external pretraining, original public axis**
+**External pretrained, frozen**
 
-| Data   | Method    | Units   | AP     | ROC-AUC   | VUS-PR   | VUS-ROC   |
-|:-------|:----------|:--------|:-------|:----------|:---------|:----------|
-| PSM    | DADA      | 1       | 0.3966 | 0.6041    | 0.4405   | 0.6512    |
-| PSM    | TimeRCD   | 1       | 0.3032 | 0.4765    | 0.3499   | 0.5323    |
-| PSM    | TimeRadar | 1       | 0.4941 | 0.7147    | 0.4624   | 0.6541    |
-| SMD    | DADA      | 28      | 0.4152 | 0.8503    | 0.4756   | 0.8987    |
-| SMD    | TimeRCD   | 28      | 0.4740 | 0.8592    | 0.5169   | 0.9094    |
-| SMD    | TimeRadar | 28      | 0.4450 | 0.8119    | 0.4674   | 0.8688    |
-| SWaT   | DADA      | 1       | 0.5078 | 0.7993    | 0.4349   | 0.7648    |
-| SWaT   | TimeRCD   | 1       | 0.2174 | 0.6765    | 0.2089   | 0.6409    |
-| SWaT   | TimeRadar | 1       | 0.7342 | 0.8396    | 0.4755   | 0.6714    |
+| Method    | PSM AP        | PSM ROC-AUC   | PSM VUS-PR    | PSM VUS-ROC   | SWaT AP       | SWaT ROC-AUC   | SWaT VUS-PR   | SWaT VUS-ROC   | SMD AP        | SMD ROC-AUC   | SMD VUS-PR    | SMD VUS-ROC   |
+|:----------|:--------------|:--------------|:--------------|:--------------|:--------------|:---------------|:--------------|:---------------|:--------------|:--------------|:--------------|:--------------|
+| DADA      | <u>0.3966</u> | <u>0.6041</u> | <u>0.4405</u> | <u>0.6512</u> | <u>0.5078</u> | <u>0.7993</u>  | <u>0.4349</u> | **0.7648**     | 0.4152        | <u>0.8503</u> | <u>0.4756</u> | <u>0.8987</u> |
+| TimeRCD   | 0.3032        | 0.4765        | 0.3499        | 0.5323        | 0.2174        | 0.6765         | 0.2089        | 0.6409         | **0.4740**    | **0.8592**    | **0.5169**    | **0.9094**    |
+| TimeRadar | **0.4941**    | **0.7147**    | **0.4624**    | **0.6541**    | **0.7342**    | **0.8396**     | **0.4755**    | <u>0.6714</u>  | <u>0.4450</u> | 0.8119        | 0.4674        | 0.8688        |
 
-**Target-normal training, original public axis**
+**Target-normal training**
 
-| Data   | Method   | Units   | AP     | ROC-AUC   | VUS-PR   | VUS-ROC   |
-|:-------|:---------|:--------|:-------|:----------|:---------|:----------|
-| PSM    | LEFT     | 1       | 0.5774 | 0.7754    | 0.5746   | 0.7849    |
-| PSM    | PCA      | 1       | 0.5347 | 0.7920    | 0.5292   | 0.7657    |
-| SMD    | LEFT     | 28      | 0.4993 | 0.8776    | 0.5426   | 0.9173    |
-| SMD    | PCA      | 28      | 0.3729 | 0.7387    | 0.3761   | 0.8091    |
-| SWaT   | LEFT     | 1       | 0.5439 | 0.8207    | 0.5347   | 0.8091    |
-| SWaT   | PCA      | 1       | 0.7144 | 0.8118    | 0.3501   | 0.5455    |
+| Method              | PSM AP        | PSM ROC-AUC   | PSM VUS-PR    | PSM VUS-ROC   | SWaT AP       | SWaT ROC-AUC   | SWaT VUS-PR   | SWaT VUS-ROC   | SMD AP        | SMD ROC-AUC   | SMD VUS-PR    | SMD VUS-ROC   |
+|:--------------------|:--------------|:--------------|:--------------|:--------------|:--------------|:---------------|:--------------|:---------------|:--------------|:--------------|:--------------|:--------------|
+| LEFT                | **0.5774**    | <u>0.7754</u> | **0.5746**    | **0.7849**    | <u>0.5439</u> | **0.8207**     | **0.5347**    | **0.8091**     | **0.4993**    | **0.8776**    | **0.5426**    | **0.9173**    |
+| PCA                 | <u>0.5347</u> | **0.7920**    | <u>0.5292</u> | <u>0.7657</u> | **0.7144**    | <u>0.8118</u>  | <u>0.3501</u> | <u>0.5455</u>  | 0.3729        | 0.7387        | 0.3761        | 0.8091        |
+| Anomaly Transformer | 0.2808        | 0.4993        | 0.3067        | 0.5066        | 0.1225        | 0.4824         | 0.1193        | 0.4874         | 0.0515        | 0.5035        | 0.0662        | 0.5161        |
+| GDN                 | 0.4156        | 0.6868        | 0.4246        | 0.6610        | 0.1270        | 0.5257         | 0.1370        | 0.4610         | <u>0.4202</u> | <u>0.8204</u> | <u>0.4439</u> | <u>0.8643</u> |
+| TranAD              | 0.4592        | 0.5949        | 0.3858        | 0.5373        | 0.1191        | 0.5206         | 0.1431        | 0.4195         | 0.3962        | 0.7735        | 0.3300        | 0.8157        |
 
-<!-- TABLE PAGE -->
+**CATCH coverage intersection**
 
-**Table 1b. CATCH common-axis comparison.**
+| Method   | PSM AP                 | PSM ROC-AUC            | PSM VUS-PR             | PSM VUS-ROC            | SWaT AP             | SWaT ROC-AUC        | SWaT VUS-PR         | SWaT VUS-ROC        | SMD AP              | SMD ROC-AUC            | SMD VUS-PR             | SMD VUS-ROC            |
+|:---------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:--------------------|:--------------------|:--------------------|:--------------------|:--------------------|:-----------------------|:-----------------------|:-----------------------|
+| Ours     | **0.4851 ± 0.0014**    | **0.6527 ± 0.0033**    | <u>0.5270 ± 0.0040</u> | **0.6957 ± 0.0026**    | **0.7177 ± 0.0043** | **0.8181 ± 0.0060** | **0.4949 ± 0.0071** | **0.6777 ± 0.0079** | **0.4774 ± 0.0027** | <u>0.8617 ± 0.0025</u> | <u>0.5177 ± 0.0036</u> | <u>0.9120 ± 0.0024</u> |
+| CATCH    | <u>0.4373 ± 0.0084</u> | <u>0.6461 ± 0.0061</u> | **0.5276 ± 0.0087**    | <u>0.6956 ± 0.0067</u> | <u>0.1512</u>       | <u>0.3442</u>       | <u>0.1611</u>       | <u>0.3622</u>       | <u>0.4474</u>       | **0.9107**             | **0.5197**             | **0.9384**             |
 
-**CATCH coverage intersection, separate public axis**
+**Project target-only normal FIT, three seeds**
 
-| Data   | Method   | Units   | Permission    | AP              | ROC-AUC         | VUS-PR          | VUS-ROC         |
-|:-------|:---------|:--------|:--------------|:----------------|:----------------|:----------------|:----------------|
-| PSM    | CATCH    | 1       | Target normal | 0.4373 ± 0.0084 | 0.6461 ± 0.0061 | 0.5276 ± 0.0087 | 0.6956 ± 0.0067 |
-| PSM    | Proposed | 1       | Normal source | 0.4851 ± 0.0014 | 0.6527 ± 0.0033 | 0.5270 ± 0.0040 | 0.6957 ± 0.0026 |
-| SMD    | CATCH    | 28      | Target normal | 0.4474          | 0.9107          | 0.5197          | 0.9384          |
-| SMD    | Proposed | 28      | Normal source | 0.4774 ± 0.0027 | 0.8617 ± 0.0025 | 0.5177 ± 0.0036 | 0.9120 ± 0.0024 |
-| SWaT   | CATCH    | 1       | Target normal | 0.1512          | 0.3442          | 0.1611          | 0.3622          |
-| SWaT   | Proposed | 1       | Normal source | 0.7177 ± 0.0043 | 0.8181 ± 0.0060 | 0.4949 ± 0.0071 | 0.6777 ± 0.0079 |
+| Method              | PSM AP                 | PSM ROC-AUC            | PSM VUS-PR             | PSM VUS-ROC            | SWaT AP   | SWaT ROC-AUC   | SWaT VUS-PR   | SWaT VUS-ROC   | SMD AP   | SMD ROC-AUC   | SMD VUS-PR   | SMD VUS-ROC   |
+|:--------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:----------|:---------------|:--------------|:---------------|:---------|:--------------|:-------------|:--------------|
+| MMA (source init.)  | 0.4504 ± 0.0040        | 0.6219 ± 0.0025        | 0.4915 ± 0.0032        | 0.6672 ± 0.0025        | —         | —              | —             | —              | —        | —             | —            | —             |
+| MMA (random init.)  | <u>0.4879 ± 0.0015</u> | <u>0.6467 ± 0.0020</u> | <u>0.5249 ± 0.0006</u> | <u>0.6877 ± 0.0017</u> | —         | —              | —             | —              | —        | —             | —            | —             |
+| Ours (source init.) | 0.4670 ± 0.0005        | 0.6365 ± 0.0026        | 0.5129 ± 0.0018        | 0.6832 ± 0.0027        | —         | —              | —             | —              | —        | —             | —            | —             |
+| Ours (random init.) | **0.4997 ± 0.0054**    | **0.6596 ± 0.0072**    | **0.5357 ± 0.0055**    | **0.6997 ± 0.0065**    | —         | —              | —             | —              | —        | —             | —            | —             |
+
 
 <!-- END GENERATED public -->
 
 On PSM and SMD the complete model improves all four metrics over matched complete MMA in each seed. AP means increase from 0.4424 to 0.4851 and from 0.4542 to 0.4774. SWaT exhibits costs in both VUS metrics in all three seeds. Official TimeRadar retains higher AP on PSM and SWaT. On SMD the proposed model's AP is slightly above frozen TimeRCD and below target-normal LEFT. These comparisons preserve each method's data permissions.
+
+The three additional author-model baselines use a fixed, project-run target-normal FIT/SELECT schedule. GDN reaches AP 0.4156, 0.1270 and 0.4202 on PSM, SWaT and SMD; TranAD reaches 0.4592, 0.1191 and 0.3962. Anomaly Transformer scores points retrospectively at the end of each 100-point tile and reaches 0.2808, 0.1225 and 0.0515. The adapters retain the upstream objectives. Their bounded training schedules and the use of target-normal validation for scaling and selection limit comparisons to this protocol. Target-normal LEFT remains ahead of the frozen proposed model on PSM and SMD.
+
+**Where the range advantage occurs.** Relative to official TimeRadar, mean VUS-PR increases by 0.0647, 0.0185 and 0.0503 on PSM, SWaT and SMD. The corresponding VUS-ROC changes are +0.0417, +0.0056 and +0.0433. On PSM and SWaT, point AP and ROC-AUC both favor TimeRadar. To interpret this difference we fixed event-duration bins before comparing the curves, kept all 71 PSM, 35 SWaT and 322 SMD event segments intersecting the public axis, and compared each event to its adjacent normal intervals. Averaging seeds within events, the active-versus-adjacent ranking probability increases by 0.0563 on PSM and falls by 0.0443 on SWaT. The equal-device SMD difference is −0.00003, despite its positive VUS change. Duration and phase matter. The 33 long SWaT events average −0.0627 while the two intermediate events average +0.2593. On SMD the first third of each event improves by +0.0257 when devices have equal weight. Sensor count is constant within each dataset, so these data do not isolate its effect. These comparisons use continuous scores and establish no operating threshold or time-to-alarm advantage. [Event definitions and complete records](../../docs/experiments/lag_masked/range_restoration/paper_completion/RESULTS.md)
+
+![SWaT event at samples 498068–498510. Compared with TimeRadar, the proposed model improves active-versus-adjacent ranking probability by 0.6143. Shading marks the recorded event.](../../docs/experiments/lag_masked/range_restoration/paper_completion/events/case_SWAT_success.png)
+
+![SWaT event at samples 667910–668521. The same comparison falls by 0.6761. Both examples are long events, selected by the preregistered extremes rule. Score percentiles use each method's entire public axis.](../../docs/experiments/lag_masked/range_restoration/paper_completion/events/case_SWAT_failure.png)
 
 ### 5.2 Same-model Z/U/F and matched source continuation
 
@@ -181,54 +180,65 @@ Table 2 reports target learning on the isolated QUERY. N and the few-shot compar
 
 <!-- BEGIN GENERATED adaptation -->
 
-<!-- TABLE PAGE -->
+**Table 2. Target adaptation on isolated QUERY.**
 
-**Table 2. Same-QUERY Z/S/U, three paired seeds.**
+All scores use isolated QUERY. Z/S/U use three seeds and all 28 SMD devices. The separate seed-2025 support panel uses PSM, SWaT and the ten predetermined eligible SMD devices. Missing cells are unavailable under this protocol. The archived N diagnostic uses source replay and is distinct from the target-only initialization factorial.
 
-| Data   | Model    | Setting   | Units   | AP              | ROC-AUC         | VUS-PR          | VUS-ROC         |
-|:-------|:---------|:----------|:--------|:----------------|:----------------|:----------------|:----------------|
-| PSM    | MMA      | S         | 1       | 0.4328 ± 0.0060 | 0.6437 ± 0.0029 | 0.4748 ± 0.0052 | 0.6847 ± 0.0026 |
-| PSM    | MMA      | U         | 1       | 0.4531 ± 0.0013 | 0.6695 ± 0.0022 | 0.4963 ± 0.0007 | 0.7119 ± 0.0023 |
-| PSM    | MMA      | Z         | 1       | 0.4356 ± 0.0023 | 0.6454 ± 0.0047 | 0.4769 ± 0.0038 | 0.6859 ± 0.0037 |
-| PSM    | Proposed | S         | 1       | 0.5023 ± 0.0045 | 0.6991 ± 0.0013 | 0.5473 ± 0.0107 | 0.7390 ± 0.0030 |
-| PSM    | Proposed | U         | 1       | 0.4887 ± 0.0054 | 0.6948 ± 0.0075 | 0.5404 ± 0.0079 | 0.7378 ± 0.0074 |
-| PSM    | Proposed | Z         | 1       | 0.4954 ± 0.0056 | 0.6926 ± 0.0020 | 0.5413 ± 0.0082 | 0.7332 ± 0.0030 |
-| SMD    | MMA      | S         | 28      | 0.4995 ± 0.0022 | 0.8428 ± 0.0014 | 0.5289 ± 0.0025 | 0.8999 ± 0.0012 |
-| SMD    | MMA      | U         | 28      | 0.5100 ± 0.0017 | 0.8526 ± 0.0014 | 0.5427 ± 0.0014 | 0.9072 ± 0.0005 |
-| SMD    | MMA      | Z         | 28      | 0.4991 ± 0.0022 | 0.8429 ± 0.0006 | 0.5275 ± 0.0011 | 0.9000 ± 0.0005 |
-| SMD    | Proposed | S         | 28      | 0.5137 ± 0.0022 | 0.8525 ± 0.0040 | 0.5463 ± 0.0026 | 0.9081 ± 0.0017 |
-| SMD    | Proposed | U         | 28      | 0.5276 ± 0.0018 | 0.8678 ± 0.0012 | 0.5663 ± 0.0017 | 0.9176 ± 0.0020 |
-| SMD    | Proposed | Z         | 28      | 0.5153 ± 0.0034 | 0.8509 ± 0.0030 | 0.5485 ± 0.0045 | 0.9072 ± 0.0014 |
-| SWaT   | MMA      | S         | 1       | 0.7852 ± 0.0006 | 0.8493 ± 0.0011 | 0.6545 ± 0.0110 | 0.7889 ± 0.0139 |
-| SWaT   | MMA      | U         | 1       | 0.7825 ± 0.0004 | 0.8481 ± 0.0005 | 0.6588 ± 0.0016 | 0.7939 ± 0.0021 |
-| SWaT   | MMA      | Z         | 1       | 0.7861 ± 0.0021 | 0.8520 ± 0.0040 | 0.6586 ± 0.0090 | 0.7962 ± 0.0095 |
-| SWaT   | Proposed | S         | 1       | 0.7846 ± 0.0033 | 0.8538 ± 0.0075 | 0.6419 ± 0.0018 | 0.7623 ± 0.0056 |
-| SWaT   | Proposed | U         | 1       | 0.7849 ± 0.0038 | 0.8494 ± 0.0014 | 0.6452 ± 0.0063 | 0.7738 ± 0.0142 |
-| SWaT   | Proposed | Z         | 1       | 0.7848 ± 0.0047 | 0.8543 ± 0.0085 | 0.6373 ± 0.0062 | 0.7599 ± 0.0083 |
+**Isolated QUERY, three training seeds**
 
-**Few-shot cohort and known-normal diagnostic, seed 2025.**
+| Method   | PSM AP                 | PSM ROC-AUC            | PSM VUS-PR             | PSM VUS-ROC            | SWaT AP                | SWaT ROC-AUC           | SWaT VUS-PR            | SWaT VUS-ROC           | SMD AP                 | SMD ROC-AUC            | SMD VUS-PR             | SMD VUS-ROC            |
+|:---------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|
+| MMA S    | 0.4328 ± 0.0060        | 0.6437 ± 0.0029        | 0.4748 ± 0.0052        | 0.6847 ± 0.0026        | <u>0.7852 ± 0.0006</u> | 0.8493 ± 0.0011        | 0.6545 ± 0.0110        | 0.7889 ± 0.0139        | 0.4995 ± 0.0022        | 0.8428 ± 0.0014        | 0.5289 ± 0.0025        | 0.8999 ± 0.0012        |
+| MMA U    | 0.4531 ± 0.0013        | 0.6695 ± 0.0022        | 0.4963 ± 0.0007        | 0.7119 ± 0.0023        | 0.7825 ± 0.0004        | 0.8481 ± 0.0005        | **0.6588 ± 0.0016**    | <u>0.7939 ± 0.0021</u> | 0.5100 ± 0.0017        | <u>0.8526 ± 0.0014</u> | 0.5427 ± 0.0014        | 0.9072 ± 0.0005        |
+| MMA Z    | 0.4356 ± 0.0023        | 0.6454 ± 0.0047        | 0.4769 ± 0.0038        | 0.6859 ± 0.0037        | **0.7861 ± 0.0021**    | 0.8520 ± 0.0040        | <u>0.6586 ± 0.0090</u> | **0.7962 ± 0.0095**    | 0.4991 ± 0.0022        | 0.8429 ± 0.0006        | 0.5275 ± 0.0011        | 0.9000 ± 0.0005        |
+| Ours S   | **0.5023 ± 0.0045**    | **0.6991 ± 0.0013**    | **0.5473 ± 0.0107**    | **0.7390 ± 0.0030**    | 0.7846 ± 0.0033        | <u>0.8538 ± 0.0075</u> | 0.6419 ± 0.0018        | 0.7623 ± 0.0056        | 0.5137 ± 0.0022        | 0.8525 ± 0.0040        | 0.5463 ± 0.0026        | <u>0.9081 ± 0.0017</u> |
+| Ours U   | 0.4887 ± 0.0054        | <u>0.6948 ± 0.0075</u> | 0.5404 ± 0.0079        | <u>0.7378 ± 0.0074</u> | 0.7849 ± 0.0038        | 0.8494 ± 0.0014        | 0.6452 ± 0.0063        | 0.7738 ± 0.0142        | **0.5276 ± 0.0018**    | **0.8678 ± 0.0012**    | **0.5663 ± 0.0017**    | **0.9176 ± 0.0020**    |
+| Ours Z   | <u>0.4954 ± 0.0056</u> | 0.6926 ± 0.0020        | <u>0.5413 ± 0.0082</u> | 0.7332 ± 0.0030        | 0.7848 ± 0.0047        | **0.8543 ± 0.0085**    | 0.6373 ± 0.0062        | 0.7599 ± 0.0083        | <u>0.5153 ± 0.0034</u> | 0.8509 ± 0.0030        | <u>0.5485 ± 0.0045</u> | 0.9072 ± 0.0014        |
 
-| Data   | Setting        | Units   | AP     | ROC-AUC   | VUS-PR   | VUS-ROC   |
-|:-------|:---------------|:--------|:-------|:----------|:---------|:----------|
-| PSM    | F              | 1       | 0.5198 | 0.7177    | 0.5603   | 0.7549    |
-| PSM    | S              | 1       | 0.5010 | 0.7006    | 0.5484   | 0.7416    |
-| PSM    | U              | 1       | 0.4947 | 0.7034    | 0.5481   | 0.7462    |
-| PSM    | Z              | 1       | 0.4894 | 0.6907    | 0.5380   | 0.7330    |
-| PSM    | Normal support | 1       | 0.4876 | 0.6925    | 0.5321   | 0.7334    |
-| PSM    | Random-init F  | 1       | 0.4517 | 0.6606    | 0.4543   | 0.6661    |
-| SMD    | F              | 10      | 0.5845 | 0.8545    | 0.5855   | 0.9028    |
-| SMD    | S              | 10      | 0.5572 | 0.8337    | 0.5660   | 0.8975    |
-| SMD    | U              | 10      | 0.5783 | 0.8485    | 0.5912   | 0.9076    |
-| SMD    | Z              | 10      | 0.5588 | 0.8349    | 0.5680   | 0.8988    |
-| SMD    | Normal support | 10      | 0.5583 | 0.8435    | 0.5678   | 0.9021    |
-| SMD    | Random-init F  | 10      | 0.5260 | 0.8374    | 0.4971   | 0.8790    |
-| SWaT   | F              | 1       | 0.7742 | 0.8409    | 0.5752   | 0.7155    |
-| SWaT   | N              | 1       | 0.7806 | 0.8480    | 0.6374   | 0.7594    |
-| SWaT   | S              | 1       | 0.7857 | 0.8512    | 0.6439   | 0.7609    |
-| SWaT   | U              | 1       | 0.7873 | 0.8478    | 0.6406   | 0.7600    |
-| SWaT   | Z              | 1       | 0.7882 | 0.8537    | 0.6438   | 0.7618    |
-| SWaT   | Normal support | 1       | 0.7888 | 0.8499    | 0.6347   | 0.7465    |
-| SWaT   | Random-init F  | 1       | 0.8165 | 0.8756    | 0.6220   | 0.7682    |
+**Fixed support cohort, seed 2025**
+
+| Method              | PSM AP        | PSM ROC-AUC   | PSM VUS-PR    | PSM VUS-ROC   | SWaT AP       | SWaT ROC-AUC   | SWaT VUS-PR   | SWaT VUS-ROC   | SMD AP        | SMD ROC-AUC   | SMD VUS-PR    | SMD VUS-ROC   |
+|:--------------------|:--------------|:--------------|:--------------|:--------------|:--------------|:---------------|:--------------|:---------------|:--------------|:--------------|:--------------|:--------------|
+| MMA F               | **0.5720**    | **0.7465**    | **0.6168**    | **0.7846**    | 0.7815        | 0.8347         | 0.5443        | 0.6978         | 0.5353        | 0.8422        | 0.4988        | 0.8847        |
+| MMA S               | 0.4397        | 0.6463        | 0.4807        | 0.6874        | 0.7849        | 0.8484         | 0.6420        | 0.7732         | 0.5379        | 0.8329        | 0.5271        | 0.8910        |
+| MMA U               | 0.4545        | 0.6718        | 0.4968        | 0.7141        | 0.7828        | 0.8478         | **0.6572**    | **0.7921**     | 0.5436        | 0.8321        | 0.5397        | 0.8945        |
+| MMA Z               | 0.4331        | 0.6418        | 0.4731        | 0.6828        | 0.7854        | 0.8499         | 0.6487        | 0.7862         | 0.5383        | 0.8346        | 0.5268        | 0.8922        |
+| MMA normal support  | 0.4640        | 0.6715        | 0.5043        | 0.7120        | 0.7849        | 0.8424         | 0.6362        | 0.7469         | 0.5364        | 0.8363        | 0.5242        | 0.8920        |
+| Ours F              | <u>0.5198</u> | <u>0.7177</u> | <u>0.5603</u> | <u>0.7549</u> | 0.7742        | 0.8409         | 0.5752        | 0.7155         | **0.5845**    | **0.8545**    | <u>0.5855</u> | <u>0.9028</u> |
+| Ours S              | 0.5010        | 0.7006        | 0.5484        | 0.7416        | 0.7857        | 0.8512         | 0.6439        | 0.7609         | 0.5572        | 0.8337        | 0.5660        | 0.8975        |
+| Ours U              | 0.4947        | 0.7034        | 0.5481        | 0.7462        | 0.7873        | 0.8478         | 0.6406        | 0.7600         | <u>0.5783</u> | <u>0.8485</u> | **0.5912**    | **0.9076**    |
+| Ours Z              | 0.4894        | 0.6907        | 0.5380        | 0.7330        | 0.7882        | <u>0.8537</u>  | 0.6438        | 0.7618         | 0.5588        | 0.8349        | 0.5680        | 0.8988        |
+| Ours normal support | 0.4876        | 0.6925        | 0.5321        | 0.7334        | <u>0.7888</u> | 0.8499         | 0.6347        | 0.7465         | 0.5583        | 0.8435        | 0.5678        | 0.9021        |
+| Ours random-init F  | 0.4517        | 0.6606        | 0.4543        | 0.6661        | **0.8165**    | **0.8756**     | 0.6220        | 0.7682         | 0.5260        | 0.8374        | 0.4971        | 0.8790        |
+| MMA N with replay   | —             | —             | —             | —             | 0.7836        | 0.8475         | <u>0.6558</u> | <u>0.7897</u>  | —             | —             | —             | —             |
+| Ours N with replay  | —             | —             | —             | —             | 0.7806        | 0.8480         | 0.6374        | 0.7594         | —             | —             | —             | —             |
+
+**Project target-only normal FIT, three seeds**
+
+| Method              | PSM AP                 | PSM ROC-AUC            | PSM VUS-PR             | PSM VUS-ROC            | SWaT AP   | SWaT ROC-AUC   | SWaT VUS-PR   | SWaT VUS-ROC   | SMD AP   | SMD ROC-AUC   | SMD VUS-PR   | SMD VUS-ROC   |
+|:--------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:----------|:---------------|:--------------|:---------------|:---------|:--------------|:-------------|:--------------|
+| MMA (source init.)  | 0.4590 ± 0.0039        | 0.6663 ± 0.0017        | 0.4994 ± 0.0039        | 0.7081 ± 0.0016        | —         | —              | —             | —              | —        | —             | —            | —             |
+| MMA (random init.)  | <u>0.5049 ± 0.0017</u> | <u>0.6934 ± 0.0026</u> | <u>0.5409 ± 0.0009</u> | <u>0.7309 ± 0.0023</u> | —         | —              | —             | —              | —        | —             | —            | —             |
+| Ours (source init.) | 0.4759 ± 0.0014        | 0.6795 ± 0.0036        | 0.5241 ± 0.0024        | 0.7223 ± 0.0040        | —         | —              | —             | —              | —        | —             | —            | —             |
+| Ours (random init.) | **0.5151 ± 0.0040**    | **0.7037 ± 0.0056**    | **0.5523 ± 0.0054**    | **0.7408 ± 0.0056**    | —         | —              | —             | —              | —        | —             | —            | —             |
+
+**Fixed event cohort, three training seeds**
+
+| Method              | PSM AP                 | PSM ROC-AUC            | PSM VUS-PR             | PSM VUS-ROC            | SWaT AP                | SWaT ROC-AUC           | SWaT VUS-PR            | SWaT VUS-ROC           | SMD AP                 | SMD ROC-AUC            | SMD VUS-PR             | SMD VUS-ROC            |
+|:--------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|
+| MMA F               | **0.5532 ± 0.0164**    | **0.7352 ± 0.0099**    | **0.5969 ± 0.0179**    | **0.7739 ± 0.0095**    | —                      | —                      | —                      | —                      | —                      | —                      | —                      | —                      |
+| MMA normal support  | 0.4629 ± 0.0036        | 0.6717 ± 0.0034        | 0.5041 ± 0.0024        | 0.7118 ± 0.0026        | —                      | —                      | —                      | —                      | —                      | —                      | —                      | —                      |
+| MMA random-init F   | 0.4545 ± 0.0182        | 0.6955 ± 0.0089        | 0.4674 ± 0.0166        | 0.6991 ± 0.0081        | —                      | —                      | —                      | —                      | —                      | —                      | —                      | —                      |
+| Ours F              | <u>0.5342 ± 0.0129</u> | <u>0.7327 ± 0.0137</u> | <u>0.5787 ± 0.0191</u> | <u>0.7701 ± 0.0146</u> | —                      | —                      | —                      | —                      | —                      | —                      | —                      | —                      |
+| Ours normal support | 0.4892 ± 0.0027        | 0.6931 ± 0.0026        | 0.5338 ± 0.0071        | 0.7337 ± 0.0009        | —                      | —                      | —                      | —                      | —                      | —                      | —                      | —                      |
+| Ours random-init F  | 0.4471 ± 0.0157        | 0.6602 ± 0.0122        | 0.4540 ± 0.0133        | 0.6706 ± 0.0105        | —                      | —                      | —                      | —                      | —                      | —                      | —                      | —                      |
+| MMA S               | 0.4328 ± 0.0060        | 0.6437 ± 0.0029        | 0.4748 ± 0.0052        | 0.6847 ± 0.0026        | <u>0.7852 ± 0.0006</u> | 0.8493 ± 0.0011        | 0.6545 ± 0.0110        | 0.7889 ± 0.0139        | 0.5421 ± 0.0036        | 0.8349 ± 0.0018        | 0.5324 ± 0.0048        | 0.8927 ± 0.0016        |
+| MMA U               | 0.4531 ± 0.0013        | 0.6695 ± 0.0022        | 0.4963 ± 0.0007        | 0.7119 ± 0.0023        | 0.7825 ± 0.0004        | 0.8481 ± 0.0005        | **0.6588 ± 0.0016**    | <u>0.7939 ± 0.0021</u> | 0.5450 ± 0.0017        | 0.8342 ± 0.0018        | 0.5422 ± 0.0026        | 0.8952 ± 0.0006        |
+| MMA Z               | 0.4356 ± 0.0023        | 0.6454 ± 0.0047        | 0.4769 ± 0.0038        | 0.6859 ± 0.0037        | **0.7861 ± 0.0021**    | 0.8520 ± 0.0040        | <u>0.6586 ± 0.0090</u> | **0.7962 ± 0.0095**    | 0.5410 ± 0.0024        | <u>0.8354 ± 0.0019</u> | 0.5309 ± 0.0040        | 0.8932 ± 0.0010        |
+| Ours S              | 0.5023 ± 0.0045        | 0.6991 ± 0.0013        | 0.5473 ± 0.0107        | 0.7390 ± 0.0030        | 0.7846 ± 0.0033        | <u>0.8538 ± 0.0075</u> | 0.6419 ± 0.0018        | 0.7623 ± 0.0056        | 0.5579 ± 0.0009        | 0.8282 ± 0.0111        | <u>0.5647 ± 0.0041</u> | <u>0.8953 ± 0.0048</u> |
+| Ours U              | 0.4887 ± 0.0054        | 0.6948 ± 0.0075        | 0.5404 ± 0.0079        | 0.7378 ± 0.0074        | 0.7849 ± 0.0038        | 0.8494 ± 0.0014        | 0.6452 ± 0.0063        | 0.7738 ± 0.0142        | **0.5766 ± 0.0048**    | **0.8526 ± 0.0049**    | **0.5917 ± 0.0037**    | **0.9095 ± 0.0023**    |
+| Ours Z              | 0.4954 ± 0.0056        | 0.6926 ± 0.0020        | 0.5413 ± 0.0082        | 0.7332 ± 0.0030        | 0.7848 ± 0.0047        | **0.8543 ± 0.0085**    | 0.6373 ± 0.0062        | 0.7599 ± 0.0083        | <u>0.5588 ± 0.0013</u> | 0.8244 ± 0.0112        | 0.5638 ± 0.0036        | 0.8921 ± 0.0068        |
+
 
 <!-- END GENERATED adaptation -->
 
@@ -238,7 +248,7 @@ On SMD the proposed U improves all four macro metrics against its own Z and S an
 
 On PSM the proposed U exceeds MMA U by 0.0356 AP, while it loses to its own S on AP in each seed. SWaT mean AP is approximately unchanged relative to Z and S. Its VUS metrics remain below MMA U in every seed. All four contrasts, each device and seed spread are available in the [paired table](../../docs/experiments/lag_masked/range_restoration/u_repeats/tables/table2_original_effects.md) and [device distribution](../../docs/experiments/lag_masked/range_restoration/u_repeats/tables/table2_original_effects_device_distribution.md).
 
-SMD's event F improves macro AP against normal support by 0.0262, with three increases, six decreases and one tie. The maximum device accounts for 55.5% of the positive sum. Source initialization improves 0.0585 AP against its own matched random-init F, with eight increases. The effects answer separate questions. PSM shows positive few-shot comparisons and SWaT shows negative ones. All refer to one training seed. The [full few-shot and qualified-cohort table](../../docs/experiments/lag_masked/range_restoration/u_repeats/tables/table2_query_seed2025.md) provides the same-axis references and the SWaT N diagnosis.
+SMD's event F improves macro AP against normal support by 0.0262, with three increases, six decreases and one tie. The maximum device accounts for 55.5% of the positive sum. Source initialization improves 0.0585 AP against its own matched random-init F, with eight increases. The effects answer separate questions. In the archived seed-2025 PSM trial, event supervision raises AP from 0.4876 to 0.5198 for the proposed model. Complete MMA with event support reaches 0.5720 on exactly the same QUERY. On SWaT, F is below its own normal-support control. Across all three training seeds on the same PSM support event, the proposed F reaches 0.5342 ± 0.0129 AP, ahead of its normal-support control (0.4892) and random-init F (0.4471), while complete MMA F reaches 0.5532 ± 0.0164. The seed-2025 SMD findings apply to the ten eligible devices. Repeated training uses the same labeled support event and estimates training-seed variability conditional on that event. The [full few-shot and qualified-cohort table](../../docs/experiments/lag_masked/range_restoration/u_repeats/tables/table2_query_seed2025.md) provides the same-axis references and the SWaT N diagnosis.
 
 ### 5.3 Matched structure and mechanisms
 
@@ -246,33 +256,23 @@ Table 3 uses source-matched controls with C denoting the full model. Time and Fo
 
 <!-- BEGIN GENERATED structure -->
 
-<!-- TABLE PAGE -->
+**Table 3. Absolute structural ablations.**
 
-**Table 3. Source-matched structural controls and system mechanism checks.**
+Each entry is the mean and sample SD across three paired training seeds with the same source optimizer, inputs and scoring. SMD aggregates all 28 devices equally within each seed. Matched differences and per-device results are stored with the source registries.
 
-| Data   | Source-matched contrast   | AP               | ROC-AUC          | VUS-PR           | VUS-ROC          |
-|:-------|:--------------------------|:-----------------|:-----------------|:-----------------|:-----------------|
-| PSM    | C − MMA                   | 0.0427 ± 0.0022  | 0.0371 ± 0.0063  | 0.0481 ± 0.0042  | 0.0392 ± 0.0058  |
-| PSM    | C − add                   | 0.0090 ± 0.0080  | 0.0039 ± 0.0007  | 0.0049 ± 0.0091  | 0.0026 ± 0.0012  |
-| PSM    | C − time                  | 0.0051 ± 0.0121  | 0.0031 ± 0.0087  | 0.0067 ± 0.0170  | 0.0032 ± 0.0090  |
-| PSM    | C − Fourier               | 0.0041 ± 0.0016  | 0.0060 ± 0.0048  | 0.0051 ± 0.0021  | 0.0059 ± 0.0044  |
-| PSM    | C − self                  | 0.0390 ± 0.0032  | 0.0346 ± 0.0074  | 0.0453 ± 0.0043  | 0.0373 ± 0.0069  |
-| PSM    | C − lag 0                 | 0.0019 ± 0.0055  | -0.0006 ± 0.0039 | 0.0067 ± 0.0021  | 0.0015 ± 0.0045  |
-| SMD    | C − MMA                   | 0.0232 ± 0.0021  | 0.0214 ± 0.0021  | 0.0311 ± 0.0046  | 0.0158 ± 0.0020  |
-| SMD    | C − add                   | 0.0242 ± 0.0053  | 0.0009 ± 0.0044  | 0.0010 ± 0.0098  | 0.0056 ± 0.0054  |
-| SMD    | C − time                  | 0.0094 ± 0.0012  | 0.0069 ± 0.0027  | 0.0170 ± 0.0046  | 0.0067 ± 0.0019  |
-| SMD    | C − Fourier               | 0.0039 ± 0.0049  | 0.0042 ± 0.0017  | 0.0076 ± 0.0080  | 0.0040 ± 0.0021  |
-| SMD    | C − self                  | 0.0227 ± 0.0021  | 0.0221 ± 0.0026  | 0.0321 ± 0.0051  | 0.0162 ± 0.0023  |
-| SMD    | C − lag 0                 | 0.0082 ± 0.0043  | 0.0112 ± 0.0007  | 0.0180 ± 0.0084  | 0.0096 ± 0.0015  |
-| SWaT   | C − MMA                   | -0.0021 ± 0.0037 | 0.0000 ± 0.0045  | -0.0271 ± 0.0155 | -0.0332 ± 0.0138 |
-| SWaT   | C − add                   | 0.0077 ± 0.0033  | -0.0026 ± 0.0072 | 0.0540 ± 0.0116  | 0.0157 ± 0.0074  |
-| SWaT   | C − time                  | -0.0077 ± 0.0037 | -0.0025 ± 0.0029 | -0.0037 ± 0.0074 | -0.0064 ± 0.0066 |
-| SWaT   | C − Fourier               | -0.0025 ± 0.0072 | 0.0008 ± 0.0103  | -0.0073 ± 0.0057 | -0.0047 ± 0.0129 |
-| SWaT   | C − self                  | -0.0012 ± 0.0040 | 0.0020 ± 0.0062  | -0.0139 ± 0.0093 | -0.0183 ± 0.0116 |
-| SWaT   | C − lag 0                 | 0.0009 ± 0.0018  | 0.0028 ± 0.0076  | 0.0010 ± 0.0058  | 0.0025 ± 0.0052  |
-| PSM    | C − group mean            | 0.0109 ± 0.0085  | 0.0153 ± 0.0097  | 0.0113 ± 0.0124  | 0.0139 ± 0.0094  |
-| SMD    | C − group mean            | 0.0135 ± 0.0028  | 0.0113 ± 0.0038  | 0.0218 ± 0.0074  | 0.0089 ± 0.0036  |
-| SWaT   | C − group mean            | -0.0031 ± 0.0033 | 0.0044 ± 0.0061  | -0.0054 ± 0.0109 | -0.0008 ± 0.0169 |
+**Matched source runs, original public axis**
+
+| Method        | PSM AP                 | PSM ROC-AUC            | PSM VUS-PR             | PSM VUS-ROC            | SWaT AP                | SWaT ROC-AUC           | SWaT VUS-PR            | SWaT VUS-ROC           | SMD AP                 | SMD ROC-AUC            | SMD VUS-PR             | SMD VUS-ROC            |
+|:--------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|:-----------------------|
+| MMA           | 0.4424 ± 0.0036        | 0.6156 ± 0.0055        | 0.4789 ± 0.0038        | 0.6565 ± 0.0047        | 0.7193 ± 0.0017        | <u>0.8176 ± 0.0017</u> | **0.5211 ± 0.0091**    | **0.7101 ± 0.0076**    | 0.4542 ± 0.0008        | 0.8403 ± 0.0005        | 0.4867 ± 0.0016        | 0.8962 ± 0.0004        |
+| Additive read | 0.4761 ± 0.0069        | 0.6488 ± 0.0030        | <u>0.5221 ± 0.0091</u> | 0.6931 ± 0.0034        | 0.7096 ± 0.0015        | **0.8202 ± 0.0024**    | 0.4400 ± 0.0061        | 0.6613 ± 0.0016        | 0.4531 ± 0.0039        | <u>0.8609 ± 0.0018</u> | <u>0.5168 ± 0.0082</u> | 0.9064 ± 0.0030        |
+| Fixed time    | 0.4799 ± 0.0118        | 0.6496 ± 0.0105        | 0.5204 ± 0.0132        | 0.6925 ± 0.0100        | **0.7250 ± 0.0040**    | **0.8202 ± 0.0036**    | 0.4976 ± 0.0047        | 0.6833 ± 0.0014        | 0.4680 ± 0.0031        | 0.8549 ± 0.0047        | 0.5007 ± 0.0054        | 0.9053 ± 0.0036        |
+| Fixed Fourier | 0.4810 ± 0.0015        | 0.6467 ± 0.0047        | 0.5219 ± 0.0022        | 0.6899 ± 0.0040        | 0.7198 ± 0.0036        | 0.8169 ± 0.0044        | 0.5012 ± 0.0034        | 0.6816 ± 0.0074        | <u>0.4734 ± 0.0038</u> | 0.8575 ± 0.0017        | 0.5101 ± 0.0060        | <u>0.9081 ± 0.0018</u> |
+| Self only     | 0.4461 ± 0.0046        | 0.6181 ± 0.0064        | 0.4817 ± 0.0043        | 0.6584 ± 0.0056        | 0.7184 ± 0.0003        | 0.8156 ± 0.0002        | <u>0.5078 ± 0.0026</u> | <u>0.6953 ± 0.0050</u> | 0.4547 ± 0.0006        | 0.8396 ± 0.0002        | 0.4857 ± 0.0018        | 0.8958 ± 0.0001        |
+| Zero lag      | <u>0.4832 ± 0.0067</u> | **0.6533 ± 0.0069**    | 0.5204 ± 0.0059        | <u>0.6942 ± 0.0067</u> | 0.7164 ± 0.0025        | 0.8149 ± 0.0018        | 0.4929 ± 0.0092        | 0.6745 ± 0.0048        | 0.4692 ± 0.0032        | 0.8506 ± 0.0019        | 0.4997 ± 0.0062        | 0.9024 ± 0.0010        |
+| Group mean    | 0.4742 ± 0.0088        | 0.6374 ± 0.0097        | 0.5158 ± 0.0092        | 0.6818 ± 0.0089        | <u>0.7203 ± 0.0019</u> | 0.8132 ± 0.0012        | 0.4994 ± 0.0042        | 0.6777 ± 0.0095        | 0.4639 ± 0.0001        | 0.8504 ± 0.0013        | 0.4960 ± 0.0041        | 0.9031 ± 0.0014        |
+| Ours          | **0.4851 ± 0.0014**    | <u>0.6527 ± 0.0033</u> | **0.5270 ± 0.0040**    | **0.6957 ± 0.0026**    | 0.7173 ± 0.0043        | <u>0.8176 ± 0.0061</u> | 0.4939 ± 0.0067        | 0.6770 ± 0.0078        | **0.4774 ± 0.0027**    | **0.8617 ± 0.0025**    | **0.5177 ± 0.0036**    | **0.9120 ± 0.0024**    |
+
 
 **Original fixed mechanism records**
 
@@ -329,7 +329,7 @@ Intervals resample base records jointly across conditions. We normalize with the
 
 The endpoint magnitude, complete MMA, and self-only controls give zero interaction up to floating-point tolerance in every record. For the proposed system, mean balance AUC is 0.4994 and 0.5002 and the average clean-normalized interactions are $-1.18\times10^{-4}$ and $-3.5\times10^{-5}$. Signs vary with lag and training seed. With the same balanced inputs, an all-channel endpoint conditional residual using the known normal generator reaches 0.6728 and 0.6605, with consistently positive interactions. Its known normal pairs and lag define a diagnostic predictor. These outcomes establish that useful timing information survives the balancing.
 
-**Localization, reading and scoring.** In the receiver-hidden views of the clean records, the true candidate is legal in about 46–81% of views, varying by bank and lag. A history-only correlation diagnostic ranks the true pair first whenever it is both legal and estimable with at least sixteen jointly visible pre-patch samples in this generator. The trained weighted attention ranks it first in 0–3.3% of the same jointly comparable views. The linear-key contribution $q^\top K_e e_d/4$ is shared by all lags of sender $d$ and cancels in within-sender logit differences. Other token features can still distinguish lags. The read changes the receiver endpoint prediction by a mean absolute 0.043–0.054 across frozen seeds and banks. Per-channel interactions show small, mixed receiver effects after the unchanged score aggregation. [Paired intervals, condition strata and full decomposition](../../docs/experiments/lag_masked/range_restoration/propagation_timing/RESULTS.md)
+**Localization, reading and scoring.** In the receiver-hidden views of the clean records, the true candidate is legal in about 46–81% of views, varying by bank and lag. A history-only correlation diagnostic ranks the true pair first whenever it is both legal and estimable with at least sixteen jointly visible pre-patch samples in this generator. The original attention diagnostic used the full legal candidate pool. Restricting both rankers to exactly the same non-self, legal, estimable candidates gives mean top-one attention frequencies of 0%, 3.57% and 0% at lags 4, 8 and 16. With the sender fixed and the same estimability restriction on lags, these become 0%, 31.00% and 0%. Historical correlation places the true candidate first in every comparable case. [Common-candidate ranks and denominators](../../docs/experiments/lag_masked/range_restoration/paper_completion/localization.csv) The linear-key contribution $q^\top K_e e_d/4$ is shared by all lags of sender $d$ and cancels in within-sender logit differences. Other token features can still distinguish lags. The read changes the receiver endpoint prediction by a mean absolute 0.043–0.054 across frozen seeds and banks. Per-channel interactions show small, mixed receiver effects after the unchanged score aggregation. [Paired intervals, condition strata and full decomposition](../../docs/experiments/lag_masked/range_restoration/propagation_timing/RESULTS.md)
 
 The earlier fixed-embedding visibility test on the unbalanced inputs found +0.0353 and +0.0359 system AUC for the known-normal conditional predictor when the arrived peers were opened, with near-zero changes for the frozen detector. Its separate weak-change comparison stayed close to chance even for the conditional predictor. The balanced analysis above further isolates relative timing from marginal amplitude. [Visibility and weak-change controls](../../docs/experiments/lag_masked/range_restoration/receiver_visibility/DIAGNOSIS.md)
 
