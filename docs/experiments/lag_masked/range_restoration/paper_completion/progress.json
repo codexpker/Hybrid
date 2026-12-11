@@ -1,28 +1,28 @@
 {
-  "utc": "2026-12-11T07:44:39.435755+00:00",
-  "elapsed_wall_hours": 5.144755238956876,
+  "utc": "2026-12-11T14:19:20.155657+00:00",
+  "elapsed_wall_hours": 11.722732989523147,
   "planned_models": 516,
-  "trained": 212,
-  "N_banks": 127,
-  "support_banks": 85,
+  "trained": 516,
+  "N_banks": 360,
+  "support_banks": 156,
   "external_banks": 90,
   "planned_external": 90,
-  "measured_training_process_hours": 13.436475372033764,
-  "measured_core_scoring_process_hours": 6.981726019706516,
+  "measured_training_process_hours": 32.74882906211933,
+  "measured_core_scoring_process_hours": 11.17931638633197,
   "median_training_seconds": {
-    "A_N": 240.86640425596852,
-    "A_scratch_F": 178.37389089999488,
-    "C_N": 290.3972245879995,
-    "A_F": 178.751971848018,
-    "A_normal_support": 82.91551128646825,
-    "C_F": 288.6052027660189,
-    "C_normal_support": 101.95871063799132,
+    "A_N": 229.38951995645766,
+    "A_scratch_F": 177.9750078674988,
+    "C_N": 284.15903878348763,
+    "A_F": 178.55394690751564,
+    "A_normal_support": 82.5511474844825,
+    "C_F": 288.82855378001113,
+    "C_normal_support": 101.38610323300236,
     "C_scratch_F": 288.499226740998
   },
   "median_scoring_seconds_per_window": {
-    "A": 0.0011881548289386142,
-    "C": 0.0027987478241090873
+    "A": 0.0011897948892504976,
+    "C": 0.0028130405303644157
   },
-  "estimated_remaining_wall_hours": 6.870570364179689,
+  "estimated_remaining_wall_hours": 0.0,
   "estimate_basis": "Static four-way queue. Median observed fit time per arm/stage and scoring time per window per arm. Includes ongoing jobs at full predicted duration. Extrapolation to SMD throughput is provisional."
 }

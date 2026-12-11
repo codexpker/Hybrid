@@ -34,11 +34,11 @@
 
 **Target-only normal training**
 
-| Method   | Setting   | Initialization   | PSM AP        | PSM ROC-AUC   | PSM VUS-PR    | PSM VUS-ROC   | SWaT AP       | SWaT ROC-AUC   | SWaT VUS-PR   | SWaT VUS-ROC   | SMD AP   | SMD ROC-AUC   | SMD VUS-PR   | SMD VUS-ROC   |
-|:---------|:----------|:-----------------|:--------------|:--------------|:--------------|:--------------|:--------------|:---------------|:--------------|:---------------|:---------|:--------------|:-------------|:--------------|
-| MMA      | N         | Source           | 0.4504        | 0.6219        | 0.4915        | 0.6672        | 0.7156        | 0.8152         | **0.5288**    | **0.7193**     | —        | —             | —            | —             |
-| MMA      | N         | Random           | <u>0.4879</u> | <u>0.6467</u> | <u>0.5249</u> | <u>0.6877</u> | <u>0.7371</u> | **0.8324**     | 0.5085        | <u>0.7028</u>  | —        | —             | —            | —             |
-| Ours     | N         | Source           | 0.4670        | 0.6365        | 0.5129        | 0.6832        | 0.7147        | <u>0.8159</u>  | <u>0.5137</u> | 0.6975         | —        | —             | —            | —             |
-| Ours     | N         | Random           | **0.4997**    | **0.6596**    | **0.5357**    | **0.6997**    | **0.7378**    | **0.8324**     | 0.5058        | 0.6970         | —        | —             | —            | —             |
+| Method   | Setting   | Initialization   | PSM AP        | PSM ROC-AUC   | PSM VUS-PR    | PSM VUS-ROC   | SWaT AP       | SWaT ROC-AUC   | SWaT VUS-PR   | SWaT VUS-ROC   | SMD AP        | SMD ROC-AUC   | SMD VUS-PR    | SMD VUS-ROC   |
+|:---------|:----------|:-----------------|:--------------|:--------------|:--------------|:--------------|:--------------|:---------------|:--------------|:---------------|:--------------|:--------------|:--------------|:--------------|
+| MMA      | N         | Source           | 0.4504        | 0.6219        | 0.4915        | 0.6672        | 0.7156        | 0.8152         | **0.5288**    | **0.7193**     | 0.4548        | 0.8511        | <u>0.4894</u> | <u>0.9045</u> |
+| MMA      | N         | Random           | <u>0.4879</u> | <u>0.6467</u> | <u>0.5249</u> | <u>0.6877</u> | <u>0.7371</u> | **0.8324**     | 0.5085        | <u>0.7028</u>  | 0.4417        | 0.8376        | 0.4643        | 0.8918        |
+| Ours     | N         | Source           | 0.4670        | 0.6365        | 0.5129        | 0.6832        | 0.7147        | <u>0.8159</u>  | <u>0.5137</u> | 0.6975         | **0.4797**    | **0.8696**    | **0.5133**    | **0.9153**    |
+| Ours     | N         | Random           | **0.4997**    | **0.6596**    | **0.5357**    | **0.6997**    | **0.7378**    | **0.8324**     | 0.5058        | 0.6970         | <u>0.4614</u> | <u>0.8525</u> | 0.4847        | 0.9025        |
 
 Higher is better for all four metrics. MMA and Ours average three training repetitions. LEFT, Anomaly Transformer, GDN and TranAD have one run. PCA is deterministic and frozen external methods use their released weights. CATCH has three repetitions on PSM and one on each other dataset. The CATCH comparison uses its own intersection. SMD averages 28 devices within each repetition. Full-precision means, sample standard deviations, context and availability accompany the table. Bold and underline identify the best and second distinct displayed means within a panel.
