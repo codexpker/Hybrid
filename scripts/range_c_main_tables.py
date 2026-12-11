@@ -29,7 +29,7 @@ def read(name):
     return pd.read_csv(TABLES / f"{name}.csv", float_precision="round_trip")
 
 
-def publication_panels():
+def _source_panels():
     public = read("table1_original")
     public["domain"] = public.domain.replace({"SWAT": "SWaT"})
     public["method"] = public.model.replace(METHODS)
@@ -82,88 +82,170 @@ def publication_panels():
     return first, second, structure
 
 
-NOTES = (
-    "All metrics increase with performance. Main-axis ranks are within each permission panel; the CATCH panel uses its own intersection. PSM and SWaT each contribute one entity, SMD 28. Mean and sample SD appear where repeated. Window, score availability and scaling permissions are given in the full-precision CSV and the manuscript.",
-    "All scores use isolated QUERY. Main Z/S/U uses three seeds and all 28 SMD devices; F panels use the ten predetermined eligible SMD devices. New repeated panels appear only with complete cohort coverage. The archived N diagnostic includes source replay, while the target-only initialization factorial has none. The separate LEFT panel is seed 2025 on common time indices; its retrospective W192 scores can arrive 191 samples after a point, and its source pools, model widths and exposure differ. All entries and denominators are recorded in the long CSV.",
-    "Each entry is the mean and sample SD across three paired training seeds with the same source optimizer, inputs and scoring. SMD aggregates all 28 devices equally within each seed. Matched differences and per-device results are stored with the source registries.",
-)
-TITLES = ("Public comparison by training permission", "Target adaptation on isolated QUERY",
-          "Absolute structural ablations")
+
+NOTES = {
+    1: "Higher is better for all four metrics. MMA and Ours average three training repetitions. LEFT, Anomaly Transformer, GDN and TranAD have one run. PCA is deterministic and frozen external methods use their released weights. CATCH has three repetitions on PSM and one on each other dataset. The CATCH comparison uses its own intersection. SMD averages 28 devices within each repetition. Full-precision means, sample standard deviations, context and availability accompany the table.",
+    2: "Results average three matched training repetitions on the isolated query interval. Z, S and U use all 28 SMD devices in the mixed-learning panel and the same ten eligible devices as F in the fixed-event panel. Normal training uses all 28 devices, with identical target exposure for both initializations. The labeled support event stays fixed across repetitions. A dash denotes an unavailable complete cohort. Sample standard deviations and device-level pairs accompany the table.",
+    3: "All configurations use three matched source runs, the same warm initialization within a run and the same public time indices. SMD averages its 28 devices before averaging training repetitions. Full-precision means, sample standard deviations and paired contrasts accompany the table.",
+    "B1": "One development repetition, with the original support events and ten eligible SMD devices. The normal training diagnostic with source replay is available on SWaT. Its permission differs from the target-only normal training in Table 2.",
+    "B2": "One archived training repetition for each method. The time indices agree within each device. LEFT scores are retrospective by up to 191 samples and its width-specific networks have different source pools and exposures. SMD uses all 28 devices on the per-device intersection.",
+}
+TITLES = {
+    1: "Public detection by training permission",
+    2: "Target learning on the isolated query interval",
+    3: "Absolute performance of structural ablations",
+    "B1": "Development-run query results",
+    "B2": "External adaptation on common query indices",
+}
+PANEL_NAMES = {
+    "Project multi-source, frozen": "Frozen after shared normal-source training",
+    "External pretrained, frozen": "Frozen external checkpoints",
+    "Target-normal training": "External methods trained on target normals",
+    "Project target-only normal FIT, three seeds": "Target-only normal training",
+    "Isolated QUERY, three training seeds": "Mixed target learning",
+    "Fixed event cohort, three training seeds": "Fixed-event support and matched references",
+    "Matched source runs, original public axis": "Matched source training",
+    "Fixed support cohort, seed 2025": "Fixed-event cohort",
+    "Archived LEFT common QUERY indices, seed 2025": "Common retrospective coverage",
+    "Archived project target-normal training with source replay": "Normal training with source replay",
+}
+META = ["method", "setting", "initialization"]
+LABELS = ["Method", "Setting", "Initialization"]
+STRUCTURE = {"MMA": "Backbone", "Additive read": "Additive read", "Fixed time": "Time",
+             "Fixed Fourier": "Fourier", "Self only": "Self only", "Zero lag": "Zero lag",
+             "Group mean": "Group mean", "Ours": "Full read"}
 
 
-def display(panel, wrapped=None):
+def identities(label, panel, number):
+    if number == 3:
+        return ("MMA" if label == "MMA" else "Ours", STRUCTURE[label], "MMA warm")
+    if panel.startswith("External pretrained"):
+        return label, "Frozen", "Released"
+    if panel == "Target-normal training" or label == "CATCH":
+        return label, "Normal", "n/a" if label == "PCA" else "Random"
+    name, _, suffix = label.partition(" ")
+    settings = {
+        "": ("Z", "Source"), "Z": ("Z", "Source"), "S": ("S", "Source"),
+        "U": ("U", "Source"), "F": ("F", "Source"),
+        "normal support": ("Support", "Source"), "random-init F": ("F", "Random"),
+        "(random init.)": ("N", "Random"), "(source init.)": ("N", "Source"),
+        "multi-source Z": ("Z", "Source"), "source-replay U": ("U + replay", "Source"),
+        "target U": ("U only", "Source"), "N with replay": ("N + replay", "Source"),
+    }
+    setting, initialization = settings[suffix]
+    return name, setting, initialization
+
+
+def format_panel(frame, number):
+    frame = frame.copy()
+    frame["record_label"] = frame.method
+    frame[META] = [identities(r.method, r.panel, number) for r in frame.itertuples()]
+    frame["panel"] = frame.panel.replace(PANEL_NAMES)
+    if number == 2:
+        order = {"Z": 0, "S": 1, "U": 2, "Support": 3, "F": 4, "N": 5}
+        frame = frame.sort_values(["panel", "method", "setting", "initialization"],
+            key=lambda v: v.map(order) if v.name == "setting" else (
+                v.map({"Source": 0, "Random": 1}) if v.name == "initialization" else v),
+            kind="stable")
+        panels = ["Mixed target learning", "Target-only normal training", "Fixed-event support and matched references"]
+        frame = pd.concat([frame[frame.panel == panel] for panel in panels])
+    frame.set_index(["panel", *META, "domain"], verify_integrity=True)
+    return frame
+
+
+def paper_frames():
+    first, second, structure = _source_panels()
+    support = second.panel.eq("Fixed support cohort, seed 2025")
+    external = second.panel.str.startswith("Archived LEFT")
+    return {1: format_panel(first, 1), 2: format_panel(second[~support & ~external], 2),
+            3: format_panel(structure, 3), "B1": format_panel(second[support], "B1"),
+            "B2": format_panel(second[external], "B2")}
+
+
+def publication_panels():
+    frames = paper_frames()
+    return tuple(frames[i] for i in (1, 2, 3))
+
+
+def display(panel, style):
+    ranks = {(domain, m): sorted({round(v, 4) for v in panel.loc[panel.domain.eq(domain), m].dropna()}, reverse=True)
+             for domain in DOMAINS for m in METRICS}
     rows = []
-    ranks = {}
-    for domain in DOMAINS:
-        for m in METRICS:
-            ranks[domain,m] = sorted({round(v,4) for v in panel[panel.domain.eq(domain)][m].dropna()}, reverse=True)
-    for name,g in panel.groupby("method",sort=False):
-        vals = []
-        indexed = g.set_index("domain",verify_integrity=True)
+    for key, group in panel.groupby(META, sort=False):
+        indexed = group.set_index("domain", verify_integrity=True)
+        values = []
         for domain in DOMAINS:
             for m in METRICS:
-                if domain not in indexed.index or pd.isna(indexed.loc[domain,m]):
-                    vals.append("—")
-                    continue
-                v = indexed.loc[domain,m]
-                sd = indexed.loc[domain,m+"_sd"] if m+"_sd" in indexed else float("nan")
-                val = f"{v:.4f}" + (f" ± {sd:.4f}" if pd.notna(sd) else "")
-                rank = ranks[domain,m].index(round(v,4))
-                vals.append(wrapped(val,rank) if wrapped else val)
-        rows.append([name,*vals])
+                v = indexed.loc[domain, m] if domain in indexed.index else float("nan")
+                values.append(style(f"{v:.4f}", ranks[domain, m].index(round(v, 4))) if pd.notna(v) else "—")
+        rows.append([*key, *values])
     return rows
 
 
-def markdown(frame, i):
-    parts = [f"**Table {i}. {TITLES[i-1]}.**", NOTES[i-1]]
-    headers = ["Method"] + [f"{d} {m}" for d in DOMAINS for m in HEADERS]
-    for name, panel in frame.groupby("panel",sort=False):
-        rows = display(panel, lambda v,n:f"**{v}**" if n==0 else f"<u>{v}</u>" if n==1 else v)
-        parts += [f"**{name}**", pd.DataFrame(rows,columns=headers).to_markdown(index=False,disable_numparse=True)]
+def note(frame, number):
+    value = NOTES[number]
+    if number == 2 and all(g.domain.nunique() == 3 for _,g in frame.groupby(["panel", *META])):
+        value = value.replace(" A dash denotes an unavailable complete cohort.", "")
+    return value + " Bold and underline identify the best and second distinct displayed means within a panel."
+
+
+def markdown(frame, number):
+    parts = [f"**Table {number}. {TITLES[number]}.**"]
+    headers = [*LABELS, *[f"{d} {m}" for d in DOMAINS for m in HEADERS]]
+    for name, panel in frame.groupby("panel", sort=False):
+        rows = display(panel, lambda v,n: f"**{v}**" if n == 0 else f"<u>{v}</u>" if n == 1 else v)
+        parts += [f"**{name}**", pd.DataFrame(rows, columns=headers).to_markdown(index=False, disable_numparse=True)]
+    parts.append(note(frame, number))
     return "\n\n".join(parts) + "\n"
 
 
-def latex(frame, i):
-    lines = [r"\begin{center}", rf"\textbf{{Table {i}. {TITLES[i-1]}.}}\\[5pt]",
-             r"\setlength{\tabcolsep}{3pt}\normalsize",
-             r"\resizebox{\linewidth}{!}{\begin{tabular}{l*{12}{c}}", r"\toprule",
-             r"& \multicolumn{4}{c}{PSM} & \multicolumn{4}{c}{SWaT} & \multicolumn{4}{c}{SMD}\\",
-             r"\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}",
-             "Method & " + " & ".join(HEADERS*3) + r"\\", r"\midrule"]
-    def style(v,n):
-        v = v.replace("±",r"\(\pm\)")
+def latex(frame, number):
+    # Short metric headings keep 12 results and the three identity columns at
+    # manuscript text width. Panel labels repeat on a page break.
+    lines = [
+             r"\begingroup\centering\fontsize{7.4}{9.2}\selectfont",
+             r"\setlength{\tabcolsep}{1.2pt}\renewcommand{\arraystretch}{1.08}",
+             r"\begin{longtable}{@{}lll*{12}{r}@{}}"]
+    header = [r"\toprule",
+              r"&&& \multicolumn{4}{c}{PSM} & \multicolumn{4}{c}{SWaT} & \multicolumn{4}{c}{SMD}\\",
+              r"\cmidrule(lr){4-7}\cmidrule(lr){8-11}\cmidrule(lr){12-15}",
+              "Method & Setting & Init. & " + " & ".join(["AP","ROC","V-PR","V-ROC"]*3) + r"\\",r"\midrule"]
+    title = rf"\multicolumn{{15}}{{@{{}}l}}{{\normalsize\bfseries Table {number}. {TITLES[number]}.}}\\*[3pt]"
+    lines += [title, *header, r"\endfirsthead", rf"\multicolumn{{15}}{{l}}{{Table {number} (continued)}}\\",
+              *header, r"\endhead", r"\midrule\endfoot", r"\bottomrule\endlastfoot"]
+    def style(v, n):
         return rf"\textbf{{{v}}}" if n == 0 else rf"\underline{{{v}}}" if n == 1 else v
-    for name,panel in frame.groupby("panel",sort=False):
-        lines.append(rf"\multicolumn{{13}}{{l}}{{\textbf{{{name}}}}}\\")
-        for row in display(panel,style):
-            lines.append(" & ".join(row).replace("—","--") + r"\\")
-    lines += [r"\bottomrule", r"\end{tabular}}\par\smallskip",
-              rf"\parbox{{0.95\linewidth}}{{{NOTES[i-1]} Best entries are bold; second-best distinct entries are underlined; ties use displayed means.}}",
-              r"\end{center}"]
+    for name, panel in frame.groupby("panel", sort=False):
+        lines.append(rf"\multicolumn{{15}}{{l}}{{\itshape {name}}}\\*")
+        for row in display(panel, style):
+            lines.append(" & ".join(row).replace("—", "--") + r"\\")
+    lines += [r"\end{longtable}\endgroup",r"\noindent{\footnotesize "+
+              "ROC denotes ROC-AUC. V-PR and V-ROC denote VUS-PR and VUS-ROC. " + note(frame, number) + r"\par}"]
     return "\n".join(lines)+"\n"
 
 
 def build(output, pdf=False):
-    output.mkdir(parents=True,exist_ok=True)
-    for i,frame in enumerate(publication_panels(),1):
-        stem = output/f"table{i}"
-        frame.to_csv(stem.with_name(stem.name+"_long.csv"),index=False)
-        keyed = frame.set_index(["panel","method","domain"],verify_integrity=True)
+    output.mkdir(parents=True, exist_ok=True)
+    for number, frame in paper_frames().items():
+        stem = output / f"table{number}"
+        frame.to_csv(stem.with_name(stem.name+"_long.csv"), index=False)
+        keyed = frame.set_index(["panel", *META, "domain"], verify_integrity=True)
         measures = keyed[list(METRICS)].unstack("domain").swaplevel(axis=1)
         grouped = measures.reindex(columns=pd.MultiIndex.from_product([DOMAINS, METRICS]))
         grouped.reindex(keyed.index.droplevel("domain").unique()).to_csv(stem.with_suffix(".csv"))
-        stem.with_suffix(".md").write_text(markdown(frame,i),encoding="utf-8")
-        stem.with_suffix(".tex").write_text(latex(frame,i),encoding="utf-8")
+        stem.with_suffix(".md").write_text(markdown(frame, number), encoding="utf-8")
+        stem.with_suffix(".tex").write_text(latex(frame, number), encoding="utf-8")
     if pdf:
-        document = r"\documentclass{article}\usepackage[a3paper,landscape,margin=25mm]{geometry}\usepackage{booktabs,graphicx}\begin{document}" + "\n"
+        document = (r"\documentclass[10pt]{article}\usepackage[a4paper,margin=0.68in]{geometry}"
+                    r"\usepackage{booktabs,longtable}\begin{document}" + "\n")
         document += "\n\\clearpage\n".join(rf"\input{{table{i}.tex}}" for i in (1,2,3)) + "\n\\end{document}\n"
-        (output/"main_tables.tex").write_text(document,encoding="utf-8")
-        subprocess.run(["tectonic","main_tables.tex"],cwd=output,check=True)
+        (output/"main_tables.tex").write_text(document, encoding="utf-8")
+        subprocess.run(["tectonic","main_tables.tex"], cwd=output, check=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output",type=Path)
-    parser.add_argument("--pdf",action="store_true")
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--pdf", action="store_true")
     args = parser.parse_args()
-    build(args.output,args.pdf)
+    build(args.output, args.pdf)

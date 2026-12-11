@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import numpy as np
 import shutil
-from range_c_main_tables import publication_panels, markdown, latex
+from range_c_main_tables import paper_frames, markdown, latex
 from range_c_paper_supplement import WORK
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,15 +40,7 @@ def columns(data, metadata, metrics=METRICS):
     return result.to_markdown(index=False, disable_numparse=True)
 
 
-def public():
-    return markdown(publication_panels()[0], 1)
-
-
-def adaptation():
-    return markdown(publication_panels()[1], 2)
-
-
-def structure():
+def structure(frame):
     m = load("table3_mechanisms").query("arm in ['A','C','group_mean'] and unit=='system'").copy()
     m["comparison"] = (m.scenario + " " + m.comparison).map({
         "platform propagated-clean": "Legitimate platform vs. clean",
@@ -59,7 +51,7 @@ def structure():
     assert m.comparison.notna().all()
     m = m.replace({"arm": {"A": "MMA", "C": "Proposed", "group_mean": "Group mean"}}).rename(
         columns={"comparison": "System comparison", "arm": "Method"})
-    return (markdown(publication_panels()[2], 3) + "\n\n**Original fixed mechanism records**\n\n" +
+    return (markdown(frame, 3) + "\n\n**Original fixed mechanism records**\n\n" +
             columns(m, ("System comparison", "Method"), ("AUC",)))
 
 
@@ -205,14 +197,26 @@ def repeated_targets():
             rows.append(f"On the fixed {d} event cohort, the proposed F changes QUERY AP by {z:+.4f} "
                         f"from its own Z, {s:+.4f} from normal support, {a:+.4f} from complete MMA F, "
                         f"and {r:+.4f} from random-init F.")
+    concentration = WORK/"fewshot_concentration.csv"
+    if concentration.exists():
+        effects = pd.read_csv(concentration)
+        event = effects[(effects.contrast=="C-F minus C-normal_support") & (effects.metric=="AP")].iloc[0]
+        rows.append(f"Across the ten eligible SMD devices, the median event-supervision AP change is {event['median']:+.4f}. "
+                    f"Averaging repetitions within device gives {int(event.wins)} gains, {int(event.losses)} losses "
+                    f"and {int(event.ties)} ties. The largest positive device accounts for "
+                    f"{event.largest_positive_share:.1%} of summed gains.")
     return ("**Matched initialization and event repeats.** " + " ".join(rows) +
             " Each reported contrast uses three seeds and the full eligible cohort. "
-            "[Paired four-metric estimates and completion status](../../docs/experiments/lag_masked/range_restoration/paper_completion/STATUS.md)")
+            "[Four-metric paired estimates](../../docs/experiments/lag_masked/range_restoration/paper_completion/STATUS.md)")
 
 
 def document():
     text = DRAFT.read_text(encoding="utf-8")
-    for name, body in (("public", public()), ("adaptation", adaptation()), ("structure", structure()),
+    frames = paper_frames()
+    for name, body in (("public", markdown(frames[1], 1)), ("adaptation", markdown(frames[2], 2)),
+                       ("structure", structure(frames[3])),
+                       ("archive_support", markdown(frames["B1"], "B1")),
+                       ("archive_left", markdown(frames["B2"], "B2")),
                        ("timing", balanced_timing()),("target_repeats", repeated_targets())):
         pattern = rf"(<!-- BEGIN GENERATED {name} -->)\n.*?(<!-- END GENERATED {name} -->)"
         text, count = re.subn(pattern, lambda m: f"{m[1]}\n\n{body}\n\n{m[2]}", text, flags=re.DOTALL)
@@ -255,26 +259,19 @@ def main():
     if args.pdf:
         printable = built.replace("<!-- TABLE PAGE -->", "\\clearpage")
         printable = re.sub(r"(figures/range_c_[a-z]+)\.svg",r"\1.pdf",printable)
-        for number,(name,frame) in enumerate(zip(("public","adaptation","structure"),publication_panels()),1):
-            pattern = rf"(<!-- BEGIN GENERATED {name} -->).*?(?=\*\*Original fixed mechanism records\*\*|<!-- END GENERATED {name} -->)"
+        frames = paper_frames()
+        for number, name in ((1, "public"), (2, "adaptation"), (3, "structure"),
+                             ("B1", "archive_support"), ("B2", "archive_left")):
+            end = r"\*\*Original fixed mechanism records\*\*|" if number == 3 else ""
+            pattern = rf"(<!-- BEGIN GENERATED {name} -->).*?(?={end}<!-- END GENERATED {name} -->)"
             fence = chr(96)*3
-            block = "\n\n"+fence+"{=latex}\n\\clearpage\\noindent\\rotatebox{90}{\\begin{minipage}{0.96\\textheight}\n"+latex(frame,number)+"\\end{minipage}}\\clearpage\n"+fence+"\n\n"
-            printable = re.sub(pattern,lambda m:m[1]+block,printable,flags=re.DOTALL)
-        (output/"tables.sty.tex").write_text(r"\usepackage{booktabs,graphicx}",encoding="utf-8")
+            block = "\n\n" + fence + "{=latex}\n" + latex(frames[number], number) + "\n" + fence + "\n\n"
+            printable, count = re.subn(pattern, lambda m: m[1]+block, printable, flags=re.DOTALL)
+            assert count == 1, name
+        (output/"tables.sty.tex").write_text(r"\usepackage{booktabs,longtable,graphicx}",encoding="utf-8")
         (output/"draft.print.md").write_text(printable,encoding="utf-8")
         subprocess.run(["pandoc", "draft.print.md", "--pdf-engine=tectonic", "--citeproc",
-                        "-H","tables.sty.tex","--bibliography",str(DRAFT.parent/"references.bib"),"-V","geometry:margin=0.68in",
+                        "-H","tables.sty.tex","--bibliography",str(DRAFT.parent/"references.bib"),"-V","geometry:a4paper,margin=0.68in",
                         "-V","fontsize=10pt","-o","range_c_review.pdf"],cwd=output,check=True)
-        import fitz
-        paper = output/"range_c_review.pdf"
-        with fitz.open(paper) as pdf:
-            for page in pdf:
-                # The three tabular pages alone use the rotated minipage above.
-                if page.get_text().lstrip().startswith(("Table 1. Public comparison by", "Table 2. Target adaptation on", "Table 3. Absolute structural")):
-                    page.set_rotation(90)
-            pdf.save(output/"oriented.pdf",garbage=3,deflate=True)
-        (output/"oriented.pdf").replace(paper)
-
-
 if __name__ == "__main__":
     main()

@@ -10,6 +10,8 @@ Build the current draft, its figure files and the advisor PDF from sealed CSVs:
 python scripts/build_range_c_review.py --output /path/to/review-directory --pdf
 ```
 
+The three main tables use the article's portrait text width. Method, setting and initialization identify each row. Appendix B preserves the original development run and the external common-index adaptation comparison. The full-precision table registries also give sample standard deviations, permissions and score availability.
+
 The build writes `draft.md`, SVG and PDF figures under `figures/`, and `range_c_review.pdf`. Use `--refresh-source` to also refresh the tracked Markdown tables and vector figures. Markdown generation uses pandas, tabulate and matplotlib. PDF generation adds Pandoc, Citeproc, [the bibliography](references.bib) and Tectonic.
 
 ## Archived manuscripts and builds

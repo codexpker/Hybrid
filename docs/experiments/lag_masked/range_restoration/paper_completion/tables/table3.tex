@@ -1,22 +1,30 @@
-\begin{center}
-\textbf{Table 3. Absolute structural ablations.}\\[5pt]
-\setlength{\tabcolsep}{3pt}\normalsize
-\resizebox{\linewidth}{!}{\begin{tabular}{l*{12}{c}}
+\begingroup\centering\fontsize{7.4}{9.2}\selectfont
+\setlength{\tabcolsep}{1.2pt}\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}lll*{12}{r}@{}}
+\multicolumn{15}{@{}l}{\normalsize\bfseries Table 3. Absolute performance of structural ablations.}\\*[3pt]
 \toprule
-& \multicolumn{4}{c}{PSM} & \multicolumn{4}{c}{SWaT} & \multicolumn{4}{c}{SMD}\\
-\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
-Method & AP & ROC-AUC & VUS-PR & VUS-ROC & AP & ROC-AUC & VUS-PR & VUS-ROC & AP & ROC-AUC & VUS-PR & VUS-ROC\\
+&&& \multicolumn{4}{c}{PSM} & \multicolumn{4}{c}{SWaT} & \multicolumn{4}{c}{SMD}\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-11}\cmidrule(lr){12-15}
+Method & Setting & Init. & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC\\
 \midrule
-\multicolumn{13}{l}{\textbf{Matched source runs, original public axis}}\\
-MMA & 0.4424 \(\pm\) 0.0036 & 0.6156 \(\pm\) 0.0055 & 0.4789 \(\pm\) 0.0038 & 0.6565 \(\pm\) 0.0047 & 0.7193 \(\pm\) 0.0017 & \underline{0.8176 \(\pm\) 0.0017} & \textbf{0.5211 \(\pm\) 0.0091} & \textbf{0.7101 \(\pm\) 0.0076} & 0.4542 \(\pm\) 0.0008 & 0.8403 \(\pm\) 0.0005 & 0.4867 \(\pm\) 0.0016 & 0.8962 \(\pm\) 0.0004\\
-Additive read & 0.4761 \(\pm\) 0.0069 & 0.6488 \(\pm\) 0.0030 & \underline{0.5221 \(\pm\) 0.0091} & 0.6931 \(\pm\) 0.0034 & 0.7096 \(\pm\) 0.0015 & \textbf{0.8202 \(\pm\) 0.0024} & 0.4400 \(\pm\) 0.0061 & 0.6613 \(\pm\) 0.0016 & 0.4531 \(\pm\) 0.0039 & \underline{0.8609 \(\pm\) 0.0018} & \underline{0.5168 \(\pm\) 0.0082} & 0.9064 \(\pm\) 0.0030\\
-Fixed time & 0.4799 \(\pm\) 0.0118 & 0.6496 \(\pm\) 0.0105 & 0.5204 \(\pm\) 0.0132 & 0.6925 \(\pm\) 0.0100 & \textbf{0.7250 \(\pm\) 0.0040} & \textbf{0.8202 \(\pm\) 0.0036} & 0.4976 \(\pm\) 0.0047 & 0.6833 \(\pm\) 0.0014 & 0.4680 \(\pm\) 0.0031 & 0.8549 \(\pm\) 0.0047 & 0.5007 \(\pm\) 0.0054 & 0.9053 \(\pm\) 0.0036\\
-Fixed Fourier & 0.4810 \(\pm\) 0.0015 & 0.6467 \(\pm\) 0.0047 & 0.5219 \(\pm\) 0.0022 & 0.6899 \(\pm\) 0.0040 & 0.7198 \(\pm\) 0.0036 & 0.8169 \(\pm\) 0.0044 & 0.5012 \(\pm\) 0.0034 & 0.6816 \(\pm\) 0.0074 & \underline{0.4734 \(\pm\) 0.0038} & 0.8575 \(\pm\) 0.0017 & 0.5101 \(\pm\) 0.0060 & \underline{0.9081 \(\pm\) 0.0018}\\
-Self only & 0.4461 \(\pm\) 0.0046 & 0.6181 \(\pm\) 0.0064 & 0.4817 \(\pm\) 0.0043 & 0.6584 \(\pm\) 0.0056 & 0.7184 \(\pm\) 0.0003 & 0.8156 \(\pm\) 0.0002 & \underline{0.5078 \(\pm\) 0.0026} & \underline{0.6953 \(\pm\) 0.0050} & 0.4547 \(\pm\) 0.0006 & 0.8396 \(\pm\) 0.0002 & 0.4857 \(\pm\) 0.0018 & 0.8958 \(\pm\) 0.0001\\
-Zero lag & \underline{0.4832 \(\pm\) 0.0067} & \textbf{0.6533 \(\pm\) 0.0069} & 0.5204 \(\pm\) 0.0059 & \underline{0.6942 \(\pm\) 0.0067} & 0.7164 \(\pm\) 0.0025 & 0.8149 \(\pm\) 0.0018 & 0.4929 \(\pm\) 0.0092 & 0.6745 \(\pm\) 0.0048 & 0.4692 \(\pm\) 0.0032 & 0.8506 \(\pm\) 0.0019 & 0.4997 \(\pm\) 0.0062 & 0.9024 \(\pm\) 0.0010\\
-Group mean & 0.4742 \(\pm\) 0.0088 & 0.6374 \(\pm\) 0.0097 & 0.5158 \(\pm\) 0.0092 & 0.6818 \(\pm\) 0.0089 & \underline{0.7203 \(\pm\) 0.0019} & 0.8132 \(\pm\) 0.0012 & 0.4994 \(\pm\) 0.0042 & 0.6777 \(\pm\) 0.0095 & 0.4639 \(\pm\) 0.0001 & 0.8504 \(\pm\) 0.0013 & 0.4960 \(\pm\) 0.0041 & 0.9031 \(\pm\) 0.0014\\
-Ours & \textbf{0.4851 \(\pm\) 0.0014} & \underline{0.6527 \(\pm\) 0.0033} & \textbf{0.5270 \(\pm\) 0.0040} & \textbf{0.6957 \(\pm\) 0.0026} & 0.7173 \(\pm\) 0.0043 & \underline{0.8176 \(\pm\) 0.0061} & 0.4939 \(\pm\) 0.0067 & 0.6770 \(\pm\) 0.0078 & \textbf{0.4774 \(\pm\) 0.0027} & \textbf{0.8617 \(\pm\) 0.0025} & \textbf{0.5177 \(\pm\) 0.0036} & \textbf{0.9120 \(\pm\) 0.0024}\\
-\bottomrule
-\end{tabular}}\par\smallskip
-\parbox{0.95\linewidth}{Each entry is the mean and sample SD across three paired training seeds with the same source optimizer, inputs and scoring. SMD aggregates all 28 devices equally within each seed. Matched differences and per-device results are stored with the source registries. Best entries are bold; second-best distinct entries are underlined; ties use displayed means.}
-\end{center}
+\endfirsthead
+\multicolumn{15}{l}{Table 3 (continued)}\\
+\toprule
+&&& \multicolumn{4}{c}{PSM} & \multicolumn{4}{c}{SWaT} & \multicolumn{4}{c}{SMD}\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-11}\cmidrule(lr){12-15}
+Method & Setting & Init. & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC\\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\multicolumn{15}{l}{\itshape Matched source training}\\*
+MMA & Backbone & MMA warm & 0.4424 & 0.6156 & 0.4789 & 0.6565 & 0.7193 & \underline{0.8176} & \textbf{0.5211} & \textbf{0.7101} & 0.4542 & 0.8403 & 0.4867 & 0.8962\\
+Ours & Additive read & MMA warm & 0.4761 & 0.6488 & \underline{0.5221} & 0.6931 & 0.7096 & \textbf{0.8202} & 0.4400 & 0.6613 & 0.4531 & \underline{0.8609} & \underline{0.5168} & 0.9064\\
+Ours & Time & MMA warm & 0.4799 & 0.6496 & 0.5204 & 0.6925 & \textbf{0.7250} & \textbf{0.8202} & 0.4976 & 0.6833 & 0.4680 & 0.8549 & 0.5007 & 0.9053\\
+Ours & Fourier & MMA warm & 0.4810 & 0.6467 & 0.5219 & 0.6899 & 0.7198 & 0.8169 & 0.5012 & 0.6816 & \underline{0.4734} & 0.8575 & 0.5101 & \underline{0.9081}\\
+Ours & Self only & MMA warm & 0.4461 & 0.6181 & 0.4817 & 0.6584 & 0.7184 & 0.8156 & \underline{0.5078} & \underline{0.6953} & 0.4547 & 0.8396 & 0.4857 & 0.8958\\
+Ours & Zero lag & MMA warm & \underline{0.4832} & \textbf{0.6533} & 0.5204 & \underline{0.6942} & 0.7164 & 0.8149 & 0.4929 & 0.6745 & 0.4692 & 0.8506 & 0.4997 & 0.9024\\
+Ours & Group mean & MMA warm & 0.4742 & 0.6374 & 0.5158 & 0.6818 & \underline{0.7203} & 0.8132 & 0.4994 & 0.6777 & 0.4639 & 0.8504 & 0.4960 & 0.9031\\
+Ours & Full read & MMA warm & \textbf{0.4851} & \underline{0.6527} & \textbf{0.5270} & \textbf{0.6957} & 0.7173 & \underline{0.8176} & 0.4939 & 0.6770 & \textbf{0.4774} & \textbf{0.8617} & \textbf{0.5177} & \textbf{0.9120}\\
+\end{longtable}\endgroup
+\noindent{\footnotesize ROC denotes ROC-AUC. V-PR and V-ROC denote VUS-PR and VUS-ROC. All configurations use three matched source runs, the same warm initialization within a run and the same public time indices. SMD averages its 28 devices before averaging training repetitions. Full-precision means, sample standard deviations and paired contrasts accompany the table. Bold and underline identify the best and second distinct displayed means within a panel.\par}

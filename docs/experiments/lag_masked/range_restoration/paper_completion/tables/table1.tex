@@ -1,34 +1,42 @@
-\begin{center}
-\textbf{Table 1. Public comparison by training permission.}\\[5pt]
-\setlength{\tabcolsep}{3pt}\normalsize
-\resizebox{\linewidth}{!}{\begin{tabular}{l*{12}{c}}
+\begingroup\centering\fontsize{7.4}{9.2}\selectfont
+\setlength{\tabcolsep}{1.2pt}\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}lll*{12}{r}@{}}
+\multicolumn{15}{@{}l}{\normalsize\bfseries Table 1. Public detection by training permission.}\\*[3pt]
 \toprule
-& \multicolumn{4}{c}{PSM} & \multicolumn{4}{c}{SWaT} & \multicolumn{4}{c}{SMD}\\
-\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
-Method & AP & ROC-AUC & VUS-PR & VUS-ROC & AP & ROC-AUC & VUS-PR & VUS-ROC & AP & ROC-AUC & VUS-PR & VUS-ROC\\
+&&& \multicolumn{4}{c}{PSM} & \multicolumn{4}{c}{SWaT} & \multicolumn{4}{c}{SMD}\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-11}\cmidrule(lr){12-15}
+Method & Setting & Init. & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC\\
 \midrule
-\multicolumn{13}{l}{\textbf{Project multi-source, frozen}}\\
-MMA & \underline{0.4424 \(\pm\) 0.0036} & \underline{0.6156 \(\pm\) 0.0055} & \underline{0.4789 \(\pm\) 0.0038} & \underline{0.6565 \(\pm\) 0.0047} & \textbf{0.7193 \(\pm\) 0.0017} & \textbf{0.8176 \(\pm\) 0.0017} & \textbf{0.5211 \(\pm\) 0.0091} & \textbf{0.7101 \(\pm\) 0.0076} & \underline{0.4542 \(\pm\) 0.0008} & \underline{0.8403 \(\pm\) 0.0005} & \underline{0.4867 \(\pm\) 0.0016} & \underline{0.8962 \(\pm\) 0.0004}\\
-Ours & \textbf{0.4851 \(\pm\) 0.0014} & \textbf{0.6527 \(\pm\) 0.0033} & \textbf{0.5270 \(\pm\) 0.0040} & \textbf{0.6957 \(\pm\) 0.0026} & \underline{0.7173 \(\pm\) 0.0043} & \textbf{0.8176 \(\pm\) 0.0061} & \underline{0.4939 \(\pm\) 0.0067} & \underline{0.6770 \(\pm\) 0.0078} & \textbf{0.4774 \(\pm\) 0.0027} & \textbf{0.8617 \(\pm\) 0.0025} & \textbf{0.5177 \(\pm\) 0.0036} & \textbf{0.9120 \(\pm\) 0.0024}\\
-\multicolumn{13}{l}{\textbf{External pretrained, frozen}}\\
-DADA & \underline{0.3966} & \underline{0.6041} & \underline{0.4405} & \underline{0.6512} & \underline{0.5078} & \underline{0.7993} & \underline{0.4349} & \textbf{0.7648} & 0.4152 & \underline{0.8503} & \underline{0.4756} & \underline{0.8987}\\
-TimeRCD & 0.3032 & 0.4765 & 0.3499 & 0.5323 & 0.2174 & 0.6765 & 0.2089 & 0.6409 & \textbf{0.4740} & \textbf{0.8592} & \textbf{0.5169} & \textbf{0.9094}\\
-TimeRadar & \textbf{0.4941} & \textbf{0.7147} & \textbf{0.4624} & \textbf{0.6541} & \textbf{0.7342} & \textbf{0.8396} & \textbf{0.4755} & \underline{0.6714} & \underline{0.4450} & 0.8119 & 0.4674 & 0.8688\\
-\multicolumn{13}{l}{\textbf{Target-normal training}}\\
-LEFT & \textbf{0.5774} & \underline{0.7754} & \textbf{0.5746} & \textbf{0.7849} & \underline{0.5439} & \textbf{0.8207} & \textbf{0.5347} & \textbf{0.8091} & \textbf{0.4993} & \textbf{0.8776} & \textbf{0.5426} & \textbf{0.9173}\\
-PCA & \underline{0.5347} & \textbf{0.7920} & \underline{0.5292} & \underline{0.7657} & \textbf{0.7144} & \underline{0.8118} & \underline{0.3501} & \underline{0.5455} & 0.3729 & 0.7387 & 0.3761 & 0.8091\\
-Anomaly Transformer & 0.2808 & 0.4993 & 0.3067 & 0.5066 & 0.1225 & 0.4824 & 0.1193 & 0.4874 & 0.0515 & 0.5035 & 0.0662 & 0.5161\\
-GDN & 0.4156 & 0.6868 & 0.4246 & 0.6610 & 0.1270 & 0.5257 & 0.1370 & 0.4610 & \underline{0.4202} & \underline{0.8204} & \underline{0.4439} & \underline{0.8643}\\
-TranAD & 0.4592 & 0.5949 & 0.3858 & 0.5373 & 0.1191 & 0.5206 & 0.1431 & 0.4195 & 0.3962 & 0.7735 & 0.3300 & 0.8157\\
-\multicolumn{13}{l}{\textbf{CATCH coverage intersection}}\\
-Ours & \textbf{0.4851 \(\pm\) 0.0014} & \textbf{0.6527 \(\pm\) 0.0033} & \underline{0.5270 \(\pm\) 0.0040} & \textbf{0.6957 \(\pm\) 0.0026} & \textbf{0.7177 \(\pm\) 0.0043} & \textbf{0.8181 \(\pm\) 0.0060} & \textbf{0.4949 \(\pm\) 0.0071} & \textbf{0.6777 \(\pm\) 0.0079} & \textbf{0.4774 \(\pm\) 0.0027} & \underline{0.8617 \(\pm\) 0.0025} & \underline{0.5177 \(\pm\) 0.0036} & \underline{0.9120 \(\pm\) 0.0024}\\
-CATCH & \underline{0.4373 \(\pm\) 0.0084} & \underline{0.6461 \(\pm\) 0.0061} & \textbf{0.5276 \(\pm\) 0.0087} & \underline{0.6956 \(\pm\) 0.0067} & \underline{0.1512} & \underline{0.3442} & \underline{0.1611} & \underline{0.3622} & \underline{0.4474} & \textbf{0.9107} & \textbf{0.5197} & \textbf{0.9384}\\
-\multicolumn{13}{l}{\textbf{Project target-only normal FIT, three seeds}}\\
-MMA (source init.) & 0.4504 \(\pm\) 0.0040 & 0.6219 \(\pm\) 0.0025 & 0.4915 \(\pm\) 0.0032 & 0.6672 \(\pm\) 0.0025 & 0.7156 \(\pm\) 0.0001 & 0.8152 \(\pm\) 0.0005 & \textbf{0.5288 \(\pm\) 0.0048} & \textbf{0.7193 \(\pm\) 0.0039} & -- & -- & -- & --\\
-MMA (random init.) & \underline{0.4879 \(\pm\) 0.0015} & \underline{0.6467 \(\pm\) 0.0020} & \underline{0.5249 \(\pm\) 0.0006} & \underline{0.6877 \(\pm\) 0.0017} & \underline{0.7371 \(\pm\) 0.0023} & \textbf{0.8324 \(\pm\) 0.0001} & 0.5085 \(\pm\) 0.0022 & \underline{0.7028 \(\pm\) 0.0069} & -- & -- & -- & --\\
-Ours (source init.) & 0.4670 \(\pm\) 0.0005 & 0.6365 \(\pm\) 0.0026 & 0.5129 \(\pm\) 0.0018 & 0.6832 \(\pm\) 0.0027 & 0.7147 \(\pm\) 0.0015 & \underline{0.8159 \(\pm\) 0.0028} & \underline{0.5137 \(\pm\) 0.0135} & 0.6975 \(\pm\) 0.0192 & -- & -- & -- & --\\
-Ours (random init.) & \textbf{0.4997 \(\pm\) 0.0054} & \textbf{0.6596 \(\pm\) 0.0072} & \textbf{0.5357 \(\pm\) 0.0055} & \textbf{0.6997 \(\pm\) 0.0065} & \textbf{0.7378 \(\pm\) 0.0012} & \textbf{0.8324 \(\pm\) 0.0002} & 0.5058 \(\pm\) 0.0026 & 0.6970 \(\pm\) 0.0056 & -- & -- & -- & --\\
-\bottomrule
-\end{tabular}}\par\smallskip
-\parbox{0.95\linewidth}{All metrics increase with performance. Main-axis ranks are within each permission panel; the CATCH panel uses its own intersection. PSM and SWaT each contribute one entity, SMD 28. Mean and sample SD appear where repeated. Window, score availability and scaling permissions are given in the full-precision CSV and the manuscript. Best entries are bold; second-best distinct entries are underlined; ties use displayed means.}
-\end{center}
+\endfirsthead
+\multicolumn{15}{l}{Table 1 (continued)}\\
+\toprule
+&&& \multicolumn{4}{c}{PSM} & \multicolumn{4}{c}{SWaT} & \multicolumn{4}{c}{SMD}\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-11}\cmidrule(lr){12-15}
+Method & Setting & Init. & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC\\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\multicolumn{15}{l}{\itshape Frozen after shared normal-source training}\\*
+MMA & Z & Source & \underline{0.4424} & \underline{0.6156} & \underline{0.4789} & \underline{0.6565} & \textbf{0.7193} & \textbf{0.8176} & \textbf{0.5211} & \textbf{0.7101} & \underline{0.4542} & \underline{0.8403} & \underline{0.4867} & \underline{0.8962}\\
+Ours & Z & Source & \textbf{0.4851} & \textbf{0.6527} & \textbf{0.5270} & \textbf{0.6957} & \underline{0.7173} & \textbf{0.8176} & \underline{0.4939} & \underline{0.6770} & \textbf{0.4774} & \textbf{0.8617} & \textbf{0.5177} & \textbf{0.9120}\\
+\multicolumn{15}{l}{\itshape Frozen external checkpoints}\\*
+DADA & Frozen & Released & \underline{0.3966} & \underline{0.6041} & \underline{0.4405} & \underline{0.6512} & \underline{0.5078} & \underline{0.7993} & \underline{0.4349} & \textbf{0.7648} & 0.4152 & \underline{0.8503} & \underline{0.4756} & \underline{0.8987}\\
+TimeRCD & Frozen & Released & 0.3032 & 0.4765 & 0.3499 & 0.5323 & 0.2174 & 0.6765 & 0.2089 & 0.6409 & \textbf{0.4740} & \textbf{0.8592} & \textbf{0.5169} & \textbf{0.9094}\\
+TimeRadar & Frozen & Released & \textbf{0.4941} & \textbf{0.7147} & \textbf{0.4624} & \textbf{0.6541} & \textbf{0.7342} & \textbf{0.8396} & \textbf{0.4755} & \underline{0.6714} & \underline{0.4450} & 0.8119 & 0.4674 & 0.8688\\
+\multicolumn{15}{l}{\itshape External methods trained on target normals}\\*
+LEFT & Normal & Random & \textbf{0.5774} & \underline{0.7754} & \textbf{0.5746} & \textbf{0.7849} & \underline{0.5439} & \textbf{0.8207} & \textbf{0.5347} & \textbf{0.8091} & \textbf{0.4993} & \textbf{0.8776} & \textbf{0.5426} & \textbf{0.9173}\\
+PCA & Normal & n/a & \underline{0.5347} & \textbf{0.7920} & \underline{0.5292} & \underline{0.7657} & \textbf{0.7144} & \underline{0.8118} & \underline{0.3501} & \underline{0.5455} & 0.3729 & 0.7387 & 0.3761 & 0.8091\\
+Anomaly Transformer & Normal & Random & 0.2808 & 0.4993 & 0.3067 & 0.5066 & 0.1225 & 0.4824 & 0.1193 & 0.4874 & 0.0515 & 0.5035 & 0.0662 & 0.5161\\
+GDN & Normal & Random & 0.4156 & 0.6868 & 0.4246 & 0.6610 & 0.1270 & 0.5257 & 0.1370 & 0.4610 & \underline{0.4202} & \underline{0.8204} & \underline{0.4439} & \underline{0.8643}\\
+TranAD & Normal & Random & 0.4592 & 0.5949 & 0.3858 & 0.5373 & 0.1191 & 0.5206 & 0.1431 & 0.4195 & 0.3962 & 0.7735 & 0.3300 & 0.8157\\
+\multicolumn{15}{l}{\itshape CATCH coverage intersection}\\*
+Ours & Z & Source & \textbf{0.4851} & \textbf{0.6527} & \underline{0.5270} & \textbf{0.6957} & \textbf{0.7177} & \textbf{0.8181} & \textbf{0.4949} & \textbf{0.6777} & \textbf{0.4774} & \underline{0.8617} & \underline{0.5177} & \underline{0.9120}\\
+CATCH & Normal & Random & \underline{0.4373} & \underline{0.6461} & \textbf{0.5276} & \underline{0.6956} & \underline{0.1512} & \underline{0.3442} & \underline{0.1611} & \underline{0.3622} & \underline{0.4474} & \textbf{0.9107} & \textbf{0.5197} & \textbf{0.9384}\\
+\multicolumn{15}{l}{\itshape Target-only normal training}\\*
+MMA & N & Source & 0.4504 & 0.6219 & 0.4915 & 0.6672 & 0.7156 & 0.8152 & \textbf{0.5288} & \textbf{0.7193} & -- & -- & -- & --\\
+MMA & N & Random & \underline{0.4879} & \underline{0.6467} & \underline{0.5249} & \underline{0.6877} & \underline{0.7371} & \textbf{0.8324} & 0.5085 & \underline{0.7028} & -- & -- & -- & --\\
+Ours & N & Source & 0.4670 & 0.6365 & 0.5129 & 0.6832 & 0.7147 & \underline{0.8159} & \underline{0.5137} & 0.6975 & -- & -- & -- & --\\
+Ours & N & Random & \textbf{0.4997} & \textbf{0.6596} & \textbf{0.5357} & \textbf{0.6997} & \textbf{0.7378} & \textbf{0.8324} & 0.5058 & 0.6970 & -- & -- & -- & --\\
+\end{longtable}\endgroup
+\noindent{\footnotesize ROC denotes ROC-AUC. V-PR and V-ROC denote VUS-PR and VUS-ROC. Higher is better for all four metrics. MMA and Ours average three training repetitions. LEFT, Anomaly Transformer, GDN and TranAD have one run. PCA is deterministic and frozen external methods use their released weights. CATCH has three repetitions on PSM and one on each other dataset. The CATCH comparison uses its own intersection. SMD averages 28 devices within each repetition. Full-precision means, sample standard deviations, context and availability accompany the table. Bold and underline identify the best and second distinct displayed means within a panel.\par}
