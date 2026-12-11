@@ -182,32 +182,40 @@ def effect_plot(output):
 
 def repeated_targets():
     paired = pd.read_csv(WORK/"target_paired_summary.csv")
-    rows = []
-    for d in ("PSM","SWaT","SMD"):
-        at = paired[(paired.domain==d)&(paired.panel=="PUBLIC")].set_index("contrast")
-        init = ["MMA N source init minus random init", "Ours N source init minus random init"]
-        if set(init).issubset(at.index):
-            a,c = at.loc[init,"AP"]
-            rows.append(f"On {d}, changing only the initialization from random to multi-source "
-                        f"changes target-only public AP by {a:+.4f} for complete MMA and {c:+.4f} for the proposed model.")
-        at = paired[(paired.domain==d)&(paired.panel=="QUERY")].set_index("contrast")
-        keys = ["C-F minus C-Z","C-F minus C-normal_support","C-F minus A-F","C-F minus C-scratch_F"]
-        if set(keys).issubset(at.index):
-            z,s,a,r = at.loc[keys,"AP"]
-            rows.append(f"On the fixed {d} event cohort, the proposed F changes QUERY AP by {z:+.4f} "
-                        f"from its own Z, {s:+.4f} from normal support, {a:+.4f} from complete MMA F, "
-                        f"and {r:+.4f} from random-init F.")
-    concentration = WORK/"fewshot_concentration.csv"
-    if concentration.exists():
-        effects = pd.read_csv(concentration)
-        event = effects[(effects.contrast=="C-F minus C-normal_support") & (effects.metric=="AP")].iloc[0]
-        rows.append(f"Across the ten eligible SMD devices, the median event-supervision AP change is {event['median']:+.4f}. "
-                    f"Averaging repetitions within device gives {int(event.wins)} gains, {int(event.losses)} losses "
-                    f"and {int(event.ties)} ties. The largest positive device accounts for "
-                    f"{event.largest_positive_share:.1%} of summed gains.")
-    return ("**Matched initialization and event repeats.** " + " ".join(rows) +
-            " Each reported contrast uses three seeds and the full eligible cohort. "
-            "[Four-metric paired estimates](../../docs/experiments/lag_masked/range_restoration/paper_completion/STATUS.md)")
+    scores = paired.set_index(["panel", "domain", "contrast"], verify_integrity=True)
+    def changes(panel, contrast):
+        return ", ".join(f"{scores.loc[(panel, domain, contrast), 'AP']:+.4f}"
+                         for domain in ("PSM", "SWaT", "SMD"))
+
+    init = changes("PUBLIC", "Ours N source init minus random init")
+    reference = changes("PUBLIC", "MMA N source init minus random init")
+    event = changes("QUERY", "C-F minus C-normal_support")
+    frozen = changes("QUERY", "C-F minus C-Z")
+    random = changes("QUERY", "C-F minus C-scratch_F")
+    effects = pd.read_csv(WORK/"fewshot_concentration.csv")
+    devices = effects[effects.metric.eq("AP")].set_index("contrast")
+    support = devices.loc["C-F minus C-normal_support"]
+    backbone = devices.loc["C-F minus A-F"]
+    return (
+        "**Does multi-source initialization help target-normal training?** "
+        f"With the subsequent normal training held fixed, source initialization changes public AP by {init} "
+        f"on PSM, SWaT and SMD, respectively. Complete MMA shows the same signs ({reference}). "
+        "On SMD both models benefit on all four measures. On SWaT the proposed model loses point AP "
+        "and ROC-AUC while gaining slightly on both range measures.\n\n"
+        "**What does the labeled event add?** "
+        f"On the same three datasets, the proposed model's AP changes by {event} against normal-support "
+        f"continuation and by {frozen} against its frozen model. Source-initialized F changes AP by {random} "
+        "against random-initialized F under identical support and replay permissions. On PSM the labeled event "
+        "helps the proposed model, yet its final AP (0.5342) remains below complete MMA F (0.5532). "
+        "On SWaT the event lowers all four measures against normal support.\n\n"
+        f"On the ten eligible SMD devices, the proposed F exceeds MMA F in {int(backbone.wins)} cases "
+        f"(mean AP difference {backbone['mean']:+.4f}, median {backbone['median']:+.4f}). "
+        f"The effect of adding event supervision within the proposed model is more concentrated: "
+        f"{int(support.wins)} devices gain, {int(support.losses)} lose and {int(support.ties)} is unchanged. "
+        f"The median change is {support['median']:+.4f} and the largest positive device contributes "
+        f"{support.largest_positive_share:.1%} of the summed gains. All repetitions share the same support "
+        "event within a device. [Four-metric paired estimates](../../docs/experiments/lag_masked/range_restoration/paper_completion/STATUS.md)"
+    )
 
 
 def document():

@@ -138,6 +138,12 @@ def identities(label, panel, number):
 
 def format_panel(frame, number):
     frame = frame.copy()
+    if "devices" in frame:
+        frame["entities"] = frame.entities.combine_first(frame.devices)
+    if number in (2, "B1"):
+        frame["context"] = frame.context.fillna("W192/P16; five masks")
+        frame["availability"] = frame.availability.fillna("Window endpoint")
+        frame["scaling"] = frame.scaling.fillna("Protocol target-normal scaling")
     frame["record_label"] = frame.method
     frame[META] = [identities(r.method, r.panel, number) for r in frame.itertuples()]
     frame["panel"] = frame.panel.replace(PANEL_NAMES)

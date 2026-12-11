@@ -4,7 +4,7 @@
 
 **已重复的检测贡献。** 在三个匹配种子中，PSM 和 SMD 的四项公开指标均超过完整 MMA。平均 AP 分别由 0.4424 升至 0.4851、由 0.4542 升至 0.4774。范围恢复相对普通加法读取的 AP 增量在三个数据集和三个种子中均为正。SMD 的组内特定 K/V 绑定优于匹配组内均值对照，固定平台违规比较亦有增量。SWaT 有公开 VUS 代价。官方 TimeRadar 在 PSM、SWaT 的 AP 高于 C。C 在 SMD 的 AP 略高于冻结 TimeRCD，仍低于采用目标正常训练的 LEFT。[公共、机制与权限表](../../docs/experiments/lag_masked/range_restoration/paper_completion/RESULTS.md)
 
-**目标学习的有效范围。** SMD 的三种子 U 在四项宏指标上均超过自身 Z、同曝光源续训 S 和完整 MMA 的 U。SMD 平均 U−S AP 为 +0.0139，28 台中 18 台在跨种子平均后提高。PSM 的 U−S AP 三种子均为负，SWaT 仍有指标取舍。少事件比较在固定支持事件下重复训练。PSM 的三次重复中，事件监督相对正常支持的平均 AP 增量为 +0.0450，但完整 MMA 的 F 仍高于 C。SWaT 相同增量为 −0.0091。SMD 少事件结论限于原合格十台。源初始化增量和事件监督增量分别解释。[同轴配对及逐设备结果](../../docs/experiments/lag_masked/range_restoration/paper_completion/RESULTS.md)
+**目标学习的有效范围。** SMD 的三种子 U 在四项宏指标上均超过自身 Z、同曝光源续训 S 和完整 MMA 的 U。SMD 平均 U−S AP 为 +0.0139，28 台中 18 台在跨种子平均后提高。PSM 的 U−S AP 三种子均为负，SWaT 仍有指标取舍。少事件比较在固定支持事件下重复训练。PSM 的三次重复中，事件监督相对正常支持的平均 AP 增量为 +0.0450，但完整 MMA 的 F 仍高于 C。SWaT 相同增量为 −0.0091。SMD 原合格十台上，C-F 比 MMA-F 高 0.0499 AP，9 台提高；C 的事件监督比正常支持高 0.0237 AP，3 台提高、1 台持平、6 台下降，最大单台占正增量的 56.0%。源初始化增量和事件监督增量分别解释。[同轴配对及逐设备结果](../../docs/experiments/lag_masked/range_restoration/paper_completion/RESULTS.md)
 
 **原创性边界。** 互补遮挡、重构头和 patch 对比目标沿用 MMA。可学习 FrFT、注意力和范数恢复均有既有基础。可归因的设计是先在物理时间轴对齐各合法候选，再以同一可见视图内的共享阶次比较候选，并配套验证读取融合的范围恢复。TimeRadar 在遮挡前变换，CATCH 使用 Fourier patch 的通道交互，LEFT 使用时频循环解码。固定坐标、仅自身读取及零 lag 对照显示部分域及指标收益，支持有限范围的主张。[相关工作与参考文献](draft.md#2-related-work)
 
