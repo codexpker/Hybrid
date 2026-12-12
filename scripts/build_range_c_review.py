@@ -51,8 +51,11 @@ def structure(frame):
     assert m.comparison.notna().all()
     m = m.replace({"arm": {"A": "MMA", "C": "Proposed", "group_mean": "Group mean"}}).rename(
         columns={"comparison": "System comparison", "arm": "Method"})
-    return (markdown(frame, 3) + "\n\n**Original fixed mechanism records**\n\n" +
-            columns(m, ("System comparison", "Method"), ("AUC",)))
+    m["Estimate"] = [f"{r.AUC:.4f} ± {r.AUC_sd:.4f}" for r in m.itertuples()]
+    by_model = m.pivot(index="System comparison", columns="Method", values="Estimate")
+    wide = by_model[["MMA", "Group mean", "Proposed"]].reset_index()
+    return (markdown(frame, 3) + "\n\n**System AUC on controlled perturbations**\n\n" +
+            wide.to_markdown(index=False, disable_numparse=True))
 
 
 def balanced_timing():
@@ -70,7 +73,7 @@ def balanced_timing():
                      else f"{a[field]:.4f} / {b[field]:.4f}")
             for column,field in zip(("EL vs. EE","LE vs. LL","Balanced system","Balanced local",
                   "Scaled D"),metrics,strict=True)}))
-    note = ("**Table 4. Balanced timing diagnostic.** Cells show original bank / same-process repeat. "
+    note = ("**Table 3a. Balanced timing diagnostic.** Cells show original bank / same-process repeat. "
             "Learned rows average three frozen source seeds over six conditions. "
             "Local AUC uses known receiver identity. Scaled D is the mean interaction divided within condition by independent clean SD.")
     return note + "\n\n" + pd.DataFrame(rows).to_markdown(index=False, disable_numparse=True)
@@ -90,55 +93,123 @@ def vector_figure(fig, output, name):
 
 
 def architecture(output):
-    fig, axes = plt.subplots(2, 3, figsize=(13, 6.7), layout="constrained")
-    ax, lag, bands, kv, restore, score = axes.flat
-    blue, teal, orange = "#356a85", "#1e847c", "#c85d37"
-    t = np.arange(192)
-    x = np.array([.6*np.sin((t-6*c)/11)+.23*np.cos(t/4+c) for c in range(3)])
-    for c,row in enumerate(x):
-        hide=np.roll(np.repeat([0,1,1,0,0,1,0,1,1,0,1,0],16),16*c).astype(bool)
-        ax.plot(t,2*c+row,color="#c4cdd2",lw=1)
-        ax.plot(t,np.where(hide,np.nan,2*c+row),color=blue,lw=1.6)
-    ax.set(title="1   Complementary patch views",xlim=(0,192),yticks=[0,2,4],
-           yticklabels=["c1","c2","c3"],xlabel="Sample in W192 (gray = hidden in this view)")
-    for i, offset in enumerate([0,4,16,32]):
-        ix=144-offset+np.arange(16)
-        lag.plot(t,1.5*i+x[1]*.55,color="#c4cdd2",lw=.8)
-        lag.plot(ix,1.5*i+x[1,ix]*.55,color=teal,lw=3)
-    lag.set(title="2   Align sender on sample axis",xlim=(100,163),yticks=np.arange(4)*1.5,
-            yticklabels=["lag 0","lag 4","lag 16","lag 32"],xlabel="Visible samples from each 16-point slice")
-    ix=np.arange(16)
-    bands.bar(ix-.18,np.cos(ix/3),width=.36,color=blue,label="Real")
-    bands.bar(ix+.18,np.sin(ix/3),width=.36,color=orange,label="Imaginary")
-    for k in [3.5,7.5,11.5]: bands.axvline(k,color="#999",ls=":",lw=.7)
-    bands.legend(fontsize=7,loc="lower left",ncol=2)
-    bands.set(title="3   Shared fractional coordinate",xlabel="Four bands at the patch's learned order",
-              yticks=[],xticks=[1.5,5.5,9.5,13.5],xticklabels=["1","2","3","4"])
-    att=np.array([[.07,.1,.26,.4,np.nan,.09,.04],[.24,.08,np.nan,.14,.16,.22,.11],
-                  [np.nan,.25,.15,.15,.1,.1,.2]])
-    kv.imshow(att/np.nansum(att),aspect="auto",cmap="Blues",interpolation="nearest")
-    kv.set(title="4   Receiver Q × sender K",xlabel="Lag • blank = unavailable",ylabel="Weights on V",
-           xticks=np.arange(7),xticklabels=["0","1","2","4","8","16","32"],yticks=[0,1,2],
-           yticklabels=["sender 1","sender 2","sender 3"])
-    angle=np.linspace(0,2*np.pi,200)
-    restore.plot(np.cos(angle),np.sin(angle),":",lw=1,color="#89959b")
-    for vec,label,col in [((.8,.6),"e",blue),((1.55,.5),"e+r",orange),((.952,.307),"h",teal)]:
-        restore.annotate("",vec,(0,0),arrowprops=dict(arrowstyle="-|>",color=col,lw=2))
-        restore.text(vec[0]+.03,vec[1]+.04,label,color=col)
-    restore.set(title="5   Restore encoder scale",aspect="equal",xlim=(-1.12,1.95),ylim=(-1.12,1.12),
-                xlabel="Head reads h along the updated direction",xticks=[],yticks=[])
-    ix=np.arange(144,192)
-    score.plot(ix,x[0,ix],label="Observed",color=blue)
-    prediction=x[0,ix]-.12*np.cos(ix/6)-.6*np.exp(-((ix-190)/4)**2)
-    score.plot(ix,prediction,"--",label="Stitched prediction",color=teal)
-    score.vlines(191,x[0,-1],prediction[-1],color=orange,lw=3)
-    score.set(title="6   Window-end detection",xlabel="|residual| + patch cosine deviation",yticks=[])
-    score.legend(fontsize=7,loc="upper left")
-    for a in axes.flat:
-        a.title.set_fontsize(11)
-        a.spines[["top","right"]].set_visible(False)
-        a.tick_params(labelsize=8)
+    """Draw the two-view computation and the shared sender/receiver read."""
+    from matplotlib.patches import Rectangle, FancyArrowPatch, Circle
+    fig, a = plt.subplots(figsize=(13, 8.25))
+    a.set(xlim=(0,130),ylim=(0,82.5),aspect="equal")
+    a.axis("off")
+    navy, blue, orange, teal, gray = "#102d47","#315f9a","#c35523","#007567","#627993"
+    def t(x,y,s,size=10,c=navy,align="left",bold=False):
+        a.text(x,y,s,ha=align,va="center",fontsize=size,color=c,
+               weight="bold" if bold else "normal")
+    def arrow(x,y,u,v,color=gray):
+        a.add_patch(FancyArrowPatch((x,y),(u,v),arrowstyle="-|>",color=color,
+                                  mutation_scale=11,linewidth=1.5,shrinkA=0,shrinkB=0))
+    def rect(x,y,w,h,c):
+        a.add_patch(Rectangle((x,y),w,h,facecolor=c,edgecolor="none"))
+    def matrix(x,y,rows,cols,w,h,c):
+        for j in range(rows):
+            for i in range(cols):
+                rect(x+i*w,y+j*h,.87*w,.88*h,c)
+                a.patches[-1].set_alpha(.2+.7*np.cos(i+.5*j)**2)
+    for top,base,bg,title in [(82,58,"#edf3fa","1    Complementary reconstruction"),
+                     (57,27,"#edf7f4","2    Read within each masked view"),
+                     (26,0,"#f9f2ea","3    Restore scale and score the endpoint")]:
+        rect(0,base,130,top-base,bg)
+        t(2,top-2.5,title,12,navy,bold=True)
+    time=np.linspace(0,1,192)
+    for i in range(3):
+        y=73-i*4.6
+        signal=np.sin(9*time-.6*i)+.38*np.cos(31*time-2*i)
+        a.plot(2+23*time,y+signal,color=blue,lw=1.4)
+        mask=np.roll([0,1,0,1,1,0,1,0,0,1,1,0],2*i)
+        for p in range(12):
+            for j in range(2):
+                rect(31+1.8*p,y-1.6+1.8*j,1.6,1.45,
+                     ("#bac7d5" if mask[p]==j else [teal,blue][j]))
+    t(2,60.2,"192 samples × J channels")
+    t(31,60.2,"Six hidden patches per view")
+    arrow(25.8,68,30,68)
+    arrow(53,68,58,68)
+    for i in range(3):
+        matrix(59+4*i,64.5+i,4,4,1.6,1.8,blue)
+    t(58,60.2,"Shared Mixer × 3")
+    arrow(75,68,81,68)
+    matrix(82,64,3,8,2,3,blue)
+    t(82,60.2,"Patch encoding "+r"$e_{c,p}$")
+    arrow(99,68,104,68)
+    t(106,72,"Receiver query",11,blue,bold=True)
+    t(106,68,r"$q=Q(e_{c,p})+\beta_b$")
+    t(106,63.8,r"$\alpha_p=\sigma(g(\bar e_p))$")
+    arrow(116,61,116,57.4,blue)
+    t(2,49.8,"Visible sender slices",11,teal,bold=True)
+    for i,lag in enumerate([0,4,16,32]):
+        y=45-4*i
+        t(2,y,rf"$\ell={lag}$",9)
+        x=np.arange(64)
+        sig=.93*np.sin(.23*x)+.44*np.sin(.53*x)
+        a.plot(9+x*.34,y+sig,color="#b9c9c9",lw=.9)
+        sl=slice(48-lag,64-lag)
+        a.plot(9+x[sl]*.34,y+sig[sl],color=teal,lw=2.4)
+    t(2,29.4,"No wraparound or look-ahead",9)
+    arrow(31,40,35,40,teal)
+    t(36,49.8,"Shared rotation",11,teal,bold=True)
+    a.add_patch(Circle((44,40),6,fill=False,color="#9bb7ba"))
+    arrow(37,40,51,40)
+    arrow(44,33,44,47)
+    arrow(44,40,48.4,44,orange)
+    t(49,45,r"$\alpha_p$",10,orange)
+    t(35,29.4,r"DFRFT $\cdot$ 16 coefficients",9)
+    arrow(52,40,56,40,teal)
+    t(57,49.8,"Four bands",11,teal,bold=True)
+    for i in range(4):
+        for j in range(4):
+            for k,color in enumerate([blue,orange]):
+                v=np.sin((i*4+j+1)*1.73+.9*k)
+                rect(57+i*5+j+.4*k,43-6*k,.39,2.3*v,color)
+    t(57,32.7,"Real / imaginary",9)
+    t(57,29.4,"+ visibility, lag, sender",9)
+    arrow(77,40,82,40,teal)
+    t(83,49.8,"Keys and values",11,teal,bold=True)
+    matrix(83,36,4,6,1.4,2.5,teal)
+    matrix(93,36,4,6,1.4,2.5,orange)
+    t(83,31,r"$K(t)+\beta_b$    $V(t)$")
+    arrow(102,40,106,40,teal)
+    t(107,49.8,"Masked attention",11,teal,bold=True)
+    for j in range(4):
+        xx=107+np.arange(7)*2.9
+        a.bar(xx,1.85*np.cos(.75*xx+j)**6,bottom=35+j*3,width=2,color=teal)
+    t(107,31,"Band weighting → r",9)
+    arrow(116,29,116,26,teal)
+    t(106,20,"Residual direction",10,orange,bold=True)
+    a.add_patch(Circle((110,10),5,fill=False,color="#beab92"))
+    arrow(110,10,115,10,blue)
+    arrow(115,10,122,17,teal)
+    arrow(110,10,122,17,gray)
+    arrow(110,10,114.32,12.52,orange)
+    t(115,8,"e",10,blue)
+    t(116,14.8,"h",10,orange)
+    t(123,16,"e + r",9)
+    t(106,2.5,"Reference radius ‖e‖",9)
+    arrow(104,11.5,98,11.5,orange)
+    t(73,20,"Shared reconstruction head",10,orange,bold=True)
+    for j in range(2):
+        mask=np.roll([0,1,0,1,1,0,1,0,0,1,1,0],2*j)
+        for p in range(12):
+            rect(73+p*2,10+j*3,1.8,2,[teal,blue][mask[p]])
+    t(73,5,"Stitch hidden predictions",9)
+    arrow(72,11.5,67,11.5,orange)
+    t(37,20,"Training",10,orange,bold=True)
+    t(37,15,"Masked MSE + patch contrast")
+    t(37,10.5,"Source replay for adaptation")
+    t(37,6,"Event ranking with labels")
+    a.plot([33,33],[3,21],color="#cebcaa",lw=1)
+    t(2,20,"Deployment",10,orange,bold=True)
+    t(2,15,"Absolute error + cosine gap")
+    t(2,10.5,"Mean over channels and")
+    t(2,6,"five mask pairs at time t")
     vector_figure(fig, output, "range_c_architecture")
+
 
 
 def motivation(output):
@@ -172,10 +243,10 @@ def effect_plot(output):
         ax.axvline(0, color="#788b93", lw=1)
         ax.errorbar(sub.AP, range(3), xerr=sub.AP_sd, fmt="o", color="#17677b", capsize=3)
         ax.set_title(dataset)
-        ax.set_yticks(range(3), ("U − Z", "U − S", "C-U − A-U"))
+        ax.set_yticks(range(3), ("U − Z", "U − S", "Ours U − MMA U"))
         ax.invert_yaxis()
         ax.grid(axis="x", alpha=.25)
-    fig.supxlabel("QUERY AP difference (mean ± SD over three paired seeds)")
+    fig.supxlabel("Query AP difference (mean ± SD over three paired seeds)")
     fig.tight_layout()
     vector_figure(fig, output, "range_c_adaptation")
 
@@ -214,18 +285,60 @@ def repeated_targets():
         f"{int(support.wins)} devices gain, {int(support.losses)} lose and {int(support.ties)} is unchanged. "
         f"The median change is {support['median']:+.4f} and the largest positive device contributes "
         f"{support.largest_positive_share:.1%} of the summed gains. All repetitions share the same support "
-        "event within a device. [Four-metric paired estimates](../../docs/experiments/lag_masked/range_restoration/paper_completion/STATUS.md)"
+        "event within a device."
     )
 
 
+def new_results():
+    from range_postread import comparisons, efficiency, OUT
+    _, per = comparisons()
+    results = []
+    for arm, label in (("l2", "unit normalization"), ("layer_norm", "LayerNorm")):
+        subset = per[per.arm.eq(arm)]
+        changes = subset.groupby("domain").AP_diff.mean()
+        deltas = ", ".join(f"{changes[d]:+.6f}" for d in ("PSM","SWaT","SMD"))
+        wins = int((subset.AP_diff > 0).sum())
+        results.append(f"Relative to {label}, restoring the encoder radius changes mean AP by {deltas} "
+                       f"on PSM, SWaT and SMD, with {wins} of nine paired differences positive.")
+    costs = efficiency()
+    main = pd.concat([pd.read_csv(OUT/f"efficiency_{a}.csv").assign(arm=a) for a in ("A","C")])
+    ps = main[main.channels.eq(25) & main.batch.eq(1)].set_index("arm")
+    ratio = ps.loc["C","median_ms"]/ps.loc["A","median_ms"]
+    work = ps.loc["C","dense_products_mac_per_window"]/ps.loc["A","dense_products_mac_per_window"]
+    note = ("**Table 5. Inference at native context lengths.** "
+            f"FP32 on one {main.gpu.iloc[0]}, with 20 warm-up and 100 synchronized timed calls. "
+            "Median and P95 are milliseconds per batch, rate is input windows per second and MiB is peak "
+            "allocated device memory. MMAC counts selected dense products in millions per window. "
+            "Dashes indicate missing comparable arithmetic counts.")
+    after = (f"At 25 channels and batch size one the full read costs {work:.2f} times the backbone's "
+             f"counted arithmetic and {ratio:.2f} times its median latency. The detector and MMA each "
+             "score one endpoint per window using five mask pairs. TimeRadar uses ten reconstructions "
+             "for its variance statistic. LEFT returns a retrospective tile of scores and includes its host "
+             "reduction. These timing units cannot be converted directly to a ranking of online alarm rates.")
+    rank_rows = []
+    for name, opt in (("Unit norm", "l2"), ("LayerNorm","layer_norm")):
+        for d in ("PSM","SWaT","SMD"):
+            block = per[(per.arm == opt) & (per.domain == d)]
+            row = {"Comparator":name,"Dataset":d}
+            row.update({DISPLAY[m]:f"{block[m+'_diff'].mean():+.6f} ± {block[m+'_diff'].std():.6f}" for m in METRICS})
+            rank_rows.append(row)
+    results.append("\n\n**Table 4. Full read minus each trained normalization control.** "
+                   "Means and sample standard deviations use the three paired source runs.\n\n"+
+                   pd.DataFrame(rank_rows).to_markdown(index=False,disable_numparse=True))
+    return " ".join(results).replace(" \n", "\n"), note+"\n\n"+costs.to_markdown(index=False,disable_numparse=True)+"\n\n"+after
+
+
+
+
 def document():
+    postread, cost = new_results()
     text = DRAFT.read_text(encoding="utf-8")
     frames = paper_frames()
     for name, body in (("public", markdown(frames[1], 1)), ("adaptation", markdown(frames[2], 2)),
                        ("structure", structure(frames[3])),
                        ("archive_support", markdown(frames["B1"], "B1")),
                        ("archive_left", markdown(frames["B2"], "B2")),
-                       ("timing", balanced_timing()),("target_repeats", repeated_targets())):
+                       ("postread",postread),("efficiency",cost),("timing", balanced_timing()),("target_repeats", repeated_targets())):
         pattern = rf"(<!-- BEGIN GENERATED {name} -->)\n.*?(<!-- END GENERATED {name} -->)"
         text, count = re.subn(pattern, lambda m: f"{m[1]}\n\n{body}\n\n{m[2]}", text, flags=re.DOTALL)
         if count != 1:
@@ -270,16 +383,62 @@ def main():
         frames = paper_frames()
         for number, name in ((1, "public"), (2, "adaptation"), (3, "structure"),
                              ("B1", "archive_support"), ("B2", "archive_left")):
-            end = r"\*\*Original fixed mechanism records\*\*|" if number == 3 else ""
+            end = r"\*\*System AUC on controlled perturbations\*\*|" if number == 3 else ""
             pattern = rf"(<!-- BEGIN GENERATED {name} -->).*?(?={end}<!-- END GENERATED {name} -->)"
             fence = chr(96)*3
             block = "\n\n" + fence + "{=latex}\n" + latex(frames[number], number) + "\n" + fence + "\n\n"
             printable, count = re.subn(pattern, lambda m: m[1]+block, printable, flags=re.DOTALL)
             assert count == 1, name
-        (output/"tables.sty.tex").write_text(r"\usepackage{booktabs,longtable,graphicx}",encoding="utf-8")
+        # Wide supplemental tables need fixed numeric columns, not wrapped cell text.
+        for name, size in (("postread", "7.7"), ("efficiency", "8.3"), ("timing", "8.2")):
+            section = printable.split("<!-- BEGIN GENERATED "+name+" -->",1)[1].split("<!-- END GENERATED "+name+" -->",1)[0]
+            line_table = re.search(r"(?m)(?:^\|.*\n)+",section)[0]
+            entries = [[v.strip() for v in line.strip("|").split("|")] for line in line_table.splitlines()]
+            tex = [r"\begingroup\centering\fontsize{"+size+r"}{10}\selectfont",
+                   r"\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.09}",
+                   r"\begin{tabular}{@{}l"+"r"*(len(entries[0])-1)+r"@{}}\toprule",
+                   " & ".join(entries[0])+r"\\\midrule"]
+            for line in entries[2:]:
+                tex.append(" & ".join(line)+r"\\")
+            tex.extend([r"\bottomrule\end{tabular}\par\endgroup"])
+            fence = chr(96)*3
+            printable = printable.replace(line_table,fence+"{=latex}\n"+"\n".join(tex)+"\n"+fence+"\n")
+        printable = printable.replace("**Table 5.", "\\clearpage\n\n**Table 5.")
+        printable = printable.replace("**System AUC on controlled perturbations**",
+                                      "\\clearpage\n\n**System AUC on controlled perturbations.** Three-run means and sample standard deviations.")
+        header = r"""\usepackage{booktabs,longtable,graphicx}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\renewcommand{\topfraction}{.85}
+\renewcommand{\bottomfraction}{.75}
+\renewcommand{\textfraction}{.10}
+\clubpenalty=10000
+\widowpenalty=10000
+"""
+        (output/"tables.sty.tex").write_text(header,encoding="utf-8")
         (output/"draft.print.md").write_text(printable,encoding="utf-8")
-        subprocess.run(["pandoc", "draft.print.md", "--pdf-engine=tectonic", "--citeproc",
-                        "-H","tables.sty.tex","--bibliography",str(DRAFT.parent/"references.bib"),"-V","geometry:a4paper,margin=0.68in",
-                        "-V","fontsize=10pt","-o","range_c_review.pdf"],cwd=output,check=True)
+        bib = (DRAFT.parent/"references.bib").read_text(encoding="utf-8")
+        entries = re.split(r"(?m)(?=^@\w+\{)",bib)
+        entries = [item for item in entries if item.startswith("@") and
+                   re.search("@"+re.escape(item.split("{",1)[1].split(",",1)[0])+r"\b",printable)]
+        (output/"references.bib").write_text("\n".join(entry.strip() for entry in entries)+"\n",encoding="utf-8")
+        subprocess.run(["pandoc","draft.print.md","--to=latex","--standalone","--citeproc",
+                        "-H","tables.sty.tex","--bibliography","references.bib","-V","geometry:a4paper,margin=0.68in,top=0.78in,bottom=0.78in",
+                        "-V","fontsize=10pt","--wrap=none","-o","main.tex"],cwd=output,check=True)
+        source = (output/"main.tex").read_text(encoding="utf-8")
+        source = source.replace(r"\begin{figure}",r"\begin{figure}[htbp]")
+        source = re.sub(r"\\section\{(Lag-Aligned .*?)\}\\label\{[^}]+\}",
+                        lambda m: r"\begin{center}\LARGE\bfseries "+m[1]+r"\end{center}",source)
+        source = source.replace(r"\subsection{Abstract}\label{abstract}",
+                                r"\noindent\textbf{Abstract.}\enspace\ignorespaces").replace(
+                                "\\ignorespaces\n\n",r"\ignorespaces ")
+        (output/"main.tex").write_text(source,encoding="utf-8")
+        subprocess.run(["tectonic","--keep-logs","main.tex"],cwd=output,check=True)
+        shutil.copy2(output/"main.pdf",output/"range_c_review.pdf")
+
+
 if __name__ == "__main__":
     main()

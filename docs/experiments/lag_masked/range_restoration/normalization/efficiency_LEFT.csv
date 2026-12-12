@@ -1,0 +1,3 @@
+model,channels,batch,gpu,pytorch,warmups,trials,dtype,parameters,linear_mac_per_window,dense_products_mac_per_window,median_ms,p95_ms,windows_per_second,allocated_mib
+LEFT,25,1,NVIDIA A40,2.12.0+cu130,20,100,torch.float32,4519985,56950016,,12.093718512915075,12.43778539064806,82.57309830379938,37.6103515625
+LEFT,25,32,NVIDIA A40,2.12.0+cu130,20,100,torch.float32,4519985,56950016,,9.11720551084727,14.032042771577835,3118.063645208695,114.6728515625

@@ -5,6 +5,7 @@ import subprocess
 
 import pandas as pd
 from range_c_paper_supplement import collect
+from range_postread import extend
 from range_c_left_tables import panels as left_panels
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,10 +65,11 @@ def _source_panels():
     second["method"] = second.arm.map({"A":"MMA", "C":"Ours"}) + " " + second["mode"].replace(
         {"normal_support":"normal support", "scratch_F":"random-init F", "N":"N with replay"})
     structure["panel"] = "Matched source runs, original public axis"
+    structure = extend(structure)
     order = ["MMA", "Additive read", "Fixed time", "Fixed Fourier", "Self only",
-             "Zero lag", "Group mean", "Ours"]
+             "Zero lag", "Group mean", "L2 norm", "LayerNorm", "Ours"]
     structure = structure.sort_values("method", key=lambda s:s.map(order.index))
-    assert len(structure) == 24
+    assert len(structure) == 30
     expected = {"A": [0.572026,0.781505,0.535337], "C": [0.519802,0.774182,0.584506]}
     for arm, values in expected.items():
         actual = second[(second.panel == "Fixed support cohort, seed 2025") &
@@ -86,15 +88,15 @@ def _source_panels():
 NOTES = {
     1: "Higher is better for all four metrics. MMA and Ours average three training repetitions. LEFT, Anomaly Transformer, GDN and TranAD have one run. PCA is deterministic and frozen external methods use their released weights. CATCH has three repetitions on PSM and one on each other dataset. The CATCH comparison uses its own intersection. SMD averages 28 devices within each repetition. Full-precision means, sample standard deviations, context and availability accompany the table.",
     2: "Results average three matched training repetitions on the isolated query interval. Z, S and U use all 28 SMD devices in the mixed-learning panel and the same ten eligible devices as F in the fixed-event panel. Normal training uses all 28 devices, with identical target exposure for both initializations. The labeled support event stays fixed across repetitions. A dash denotes an unavailable complete cohort. Sample standard deviations and device-level pairs accompany the table.",
-    3: "All configurations use three matched source runs, the same warm initialization within a run and the same public time indices. SMD averages its 28 devices before averaging training repetitions. Full-precision means, sample standard deviations and paired contrasts accompany the table.",
+    3: "All configurations use three matched source runs, the same pretrained backbone within a run and the same public time indices. SMD averages its 28 devices before averaging training repetitions. Full-precision means, sample standard deviations and paired contrasts accompany the table.",
     "B1": "One development repetition, with the original support events and ten eligible SMD devices. The normal training diagnostic with source replay is available on SWaT. Its permission differs from the target-only normal training in Table 2.",
-    "B2": "One archived training repetition for each method. The time indices agree within each device. LEFT scores are retrospective by up to 191 samples and its width-specific networks have different source pools and exposures. SMD uses all 28 devices on the per-device intersection.",
+    "B2": "One training repetition for each method. The time indices agree within each device. LEFT scores are retrospective by up to 191 samples and its width-specific networks have different source pools and exposures. SMD uses all 28 devices on the per-device intersection.",
 }
 TITLES = {
     1: "Public detection by training permission",
     2: "Target learning on the isolated query interval",
     3: "Absolute performance of structural ablations",
-    "B1": "Development-run query results",
+    "B1": "Fixed support and normal training with replay in one repetition",
     "B2": "External adaptation on common query indices",
 }
 PANEL_NAMES = {
@@ -111,14 +113,14 @@ PANEL_NAMES = {
 }
 META = ["method", "setting", "initialization"]
 LABELS = ["Method", "Setting", "Initialization"]
-STRUCTURE = {"MMA": "Backbone", "Additive read": "Additive read", "Fixed time": "Time",
+STRUCTURE = {"L2 norm":"L2 norm", "LayerNorm":"LayerNorm", "MMA": "Backbone", "Additive read": "Additive read", "Fixed time": "Time",
              "Fixed Fourier": "Fourier", "Self only": "Self only", "Zero lag": "Zero lag",
              "Group mean": "Group mean", "Ours": "Full read"}
 
 
 def identities(label, panel, number):
     if number == 3:
-        return ("MMA" if label == "MMA" else "Ours", STRUCTURE[label], "MMA warm")
+        return ("MMA" if label == "MMA" else "Ours", STRUCTURE[label], "MMA")
     if panel.startswith("External pretrained"):
         return label, "Frozen", "Released"
     if panel == "Target-normal training" or label == "CATCH":
@@ -174,16 +176,22 @@ def publication_panels():
 
 
 def display(panel, style):
-    ranks = {(domain, m): sorted({round(v, 4) for v in panel.loc[panel.domain.eq(domain), m].dropna()}, reverse=True)
-             for domain in DOMAINS for m in METRICS}
+    label = panel.panel.iat[0]
+    structural = label == "Matched source training"
+    matched = label in ("Mixed target learning", "Target-only normal training",
+                        "Fixed-event support and matched references",
+                        "Frozen after shared normal-source training")
     rows = []
     for key, group in panel.groupby(META, sort=False):
+        compare = panel if structural else panel[(panel.setting==key[1]) & (panel.initialization==key[2])]
+        ranks = {(domain,m):sorted({round(v,4) for v in compare.loc[compare.domain.eq(domain),m].dropna()},
+                                  reverse=True) for domain in DOMAINS for m in METRICS}
         indexed = group.set_index("domain", verify_integrity=True)
         values = []
         for domain in DOMAINS:
             for m in METRICS:
                 v = indexed.loc[domain, m] if domain in indexed.index else float("nan")
-                values.append(style(f"{v:.4f}", ranks[domain, m].index(round(v, 4))) if pd.notna(v) else "—")
+                values.append(style(f"{v:.4f}", ranks[domain, m].index(round(v, 4)) if structural or matched else -1) if pd.notna(v) else "—")
         rows.append([*key, *values])
     return rows
 
@@ -192,7 +200,11 @@ def note(frame, number):
     value = NOTES[number]
     if number == 2 and all(g.domain.nunique() == 3 for _,g in frame.groupby(["panel", *META])):
         value = value.replace(" A dash denotes an unavailable complete cohort.", "")
-    return value + " Bold and underline identify the best and second distinct displayed means within a panel."
+    if number in (1,2):
+        return value + " Bold and underline mark the best and second distinct displayed means only for MMA and Ours at matched permissions and initialization."
+    if number == 3:
+        return value + " Bold and underline mark the best and second distinct displayed means per column."
+    return value
 
 
 def markdown(frame, number):
@@ -210,7 +222,7 @@ def latex(frame, number):
     # manuscript text width. Panel labels repeat on a page break.
     lines = [
              r"\begingroup\centering\fontsize{7.4}{9.2}\selectfont",
-             r"\setlength{\tabcolsep}{1.2pt}\renewcommand{\arraystretch}{1.08}",
+             r"\setlength{\tabcolsep}{1.1pt}\renewcommand{\arraystretch}{1.08}",
              r"\begin{longtable}{@{}lll*{12}{r}@{}}"]
     header = [r"\toprule",
               r"&&& \multicolumn{4}{c}{PSM} & \multicolumn{4}{c}{SWaT} & \multicolumn{4}{c}{SMD}\\",

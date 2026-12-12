@@ -133,11 +133,16 @@ class LagRead(nn.Module):
         return delta
 
 class MaskedDetector(nn.Module):
-    def __init__(self, arm="base", *, restore_range=False):
+    def __init__(self, arm="base", *, restore_range=False, post_norm=None):
         super().__init__()
         if arm not in ("base","full","alpha0","alpha1","self","lag0","group_mean"):
             raise ValueError(arm)
         self.arm=arm
+        if post_norm not in (None, "l2", "layer_norm") or (post_norm and (restore_range or arm != "full")):
+            raise ValueError("Choose one post-read operation on the full model")
+        self.post_norm = post_norm
+        if post_norm:
+            self.model_type = post_norm
         self.restore_range = restore_range
         if restore_range:
             self.model_type = "range_restored"
@@ -161,6 +166,10 @@ class MaskedDetector(nn.Module):
             if details:
                 info["encoded"] = hidden
             hidden = restore_read_range(hidden, delta) if self.restore_range else hidden + delta
+            if self.post_norm == "l2":
+                hidden = F.normalize(hidden, p=2, dim=-1, eps=1e-12)
+            elif self.post_norm == "layer_norm":
+                hidden = F.layer_norm(hidden, (D,), eps=1e-5)
             if details:
                 info["head_input"] = hidden
         return self.head(hidden),info

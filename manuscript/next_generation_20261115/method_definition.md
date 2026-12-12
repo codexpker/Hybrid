@@ -10,6 +10,8 @@
 
 固定 C embedding 的四格进一步区分了可用 peer 与冻结预测器能否利用它。两份同过程银行上，开放 peer 将已知正常生成过程参照的系统延迟 AUC 提高约 0.035，冻结 C 的同权结果近零。原八点弱变化的系统证据仍不足。接收变量条件遮挡的独立开发采用新输出身份，C 的同版目标适配结果保留原身份。[四格诊断](../../docs/experiments/lag_masked/range_restoration/receiver_visibility/DIAGNOSIS.md)
 
+[普通归一化对照](../../docs/experiments/lag_masked/range_restoration/normalization/README.md)已在三个源种子和全部目标公共轴完成。C 仍为研发主体，范围恢复与 L2 的检测均值非常接近，不能主张独立公式创新。
+
 ## 历史版本和研究对照
 
 原 R0 的[完整数学定义](../../docs/experiments/lag_masked/METHOD.md)、[固定训练与评价](../../docs/experiments/lag_masked/PROTOCOL.md)、[结果](../../docs/experiments/lag_masked/RESULTS.md)与[表图](../../docs/experiments/lag_masked/TABLES.md)保留。R0 的 PSM 源检测与事件监督有局部支持，弱变化、独立时频与滞后以及跨域 U/F 优势尚缺证据。4c 保留为历史工作参照。

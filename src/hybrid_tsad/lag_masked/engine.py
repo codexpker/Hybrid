@@ -42,6 +42,8 @@ def load(path):
     elif z.get("model_type")=="receiver_conditioned_range":
         from .receiver_conditioned import ReceiverConditioned
         m=ReceiverConditioned().cuda()
+    elif z.get("model_type") in ("l2", "layer_norm"):
+        m=MaskedDetector(z["arm"], post_norm=z["model_type"]).cuda()
     else:m=MaskedDetector(z["arm"],restore_range=z.get("model_type")=="range_restored").cuda()
     m.load_state_dict(z["model"])
     return m,z

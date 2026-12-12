@@ -1,6 +1,8 @@
 # Lag-Aligned Fractional Fourier Representations for Multivariate Time-Series Anomaly Detection
 
-[Current C manuscript](draft.md) · [Unified advisor review PDF](lag_aligned_frft_unified_review.pdf) · [Publication tables and real-event analysis](../../docs/experiments/lag_masked/range_restoration/paper_completion/RESULTS.md) · [One-page contribution summary](CONTRIBUTIONS.md) · [Active method definition](method_definition.md) · [Three experiment groups and device results](../../docs/experiments/lag_masked/range_restoration/u_repeats/RESULTS.md) · [Balanced timing diagnosis](../../docs/experiments/lag_masked/range_restoration/propagation_timing/RESULTS.md) · [Receiver visibility diagnosis](../../docs/experiments/lag_masked/range_restoration/receiver_visibility/DIAGNOSIS.md).
+[Current English PDF](submission/main.pdf) · [Standalone LaTeX](submission/main.tex) · [References](submission/references.bib) · [Editable article](draft.md) · [Current tables, controls and efficiency](../../docs/experiments/lag_masked/range_restoration/normalization/README.md)
+
+[Earlier unified advisor review PDF](lag_aligned_frft_unified_review.pdf) · [Publication tables and real-event analysis](../../docs/experiments/lag_masked/range_restoration/paper_completion/RESULTS.md) · [One-page contribution summary](CONTRIBUTIONS.md) · [Active method definition](method_definition.md) · [Three experiment groups and device results](../../docs/experiments/lag_masked/range_restoration/u_repeats/RESULTS.md) · [Balanced timing diagnosis](../../docs/experiments/lag_masked/range_restoration/propagation_timing/RESULTS.md) · [Receiver visibility diagnosis](../../docs/experiments/lag_masked/range_restoration/receiver_visibility/DIAGNOSIS.md).
 
 [Matched target-normal initialization and fixed-event repeats](../../docs/experiments/lag_masked/range_restoration/paper_completion/STATUS.md) · [Recovered multi-source LEFT adaptation](../../docs/experiments/lag_masked/range_restoration/paper_completion/left/RESULTS.md) · [Current scientific judgment](../../docs/experiments/lag_masked/range_restoration/paper_completion/JUDGMENT.md).
 
@@ -12,7 +14,7 @@ python scripts/build_range_c_review.py --output /path/to/review-directory --pdf
 
 The three main tables use the article's portrait text width. Method, setting and initialization identify each row. Appendix B preserves the original development run and the external common-index adaptation comparison. The full-precision table registries also give sample standard deviations, permissions and score availability.
 
-The build writes `draft.md`, SVG and PDF figures under `figures/`, and `range_c_review.pdf`. Use `--refresh-source` to also refresh the tracked Markdown tables and vector figures. Markdown generation uses pandas, tabulate and matplotlib. PDF generation adds Pandoc, Citeproc, [the bibliography](references.bib) and Tectonic.
+Run Tectonic on main.tex in submission to compile the editable paper directly. The Python build also produces main.tex, main.pdf and the cited bibliography. The build writes `draft.md`, SVG and PDF figures under `figures/`, and `range_c_review.pdf`. Use `--refresh-source` to also refresh the tracked Markdown tables and vector figures. Markdown generation uses pandas, tabulate and matplotlib. PDF generation adds Pandoc, Citeproc, [the bibliography](references.bib) and Tectonic.
 
 ## Archived manuscripts and builds
 

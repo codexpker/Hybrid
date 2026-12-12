@@ -1,0 +1,2 @@
+model,channels,batch,gpu,pytorch,warmups,trials,dtype,parameters,linear_mac_per_window,dense_products_mac_per_window,median_ms,p95_ms,windows_per_second,allocated_mib
+TimeRadar,25,1,NVIDIA A40,2.12.0+cu130,20,100,torch.float32,1636043,345856,,16.601065988652408,17.30376495688688,61.45296532965996,86.63330078125

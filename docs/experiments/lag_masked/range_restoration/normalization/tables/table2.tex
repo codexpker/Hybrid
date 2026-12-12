@@ -1,0 +1,46 @@
+\begingroup\centering\fontsize{7.4}{9.2}\selectfont
+\setlength{\tabcolsep}{1.1pt}\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}lll*{12}{r}@{}}
+\multicolumn{15}{@{}l}{\normalsize\bfseries Table 2. Target learning on the isolated query interval.}\\*[3pt]
+\toprule
+&&& \multicolumn{4}{c}{PSM} & \multicolumn{4}{c}{SWaT} & \multicolumn{4}{c}{SMD}\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-11}\cmidrule(lr){12-15}
+Method & Setting & Init. & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC\\
+\midrule
+\endfirsthead
+\multicolumn{15}{l}{Table 2 (continued)}\\
+\toprule
+&&& \multicolumn{4}{c}{PSM} & \multicolumn{4}{c}{SWaT} & \multicolumn{4}{c}{SMD}\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-11}\cmidrule(lr){12-15}
+Method & Setting & Init. & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC\\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\multicolumn{15}{l}{\itshape Mixed target learning}\\*
+MMA & Z & Source & \underline{0.4356} & \underline{0.6454} & \underline{0.4769} & \underline{0.6859} & \textbf{0.7861} & \underline{0.8520} & \textbf{0.6586} & \textbf{0.7962} & \underline{0.4991} & \underline{0.8429} & \underline{0.5275} & \underline{0.9000}\\
+MMA & S & Source & \underline{0.4328} & \underline{0.6437} & \underline{0.4748} & \underline{0.6847} & \textbf{0.7852} & \underline{0.8493} & \textbf{0.6545} & \textbf{0.7889} & \underline{0.4995} & \underline{0.8428} & \underline{0.5289} & \underline{0.8999}\\
+MMA & U & Source & \underline{0.4531} & \underline{0.6695} & \underline{0.4963} & \underline{0.7119} & \underline{0.7825} & \underline{0.8481} & \textbf{0.6588} & \textbf{0.7939} & \underline{0.5100} & \underline{0.8526} & \underline{0.5427} & \underline{0.9072}\\
+Ours & Z & Source & \textbf{0.4954} & \textbf{0.6926} & \textbf{0.5413} & \textbf{0.7332} & \underline{0.7848} & \textbf{0.8543} & \underline{0.6373} & \underline{0.7599} & \textbf{0.5153} & \textbf{0.8509} & \textbf{0.5485} & \textbf{0.9072}\\
+Ours & S & Source & \textbf{0.5023} & \textbf{0.6991} & \textbf{0.5473} & \textbf{0.7390} & \underline{0.7846} & \textbf{0.8538} & \underline{0.6419} & \underline{0.7623} & \textbf{0.5137} & \textbf{0.8525} & \textbf{0.5463} & \textbf{0.9081}\\
+Ours & U & Source & \textbf{0.4887} & \textbf{0.6948} & \textbf{0.5404} & \textbf{0.7378} & \textbf{0.7849} & \textbf{0.8494} & \underline{0.6452} & \underline{0.7738} & \textbf{0.5276} & \textbf{0.8678} & \textbf{0.5663} & \textbf{0.9176}\\
+\multicolumn{15}{l}{\itshape Target-only normal training}\\*
+MMA & N & Source & \underline{0.4590} & \underline{0.6663} & \underline{0.4994} & \underline{0.7081} & \textbf{0.7818} & \underline{0.8467} & \textbf{0.6559} & \textbf{0.7875} & \underline{0.5011} & \underline{0.8474} & \underline{0.5377} & \underline{0.9047}\\
+MMA & N & Random & \underline{0.5049} & \underline{0.6934} & \underline{0.5409} & \underline{0.7309} & \underline{0.8069} & \textbf{0.8718} & \textbf{0.6517} & \textbf{0.8030} & \underline{0.4911} & \underline{0.8389} & \underline{0.5151} & \underline{0.8958}\\
+Ours & N & Source & \textbf{0.4759} & \textbf{0.6795} & \textbf{0.5241} & \textbf{0.7223} & \underline{0.7807} & \textbf{0.8493} & \underline{0.6472} & \underline{0.7707} & \textbf{0.5227} & \textbf{0.8600} & \textbf{0.5552} & \textbf{0.9112}\\
+Ours & N & Random & \textbf{0.5151} & \textbf{0.7037} & \textbf{0.5523} & \textbf{0.7408} & \textbf{0.8076} & \underline{0.8717} & \underline{0.6498} & \underline{0.7976} & \textbf{0.5088} & \textbf{0.8492} & \textbf{0.5344} & \textbf{0.9026}\\
+\multicolumn{15}{l}{\itshape Fixed-event support and matched references}\\*
+MMA & Z & Source & \underline{0.4356} & \underline{0.6454} & \underline{0.4769} & \underline{0.6859} & \textbf{0.7861} & \underline{0.8520} & \textbf{0.6586} & \textbf{0.7962} & \underline{0.5410} & \textbf{0.8354} & \underline{0.5309} & \textbf{0.8932}\\
+MMA & S & Source & \underline{0.4328} & \underline{0.6437} & \underline{0.4748} & \underline{0.6847} & \textbf{0.7852} & \underline{0.8493} & \textbf{0.6545} & \textbf{0.7889} & \underline{0.5421} & \textbf{0.8349} & \underline{0.5324} & \underline{0.8927}\\
+MMA & U & Source & \underline{0.4531} & \underline{0.6695} & \underline{0.4963} & \underline{0.7119} & \underline{0.7825} & \underline{0.8481} & \textbf{0.6588} & \textbf{0.7939} & \underline{0.5450} & \underline{0.8342} & \underline{0.5422} & \underline{0.8952}\\
+MMA & Support & Source & \underline{0.4629} & \underline{0.6717} & \underline{0.5041} & \underline{0.7118} & \textbf{0.7845} & \underline{0.8423} & \textbf{0.6373} & \textbf{0.7497} & \underline{0.5380} & \underline{0.8360} & \underline{0.5267} & \underline{0.8920}\\
+MMA & F & Source & \textbf{0.5532} & \textbf{0.7352} & \textbf{0.5969} & \textbf{0.7739} & \textbf{0.7774} & \underline{0.8322} & \underline{0.5319} & \underline{0.6849} & \underline{0.5329} & \underline{0.8388} & \underline{0.4947} & \underline{0.8829}\\
+MMA & F & Random & \textbf{0.4545} & \textbf{0.6955} & \textbf{0.4674} & \textbf{0.6991} & \underline{0.7884} & \underline{0.8445} & \underline{0.5435} & \underline{0.6934} & \underline{0.5152} & \textbf{0.8358} & \underline{0.4745} & \underline{0.8741}\\
+Ours & Z & Source & \textbf{0.4954} & \textbf{0.6926} & \textbf{0.5413} & \textbf{0.7332} & \underline{0.7848} & \textbf{0.8543} & \underline{0.6373} & \underline{0.7599} & \textbf{0.5588} & \underline{0.8244} & \textbf{0.5638} & \underline{0.8921}\\
+Ours & S & Source & \textbf{0.5023} & \textbf{0.6991} & \textbf{0.5473} & \textbf{0.7390} & \underline{0.7846} & \textbf{0.8538} & \underline{0.6419} & \underline{0.7623} & \textbf{0.5579} & \underline{0.8282} & \textbf{0.5647} & \textbf{0.8953}\\
+Ours & U & Source & \textbf{0.4887} & \textbf{0.6948} & \textbf{0.5404} & \textbf{0.7378} & \textbf{0.7849} & \textbf{0.8494} & \underline{0.6452} & \underline{0.7738} & \textbf{0.5766} & \textbf{0.8526} & \textbf{0.5917} & \textbf{0.9095}\\
+Ours & Support & Source & \textbf{0.4892} & \textbf{0.6931} & \textbf{0.5338} & \textbf{0.7337} & \textbf{0.7845} & \textbf{0.8477} & \underline{0.5965} & \underline{0.7238} & \textbf{0.5590} & \textbf{0.8426} & \textbf{0.5669} & \textbf{0.9006}\\
+Ours & F & Source & \underline{0.5342} & \underline{0.7327} & \underline{0.5787} & \underline{0.7701} & \underline{0.7754} & \textbf{0.8390} & \textbf{0.5902} & \textbf{0.7151} & \textbf{0.5827} & \textbf{0.8547} & \textbf{0.5838} & \textbf{0.9008}\\
+Ours & F & Random & \underline{0.4471} & \underline{0.6602} & \underline{0.4540} & \underline{0.6706} & \textbf{0.8057} & \textbf{0.8645} & \textbf{0.5981} & \textbf{0.7555} & \textbf{0.5264} & \underline{0.8337} & \textbf{0.4960} & \textbf{0.8766}\\
+\end{longtable}\endgroup
+\noindent{\footnotesize ROC denotes ROC-AUC. V-PR and V-ROC denote VUS-PR and VUS-ROC. Results average three matched training repetitions on the isolated query interval. Z, S and U use all 28 SMD devices in the mixed-learning panel and the same ten eligible devices as F in the fixed-event panel. Normal training uses all 28 devices, with identical target exposure for both initializations. The labeled support event stays fixed across repetitions. Sample standard deviations and device-level pairs accompany the table. Bold and underline mark the best and second distinct displayed means only for MMA and Ours at matched permissions and initialization.\par}
