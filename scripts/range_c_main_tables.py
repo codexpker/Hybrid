@@ -6,6 +6,7 @@ import subprocess
 import pandas as pd
 from range_c_paper_supplement import collect
 from range_postread import extend
+from range_factorial import extend as with_factorial
 from range_c_left_tables import panels as left_panels
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,11 +66,11 @@ def _source_panels():
     second["method"] = second.arm.map({"A":"MMA", "C":"Ours"}) + " " + second["mode"].replace(
         {"normal_support":"normal support", "scratch_F":"random-init F", "N":"N with replay"})
     structure["panel"] = "Matched source runs, original public axis"
-    structure = extend(structure)
-    order = ["MMA", "Additive read", "Fixed time", "Fixed Fourier", "Self only",
+    structure = with_factorial(extend(structure))
+    order = ["MMA", "Additive read", "Sync. time", "Fixed time", "Fixed Fourier", "Self only",
              "Zero lag", "Group mean", "L2 norm", "LayerNorm", "Ours"]
     structure = structure.sort_values("method", key=lambda s:s.map(order.index))
-    assert len(structure) == 30
+    assert len(structure) == 33
     expected = {"A": [0.572026,0.781505,0.535337], "C": [0.519802,0.774182,0.584506]}
     for arm, values in expected.items():
         actual = second[(second.panel == "Fixed support cohort, seed 2025") &
@@ -113,7 +114,7 @@ PANEL_NAMES = {
 }
 META = ["method", "setting", "initialization"]
 LABELS = ["Method", "Setting", "Initialization"]
-STRUCTURE = {"L2 norm":"L2 norm", "LayerNorm":"LayerNorm", "MMA": "Backbone", "Additive read": "Additive read", "Fixed time": "Time",
+STRUCTURE = {"Sync. time":"Sync. time", "L2 norm":"L2 norm", "LayerNorm":"LayerNorm", "MMA": "Backbone", "Additive read": "Additive read", "Fixed time": "Time",
              "Fixed Fourier": "Fourier", "Self only": "Self only", "Zero lag": "Zero lag",
              "Group mean": "Group mean", "Ours": "Full read"}
 

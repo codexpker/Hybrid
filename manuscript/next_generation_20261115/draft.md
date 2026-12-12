@@ -2,7 +2,7 @@
 
 ## Abstract
 
-A sensor response can have a familiar amplitude and still arrive at the wrong time. Detecting such departures requires a representation of how one channel should behave given the surrounding signals. We study a masked reconstruction model that aligns candidate sender segments at physical sampling delays, maps them into a shared fractional Fourier coordinate, and lets each receiver attend to visible evidence in each band. The reconstruction head consumes the direction of the combined features at approximately the original encoder scale. Across three matched training repetitions, the detector raises average precision over a complete masked MLP-Mixer from 0.4424 to 0.4851 on PSM and from 0.4542 to 0.4774 on SMD. On SWaT it loses 0.0021. On SMD, adding mixed unlabeled target windows improves average precision by 0.0139 over source-only continuation. On PSM the same comparison favors source-only learning. With fixed event support, the detector exceeds the backbone on nine of ten eligible SMD machines, although adding the labeled event helps only three relative to normal support. Two controls narrow the interpretation. The encoder already produces nearly unit vectors, and standard unit normalization changes dataset-level average precision by less than 0.000023 after retraining. Moreover, balancing the marginal edits in a delay test leaves system discrimination near chance. The results support contextual reconstruction in specific transfer settings while isolating limits in weak-signal and timing selectivity.
+A sensor response can have a familiar amplitude and still arrive at the wrong time. Detecting such departures requires a representation of how one channel should behave given the surrounding signals. We study a masked reconstruction model that aligns candidate sender segments at physical sampling delays, maps them into a shared fractional Fourier coordinate, and lets each receiver attend to visible evidence in each band. The reconstruction head consumes the direction of the combined features at approximately the original encoder scale. Across three matched training repetitions, the detector raises average precision over a complete masked MLP-Mixer from 0.4424 to 0.4851 on PSM and from 0.4542 to 0.4774 on SMD. On SWaT it loses 0.0021 AP. Relative to synchronous time-domain reading, the full model improves all four metrics in each repetition only on SMD. On SMD, adding mixed unlabeled target windows improves average precision by 0.0139 over source-only continuation. On PSM the same comparison favors source-only learning. With fixed event support, the detector exceeds the backbone on nine of ten eligible SMD machines, although adding the labeled event helps only three relative to normal support. Two controls narrow the interpretation. The encoder already produces nearly unit vectors, and standard unit normalization changes dataset-level average precision by less than 0.000023 after retraining. Moreover, balancing the marginal edits in a delay test leaves system discrimination near chance. On a separate pump testbed, the model trails synchronous time-domain reading by 0.0061 average precision. The results support contextual reconstruction in specific transfer settings while isolating limits in weak-signal and timing selectivity.
 
 ## 1. Introduction
 
@@ -16,7 +16,7 @@ An interface problem arises when this read is added to a normalized encoder. Raw
 
 ![Mean feature norms on 256 normal SWaT windows. Each restored value uses the same weights as the corresponding additive model. The two target-trained models in this diagnostic use only reconstruction for the target loss.](figures/range_c_motivation.svg)
 
-This work makes three empirical and methodological contributions. First, we specify a visibility-preserving read that couples physical alignment to a patch-conditioned basis and a receiver-specific distribution over sender segments. We test the resulting detector against its complete backbone under frozen, target-trained and source-initialized conditions. Second, we separate the effect of mixed target exposure from the effects of initialization and continued source optimization. We likewise distinguish event supervision from the benefit of the architecture given the same event. Third, we test the interpretation of the read by removing within-group sender specificity and by balancing each channel's waveform across timing classes. These controls explain why higher public ranking scores alone cannot establish selective detection of a delay.
+This work makes three empirical and methodological contributions. First, we specify a visibility-preserving read that couples physical alignment to a patch-conditioned basis and a receiver-specific distribution over sender segments. We test the resulting detector against its complete backbone under frozen, target-trained and source-initialized conditions. Second, we separate the effect of mixed target exposure from the effects of initialization and continued source optimization. We likewise distinguish event supervision from the benefit of the architecture given the same event. Third, we cross the choice of coordinate with the availability of delayed segments, keeping the cross-channel pathway in all four models. We examine sender specificity within groups of equally visible candidates and test timing discrimination after matching the marginal waveforms across classes. These controls explain why higher public ranking scores alone cannot establish selective detection of a delay.
 
 ## 2. Related work
 
@@ -190,7 +190,7 @@ Higher is better for all four metrics. MMA and Ours average three training repet
 
 <!-- END GENERATED public -->
 
-With frozen source weights, the model improves all four metrics over matched MMA on PSM and SMD in each repetition. AP means increase from 0.4424 to 0.4851 and from 0.4542 to 0.4774. On SMD, 21 of 28 machines gain AP, with a median paired change of +0.0144 after averaging repetitions within machines. On SWaT, both VUS metrics decrease in all three repetitions. Official TimeRadar retains higher AP on PSM and SWaT. On SMD the proposed model's AP is slightly above frozen TimeRCD and below target-normal LEFT. On these same two datasets the advantage over MMA extends to both normal-training regimes. From random initialization, the AP changes relative to MMA are +0.0118 and +0.0197. With source initialization they are +0.0166 and +0.0249. All four means improve in both comparisons. Architectural and initialization effects can have opposite signs, as the PSM transfer results below illustrate.
+With frozen source weights, the model improves all four metrics over matched MMA on PSM and SMD in each repetition. AP means increase from 0.4424 to 0.4851 and from 0.4542 to 0.4774. On SMD, 21 of 28 machines gain AP, with a median paired change of +0.0144 after averaging repetitions within machines. On SWaT, both VUS metrics decrease in all three repetitions. Official TimeRadar retains higher AP on PSM and SWaT. On SMD the proposed model's AP is slightly above frozen TimeRCD and below target-normal LEFT. On PSM and SMD the advantage over MMA extends to both normal-training regimes. From random initialization, the AP changes relative to MMA are +0.0118 and +0.0197. With source initialization they are +0.0166 and +0.0249. All four means improve in both comparisons. Architectural and initialization effects can have opposite signs, as the PSM transfer results below illustrate.
 
 The three additional baselines use the authors' architectures with a fixed schedule for target-normal training and validation. GDN reaches AP 0.4156, 0.1270 and 0.4202 on PSM, SWaT and SMD; TranAD reaches 0.4592, 0.1191 and 0.3962. Anomaly Transformer scores points retrospectively at the end of each 100-point tile and reaches 0.2808, 0.1225 and 0.0515. The adapters retain the upstream objectives. Their bounded training schedules and the use of target-normal validation for scaling and selection limit comparisons to this protocol. Target-normal LEFT remains ahead of the frozen proposed model on PSM and SMD.
 
@@ -202,9 +202,27 @@ The three additional baselines use the authors' architectures with a fixed sched
 
 <!-- TABLE PAGE -->
 
+**Transfer to an additional physical system.** We fixed the evaluation protocol before scoring the eight-channel Skoltech Anomaly Benchmark v0.9 [@skab]. We found no prior use for model development. Scaling used the 8,833 normal readings before testing, excluding 572 overlapping rows. We assigned duplicate timestamps to the earliest starting test file and restarted windows at file boundaries, deletions and gaps exceeding two seconds. Remaining intervals span one or two seconds. Lags therefore measure samples.
+
+**Table 1a. Frozen transfer on SKAB.** Each entry gives a mean and sample standard deviation over three training repetitions.
+
+<!-- BEGIN GENERATED transfer -->
+
+| Frozen detector | AP | ROC-AUC | VUS-PR | VUS-ROC |
+| --- | ---: | ---: | ---: | ---: |
+| MMA | 0.6749 (0.0010) | 0.7353 (0.0019) | 0.7047 (0.0010) | 0.7687 (0.0018) |
+| Synchronous time | 0.6782 (0.0009) | 0.7429 (0.0016) | 0.7088 (0.0005) | 0.7761 (0.0020) |
+| Full model | 0.6721 (0.0106) | 0.7375 (0.0129) | 0.7043 (0.0105) | 0.7723 (0.0122) |
+| Full minus MMA | -0.0027 (0.0109) | 0.0023 (0.0137) | -0.0003 (0.0107) | 0.0036 (0.0130) |
+| Full minus synchronous | -0.0061 (0.0097) | -0.0054 (0.0144) | -0.0044 (0.0102) | -0.0038 (0.0142) |
+
+<!-- END GENERATED transfer -->
+
+We averaged metrics over two-class segments within each experiment and then equally over 33 experiments on the same testbed. Of 28,684 window endpoints, 453 occurred in single-class segments, including all 44 endpoints of the remaining experiment. The 28,231 ranked endpoints include 11,949 positives. The full detector loses 0.0027 AP to MMA while gaining 0.0023 ROC-AUC. Synchronous reading has higher means on all four metrics. The full model exceeds it on AP in one of three repetitions and in 13 of 33 experiments after averaging repetitions.
+
 ### 5.2 Same-model Z/U/F and matched source continuation
 
-Table 2 asks whether a second training stage improves detection on the held-out target interval. The mixed-learning panel compares each model with its own frozen and source-continuation controls. The normal-training panel varies initialization while holding target-normal observations and training permissions fixed. The fixed-event panel compares event supervision with normal-support continuation and repeats training on the same support event. Each SMD comparison uses the same devices for both arms.
+Table 2 isolates the effects of mixed target observations, initialization and event supervision. Within each panel both methods use identical query indices. The source-only comparison matches the source exposure of mixed adaptation. The normal-support control removes only the event ranking loss.
 
 <!-- BEGIN GENERATED adaptation -->
 
@@ -274,7 +292,7 @@ On the ten eligible SMD devices, the proposed F exceeds MMA F in 9 cases (mean A
 
 ### 5.3 Matched structure and mechanisms
 
-Table 3 compares the full model with nine matched alternatives. Time and Fourier controls fix the fractional order at zero or one. The self control excludes other channels from the order context and candidate access. Zero-lag keeps the temporal encoder and restricts candidates to lag zero. The group-mean control preserves Q/K and attention mass for each legal lag/visibility group, replacing values by their group average. It retains the multivariate set and group selection while removing receiver-specific weighting of different senders inside the same group. Two additional controls apply standard unit normalization or LayerNorm immediately after addition. Both operate on the 64 features of each patch. LayerNorm uses the population variance, a denominator offset of $10^{-5}$ inside the square root and no learned affine parameters. Unit normalization uses a norm floor of $10^{-12}$. Neither adds parameters. All read variants share the same initial trainable tensors, source schedule and validation criterion within a repetition. LayerNorm changes the scale at initialization even with zero read.
+Table 3 compares the full model with ten matched alternatives. The time and Fourier controls fix the order at zero or one. The synchronous time control fixes both the order and the candidate delay at zero. It still learns a multivariate read with the same encoder, projections, normalization and loss. Its difference from the full model measures what adaptive coordinates and delayed access add beyond synchronous context. The self control excludes other channels from the order context and candidate access. Zero-lag keeps the temporal encoder and restricts candidates to lag zero. The group-mean control preserves Q/K and attention mass for each legal lag/visibility group, replacing values by their group average. It retains the multivariate set and group selection while removing receiver-specific weighting of different senders inside the same group. Two additional controls apply standard unit normalization or LayerNorm immediately after addition. Both operate on the 64 features of each patch. LayerNorm uses the population variance, a denominator offset of $10^{-5}$ inside the square root and no learned affine parameters. Unit normalization uses a norm floor of $10^{-12}$. Neither adds parameters. All read variants share the same initial trainable tensors, source schedule and validation criterion within a repetition. LayerNorm changes the scale at initialization even with zero read.
 
 <!-- BEGIN GENERATED structure -->
 
@@ -284,16 +302,17 @@ Table 3 compares the full model with nine matched alternatives. Time and Fourier
 
 | Method   | Setting       | Initialization   | PSM AP        | PSM ROC-AUC   | PSM VUS-PR    | PSM VUS-ROC   | SWaT AP       | SWaT ROC-AUC   | SWaT VUS-PR   | SWaT VUS-ROC   | SMD AP        | SMD ROC-AUC   | SMD VUS-PR    | SMD VUS-ROC   |
 |:---------|:--------------|:-----------------|:--------------|:--------------|:--------------|:--------------|:--------------|:---------------|:--------------|:---------------|:--------------|:--------------|:--------------|:--------------|
-| MMA      | Backbone      | MMA              | 0.4424        | 0.6156        | 0.4789        | 0.6565        | 0.7193        | <u>0.8176</u>  | **0.5211**    | **0.7101**     | 0.4542        | 0.8403        | 0.4867        | 0.8962        |
-| Ours     | Additive read | MMA              | 0.4761        | 0.6488        | 0.5221        | 0.6931        | 0.7096        | **0.8202**     | 0.4400        | 0.6613         | 0.4531        | <u>0.8609</u> | 0.5168        | 0.9064        |
-| Ours     | Time          | MMA              | 0.4799        | 0.6496        | 0.5204        | 0.6925        | **0.7250**    | **0.8202**     | 0.4976        | 0.6833         | 0.4680        | 0.8549        | 0.5007        | 0.9053        |
+| MMA      | Backbone      | MMA              | 0.4424        | 0.6156        | 0.4789        | 0.6565        | 0.7193        | 0.8176         | **0.5211**    | **0.7101**     | 0.4542        | 0.8403        | 0.4867        | 0.8962        |
+| Ours     | Additive read | MMA              | 0.4761        | 0.6488        | 0.5221        | 0.6931        | 0.7096        | <u>0.8202</u>  | 0.4400        | 0.6613         | 0.4531        | <u>0.8609</u> | 0.5168        | 0.9064        |
+| Ours     | Sync. time    | MMA              | 0.4815        | <u>0.6528</u> | 0.5236        | **0.6960**    | <u>0.7220</u> | **0.8217**     | <u>0.5123</u> | <u>0.6995</u>  | 0.4672        | 0.8493        | 0.4997        | 0.9013        |
+| Ours     | Time          | MMA              | 0.4799        | 0.6496        | 0.5204        | 0.6925        | **0.7250**    | <u>0.8202</u>  | 0.4976        | 0.6833         | 0.4680        | 0.8549        | 0.5007        | 0.9053        |
 | Ours     | Fourier       | MMA              | 0.4810        | 0.6467        | 0.5219        | 0.6899        | 0.7198        | 0.8169         | 0.5012        | 0.6816         | 0.4734        | 0.8575        | 0.5101        | 0.9081        |
-| Ours     | Self only     | MMA              | 0.4461        | 0.6181        | 0.4817        | 0.6584        | 0.7184        | 0.8156         | <u>0.5078</u> | <u>0.6953</u>  | 0.4547        | 0.8396        | 0.4857        | 0.8958        |
-| Ours     | Zero lag      | MMA              | <u>0.4832</u> | **0.6533**    | 0.5204        | <u>0.6942</u> | 0.7164        | 0.8149         | 0.4929        | 0.6745         | 0.4692        | 0.8506        | 0.4997        | 0.9024        |
-| Ours     | Group mean    | MMA              | 0.4742        | 0.6374        | 0.5158        | 0.6818        | <u>0.7203</u> | 0.8132         | 0.4994        | 0.6777         | 0.4639        | 0.8504        | 0.4960        | 0.9031        |
-| Ours     | L2 norm       | MMA              | **0.4851**    | <u>0.6527</u> | **0.5271**    | **0.6957**    | 0.7173        | <u>0.8176</u>  | 0.4937        | 0.6769         | <u>0.4773</u> | **0.8617**    | 0.5176        | **0.9120**    |
+| Ours     | Self only     | MMA              | 0.4461        | 0.6181        | 0.4817        | 0.6584        | 0.7184        | 0.8156         | 0.5078        | 0.6953         | 0.4547        | 0.8396        | 0.4857        | 0.8958        |
+| Ours     | Zero lag      | MMA              | <u>0.4832</u> | **0.6533**    | 0.5204        | 0.6942        | 0.7164        | 0.8149         | 0.4929        | 0.6745         | 0.4692        | 0.8506        | 0.4997        | 0.9024        |
+| Ours     | Group mean    | MMA              | 0.4742        | 0.6374        | 0.5158        | 0.6818        | 0.7203        | 0.8132         | 0.4994        | 0.6777         | 0.4639        | 0.8504        | 0.4960        | 0.9031        |
+| Ours     | L2 norm       | MMA              | **0.4851**    | 0.6527        | **0.5271**    | <u>0.6957</u> | 0.7173        | 0.8176         | 0.4937        | 0.6769         | <u>0.4773</u> | **0.8617**    | 0.5176        | **0.9120**    |
 | Ours     | LayerNorm     | MMA              | 0.4554        | 0.6386        | 0.4985        | 0.6812        | 0.7152        | 0.8143         | 0.4924        | 0.6803         | 0.4759        | 0.8601        | **0.5228**    | <u>0.9092</u> |
-| Ours     | Full read     | MMA              | **0.4851**    | <u>0.6527</u> | <u>0.5270</u> | **0.6957**    | 0.7173        | <u>0.8176</u>  | 0.4939        | 0.6770         | **0.4774**    | **0.8617**    | <u>0.5177</u> | **0.9120**    |
+| Ours     | Full read     | MMA              | **0.4851**    | 0.6527        | <u>0.5270</u> | <u>0.6957</u> | 0.7173        | 0.8176         | 0.4939        | 0.6770         | **0.4774**    | **0.8617**    | <u>0.5177</u> | **0.9120**    |
 
 All configurations use three matched source runs, the same pretrained backbone within a run and the same public time indices. SMD averages its 28 devices before averaging training repetitions. Full-precision means, sample standard deviations and paired contrasts accompany the table. Bold and underline mark the best and second distinct displayed means per column.
 
@@ -311,6 +330,12 @@ All configurations use three matched source runs, the same pretrained backbone w
 <!-- END GENERATED structure -->
 
 Range restoration improves AP over addition in all nine dataset-by-repetition comparisons, with mean gains of 0.0090, 0.0077 and 0.0242 on PSM, SWaT and SMD. Relative to the fixed time and Fourier coordinates, the adaptive order improves mean AP on PSM and SMD but loses on SWaT. Restricting the read to zero lag reduces mean AP by 0.0019 on PSM and 0.0082 on SMD. Self-only reading sacrifices more on these datasets than removing candidate lags. The self control also removes the shared order context, so it measures joint access to other channels. The improvement does not extend to every metric. Across structural controls SMD exhibits the most consistent gains. Sender-specific binding shows positive four-metric public differences in SMD across seeds, and a positive public AP difference in PSM. SWaT AP favors the group-mean control. The independently trained group control and the earlier legal value-permutation intervention answer distinct questions. Neither establishes causal relationships.
+
+**Testing the combined design.** Let $M_{ij}$ be a ranking metric with $i$ indicating adaptive order and $j$ indicating access to nonzero lags. All four cells retain multivariate reading. The total gain $M_{11}-M_{00}$ compares against synchronous time-domain reading. The interaction $(M_{11}-M_{01})-(M_{10}-M_{00})$ measures how much access to delayed candidates changes the effect of learning the coordinate. We pair observations within the same machine and training repetition before averaging. An interaction on a ranking metric need not imply a physical interaction between sensors. Appendix C reports the contrasts.
+
+On SMD the full model exceeds the synchronous time-domain control in all four metrics in each repetition. The AP gain is 0.0101. The conditional gains are 0.0094 from adapting the coordinate when delays are available and 0.0082 from admitting delays under the adaptive coordinate. Both are positive in every repetition. The AP interaction averages 0.0074 but ranges from $-0.0007$ to $+0.0134$. The two conditional gains cannot simply be added. Across machines, 15 of 28 improve, the median change is 0.0034 and the three largest gains account for 56.9% of the sum of positive changes.
+
+The contrast with PSM is informative. Synchronous reading already raises mean AP from 0.4424 to 0.4815. The additional 0.0036 from the full design changes sign across repetitions. On SWaT the full model loses 0.0048 AP and 0.0184 VUS-PR relative to synchronous reading. The VUS-PR interaction is positive there even though the combined change is negative. A positive interaction can therefore arise when combining two individually costly choices attenuates their losses.
 
 The fixed platform contrast favors the proposed method over group-mean reading for persistent violations. Both models also score legitimate platforms above clean records. This last AUC measures sensitivity to a permitted change and cannot be interpreted as a false alarm rate. The eight-point $0.35\sigma$ edit produces near-chance system results. The original pulse test changes the receiver endpoint by approximately 0.589 under normal propagation and 1.503 under additional delay. Even a mean absolute endpoint magnitude score gives AUC 0.6286 and 0.6185 on the two banks. That comparison alone does not identify timing sensitivity.
 
@@ -406,17 +431,19 @@ At 25 channels and batch size one the full read costs 1.58 times the backbone's 
 
 
 
+<!-- TABLE PAGE -->
+
 ## 6. Discussion
 
 The most consistent public gains on PSM and SMD come from the complete contextual read relative to the channel-shared backbone. Unit normalization reproduces nearly the same gains. The evidence therefore favors controlling the scale of the read while preserving its direction, with little basis for attributing the improvement to the precise radius formula. The repeated SMD mixed-target gain survives the matched source-only control. Its smaller interaction against MMA indicates that ordinary mixed target training also contributes without the added reading. PSM and SWaT delimit the transfer claim. Changing the initialization while keeping target-normal training identical raises AP on SMD and lowers it on PSM and SWaT. Event supervision likewise has different effects across targets. On SMD the full detector exceeds MMA F on nine of ten devices, even though the addition of a labeled event improves only three devices over normal-support continuation. These comparisons distinguish the performance of the complete detector from the incremental value of supervision.
 
-Fractional order and candidate lag affect different operations. The former changes which coefficients share a band. The latter changes which observations can be compared. A unitary rotation alone creates no information. The limited band projections, masked attention and learned head are what can make a change of coordinates consequential. Their impact is conditional on the data and available observations. The weak-change AUC near chance, small extra-delay effect, and separation of legitimate platforms from clean records constrain the interpretation. Attention patterns alone do not demonstrate delay selectivity. Public comparisons and existing generator banks have prior development exposure. A repeat from the same generator measures sampling stability within that model.
+Fractional order and candidate lag affect different operations. The former changes which coefficients share a band. The latter changes which observations can be compared. A unitary rotation alone creates no information. The limited band projections, masked attention and learned head are what can make a change of coordinates consequential. SMD supports using both operations beyond synchronous context. The contrast is small on PSM and reverses on SWaT and SKAB. Earlier processing of an observation in the encoder can still convey temporal context in the zero-lag models. The factorial comparison isolates explicit candidate delays, not all temporal information. The weak-change AUC near chance, small extra-delay effect, and separation of legitimate platforms from clean records constrain the interpretation. Attention patterns alone do not demonstrate delay selectivity. PSM, SWaT, SMD and the generator banks have prior development exposure. The transfer protocol for SKAB was fixed before any model scores were computed. A repeat from the same generator measures sampling stability within that model.
 
-An independent receiver-conditioned control with all arrived peer observations retained SMD detection but gave no repeatable improvement in the unbalanced delay test. It also assigned greater relative evidence to legitimate platforms. Thus missing observations are one contributor to the mechanism gap. Learning a joint relationship and making its violation visible in the final score remain distinct requirements. All transfer results in Table 2 retain the original complementary masks.
+A separate receiver-conditioned control with all arrived peer observations retained SMD detection but gave no repeatable improvement in the unbalanced delay test. It also assigned greater relative evidence to legitimate platforms. Thus missing observations are one contributor to the mechanism gap. Learning a joint relationship and making its violation visible in the final score remain distinct requirements. All transfer results in Table 2 retain the original complementary masks.
 
 ## 7. Conclusion
 
-Lag-aligned fractional Fourier reading with range restoration improves matched public detection on PSM and SMD, and the SMD gain from mixed target exposure survives a source-only control across three seeds. Fixed-event training gives a further SMD advantage over complete MMA, with concentrated gains from the event itself. The balanced timing comparison separates these empirical gains from mechanism selectivity. The learned score does not reliably distinguish lag violations after matching marginal edits, although legal history contains the generating relationship. More selective use of that relationship and robust detection of weak departures remain open.
+Lag-aligned fractional Fourier reading with range restoration improves matched public detection on PSM and SMD, and the SMD gain from mixed target exposure survives a source-only control across three seeds. Fixed-event training gives a further SMD advantage over complete MMA, with concentrated gains from the event itself. The advantage over the backbone does not persist in average precision on SKAB. The balanced timing comparison separates these empirical gains from mechanism selectivity. The learned score does not reliably distinguish lag violations after matching marginal edits, although legal history contains the generating relationship. More selective use of that relationship and robust detection of weak departures remain open.
 
 ## References
 
@@ -434,6 +461,8 @@ $$
 10M(2P^3+2JLP^2+2BJ^2Ld)
 $$
 for real and imaginary basis products, transform applications, and attention logits and weighted values. This is a dense-equivalent count including padded candidate slots. Phase evaluation, elementwise scaling of the basis, nonlinearities, softmax, normalization, masks and memory transfers are excluded. The count is not total floating-point work. Times include synchronization, using device-resident inputs. The three widths correspond to PSM, SWaT and SMD. We measure external implementations at PSM width only. For TimeRadar, the order calculation pools the input batch, so we use one window at a time. Latencies are measured on a shared host with the timed GPU free of competing jobs at the start and end. Small-batch latencies can vary with host scheduling.
+
+<!-- TABLE PAGE -->
 
 ## Appendix B. Single-run sensitivity and external transfer
 
@@ -490,3 +519,38 @@ One training repetition for each method. The time indices agree within each devi
 
 
 <!-- END GENERATED archive_left -->
+
+<!-- TABLE PAGE -->
+
+## Appendix C. Paired structural comparisons
+
+**Table C1. Effects of the coordinate and the delay set.** Entries are paired changes in the original metric units, followed by sample standard deviations over three training repetitions. Positive changes favor the addition named in the row. Each SMD estimate first averages the differences for all 28 machines. The full model and the three restricted reads use the same normal-source selection rule. Table 3 gives their absolute scores.
+
+<!-- BEGIN GENERATED paired -->
+
+| Dataset / contrast | AP | ROC-AUC | VUS-PR | VUS-ROC |
+| --- | ---: | ---: | ---: | ---: |
+| PSM / Coordinate at zero lag | +0.0017 (0.0110) | +0.0005 (0.0058) | -0.0033 (0.0091) | -0.0018 (0.0058) |
+| PSM / Coordinate with lags | +0.0051 (0.0121) | +0.0031 (0.0087) | +0.0067 (0.0170) | +0.0032 (0.0090) |
+| PSM / Lags in time | -0.0016 (0.0057) | -0.0032 (0.0040) | -0.0033 (0.0093) | -0.0035 (0.0048) |
+| PSM / Lags with adaptive order | +0.0019 (0.0055) | -0.0006 (0.0039) | +0.0067 (0.0021) | +0.0015 (0.0045) |
+| PSM / Joint gain | +0.0036 (0.0064) | -0.0001 (0.0068) | +0.0034 (0.0079) | -0.0003 (0.0062) |
+| PSM / Interaction | +0.0035 (0.0031) | +0.0026 (0.0078) | +0.0099 (0.0079) | +0.0050 (0.0093) |
+| SWaT / Coordinate at zero lag | -0.0056 (0.0015) | -0.0068 (0.0043) | -0.0194 (0.0008) | -0.0250 (0.0091) |
+| SWaT / Coordinate with lags | -0.0077 (0.0037) | -0.0025 (0.0029) | -0.0037 (0.0074) | -0.0064 (0.0066) |
+| SWaT / Lags in time | +0.0030 (0.0044) | -0.0015 (0.0042) | -0.0147 (0.0116) | -0.0162 (0.0112) |
+| SWaT / Lags with adaptive order | +0.0009 (0.0018) | +0.0028 (0.0076) | +0.0010 (0.0058) | +0.0025 (0.0052) |
+| SWaT / Joint gain | -0.0048 (0.0017) | -0.0041 (0.0047) | -0.0184 (0.0051) | -0.0226 (0.0046) |
+| SWaT / Interaction | -0.0021 (0.0053) | +0.0043 (0.0071) | +0.0157 (0.0072) | +0.0187 (0.0154) |
+| SMD / Coordinate at zero lag | +0.0020 (0.0061) | +0.0013 (0.0028) | +0.0000 (0.0092) | +0.0011 (0.0011) |
+| SMD / Coordinate with lags | +0.0094 (0.0012) | +0.0069 (0.0027) | +0.0170 (0.0046) | +0.0067 (0.0019) |
+| SMD / Lags in time | +0.0007 (0.0048) | +0.0056 (0.0058) | +0.0010 (0.0072) | +0.0041 (0.0036) |
+| SMD / Lags with adaptive order | +0.0082 (0.0043) | +0.0112 (0.0007) | +0.0180 (0.0084) | +0.0096 (0.0015) |
+| SMD / Joint gain | +0.0101 (0.0038) | +0.0125 (0.0033) | +0.0180 (0.0031) | +0.0108 (0.0022) |
+| SMD / Interaction | +0.0074 (0.0073) | +0.0056 (0.0054) | +0.0170 (0.0136) | +0.0056 (0.0030) |
+
+<!-- END GENERATED paired -->
+
+The first two rows for each dataset change only the coordinate. The next two change only the available delays. The joint gain compares the two diagonal cells. The interaction is the second coordinate effect minus the first, equivalently the second delay effect minus the first. Standard deviations describe run-to-run variation with the datasets held fixed. These contrasts do not partition the detector's average precision into additive contributions.
+
+![Paired AP effects. Circles show the three individual repetitions and diamonds give their means. The horizontal lines span the observed range. Each bar in the last panel gives the mean paired difference for one SMD machine. Devices are ordered by that difference.](figures/range_c_factorial.svg)

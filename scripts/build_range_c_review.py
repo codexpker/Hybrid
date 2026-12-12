@@ -13,6 +13,7 @@ import numpy as np
 import shutil
 from range_c_main_tables import paper_frames, markdown, latex
 from range_c_paper_supplement import WORK
+from range_factorial import paper as factorial
 
 ROOT = Path(__file__).resolve().parents[1]
 DRAFT = ROOT / "manuscript/next_generation_20261115/draft.md"
@@ -212,6 +213,41 @@ def architecture(output):
 
 
 
+def factor_plot(output):
+    from range_factorial import matched
+    raw, per_run = matched()
+    fig, axes = plt.subplots(1, 3, figsize=(10.3, 2.4),
+                             gridspec_kw={"width_ratios":[1, 1, 1.28], "wspace":.49})
+    colors = ("#21608b", "#c35727", "#007663")
+    for ax, key, title in zip(axes[:2], ["Joint gain","Interaction"],
+                              ["(a) Full minus synchronous", "(b) Interaction"]):
+        ax.set_title(title, fontsize=10, loc="left", weight="bold")
+        for i, (domain,color) in enumerate(zip(["PSM","SWaT","SMD"],colors)):
+            v = per_run[(per_run.estimate==key)&(per_run.domain==domain)].AP.values
+            ax.plot([v.min(), v.max()],[i,i], color=color, linewidth=1.3)
+            ax.scatter(v,i+np.array([-.12,0,.12]),s=29,ec=color,fc="white",zorder=3)
+            ax.scatter(v.mean(),i,marker="D",s=26,c=color,zorder=4)
+        ax.set_yticks([0,1,2],labels=["PSM","SWaT","SMD"])
+        ax.set_xticks([-.005,0,.005,.01,.015])
+        ax.set_xlim(-.008,.016)
+        ax.set_ylim(2.5,-.5)
+        ax.set_xlabel("Paired change in AP",fontsize=9)
+        ax.axvline(0,color="#506070",lw=.8,ls="--",zorder=0)
+    ax = axes[-1]
+    g = raw[(raw.estimate=="Joint gain")&(raw.domain=="SMD")]
+    v = g.groupby("task").AP.mean().sort_values()
+    j = np.arange(1,len(v)+1)
+    ax.axhline(0,color="#506070",lw=.8)
+    ax.bar(j,v,color=np.where(v>0,colors[2],colors[1]),width=.85)
+    ax.set_xlabel("Device rank by mean AP difference",fontsize=9)
+    ax.set_xticks([1,7,14,21,28])
+    ax.set_title("(c) Full minus synchronous on SMD",fontsize=10,loc="left",weight="bold")
+    for a in axes:
+        a.spines[["top","right","left"]].set_visible(False)
+        a.tick_params(labelsize=8, length=2)
+    vector_figure(fig,output,"range_c_factorial")
+
+
 def motivation(output):
     file = TABLES.parents[1] / "sealed" / "frozen_interface.csv"
     frame = pd.read_csv(file)
@@ -332,12 +368,14 @@ def new_results():
 
 def document():
     postread, cost = new_results()
+    paired, transfer = factorial()
     text = DRAFT.read_text(encoding="utf-8")
     frames = paper_frames()
     for name, body in (("public", markdown(frames[1], 1)), ("adaptation", markdown(frames[2], 2)),
                        ("structure", structure(frames[3])),
                        ("archive_support", markdown(frames["B1"], "B1")),
                        ("archive_left", markdown(frames["B2"], "B2")),
+                       ("paired",paired), ("transfer",transfer),
                        ("postread",postread),("efficiency",cost),("timing", balanced_timing()),("target_repeats", repeated_targets())):
         pattern = rf"(<!-- BEGIN GENERATED {name} -->)\n.*?(<!-- END GENERATED {name} -->)"
         text, count = re.subn(pattern, lambda m: f"{m[1]}\n\n{body}\n\n{m[2]}", text, flags=re.DOTALL)
@@ -359,6 +397,7 @@ def main():
     architecture(figures)
     motivation(figures)
     effect_plot(figures)
+    factor_plot(figures)
     if args.refresh_source:
         DRAFT.write_text(text, encoding="utf-8")
         for graphic in figures.glob("range_c_*.svg"):
@@ -390,7 +429,7 @@ def main():
             printable, count = re.subn(pattern, lambda m: m[1]+block, printable, flags=re.DOTALL)
             assert count == 1, name
         # Wide supplemental tables need fixed numeric columns, not wrapped cell text.
-        for name, size in (("postread", "7.7"), ("efficiency", "8.3"), ("timing", "8.2")):
+        for name, size in (("paired","8.4"), ("transfer","9"), ("postread", "7.7"), ("efficiency", "8.3"), ("timing", "8.2")):
             section = printable.split("<!-- BEGIN GENERATED "+name+" -->",1)[1].split("<!-- END GENERATED "+name+" -->",1)[0]
             line_table = re.search(r"(?m)(?:^\|.*\n)+",section)[0]
             entries = [[v.strip() for v in line.strip("|").split("|")] for line in line_table.splitlines()]
@@ -403,10 +442,12 @@ def main():
             tex.extend([r"\bottomrule\end{tabular}\par\endgroup"])
             fence = chr(96)*3
             printable = printable.replace(line_table,fence+"{=latex}\n"+"\n".join(tex)+"\n"+fence+"\n")
-        printable = printable.replace("**Table 5.", "\\clearpage\n\n**Table 5.")
+        for label, height in [("Table 3a.",210), ("Table 4.",150), ("Table 5.",255),
+                              ("Table 1a.",155), ("Table 3.",264), ("Table 2.",340)]:
+            printable = printable.replace("**"+label, "\\needspace{"+str(height)+"pt}\n\n**"+label)
         printable = printable.replace("**System AUC on controlled perturbations**",
-                                      "\\clearpage\n\n**System AUC on controlled perturbations.** Three-run means and sample standard deviations.")
-        header = r"""\usepackage{booktabs,longtable,graphicx}
+                                      "\\needspace{112pt}\n\n**System AUC on controlled perturbations.** Three-run means and sample standard deviations.")
+        header = r"""\usepackage{booktabs,longtable,graphicx,needspace}
 \usepackage{microtype}
 \setlength{\emergencystretch}{2em}
 \setlength{\parskip}{4pt plus 1pt minus 1pt}

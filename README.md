@@ -1,6 +1,6 @@
 # Hybrid TSAD 独立研究工程
 
-当前研发主模型为[范围恢复的分数阶滞后读取 C](docs/experiments/lag_masked/range_restoration/METHOD.md)。相对完整 MMA，PSM、SMD 的公开增量在三种子重复。SMD 的混合 U 也超过了同曝光源续训。少事件 F 使用三个训练重复，支持事件固定。普通 L2 归一化重训与范围恢复的公共 AP 差极小。SWaT 有指标代价，PSM 的 U−S 为负。配平末点幅度后，两套记录的系统时序辨别均接近随机，八点弱变化也仍缺少系统证据。[归一化对照与效率](docs/experiments/lag_masked/range_restoration/normalization/README.md) · [英文正文与构建入口](manuscript/next_generation_20261115/README.md) · [三组正式实验](docs/experiments/lag_masked/range_restoration/u_repeats/RESULTS.md) · [配平传播时序诊断](docs/experiments/lag_masked/range_restoration/propagation_timing/RESULTS.md)
+当前研发主模型为[范围恢复的分数阶滞后读取 C](docs/experiments/lag_masked/range_restoration/METHOD.md)。相对完整 MMA，PSM、SMD 的公开增量在三种子重复。SMD 的混合 U 也超过了同曝光源续训。少事件 F 使用三个训练重复，支持事件固定。普通 L2 归一化重训与范围恢复的公共 AP 差极小。SWaT 有指标代价，PSM 的 U−S 为负。配平末点幅度后，两套记录的系统时序辨别均接近随机，八点弱变化也仍缺少系统证据。[四格匹配与独立域结果](docs/experiments/lag_masked/range_restoration/factorial/README.md) · [归一化对照与效率](docs/experiments/lag_masked/range_restoration/normalization/README.md) · [英文正文与构建入口](manuscript/next_generation_20261115/README.md) · [三组正式实验](docs/experiments/lag_masked/range_restoration/u_repeats/RESULTS.md) · [配平传播时序诊断](docs/experiments/lag_masked/range_restoration/propagation_timing/RESULTS.md)
 
 原滞后对齐掩码 R0 的[定义](docs/experiments/lag_masked/METHOD.md)、[三组矩阵](docs/experiments/lag_masked/RESULTS.md)、[表图](docs/experiments/lag_masked/TABLES.md)和[复建入口](docs/experiments/lag_masked/REPRODUCTION.md)保留原身份。以下为历史研发记录。
 

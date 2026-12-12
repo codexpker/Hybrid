@@ -73,7 +73,7 @@ class LagRead(nn.Module):
         b,c,_,_ = hidden.shape
         # Self control removes peer information from the order context as well as K/V.
         alpha = self.order(hidden if self.arm=="self" else hidden.mean(1)).squeeze(-1).sigmoid()
-        if self.arm in ("alpha0","alpha1"):
+        if self.arm in ("alpha0","alpha1","sync_time"):
             alpha = torch.full_like(alpha, float(self.arm=="alpha1"))
         if alpha_override is not None:
             alpha = torch.full_like(alpha, float(alpha_override))
@@ -114,7 +114,7 @@ class LagRead(nn.Module):
             from .attribution import legal_permutation
             val, permutation_counts = legal_permutation(
                 {"value": val, "visibility": visibility, "legal": legal})
-        if self.arm=="lag0":
+        if self.arm in ("lag0","sync_time"):
             legal = legal & (torch.arange(c*len(LAGS),device=legal.device)%len(LAGS)==0)
         allow = legal[:,:,None,None,:].expand(-1,-1,4,c,-1)
         if self.arm=="self":
@@ -135,7 +135,7 @@ class LagRead(nn.Module):
 class MaskedDetector(nn.Module):
     def __init__(self, arm="base", *, restore_range=False, post_norm=None):
         super().__init__()
-        if arm not in ("base","full","alpha0","alpha1","self","lag0","group_mean"):
+        if arm not in ("base","full","alpha0","alpha1","self","lag0","group_mean","sync_time"):
             raise ValueError(arm)
         self.arm=arm
         if post_norm not in (None, "l2", "layer_norm") or (post_norm and (restore_range or arm != "full")):

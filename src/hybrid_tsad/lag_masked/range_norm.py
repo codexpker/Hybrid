@@ -1,4 +1,4 @@
-"""Two matched post-read controls. One common public score per window."""
+"""Matched post-read controls and the separate synchronous time control. One common public score per window."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
@@ -42,11 +42,29 @@ class NormRun(RangeExperiment):
         archive(self.seed).verify_warm(path)
 
 
-def verify():
+@dataclass(frozen=True)
+class SyncRun(NormRun):
+    def endpoint(self, arm, stage, task=None):
+        assert arm == "sync_time" and stage == "source"
+        return SYNC / "models" / str(self.seed) / arm / stage
+
+    def bank(self, arm, task, stage):
+        return SYNC / "banks" / str(self.seed) / arm / task / stage
+
+    def model(self, arm):
+        assert arm == "sync_time"
+        return MaskedDetector(arm, restore_range=True)
+
+
+SYNC = Path("results/lag_masked_range_factor_v1")
+SYNC_JOBS = [(s,"sync_time") for s in (2025,2026,2027)]
+
+
+def verify(root=ROOT, queue=JOBS, kind=NormRun):
     source = Source()
-    for seed, arm in JOBS:
+    for seed, arm in queue:
         E.configure(seed)
-        run = NormRun(seed)
+        run = kind(seed)
         warm = E.model_path(seed, "base", "warm") / "selected.pt"
         run.verify_warm(warm)
         parent = archive(seed).endpoint("C", "source")
@@ -57,21 +75,39 @@ def verify():
         _, plan = source.schedule(seed, "extend", 4000, 16)
         assert plan == old["plan"] and not old["optimizer"]["state"]
         assert read(parent/"done.json")["selected_sha"] == digest(parent/"selected.pt")
+        if kind is SyncRun:
+            # Compare against a zero-order intervention on the original lag-zero read.
+            from .model import LAGS, evaluation_masks
+            ref = MaskedDetector("lag0", restore_range=True).eval()
+            ref.load_state_dict(model.state_dict())
+            model.eval()
+            # Test with a live, nonzero read on disposable verification copies only.
+            with torch.no_grad():
+                model.read.output.weight.copy_(torch.eye(64))
+                ref.read.output.weight.copy_(model.read.output.weight)
+                x = torch.randn(2,192,5)
+                mask = evaluation_masks(5)[0].expand(2,-1,-1)
+                y, info = model.view(x,mask,details=True)
+                baseline,_ = ref.view(x,mask,alpha_override=0.)
+                assert torch.equal(y,baseline) and not info["alpha"].any()
+                att = info["attention"].unflatten(-1,(5,len(LAGS)))
+                assert not att[...,1:].any()
+                assert att[...,0].gt(0).sum(-1).max() > 1
         print(seed, arm, digest(warm), plan, flush=True)
 
 
-def worker(index):
+def worker(index, root=ROOT, queue=JOBS, kind=NormRun):
     # Independent workers atomically claim one fit or one score. A score is
     # released only after its selected checkpoint and receipt have been sealed.
-    claims = ROOT/"claims"
+    claims = root/"claims"
     claims.mkdir(exist_ok=True, parents=True)
     names = sorted(tasks(), key=lambda t: (t != "SWAT", t != "PSM", t))
     assert len(names) == 30
     while True:
         ready = []
         todo = []
-        for seed, arm in JOBS:
-            run = NormRun(seed)
+        for seed, arm in queue:
+            run = kind(seed)
             path = run.endpoint(arm, "source")
             if not (path/"done.json").exists():
                 todo.append((seed, arm, None))
@@ -86,7 +122,7 @@ def worker(index):
                 lock.mkdir()
             except FileExistsError:
                 continue
-            run = NormRun(seed)
+            run = kind(seed)
             print(index, seed, arm, task, flush=True)
             if task is None:
                 E.train_source(seed, arm, experiment=run)
@@ -97,13 +133,13 @@ def worker(index):
             time.sleep(15)
 
 
-def collect():
+def collect(root=ROOT, queue=JOBS, kind=NormRun):
     ref = Path("results/lag_masked_range_confirmation_v1")
     axes = {(r.task, r.panel): (r.start, r.stop, r.positives)
             for r in pd.read_csv(ref/"axis_registry.csv").itertuples()}
     rows, jobs = [], []
-    for seed, arm in JOBS:
-        run = NormRun(seed)
+    for seed, arm in queue:
+        run = kind(seed)
         path = run.endpoint(arm, "source")
         meta = read(path/"done.json")
         old = archive(seed).endpoint("C", "source")
@@ -123,9 +159,9 @@ def collect():
             jobs.append((bank, axes, {}))
     with ProcessPoolExecutor(max_workers=6) as pool:
         results = pd.DataFrame([row for group in pool.map(score_metrics, jobs) for row in group])
-    assert len(results) == 180 and not results.duplicated(["arm", "task", "seed"]).any()
-    results.to_csv(ROOT/"entity.csv", index=False)
-    pd.DataFrame(rows).to_csv(ROOT/"identity.csv", index=False)
+    assert len(results) == 30*len(queue) and not results.duplicated(["arm", "task", "seed"]).any()
+    results.to_csv(root/"entity.csv", index=False)
+    pd.DataFrame(rows).to_csv(root/"identity.csv", index=False)
     print("Verified", len(results), flush=True)
 
 
@@ -133,10 +169,12 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("command", choices=["verify", "worker", "collect"])
     cli.add_argument("--index", type=int)
+    cli.add_argument("--sync-time", action="store_true")
     args = cli.parse_args()
+    group = (SYNC, SYNC_JOBS, SyncRun) if args.sync_time else ()
     if args.command == "worker":
-        worker(args.index)
+        worker(args.index, *group)
     elif args.command == "verify":
-        verify()
+        verify(*group)
     else:
-        collect()
+        collect(*group)

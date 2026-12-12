@@ -1,0 +1,33 @@
+\begingroup\centering\fontsize{7.4}{9.2}\selectfont
+\setlength{\tabcolsep}{1.1pt}\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}lll*{12}{r}@{}}
+\multicolumn{15}{@{}l}{\normalsize\bfseries Table 3. Absolute performance of structural ablations.}\\*[3pt]
+\toprule
+&&& \multicolumn{4}{c}{PSM} & \multicolumn{4}{c}{SWaT} & \multicolumn{4}{c}{SMD}\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-11}\cmidrule(lr){12-15}
+Method & Setting & Init. & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC\\
+\midrule
+\endfirsthead
+\multicolumn{15}{l}{Table 3 (continued)}\\
+\toprule
+&&& \multicolumn{4}{c}{PSM} & \multicolumn{4}{c}{SWaT} & \multicolumn{4}{c}{SMD}\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-11}\cmidrule(lr){12-15}
+Method & Setting & Init. & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC\\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\multicolumn{15}{l}{\itshape Matched source training}\\*
+MMA & Backbone & MMA & 0.4424 & 0.6156 & 0.4789 & 0.6565 & 0.7193 & 0.8176 & \textbf{0.5211} & \textbf{0.7101} & 0.4542 & 0.8403 & 0.4867 & 0.8962\\
+Ours & Additive read & MMA & 0.4761 & 0.6488 & 0.5221 & 0.6931 & 0.7096 & \underline{0.8202} & 0.4400 & 0.6613 & 0.4531 & \underline{0.8609} & 0.5168 & 0.9064\\
+Ours & Sync. time & MMA & 0.4815 & \underline{0.6528} & 0.5236 & \textbf{0.6960} & \underline{0.7220} & \textbf{0.8217} & \underline{0.5123} & \underline{0.6995} & 0.4672 & 0.8493 & 0.4997 & 0.9013\\
+Ours & Time & MMA & 0.4799 & 0.6496 & 0.5204 & 0.6925 & \textbf{0.7250} & \underline{0.8202} & 0.4976 & 0.6833 & 0.4680 & 0.8549 & 0.5007 & 0.9053\\
+Ours & Fourier & MMA & 0.4810 & 0.6467 & 0.5219 & 0.6899 & 0.7198 & 0.8169 & 0.5012 & 0.6816 & 0.4734 & 0.8575 & 0.5101 & 0.9081\\
+Ours & Self only & MMA & 0.4461 & 0.6181 & 0.4817 & 0.6584 & 0.7184 & 0.8156 & 0.5078 & 0.6953 & 0.4547 & 0.8396 & 0.4857 & 0.8958\\
+Ours & Zero lag & MMA & \underline{0.4832} & \textbf{0.6533} & 0.5204 & 0.6942 & 0.7164 & 0.8149 & 0.4929 & 0.6745 & 0.4692 & 0.8506 & 0.4997 & 0.9024\\
+Ours & Group mean & MMA & 0.4742 & 0.6374 & 0.5158 & 0.6818 & 0.7203 & 0.8132 & 0.4994 & 0.6777 & 0.4639 & 0.8504 & 0.4960 & 0.9031\\
+Ours & L2 norm & MMA & \textbf{0.4851} & 0.6527 & \textbf{0.5271} & \underline{0.6957} & 0.7173 & 0.8176 & 0.4937 & 0.6769 & \underline{0.4773} & \textbf{0.8617} & 0.5176 & \textbf{0.9120}\\
+Ours & LayerNorm & MMA & 0.4554 & 0.6386 & 0.4985 & 0.6812 & 0.7152 & 0.8143 & 0.4924 & 0.6803 & 0.4759 & 0.8601 & \textbf{0.5228} & \underline{0.9092}\\
+Ours & Full read & MMA & \textbf{0.4851} & 0.6527 & \underline{0.5270} & \underline{0.6957} & 0.7173 & 0.8176 & 0.4939 & 0.6770 & \textbf{0.4774} & \textbf{0.8617} & \underline{0.5177} & \textbf{0.9120}\\
+\end{longtable}\endgroup
+\noindent{\footnotesize ROC denotes ROC-AUC. V-PR and V-ROC denote VUS-PR and VUS-ROC. All configurations use three matched source runs, the same pretrained backbone within a run and the same public time indices. SMD averages its 28 devices before averaging training repetitions. Full-precision means, sample standard deviations and paired contrasts accompany the table. Bold and underline mark the best and second distinct displayed means per column.\par}
