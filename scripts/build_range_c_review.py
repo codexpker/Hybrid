@@ -14,6 +14,7 @@ import shutil
 from range_c_main_tables import paper_frames, markdown, latex
 from range_c_paper_supplement import WORK
 from range_factorial import paper as factorial
+from range_final_tables import write_tables, render, as_markdown
 
 ROOT = Path(__file__).resolve().parents[1]
 DRAFT = ROOT / "manuscript/next_generation_20261115/draft.md"
@@ -41,24 +42,6 @@ def columns(data, metadata, metrics=METRICS):
     return result.to_markdown(index=False, disable_numparse=True)
 
 
-def structure(frame):
-    m = load("table3_mechanisms").query("arm in ['A','C','group_mean'] and unit=='system'").copy()
-    m["comparison"] = (m.scenario + " " + m.comparison).map({
-        "platform propagated-clean": "Legitimate platform vs. clean",
-        "platform violation-propagated": "Violation vs. legitimate platform",
-        "short_response delay-propagated": "Extra delay vs. legitimate propagation",
-        "short_response propagated-clean": "Legitimate propagation vs. clean",
-        "short_response weak-clean": "Eight-point weak change vs. clean"})
-    assert m.comparison.notna().all()
-    m = m.replace({"arm": {"A": "MMA", "C": "Proposed", "group_mean": "Group mean"}}).rename(
-        columns={"comparison": "System comparison", "arm": "Method"})
-    m["Estimate"] = [f"{r.AUC:.4f} ± {r.AUC_sd:.4f}" for r in m.itertuples()]
-    by_model = m.pivot(index="System comparison", columns="Method", values="Estimate")
-    wide = by_model[["MMA", "Group mean", "Proposed"]].reset_index()
-    return (markdown(frame, 3) + "\n\n**System AUC on controlled perturbations**\n\n" +
-            wide.to_markdown(index=False, disable_numparse=True))
-
-
 def balanced_timing():
     x = pd.read_csv(TIMING / "summary.csv")
     names = dict(A="MMA", B="Additive read", C="Proposed", D="Fixed time", E="Fixed Fourier",
@@ -74,7 +57,7 @@ def balanced_timing():
                      else f"{a[field]:.4f} / {b[field]:.4f}")
             for column,field in zip(("EL vs. EE","LE vs. LL","Balanced system","Balanced local",
                   "Scaled D"),metrics,strict=True)}))
-    note = ("**Table 3a. Balanced timing diagnostic.** Cells show original bank / same-process repeat. "
+    note = ("**Table 3a. Balanced timing diagnostic.** Cells show the first sample and a redraw from the same process. "
             "Learned rows average three frozen source seeds over six conditions. "
             "Local AUC uses known receiver identity. Scaled D is the mean interaction divided within condition by independent clean SD.")
     return note + "\n\n" + pd.DataFrame(rows).to_markdown(index=False, disable_numparse=True)
@@ -287,6 +270,32 @@ def effect_plot(output):
     vector_figure(fig, output, "range_c_adaptation")
 
 
+def transfer_effects():
+    n = pd.read_csv(WORK/"target_paired_summary.csv",float_precision="round_trip")
+    u = load("table2_original_effects").replace({"domain":{"SWAT":"SWaT"}})
+    u["panel"] = "QUERY"
+    k = pd.concat([n,u]).set_index(["panel","contrast","domain"],verify_integrity=True)
+    rows = []
+    for panel, name, text in [
+        ("PUBLIC","Ours N source init minus random init","N initialization, public"),
+        ("QUERY","Ours N source init minus random init","N initialization, query"),
+        ("QUERY","C-U minus C-S","Mixed data, U vs. S"),
+        ("QUERY","Target data interaction: (C-U minus C-S) minus (A-U minus A-S)","Mixed data interaction"),
+        ("QUERY","C-F minus C-normal_support","Event vs. normal support"),
+        ("QUERY","C-F minus A-F","Event training vs. MMA"),
+        ("QUERY","C-F minus C-scratch_F","Event initialization")]:
+        row = {"AP contrast":text}
+        for domain in ("PSM","SWaT","SMD"):
+            z = k.loc[panel,name,domain]
+            row[domain]=f"{z.AP:+.4f} ± {z.AP_sd:.4f}"
+        rows.append(row)
+    return ("**Table 2a. Paired effects on average precision.** "
+            "Means and sample standard deviations across three repetitions. Initialization compares source and random weights. "
+            "The interaction subtracts MMA's mixed-data effect from ours. Only the first row uses public intervals. "
+            "The last three rows use the ten eligible SMD machines. Other rows use all 28.\n\n"+
+            pd.DataFrame(rows).to_markdown(index=False,disable_numparse=True))
+
+
 def repeated_targets():
     paired = pd.read_csv(WORK/"target_paired_summary.csv")
     scores = paired.set_index(["panel", "domain", "contrast"], verify_integrity=True)
@@ -294,8 +303,8 @@ def repeated_targets():
         return ", ".join(f"{scores.loc[(panel, domain, contrast), 'AP']:+.4f}"
                          for domain in ("PSM", "SWaT", "SMD"))
 
-    init = changes("PUBLIC", "Ours N source init minus random init")
-    reference = changes("PUBLIC", "MMA N source init minus random init")
+    init = changes("QUERY", "Ours N source init minus random init")
+    reference = changes("QUERY", "MMA N source init minus random init")
     event = changes("QUERY", "C-F minus C-normal_support")
     frozen = changes("QUERY", "C-F minus C-Z")
     random = changes("QUERY", "C-F minus C-scratch_F")
@@ -303,24 +312,29 @@ def repeated_targets():
     devices = effects[effects.metric.eq("AP")].set_index("contrast")
     support = devices.loc["C-F minus C-normal_support"]
     backbone = devices.loc["C-F minus A-F"]
+    ap = pd.read_csv(WORK/"fewshot_pairs.csv",float_precision="round_trip")
+    gains = ap[ap.task.str.startswith("machine") & ap.contrast.eq("C-F minus C-normal_support")].groupby("task").AP.mean()
+    assert len(gains)==10 and (gains>0).sum()==support.wins
+    two_share = gains.nlargest(2).sum()/gains[gains>0].sum()
     return (
         "**Does multi-source initialization help target-normal training?** "
-        f"With the subsequent normal training held fixed, source initialization changes public AP by {init} "
+        f"With the subsequent normal training held fixed, source initialization changes query AP by {init} "
         f"on PSM, SWaT and SMD, respectively. Complete MMA shows the same signs ({reference}). "
-        "On SMD both models benefit on all four measures. On SWaT the proposed model loses point AP "
-        "and ROC-AUC while gaining slightly on both range measures.\n\n"
+        "On SMD both models benefit on all four measures. On SWaT the proposed model also loses "
+        "0.0026 VUS-PR and 0.0270 VUS-ROC here, reversing the small gains on the public interval.\n\n"
         "**What does the labeled event add?** "
         f"On the same three datasets, the proposed model's AP changes by {event} against normal-support "
         f"continuation and by {frozen} against its frozen model. Source-initialized F changes AP by {random} "
         "against random-initialized F under identical support and replay permissions. On PSM the labeled event "
         "helps the proposed model, yet its final AP (0.5342) remains below complete MMA F (0.5532). "
         "On SWaT the event lowers all four measures against normal support.\n\n"
-        f"On the ten eligible SMD devices, the proposed F exceeds MMA F in {int(backbone.wins)} cases "
+        f"On the ten eligible SMD devices, the proposed model with event support exceeds MMA with the same support in {int(backbone.wins)} cases "
         f"(mean AP difference {backbone['mean']:+.4f}, median {backbone['median']:+.4f}). "
-        f"The effect of adding event supervision within the proposed model is more concentrated: "
-        f"{int(support.wins)} devices gain, {int(support.losses)} lose and {int(support.ties)} is unchanged. "
+        f"The gains from event supervision itself are concentrated. "
+        f"Of ten devices, {int(support.wins)} gain, {int(support.losses)} lose and {int(support.ties)} is unchanged. "
         f"The median change is {support['median']:+.4f} and the largest positive device contributes "
-        f"{support.largest_positive_share:.1%} of the summed gains. All repetitions share the same support "
+        f"{support.largest_positive_share:.1%} of the summed gains. The two largest gains together account for "
+        f"{two_share:.2%}. All repetitions share the same support "
         "event within a device."
     )
 
@@ -341,7 +355,7 @@ def new_results():
     ps = main[main.channels.eq(25) & main.batch.eq(1)].set_index("arm")
     ratio = ps.loc["C","median_ms"]/ps.loc["A","median_ms"]
     work = ps.loc["C","dense_products_mac_per_window"]/ps.loc["A","dense_products_mac_per_window"]
-    note = ("**Table 5. Inference at native context lengths.** "
+    note = ("**Table 4. Inference at native context lengths.** "
             f"FP32 on one {main.gpu.iloc[0]}, with 20 warm-up and 100 synchronized timed calls. "
             "Median and P95 are milliseconds per batch, rate is input windows per second and MiB is peak "
             "allocated device memory. MMAC counts selected dense products in millions per window. "
@@ -358,7 +372,7 @@ def new_results():
             row = {"Comparator":name,"Dataset":d}
             row.update({DISPLAY[m]:f"{block[m+'_diff'].mean():+.6f} ± {block[m+'_diff'].std():.6f}" for m in METRICS})
             rank_rows.append(row)
-    results.append("\n\n**Table 4. Full read minus each trained normalization control.** "
+    results.append("\n\n**Table D1. Full read minus each trained normalization control.** "
                    "Means and sample standard deviations use the three paired source runs.\n\n"+
                    pd.DataFrame(rank_rows).to_markdown(index=False,disable_numparse=True))
     return " ".join(results).replace(" \n", "\n"), note+"\n\n"+costs.to_markdown(index=False,disable_numparse=True)+"\n\n"+after
@@ -368,14 +382,15 @@ def new_results():
 
 def document():
     postread, cost = new_results()
-    paired, transfer = factorial()
+    paired, _ = factorial()
     text = DRAFT.read_text(encoding="utf-8")
     frames = paper_frames()
-    for name, body in (("public", markdown(frames[1], 1)), ("adaptation", markdown(frames[2], 2)),
-                       ("structure", structure(frames[3])),
+    _,blocks = render(frames)
+    for name, body in (("public",as_markdown(blocks[0],1)), ("adaptation",as_markdown(blocks[1],2)),
+                       ("structure",as_markdown(blocks[2],3)),
                        ("archive_support", markdown(frames["B1"], "B1")),
                        ("archive_left", markdown(frames["B2"], "B2")),
-                       ("paired",paired), ("transfer",transfer),
+                       ("paired",paired), ("transfer_effects", transfer_effects()),
                        ("postread",postread),("efficiency",cost),("timing", balanced_timing()),("target_repeats", repeated_targets())):
         pattern = rf"(<!-- BEGIN GENERATED {name} -->)\n.*?(<!-- END GENERATED {name} -->)"
         text, count = re.subn(pattern, lambda m: f"{m[1]}\n\n{body}\n\n{m[2]}", text, flags=re.DOTALL)
@@ -420,16 +435,18 @@ def main():
         printable = built.replace("<!-- TABLE PAGE -->", "\\clearpage")
         printable = re.sub(r"(figures/range_c_[a-z]+)\.svg",r"\1.pdf",printable)
         frames = paper_frames()
+        write_tables(output/"tables",frames)
         for number, name in ((1, "public"), (2, "adaptation"), (3, "structure"),
                              ("B1", "archive_support"), ("B2", "archive_left")):
-            end = r"\*\*System AUC on controlled perturbations\*\*|" if number == 3 else ""
+            end = ""
             pattern = rf"(<!-- BEGIN GENERATED {name} -->).*?(?={end}<!-- END GENERATED {name} -->)"
             fence = chr(96)*3
-            block = "\n\n" + fence + "{=latex}\n" + latex(frames[number], number) + "\n" + fence + "\n\n"
+            code = (rf"\input{{tables/table{number}.tex}}" if isinstance(number,int) else latex(frames[number],number))
+            block = "\n\n" + fence + "{=latex}\n" + code + "\n" + fence + "\n\n"
             printable, count = re.subn(pattern, lambda m: m[1]+block, printable, flags=re.DOTALL)
             assert count == 1, name
         # Wide supplemental tables need fixed numeric columns, not wrapped cell text.
-        for name, size in (("paired","8.4"), ("transfer","9"), ("postread", "7.7"), ("efficiency", "8.3"), ("timing", "8.2")):
+        for name, size in (("transfer_effects","9.3"), ("paired","8.4"), ("postread", "7.7"), ("efficiency", "8.3"), ("timing", "8.2")):
             section = printable.split("<!-- BEGIN GENERATED "+name+" -->",1)[1].split("<!-- END GENERATED "+name+" -->",1)[0]
             line_table = re.search(r"(?m)(?:^\|.*\n)+",section)[0]
             entries = [[v.strip() for v in line.strip("|").split("|")] for line in line_table.splitlines()]
@@ -442,12 +459,11 @@ def main():
             tex.extend([r"\bottomrule\end{tabular}\par\endgroup"])
             fence = chr(96)*3
             printable = printable.replace(line_table,fence+"{=latex}\n"+"\n".join(tex)+"\n"+fence+"\n")
-        for label, height in [("Table 3a.",210), ("Table 4.",150), ("Table 5.",255),
-                              ("Table 1a.",155), ("Table 3.",264), ("Table 2.",340)]:
+        for label, height in [("Table 3a.",210), ("Table D1.",150), ("Table 4.",255), ("Table 2a.",155)]:
             printable = printable.replace("**"+label, "\\needspace{"+str(height)+"pt}\n\n**"+label)
-        printable = printable.replace("**System AUC on controlled perturbations**",
-                                      "\\needspace{112pt}\n\n**System AUC on controlled perturbations.** Three-run means and sample standard deviations.")
-        header = r"""\usepackage{booktabs,longtable,graphicx,needspace}
+        header = r"""\usepackage{booktabs,longtable,graphicx,needspace,caption}
+\captionsetup[table]{hypcap=false,font=small,labelfont=bf,labelsep=period,singlelinecheck=false,justification=raggedright,skip=5pt}
+\input{tables/format.tex}
 \usepackage{microtype}
 \setlength{\emergencystretch}{2em}
 \setlength{\parskip}{4pt plus 1pt minus 1pt}
@@ -467,15 +483,25 @@ def main():
                    re.search("@"+re.escape(item.split("{",1)[1].split(",",1)[0])+r"\b",printable)]
         (output/"references.bib").write_text("\n".join(entry.strip() for entry in entries)+"\n",encoding="utf-8")
         subprocess.run(["pandoc","draft.print.md","--to=latex","--standalone","--citeproc",
-                        "-H","tables.sty.tex","--bibliography","references.bib","-V","geometry:a4paper,margin=0.68in,top=0.78in,bottom=0.78in",
+                        "-H","tables.sty.tex","--bibliography","references.bib","-V","geometry:a4paper,left=18mm,right=18mm,top=18mm,bottom=20mm",
                         "-V","fontsize=10pt","--wrap=none","-o","main.tex"],cwd=output,check=True)
         source = (output/"main.tex").read_text(encoding="utf-8")
+        title = text.splitlines()[0].removeprefix("# ")
+        source = source.replace(r"\begin{document}",r"\hypersetup{pdftitle={"+title+"}}\n"+r"\begin{document}")
         source = source.replace(r"\begin{figure}",r"\begin{figure}[htbp]")
         source = re.sub(r"\\section\{(Lag-Aligned .*?)\}\\label\{[^}]+\}",
                         lambda m: r"\begin{center}\LARGE\bfseries "+m[1]+r"\end{center}",source)
         source = source.replace(r"\subsection{Abstract}\label{abstract}",
                                 r"\noindent\textbf{Abstract.}\enspace\ignorespaces").replace(
                                 "\\ignorespaces\n\n",r"\ignorespaces ")
+        # Number display equations in document order. Keep the main typeset parts independently editable.
+        source = re.sub(r"(?<!\\)\\\[\n(.*?)\n\\\]",lambda m:r"\begin{equation}"+"\n"+m[1]+"\n"+r"\end{equation}",source,flags=re.S)
+        source = re.sub(r"\\includegraphics\[keepaspectratio,alt=\{SWaT event",
+                        lambda m: m[0].replace("keepaspectratio",r"width=.66\linewidth,keepaspectratio"),source)
+        opening = source.index(r"\noindent\textbf{Abstract.}")
+        stop = source.index(r"\subsection{2. Related Work}",opening)
+        (output/"Abstract-and-contributions.tex").write_text(source[opening:stop].rstrip()+"\n",encoding="utf8")
+        source=source[:opening]+r"\input{Abstract-and-contributions.tex}"+"\n\n"+source[stop:]
         (output/"main.tex").write_text(source,encoding="utf-8")
         subprocess.run(["tectonic","--keep-logs","main.tex"],cwd=output,check=True)
         shutil.copy2(output/"main.pdf",output/"range_c_review.pdf")

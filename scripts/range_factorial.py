@@ -83,7 +83,7 @@ def extend(structure):
     return pd.concat([structure,pd.DataFrame(extra)],ignore_index=True)
 
 
-def skab():
+def skab(*, export_pairs=False):
     files = read("skab/files.csv")
     banks = read("skab/banks.csv")
     protocol = hashlib.sha256((OUT/"SKAB_PROTOCOL.md").read_bytes().replace(b"\r\n",b"\n")).hexdigest()
@@ -100,7 +100,8 @@ def skab():
     frames.update({"C minus MMA":frames["C"]-frames["A"],"C minus sync":frames["C"]-frames["sync_time"]})
     new = pd.concat(frames,names=["estimate"]).reset_index()
     seed = new.groupby(["estimate","seed"])[K].mean().reset_index()
-    stats(new,["estimate","file"]).to_csv(OUT/"skab/paired_file.csv",index=False)
+    if export_pairs:
+        stats(new,["estimate","file"]).to_csv(OUT/"skab/paired_file.csv",index=False)
     return stats(seed,["estimate"])
 
 
@@ -141,6 +142,6 @@ if __name__=="__main__":
                 records.append(dict(contrast=name,metric=m,median=v.median(),device_sd=v.std(),
                                     win=(v>0).sum(),tie=(v==0).sum(),loss=(v<0).sum()))
     pd.DataFrame(records).to_csv(OUT/"distribution.csv",index=False)
-    skab().to_csv(OUT/"skab/summary.csv",index=False)
+    skab(export_pairs=True).to_csv(OUT/"skab/summary.csv",index=False)
     pair, external = paper()
     (OUT/"paired.md").write_text(pair+"\n\n"+external+"\n",encoding="utf8")

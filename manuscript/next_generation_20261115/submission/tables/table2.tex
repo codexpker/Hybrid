@@ -1,0 +1,48 @@
+\par\begingroup
+\setlength{\parskip}{0pt}\centering
+\captionof{table}{Performance on held-out target intervals. Each pair compares the two methods under the same training conditions.}\label{tab:transfer}
+\begin{tsadtab}
+\begin{tabular}{@{}llrrrr@{\hspace{9pt}}rrrr@{\hspace{9pt}}rrrr@{}}
+\toprule
+ &  & \multicolumn{4}{c}{\textbf{PSM}} & \multicolumn{4}{c}{\textbf{SWaT}} & \multicolumn{4}{c}{\textbf{SMD}} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-14}
+Training condition & Method & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC \\
+\midrule
+\multicolumn{14}{@{}l}{\textit{Mixed unlabeled adaptation and its controls}} \\
+Frozen source (Z) & MMA & 0.4356 & 0.6454 & 0.4769 & 0.6859 & \textbf{0.7861} & 0.8520 & \textbf{0.6586} & \textbf{0.7962} & 0.4991 & 0.8429 & 0.5275 & 0.9000 \\
+ & Ours & \textbf{0.4954} & \textbf{0.6926} & \textbf{0.5413} & \textbf{0.7332} & 0.7848 & \textbf{0.8543} & 0.6373 & 0.7599 & \textbf{0.5153} & \textbf{0.8509} & \textbf{0.5485} & \textbf{0.9072} \\
+\addlinespace[2pt]
+Source continuation (S) & MMA & 0.4328 & 0.6437 & 0.4748 & 0.6847 & \textbf{0.7852} & 0.8493 & \textbf{0.6545} & \textbf{0.7889} & 0.4995 & 0.8428 & 0.5289 & 0.8999 \\
+ & Ours & \textbf{0.5023} & \textbf{0.6991} & \textbf{0.5473} & \textbf{0.7390} & 0.7846 & \textbf{0.8538} & 0.6419 & 0.7623 & \textbf{0.5137} & \textbf{0.8525} & \textbf{0.5463} & \textbf{0.9081} \\
+\addlinespace[2pt]
+Mixed unlabeled (U) & MMA & 0.4531 & 0.6695 & 0.4963 & 0.7119 & 0.7825 & 0.8481 & \textbf{0.6588} & \textbf{0.7939} & 0.5100 & 0.8526 & 0.5427 & 0.9072 \\
+ & Ours & \textbf{0.4887} & \textbf{0.6948} & \textbf{0.5404} & \textbf{0.7378} & \textbf{0.7849} & \textbf{0.8494} & 0.6452 & 0.7738 & \textbf{0.5276} & \textbf{0.8678} & \textbf{0.5663} & \textbf{0.9176} \\
+\midrule
+\multicolumn{14}{@{}l}{\textit{Normal target training (N) without source replay}} \\
+Pretrained & MMA & 0.4590 & 0.6663 & 0.4994 & 0.7081 & \textbf{0.7818} & 0.8467 & \textbf{0.6559} & \textbf{0.7875} & 0.5011 & 0.8474 & 0.5377 & 0.9047 \\
+ & Ours & \textbf{0.4759} & \textbf{0.6795} & \textbf{0.5241} & \textbf{0.7223} & 0.7807 & \textbf{0.8493} & 0.6472 & 0.7707 & \textbf{0.5227} & \textbf{0.8600} & \textbf{0.5552} & \textbf{0.9112} \\
+\addlinespace[2pt]
+From scratch & MMA & 0.5049 & 0.6934 & 0.5409 & 0.7309 & 0.8069 & \textbf{0.8718} & \textbf{0.6517} & \textbf{0.8030} & 0.4911 & 0.8389 & 0.5151 & 0.8958 \\
+ & Ours & \textbf{0.5151} & \textbf{0.7037} & \textbf{0.5523} & \textbf{0.7408} & \textbf{0.8076} & 0.8717 & 0.6498 & 0.7976 & \textbf{0.5088} & \textbf{0.8492} & \textbf{0.5344} & \textbf{0.9026} \\
+\midrule
+\multicolumn{14}{@{}l}{\textit{Single-event adaptation and its controls}} \\
+Normal support & MMA & 0.4629 & 0.6717 & 0.5041 & 0.7118 & 0.7845 & 0.8423 & \textbf{0.6373} & \textbf{0.7497} & 0.5380 & 0.8360 & 0.5267 & 0.8920 \\
+ & Ours & \textbf{0.4892} & \textbf{0.6931} & \textbf{0.5338} & \textbf{0.7337} & 0.7845 & \textbf{0.8477} & 0.5965 & 0.7238 & \textbf{0.5590} & \textbf{0.8426} & \textbf{0.5669} & \textbf{0.9006} \\
+\addlinespace[2pt]
+One event (F), pretrained & MMA & \textbf{0.5532} & \textbf{0.7352} & \textbf{0.5969} & \textbf{0.7739} & \textbf{0.7774} & 0.8322 & 0.5319 & 0.6849 & 0.5329 & 0.8388 & 0.4947 & 0.8829 \\
+ & Ours & 0.5342 & 0.7327 & 0.5787 & 0.7701 & 0.7754 & \textbf{0.8390} & \textbf{0.5902} & \textbf{0.7151} & \textbf{0.5827} & \textbf{0.8547} & \textbf{0.5838} & \textbf{0.9008} \\
+\addlinespace[2pt]
+One event, from scratch & MMA & \textbf{0.4545} & \textbf{0.6955} & \textbf{0.4674} & \textbf{0.6991} & 0.7884 & 0.8445 & 0.5435 & 0.6934 & 0.5152 & \textbf{0.8358} & 0.4745 & 0.8741 \\
+ & Ours & 0.4471 & 0.6602 & 0.4540 & 0.6706 & \textbf{0.8057} & \textbf{0.8645} & \textbf{0.5981} & \textbf{0.7555} & \textbf{0.5264} & 0.8337 & \textbf{0.4960} & \textbf{0.8766} \\
+\midrule
+\multicolumn{14}{@{}l}{\textit{SMD only. Matched references for the ten machines eligible for single-event adaptation}} \\
+\multicolumn{2}{@{}l}{Method} & \multicolumn{4}{c}{Frozen source} & \multicolumn{4}{c}{Source continuation} & \multicolumn{4}{c}{Mixed unlabeled} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-14}
+ & & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC \\
+\multicolumn{2}{@{}l}{MMA} & 0.5410 & \textbf{0.8354} & 0.5309 & \textbf{0.8932} & 0.5421 & \textbf{0.8349} & 0.5324 & 0.8927 & 0.5450 & 0.8342 & 0.5422 & 0.8952 \\
+\multicolumn{2}{@{}l}{Ours} & \textbf{0.5588} & 0.8244 & \textbf{0.5638} & 0.8921 & \textbf{0.5579} & 0.8282 & \textbf{0.5647} & \textbf{0.8953} & \textbf{0.5766} & \textbf{0.8526} & \textbf{0.5917} & \textbf{0.9095} \\
+\bottomrule
+\end{tabular}
+\end{tsadtab}
+\tsadnotes{Values are means over three paired training runs. Bold compares displayed means within each training condition. The first two blocks use all 28 SMD machines. The last two use the same ten eligible machines. PSM and SWaT retain the same evaluation intervals throughout. The labeled event stays fixed across runs for each eligible task. Randomly initialized event models retain source replay. Differences use unrounded means.}
+\par\endgroup

@@ -1,7 +1,6 @@
 """Publication tables built from full-precision, axis-specific result registries."""
 from pathlib import Path
 import argparse
-import subprocess
 
 import pandas as pd
 from range_c_paper_supplement import collect
@@ -245,21 +244,20 @@ def latex(frame, number):
 
 def build(output, pdf=False):
     output.mkdir(parents=True, exist_ok=True)
-    for number, frame in paper_frames().items():
+    frames = paper_frames()
+    for number, frame in frames.items():
         stem = output / f"table{number}"
         frame.to_csv(stem.with_name(stem.name+"_long.csv"), index=False)
         keyed = frame.set_index(["panel", *META, "domain"], verify_integrity=True)
         measures = keyed[list(METRICS)].unstack("domain").swaplevel(axis=1)
         grouped = measures.reindex(columns=pd.MultiIndex.from_product([DOMAINS, METRICS]))
         grouped.reindex(keyed.index.droplevel("domain").unique()).to_csv(stem.with_suffix(".csv"))
+        if isinstance(number, int):
+            continue
         stem.with_suffix(".md").write_text(markdown(frame, number), encoding="utf-8")
         stem.with_suffix(".tex").write_text(latex(frame, number), encoding="utf-8")
-    if pdf:
-        document = (r"\documentclass[10pt]{article}\usepackage[a4paper,margin=0.68in]{geometry}"
-                    r"\usepackage{booktabs,longtable}\begin{document}" + "\n")
-        document += "\n\\clearpage\n".join(rf"\input{{table{i}.tex}}" for i in (1,2,3)) + "\n\\end{document}\n"
-        (output/"main_tables.tex").write_text(document, encoding="utf-8")
-        subprocess.run(["tectonic","main_tables.tex"], cwd=output, check=True)
+    from range_final_tables import write_tables
+    write_tables(output,frames,preview=pdf)
 
 
 if __name__ == "__main__":

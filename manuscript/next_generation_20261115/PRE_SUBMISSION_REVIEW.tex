@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{lmodern,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{113955}
+\definecolor{sea}{HTML}{006A66}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par}
+\begin{document}
+{\sffamily\color{sea}\bfseries METHOD PAPER \hfill PRE-SUBMISSION REVIEW}\par
+{\LARGE\bfseries\color{ink} What the reconstruction study establishes}\par
+\textbf{Recommendation.} Proceed to author review with a claim about masked cross-channel reconstruction. The evidence supports a narrower result about lag alignment and a shared fractional basis on SMD. A claim of general sensitivity to weak or mistimed responses would exceed the results.
+
+\topic{What the comparisons identify}
+The entries below are differences in average precision, computed before rounding. The first two rows use the public axis. The remaining rows use held-out target intervals. Event comparisons use the same ten eligible SMD machines throughout. Other SMD comparisons include all 28.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Comparison & PSM & SWaT & SMD\\\midrule
+Full model vs. masked backbone, frozen & +0.0427 & $-0.0021$ & +0.0232\\
+Full model vs. synchronous time-domain read & +0.0036 & $-0.0048$ & +0.0101\\
+Mixed data vs. matched source continuation & $-0.0136$ & +0.0003 & +0.0139\\
+Additional mixed-data effect relative to MMA & $-0.0339$ & +0.0030 & +0.0034\\
+Event ranking vs. normal support alone & +0.0450 & $-0.0091$ & +0.0237\\
+Full model vs. MMA, both with event support & $-0.0190$ & $-0.0020$ & +0.0499\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{Architecture.} Visible sender segments are aligned before rotation and compared within a shared patch basis. Synchronous reading accounts for much of the PSM improvement. The joint gain on SMD survives every single-machine omission. It reverses on SKAB, even after any one eligible experiment is omitted. Ordinary unit normalization closely reproduces the scale-control results.
+
+\textbf{Transfer.} Both models use target-normal scaling in the frozen and mixed conditions. On SMD, MMA itself gains 0.0105 AP from mixed observations. The difference between architectures includes effects of the entire read. The synchronous variant has no matched adaptation experiment. With support fixed across runs, the final model exceeds MMA on nine of ten machines, but adding the event helps only three.
+
+\textbf{Mechanism.} The weak-shift AUC is 0.5013. Balancing marginal changes yields timing AUCs of 0.4994 and 0.5002. The unbalanced delay test admits an endpoint-amplitude explanation. Neither range metrics nor the retrospective event examples establish earlier alarms.
+
+\topic{Checks before external submission}
+Confirm venue requirements, author order and affiliations, anonymity of files and links, funding and conflict declarations, and redistribution terms for data and figures. Check final bibliographic metadata, particularly advance publications. The DCFAD comparison is limited to the overlap established by its publication record. Preserve the distinction between development benchmarks and the one separately evaluated testbed. No additional model selection is implied by this review.
+\end{document}

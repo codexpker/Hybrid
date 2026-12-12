@@ -1,0 +1,6 @@
+\newsavebox{\tsadbox}
+\newenvironment{tsadtab}{\begin{lrbox}{\tsadbox}\fontsize{8.7}{10.3}\selectfont
+\renewcommand{\arraystretch}{1.06}\setlength{\tabcolsep}{3.05pt}}{\end{lrbox}%
+\noindent\ifdim\wd\tsadbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tsadbox}}\else\makebox[\linewidth][c]{\usebox{\tsadbox}}\fi\par}
+\newcommand{\tsadnotes}[1]{\par\vspace{3pt}\begingroup\fontsize{8.6}{10.4}\selectfont\raggedright #1\par\endgroup}
+\newcommand{\tsadtopic}[1]{\par\noindent\textbf{#1}\enspace}

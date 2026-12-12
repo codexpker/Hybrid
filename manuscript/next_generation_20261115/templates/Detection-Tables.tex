@@ -1,0 +1,225 @@
+% Paper tables and results text. Standalone preview with pdfLaTeX.
+% Source: codexpker/Hybrid at 965ea0ca71ab578a9c1fe76430c4dd2cb812c9ca.
+% Input folder: docs/experiments/lag_masked/range_restoration/
+% factorial/tables/table{1,2,3}_long.csv, factorial/skab/summary.csv,
+% factorial/device.csv, factorial/run.csv and normalization/efficiency.tex.
+% Statistical checks use paper_completion/normal_init_pairs.csv and fewshot_pairs.csv.
+% Controlled AUC values are taken from the paper at the same commit.
+% For insertion, copy a table* environment with its label. Keep the macros below.
+% The preview uses a 174 mm text block. For a narrower class the tables shrink to fit.
+% Match dataset and method citations to the host paper's bibliography.
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=18mm,right=18mm,top=18mm,bottom=20mm]{geometry}
+\usepackage{mathptmx,booktabs,graphicx,caption}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\captionsetup[table]{font=small,labelfont=bf,labelsep=period,singlelinecheck=false,justification=raggedright,skip=5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\textfloatsep}{9pt}
+\setlength{\intextsep}{7pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{3pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.045}
+\pagestyle{empty}
+\raggedbottom
+\pdfinfo{/Title (Multivariate anomaly detection: comparisons, transfer, and ablations)}
+% Shared table formatting
+\newsavebox{\tsadbox}
+\newenvironment{tsadtab}{\begin{lrbox}{\tsadbox}\fontsize{8.7}{10.3}\selectfont
+\renewcommand{\arraystretch}{1.06}\setlength{\tabcolsep}{3.05pt}}{\end{lrbox}%
+\noindent\ifdim\wd\tsadbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tsadbox}}\else\makebox[\linewidth][c]{\usebox{\tsadbox}}\fi\par}
+\newcommand{\tsadnotes}[1]{\par\vspace{3pt}\begingroup\fontsize{8.6}{10.4}\selectfont\raggedright #1\par\endgroup}
+\newcommand{\tsadtopic}[1]{\par\noindent\textbf{#1}\enspace}
+% End of shared table formatting
+\begin{document}
+\setcounter{section}{4}
+\section{Experiments}
+\subsection{Detection on public benchmarks}
+We compare endpoint detection on PSM, 31-channel SWaT and SMD. Both our model and MMA reconstruct complementary masked views of 192 observations. Both use target-normal scaling statistics even when their source weights remain frozen. We then evaluate the frozen models on SKAB, a pump testbed held out during model development.
+\begin{table*}[!htbp]
+\setlength{\parskip}{0pt}\centering
+\caption{Anomaly detection on the public test intervals. Each block specifies the data available for training.}\label{tab:public}
+\begin{tsadtab}
+\begin{tabular}{@{}llrrrr@{\hspace{9pt}}rrrr@{\hspace{9pt}}rrrr@{}}
+\toprule
+ &  & \multicolumn{4}{c}{\textbf{PSM}} & \multicolumn{4}{c}{\textbf{SWaT}} & \multicolumn{4}{c}{\textbf{SMD}} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-14}
+Method & Scoring & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC \\
+\midrule
+\multicolumn{14}{@{}l}{\textit{Released checkpoints without target weight updates}} \\
+DADA & Block & 0.3966 & 0.6041 & 0.4405 & 0.6512 & 0.5078 & 0.7993 & 0.4349 & 0.7648 & 0.4152 & 0.8503 & 0.4756 & 0.8987 \\
+TimeRCD & Block & 0.3032 & 0.4765 & 0.3499 & 0.5323 & 0.2174 & 0.6765 & 0.2089 & 0.6409 & 0.4740 & 0.8592 & 0.5169 & 0.9094 \\
+TimeRadar & Endpoint & 0.4941 & 0.7147 & 0.4624 & 0.6541 & 0.7342 & 0.8396 & 0.4755 & 0.6714 & 0.4450 & 0.8119 & 0.4674 & 0.8688 \\
+\midrule
+\multicolumn{14}{@{}l}{\textit{Models fitted to normal target data}} \\
+PCA & Point & 0.5347 & 0.7920 & 0.5292 & 0.7657 & 0.7144 & 0.8118 & 0.3501 & 0.5455 & 0.3729 & 0.7387 & 0.3761 & 0.8091 \\
+GDN & Endpoint & 0.4156 & 0.6868 & 0.4246 & 0.6610 & 0.1270 & 0.5257 & 0.1370 & 0.4610 & 0.4202 & 0.8204 & 0.4439 & 0.8643 \\
+TranAD & Endpoint & 0.4592 & 0.5949 & 0.3858 & 0.5373 & 0.1191 & 0.5206 & 0.1431 & 0.4195 & 0.3962 & 0.7735 & 0.3300 & 0.8157 \\
+Anomaly Transformer & Block & 0.2808 & 0.4993 & 0.3067 & 0.5066 & 0.1225 & 0.4824 & 0.1193 & 0.4874 & 0.0515 & 0.5035 & 0.0662 & 0.5161 \\
+LEFT & Block & 0.5774 & 0.7754 & 0.5746 & 0.7849 & 0.5439 & 0.8207 & 0.5347 & 0.8091 & 0.4993 & 0.8776 & 0.5426 & 0.9173 \\
+\midrule
+\multicolumn{14}{@{}l}{\textit{Frozen after pretraining on normal TEP and HAI data}} \\
+MMA & Endpoint & 0.4424 & 0.6156 & 0.4789 & 0.6565 & \textbf{0.7193} & 0.8176 & \textbf{0.5211} & \textbf{0.7101} & 0.4542 & 0.8403 & 0.4867 & 0.8962 \\
+Ours & Endpoint & \textbf{0.4851} & \textbf{0.6527} & \textbf{0.5270} & \textbf{0.6957} & 0.7173 & 0.8176 & 0.4939 & 0.6770 & \textbf{0.4774} & \textbf{0.8617} & \textbf{0.5177} & \textbf{0.9120} \\
+\midrule
+\multicolumn{14}{@{}l}{\textit{Normal target training from random initialization}} \\
+MMA & Endpoint & 0.4879 & 0.6467 & 0.5249 & 0.6877 & 0.7371 & 0.8324 & \textbf{0.5085} & \textbf{0.7028} & 0.4417 & 0.8376 & 0.4643 & 0.8918 \\
+Ours & Endpoint & \textbf{0.4997} & \textbf{0.6596} & \textbf{0.5357} & \textbf{0.6997} & \textbf{0.7378} & 0.8324 & 0.5058 & 0.6970 & \textbf{0.4614} & \textbf{0.8525} & \textbf{0.4847} & \textbf{0.9025} \\
+\midrule
+\multicolumn{14}{@{}l}{\textit{Normal target training from a pretrained source model}} \\
+MMA & Endpoint & 0.4504 & 0.6219 & 0.4915 & 0.6672 & \textbf{0.7156} & 0.8152 & \textbf{0.5288} & \textbf{0.7193} & 0.4548 & 0.8511 & 0.4894 & 0.9045 \\
+Ours & Endpoint & \textbf{0.4670} & \textbf{0.6365} & \textbf{0.5129} & \textbf{0.6832} & 0.7147 & \textbf{0.8159} & 0.5137 & 0.6975 & \textbf{0.4797} & \textbf{0.8696} & \textbf{0.5133} & \textbf{0.9153} \\
+\midrule
+\multicolumn{14}{@{}l}{\textit{Common timestamps available to CATCH and the frozen proposed model}} \\
+CATCH & Block & 0.4373 & 0.6461 & 0.5276 & 0.6956 & 0.1512 & 0.3442 & 0.1611 & 0.3622 & 0.4474 & 0.9107 & 0.5197 & 0.9384 \\
+Ours & Endpoint & 0.4851 & 0.6527 & 0.5270 & 0.6957 & 0.7177 & 0.8181 & 0.4949 & 0.6777 & 0.4774 & 0.8617 & 0.5177 & 0.9120 \\
+\bottomrule
+\end{tabular}
+\end{tsadtab}
+\tsadnotes{ROC, V-PR and V-ROC denote ROC-AUC, VUS-PR and VUS-ROC. Bold marks the higher displayed mean in a matched pair. Block scores are available when the containing window closes. MMA and Ours use three runs, CATCH uses three on PSM and one elsewhere, and LEFT, GDN, TranAD and Anomaly Transformer use one. CATCH trains on target normals. SMD gives equal weight to all 28 machines per run.}
+\vspace{6pt}
+\fontsize{9.2}{10.6}\selectfont
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textit{Frozen transfer to SKAB across 33 eligible experiments on a single testbed}}\\
+\midrule
+Method & AP & ROC-AUC & VUS-PR & VUS-ROC \\
+\midrule
+MMA & 0.6749 & 0.7353 & 0.7047 & 0.7687 \\
+Synchronous time-domain read & \textbf{0.6782} & \textbf{0.7429} & \textbf{0.7088} & \textbf{0.7761} \\
+Full model & 0.6721 & 0.7375 & 0.7043 & 0.7723 \\
+\bottomrule
+\end{tabular*}
+\tsadnotes{SKAB means give equal weight to experiments after averaging two-class segments within each experiment. Bold marks the highest mean per column. Scaling uses 8,833 earlier normal observations. All network weights remain frozen.}
+\end{table*}
+
+\tsadtopic{Detection and initialization.}With weights frozen, the proposed model improves all four metrics over MMA in each run on PSM and SMD. On SWaT it loses 0.0021 AP and both VUS measures decline. With normal target training held fixed, source initialization changes public AP by $-0.0328$, $-0.0231$ and $+0.0183$ on PSM, SWaT and SMD, respectively.
+
+\tsadtopic{External methods.}TimeRadar leads our model in AP on PSM and SWaT, while our model scores higher on both VUS measures on all three datasets. On SMD, its AP exceeds TimeRCD's by 0.0033 but trails LEFT's by 0.0219. LEFT trains on target normals and can report an earlier observation after its block closes.
+
+\tsadtopic{Transfer to SKAB.}One of 34 experiments has no two-class segment after windowing. The full model trails synchronous reading on all four means and gains AP in 13 of 33 experiments. Across three runs, its AP ranges from 0.6621 to 0.6832, compared with 0.6774 to 0.6792 for synchronous reading.
+\clearpage
+\subsection{Adaptation with unlabeled and sparsely labeled target data}
+Starting from the same frozen source model $Z$, we adapt independently to an unlabeled mixture of normal and anomalous windows ($U$) or to normal support and a single labeled event ($F$). Source continuation $S$ matches the source batches, masks and update budget of $U$ while omitting the target loss. For $F$, the normal-support control omits the event ranking loss. For normal support, a labeled block of 512 points gives 321 complete windows of length 192. Training on known target normals alone ($N$) tests the effect of initialization.
+\begin{table*}[!htbp]
+\setlength{\parskip}{0pt}\centering
+\caption{Performance on held-out target intervals. Each pair compares the two methods under the same training conditions.}\label{tab:transfer}
+\begin{tsadtab}
+\begin{tabular}{@{}llrrrr@{\hspace{9pt}}rrrr@{\hspace{9pt}}rrrr@{}}
+\toprule
+ &  & \multicolumn{4}{c}{\textbf{PSM}} & \multicolumn{4}{c}{\textbf{SWaT}} & \multicolumn{4}{c}{\textbf{SMD}} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-14}
+Training condition & Method & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC \\
+\midrule
+\multicolumn{14}{@{}l}{\textit{Mixed unlabeled adaptation and its controls}} \\
+Frozen source & MMA & 0.4356 & 0.6454 & 0.4769 & 0.6859 & \textbf{0.7861} & 0.8520 & \textbf{0.6586} & \textbf{0.7962} & 0.4991 & 0.8429 & 0.5275 & 0.9000 \\
+ & Ours & \textbf{0.4954} & \textbf{0.6926} & \textbf{0.5413} & \textbf{0.7332} & 0.7848 & \textbf{0.8543} & 0.6373 & 0.7599 & \textbf{0.5153} & \textbf{0.8509} & \textbf{0.5485} & \textbf{0.9072} \\
+\addlinespace[2pt]
+Source continuation & MMA & 0.4328 & 0.6437 & 0.4748 & 0.6847 & \textbf{0.7852} & 0.8493 & \textbf{0.6545} & \textbf{0.7889} & 0.4995 & 0.8428 & 0.5289 & 0.8999 \\
+ & Ours & \textbf{0.5023} & \textbf{0.6991} & \textbf{0.5473} & \textbf{0.7390} & 0.7846 & \textbf{0.8538} & 0.6419 & 0.7623 & \textbf{0.5137} & \textbf{0.8525} & \textbf{0.5463} & \textbf{0.9081} \\
+\addlinespace[2pt]
+Mixed unlabeled & MMA & 0.4531 & 0.6695 & 0.4963 & 0.7119 & 0.7825 & 0.8481 & \textbf{0.6588} & \textbf{0.7939} & 0.5100 & 0.8526 & 0.5427 & 0.9072 \\
+ & Ours & \textbf{0.4887} & \textbf{0.6948} & \textbf{0.5404} & \textbf{0.7378} & \textbf{0.7849} & \textbf{0.8494} & 0.6452 & 0.7738 & \textbf{0.5276} & \textbf{0.8678} & \textbf{0.5663} & \textbf{0.9176} \\
+\midrule
+\multicolumn{14}{@{}l}{\textit{Normal target training without source replay}} \\
+Pretrained & MMA & 0.4590 & 0.6663 & 0.4994 & 0.7081 & \textbf{0.7818} & 0.8467 & \textbf{0.6559} & \textbf{0.7875} & 0.5011 & 0.8474 & 0.5377 & 0.9047 \\
+ & Ours & \textbf{0.4759} & \textbf{0.6795} & \textbf{0.5241} & \textbf{0.7223} & 0.7807 & \textbf{0.8493} & 0.6472 & 0.7707 & \textbf{0.5227} & \textbf{0.8600} & \textbf{0.5552} & \textbf{0.9112} \\
+\addlinespace[2pt]
+From scratch & MMA & 0.5049 & 0.6934 & 0.5409 & 0.7309 & 0.8069 & \textbf{0.8718} & \textbf{0.6517} & \textbf{0.8030} & 0.4911 & 0.8389 & 0.5151 & 0.8958 \\
+ & Ours & \textbf{0.5151} & \textbf{0.7037} & \textbf{0.5523} & \textbf{0.7408} & \textbf{0.8076} & 0.8717 & 0.6498 & 0.7976 & \textbf{0.5088} & \textbf{0.8492} & \textbf{0.5344} & \textbf{0.9026} \\
+\midrule
+\multicolumn{14}{@{}l}{\textit{Single-event adaptation and its controls}} \\
+Normal support & MMA & 0.4629 & 0.6717 & 0.5041 & 0.7118 & 0.7845 & 0.8423 & \textbf{0.6373} & \textbf{0.7497} & 0.5380 & 0.8360 & 0.5267 & 0.8920 \\
+ & Ours & \textbf{0.4892} & \textbf{0.6931} & \textbf{0.5338} & \textbf{0.7337} & 0.7845 & \textbf{0.8477} & 0.5965 & 0.7238 & \textbf{0.5590} & \textbf{0.8426} & \textbf{0.5669} & \textbf{0.9006} \\
+\addlinespace[2pt]
+One event, pretrained & MMA & \textbf{0.5532} & \textbf{0.7352} & \textbf{0.5969} & \textbf{0.7739} & \textbf{0.7774} & 0.8322 & 0.5319 & 0.6849 & 0.5329 & 0.8388 & 0.4947 & 0.8829 \\
+ & Ours & 0.5342 & 0.7327 & 0.5787 & 0.7701 & 0.7754 & \textbf{0.8390} & \textbf{0.5902} & \textbf{0.7151} & \textbf{0.5827} & \textbf{0.8547} & \textbf{0.5838} & \textbf{0.9008} \\
+\addlinespace[2pt]
+One event, from scratch & MMA & \textbf{0.4545} & \textbf{0.6955} & \textbf{0.4674} & \textbf{0.6991} & 0.7884 & 0.8445 & 0.5435 & 0.6934 & 0.5152 & \textbf{0.8358} & 0.4745 & 0.8741 \\
+ & Ours & 0.4471 & 0.6602 & 0.4540 & 0.6706 & \textbf{0.8057} & \textbf{0.8645} & \textbf{0.5981} & \textbf{0.7555} & \textbf{0.5264} & 0.8337 & \textbf{0.4960} & \textbf{0.8766} \\
+\midrule
+\multicolumn{14}{@{}l}{\textit{SMD only. Matched references for the ten machines eligible for single-event adaptation}} \\
+\multicolumn{2}{@{}l}{Method} & \multicolumn{4}{c}{Frozen source} & \multicolumn{4}{c}{Source continuation} & \multicolumn{4}{c}{Mixed unlabeled} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-14}
+ & & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC \\
+\multicolumn{2}{@{}l}{MMA} & 0.5410 & \textbf{0.8354} & 0.5309 & \textbf{0.8932} & 0.5421 & \textbf{0.8349} & 0.5324 & 0.8927 & 0.5450 & 0.8342 & 0.5422 & 0.8952 \\
+\multicolumn{2}{@{}l}{Ours} & \textbf{0.5588} & 0.8244 & \textbf{0.5638} & 0.8921 & \textbf{0.5579} & 0.8282 & \textbf{0.5647} & \textbf{0.8953} & \textbf{0.5766} & \textbf{0.8526} & \textbf{0.5917} & \textbf{0.9095} \\
+\bottomrule
+\end{tabular}
+\end{tsadtab}
+\tsadnotes{Values are means over three paired training runs. Bold compares methods within each training condition. The first two blocks use all 28 SMD machines. The last two use the same ten eligible machines. PSM and SWaT retain the same evaluation intervals throughout. The labeled event stays fixed across runs for each eligible task. Randomly initialized event models retain source replay. Differences use unrounded means.}
+\end{table*}
+
+\tsadtopic{Mixed unlabeled adaptation.}On SMD, AP rises from 0.5153 with frozen weights to 0.5276 after adaptation. Relative to source continuation, AP increases by 0.0139, with gains on 18 of 28 machines. MMA also benefits from target data, gaining 0.0105. The difference in gains is therefore 0.0034, compared with a final gap of 0.0176 between the adapted models. On PSM the proposed model exceeds adapted MMA by 0.0356, yet trails its own source continuation by 0.0136. The corresponding change on SWaT is only $+0.0003$.
+
+\tsadtopic{Normal target training.}With target batches held fixed, source initialization changes the proposed model's AP on the held-out interval by $-0.0393$, $-0.0269$ and $+0.0139$ on PSM, SWaT and SMD, respectively.
+
+\tsadtopic{Single-event learning.}On PSM the event increases AP by 0.0450 over normal support, although MMA retains the higher final AP. On SWaT the event reduces AP by 0.0091. On SMD the proposed model beats MMA on nine of ten machines after single-event adaptation. Relative to its own normal support, it improves on three, ties on one and declines on six. The mean gain of 0.0237 is concentrated in two machines, which account for over 99\% of the sum of positive differences. The median change is $-0.0005$. Repeated training with a fixed event measures sensitivity to training randomness. Generalization to different support events remains untested.
+
+\tsadtopic{External adaptation comparison.}In a separate single-run comparison on shared timestamps, LEFT and the proposed method reach AP of 0.5980 and 0.4947 on PSM, 0.7862 and 0.7873 on SWaT, and 0.5766 and 0.5295 on all 28 SMD machines, respectively. LEFT uses models specific to the input dimension and different training sources on PSM and SWaT. Its block scores may arrive up to 191 samples after the indexed observation.
+\clearpage
+\subsection{Ablations and controlled tests}
+We cross two choices in the same cross-channel read. The coordinate is either time or an adaptive fractional Fourier basis. Each receiver can read synchronous candidates alone or also access shifted segments. All four variants retain the temporal context of the encoder.
+\begin{table*}[!htbp]
+\setlength{\parskip}{0pt}\centering
+\caption{Structural ablations on public test intervals and controlled tests of system-level discrimination.}\label{tab:ablation}
+\begin{tsadtab}\setlength{\tabcolsep}{3.65pt}
+\begin{tabular}{@{}lrrrr@{\hspace{9pt}}rrrr@{\hspace{9pt}}rrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{\textbf{PSM}} & \multicolumn{4}{c}{\textbf{SWaT}} & \multicolumn{4}{c}{\textbf{SMD}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+Reconstruction model & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC & AP & ROC & V-PR & V-ROC \\
+\midrule
+\multicolumn{13}{@{}l}{\textit{Reference and matched controls}} \\
+MMA backbone & 0.4424 & 0.6156 & 0.4789 & 0.6565 & 0.7193 & 0.8176 & \textbf{0.5211} & \textbf{0.7101} & 0.4542 & 0.8403 & 0.4867 & 0.8962 \\
+Direct addition & 0.4761 & 0.6488 & 0.5221 & 0.6931 & 0.7096 & 0.8202 & 0.4400 & 0.6613 & 0.4531 & 0.8609 & 0.5168 & 0.9064 \\
+Fixed Fourier basis & 0.4810 & 0.6467 & 0.5219 & 0.6899 & 0.7198 & 0.8169 & 0.5012 & 0.6816 & 0.4734 & 0.8575 & 0.5101 & 0.9081 \\
+Same channel only & 0.4461 & 0.6181 & 0.4817 & 0.6584 & 0.7184 & 0.8156 & 0.5078 & 0.6953 & 0.4547 & 0.8396 & 0.4857 & 0.8958 \\
+Group mean & 0.4742 & 0.6374 & 0.5158 & 0.6818 & 0.7203 & 0.8132 & 0.4994 & 0.6777 & 0.4639 & 0.8504 & 0.4960 & 0.9031 \\
+Unit $L_2$ norm & \textbf{0.4851} & 0.6527 & \textbf{0.5271} & 0.6957 & 0.7173 & 0.8176 & 0.4937 & 0.6769 & 0.4773 & \textbf{0.8617} & 0.5176 & \textbf{0.9120} \\
+LayerNorm & 0.4554 & 0.6386 & 0.4985 & 0.6812 & 0.7152 & 0.8143 & 0.4924 & 0.6803 & 0.4759 & 0.8601 & \textbf{0.5228} & 0.9092 \\
+\midrule
+\multicolumn{13}{@{}l}{\textit{Cross-channel read with matched coordinate and lag controls}} \\
+Time, synchronous & 0.4815 & 0.6528 & 0.5236 & \textbf{0.6960} & 0.7220 & \textbf{0.8217} & 0.5123 & 0.6995 & 0.4672 & 0.8493 & 0.4997 & 0.9013 \\
+Time, multiple lags & 0.4799 & 0.6496 & 0.5204 & 0.6925 & \textbf{0.7250} & 0.8202 & 0.4976 & 0.6833 & 0.4680 & 0.8549 & 0.5007 & 0.9053 \\
+Adaptive, synchronous & 0.4832 & \textbf{0.6533} & 0.5204 & 0.6942 & 0.7164 & 0.8149 & 0.4929 & 0.6745 & 0.4692 & 0.8506 & 0.4997 & 0.9024 \\
+Adaptive, multiple lags (full) & \textbf{0.4851} & 0.6527 & 0.5270 & 0.6957 & 0.7173 & 0.8176 & 0.4939 & 0.6770 & \textbf{0.4774} & \textbf{0.8617} & 0.5177 & \textbf{0.9120} \\
+\bottomrule
+\end{tabular}
+\end{tsadtab}
+\tsadnotes{Each read starts from the same selected MMA weights within a run. Bold marks the best displayed three-run mean in each column. SMD includes all 28 machines. Multiple lags allow offsets of 0, 1, 2, 4, 8, 16 and 32 samples. Synchronous reading allows only offset 0.}
+\vspace{8pt}
+\fontsize{9.2}{10.8}\selectfont
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\multicolumn{4}{@{}l}{\textit{Controlled tests of system-level discrimination}}\\
+\midrule
+Contrast & MMA & Group mean & Full model\\
+\midrule
+Normal plateau vs. unmodified trajectory & 0.8784 $\pm$ 0.0311 & 0.8986 $\pm$ 0.1231 & 0.8847 $\pm$ 0.1071 \\
+Inconsistent vs. normal plateau & 0.4854 $\pm$ 0.0028 & 0.4843 $\pm$ 0.0198 & 0.5379 $\pm$ 0.0060 \\
+Normal propagation vs. unmodified trajectory & 0.5557 $\pm$ 0.0034 & 0.5561 $\pm$ 0.0030 & 0.5570 $\pm$ 0.0040 \\
+Extra delay vs. normal propagation & 0.6184 $\pm$ 0.0007 & 0.6171 $\pm$ 0.0017 & 0.6174 $\pm$ 0.0024 \\
+Eight-point shift of $0.35\sigma$ vs. unmodified trajectory & 0.5017 $\pm$ 0.0003 & 0.5017 $\pm$ 0.0001 & 0.5013 $\pm$ 0.0005 \\
+\midrule
+Balanced relative timing, first sample & 0.4999 & 0.4997 & 0.4994 \\
+Balanced relative timing, independent redraw & 0.5005 & 0.5005 & 0.5002 \\
+\bottomrule
+\end{tabular*}
+\tsadnotes{The first five rows report system AUC as mean $\pm$ sample standard deviation over three training runs. High AUC for a normal change versus an unmodified trajectory indicates sensitivity to a legitimate change. The final two rows give mean AUC for two samples from the same generator, each with 96 base records across three lags and two noise levels.}
+\end{table*}
+
+\tsadtopic{What do the two operations add?}Compared with synchronous time-domain reading, the full model gains 0.0036 AP on PSM and 0.0101 on SMD, and loses 0.0048 on SWaT. Only SMD improves on all four metrics in every run. AP increases on 15 of 28 machines, with a median change of 0.0034. Three machines account for 56.9\% of the summed positive differences.
+
+\tsadtopic{Sensitivity to individual records.}In a post hoc check, we averaged the paired AP differences across runs and omitted one machine or experiment at a time. The mean difference between the full and synchronous models ranges from $+0.0048$ to $+0.0124$ on SMD and from $-0.0082$ to $-0.0046$ on SKAB. These ranges describe the influence of individual records.
+
+\tsadtopic{Interaction.}On SMD the AP gain from an adaptive coordinate is 0.0020 with synchronous candidates and 0.0094 with multiple lags. The difference of 0.0074 changes sign across runs. Greater access to lagged samples can help detection without establishing that the model identifies a delayed response.
+
+\tsadtopic{Controlled tests.}Endpoint magnitude alone yields AUC 0.6286 on the first delay test. Balancing the marginal edits leaves the full detector near chance on both samples. A reference based on the known normal conditional distribution reaches 0.6728 and 0.6605. The detector also responds strongly to a normal plateau but scarcely separates the weak shift from an unmodified trajectory.
+
+\tsadtopic{Normalization and cost.}Restoring the feature scale improves AP over direct addition in all nine dataset--run pairs. Unit $L_2$ normalization reproduces mean AP within 0.000023 on each dataset. With 25 channels and five mask pairs, median inference time per window on one A40 rises from 27.73 ms for MMA to 51.51 ms for the full model.
+\end{document}

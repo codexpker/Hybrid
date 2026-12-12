@@ -1,18 +1,20 @@
-# Lag-Aligned Fractional Fourier Representations for Multivariate Time-Series Anomaly Detection
+# Lag-Aligned Cross-Channel Reconstruction in a Shared Fractional Fourier Basis for Multivariate Anomaly Detection
+
+[Three tables](submission/tables/main_tables.pdf) · [Pre-submission review](PRE_SUBMISSION_REVIEW.pdf) · [Supporting evidence and checks](evidence/README.md) · [Editorial templates](templates/)
 
 [Current English PDF](submission/main.pdf) · [Standalone LaTeX](submission/main.tex) · [References](submission/references.bib) · [Editable article](draft.md) · [Current tables, paired effects and SKAB](../../docs/experiments/lag_masked/range_restoration/factorial/README.md) · [Normalization controls and efficiency](../../docs/experiments/lag_masked/range_restoration/normalization/README.md)
 
-[Earlier unified advisor review PDF](lag_aligned_frft_unified_review.pdf) · [Publication tables and real-event analysis](../../docs/experiments/lag_masked/range_restoration/paper_completion/RESULTS.md) · [One-page contribution summary](CONTRIBUTIONS.md) · [Active method definition](method_definition.md) · [Three experiment groups and device results](../../docs/experiments/lag_masked/range_restoration/u_repeats/RESULTS.md) · [Balanced timing diagnosis](../../docs/experiments/lag_masked/range_restoration/propagation_timing/RESULTS.md) · [Receiver visibility diagnosis](../../docs/experiments/lag_masked/range_restoration/receiver_visibility/DIAGNOSIS.md).
+[Earlier unified advisor review PDF](lag_aligned_frft_unified_review.pdf) · [Publication tables and real-event analysis](../../docs/experiments/lag_masked/range_restoration/paper_completion/RESULTS.md) · [Earlier contribution summary](CONTRIBUTIONS.md) · [Active method definition](method_definition.md) · [Three experiment groups and device results](../../docs/experiments/lag_masked/range_restoration/u_repeats/RESULTS.md) · [Balanced timing diagnosis](../../docs/experiments/lag_masked/range_restoration/propagation_timing/RESULTS.md) · [Receiver visibility diagnosis](../../docs/experiments/lag_masked/range_restoration/receiver_visibility/DIAGNOSIS.md).
 
 [Matched target-normal initialization and fixed-event repeats](../../docs/experiments/lag_masked/range_restoration/paper_completion/STATUS.md) · [Recovered multi-source LEFT adaptation](../../docs/experiments/lag_masked/range_restoration/paper_completion/left/RESULTS.md) · [Current scientific judgment](../../docs/experiments/lag_masked/range_restoration/paper_completion/JUDGMENT.md).
 
-Build the current draft, its figure files and the advisor PDF from sealed CSVs:
+Build the current draft, its figure files and the paper PDF from sealed CSVs:
 
 ```sh
 python scripts/build_range_c_review.py --output /path/to/review-directory --pdf
 ```
 
-Appendix C reports the coordinate-by-lag effects on the original public axis. Table 1a uses the separate SKAB testbed with file-specific windows. The three main tables use the article's portrait text width. Method, setting and initialization identify each row. Appendix B preserves the original development run and the external common-index adaptation comparison. The full-precision table registries also give sample standard deviations, permissions and score availability.
+Appendix C reports the coordinate-by-lag effects on the original public axis. The lower panel of Table 1 uses the separate SKAB testbed with file-specific windows. The three main tables use the article's portrait text width. Panel headings indicate training permissions. The deployment-time score is distinguished from retrospective scores. Appendix B preserves the original development run and the external common-index adaptation comparison. The full-precision table registries also give sample standard deviations, permissions and score availability.
 
 Run Tectonic on main.tex in submission to compile the editable paper directly. The Python build also produces main.tex, main.pdf and the cited bibliography. The build writes `draft.md`, SVG and PDF figures under `figures/`, and `range_c_review.pdf`. Use `--refresh-source` to also refresh the tracked Markdown tables and vector figures. Markdown generation uses pandas, tabulate and matplotlib. PDF generation adds Pandoc, Citeproc, [the bibliography](references.bib) and Tectonic.
 
