@@ -60,6 +60,63 @@ SYNC = Path("results/lag_masked_range_factor_v1")
 SYNC_JOBS = [(s,"sync_time") for s in (2025,2026,2027)]
 
 
+GLOBAL = Path("results/lag_masked_global_order_v1")
+GLOBAL_JOBS = [(s, "global_order") for s in (2025, 2026, 2027)]
+
+
+class GlobalRun(NormRun):
+    def endpoint(self, arm, stage, task=None):
+        assert arm == "global_order" and stage == "source"
+        return GLOBAL / "models" / str(self.seed) / arm / stage
+
+    def bank(self, arm, task, stage):
+        return GLOBAL / "banks" / str(self.seed) / arm / task / stage
+
+    def model(self, arm):
+        assert arm == "global_order"
+        return MaskedDetector(arm, restore_range=True)
+
+
+def common_initial(new, old):
+    assert new["read.theta"].shape == () and new["read.theta"].item() == 0
+    assert tensor_equal({k: v for k, v in new.items() if k != "read.theta"},
+                        {k: v for k, v in old.items() if not k.startswith("read.order.")})
+
+
+def check_order(model, old, seed):
+    from .model import evaluation_masks
+    ref = MaskedDetector("full", restore_range=True).eval()
+    ref.load_state_dict(old)
+    model.eval()
+    n = sum(p.numel() for p in model.parameters())
+    full = sum(p.numel() for p in ref.parameters())
+    assert full - n == 2112
+    x = torch.randn(2,192,5)
+    mask = evaluation_masks(5)[0].expand(2,-1,-1)
+    with torch.no_grad():
+        model.read.output.weight.copy_(torch.eye(64))
+        ref.read.output.weight.copy_(model.read.output.weight)
+        hidden = x.transpose(1,2).unflatten(-1,(12,16)).clone()
+        hidden[mask] += 100.
+        y, info = model.view(x, mask, details=True)
+        altered, test = model.view(hidden.flatten(-2).transpose(1,2), mask, details=True)
+        assert (info["alpha"] == .5).all() and torch.equal(y,altered)
+        for key in ("alpha","delta","attention","legal","encoded"):
+            assert torch.equal(info[key], test[key])
+        for theta in (1., 0.):
+            model.read.theta.fill_(theta)
+            out = model(x, mask)
+            expect = ref(x, mask, alpha_override=model.read.theta.sigmoid().item())
+            for key in ("score", "reconstruction", "loss"):
+                assert torch.equal(out[key], expect[key])
+    loss = model(x,mask)["loss"]
+    grad, = torch.autograd.grad(loss, model.read.theta)
+    assert torch.isfinite(grad) and grad != 0
+    return dict(seed=seed, global_parameters=n, full_parameters=full,
+                initial_order=.5, active_projection_probe_gradient=float(grad),
+                same_order_exact=True, hidden_invariant=True)
+
+
 def verify(root=ROOT, queue=JOBS, kind=NormRun):
     source = Source()
     for seed, arm in queue:
@@ -71,7 +128,12 @@ def verify(root=ROOT, queue=JOBS, kind=NormRun):
         old = torch.load(parent/"initial.pt", map_location="cpu", weights_only=True)
         model = run.model(arm)
         model.load_state_dict(torch.load(warm, map_location="cpu", weights_only=True)["model"], strict=False)
-        assert tensor_equal(old["model"], model.state_dict())
+        if kind is GlobalRun:
+            common_initial(model.state_dict(), old["model"])
+            root.mkdir(parents=True, exist_ok=True)
+            write(root/f"check_{seed}.json", check_order(model, old["model"], seed))
+        else:
+            assert tensor_equal(old["model"], model.state_dict())
         _, plan = source.schedule(seed, "extend", 4000, 16)
         assert plan == old["plan"] and not old["optimizer"]["state"]
         assert read(parent/"done.json")["selected_sha"] == digest(parent/"selected.pt")
@@ -145,8 +207,17 @@ def collect(root=ROOT, queue=JOBS, kind=NormRun):
         old = archive(seed).endpoint("C", "source")
         initial, previous = [torch.load(p/"initial.pt", map_location="cpu", weights_only=True)
                              for p in (path, old)]
-        assert tensor_equal(initial["model"], previous["model"])
-        assert initial["optimizer"] == previous["optimizer"] and initial["plan"] == previous["plan"]
+        if kind is GlobalRun:
+            common_initial(initial["model"], previous["model"])
+            for record in (initial, previous):
+                assert not record["optimizer"]["state"]
+            groups = [[{k:v for k,v in g.items() if k != "params"}
+                       for g in record["optimizer"]["param_groups"]] for record in (initial, previous)]
+            assert groups[0] == groups[1]
+        else:
+            assert tensor_equal(initial["model"], previous["model"])
+            assert initial["optimizer"] == previous["optimizer"]
+        assert initial["plan"] == previous["plan"]
         curve = read(path/"curve.json")
         assert [e["step"] for e in curve] == list(range(0, 4001, 200))
         assert meta["selected"] == min(curve, key=lambda e: e["select"])["step"]
@@ -169,9 +240,13 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("command", choices=["verify", "worker", "collect"])
     cli.add_argument("--index", type=int)
-    cli.add_argument("--sync-time", action="store_true")
+    arms = cli.add_mutually_exclusive_group()
+    arms.add_argument("--sync-time", action="store_true")
+    arms.add_argument("--global-order", action="store_true")
     args = cli.parse_args()
     group = (SYNC, SYNC_JOBS, SyncRun) if args.sync_time else ()
+    if args.global_order:
+        group = (GLOBAL, GLOBAL_JOBS, GlobalRun)
     if args.command == "worker":
         worker(args.index, *group)
     elif args.command == "verify":

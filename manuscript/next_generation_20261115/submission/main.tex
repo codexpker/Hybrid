@@ -135,7 +135,9 @@
 
 \textbf{What is aligned before transformation?} TimeRadar (He et al. 2026) applies an adaptive fractional transform before patching and masking in the transformed domain. CATCH (Wu et al. 2025) learns which channels interact within Fourier patches. We define the prediction target in sample coordinates. A coefficient computed from the complete signal could carry hidden samples into several visible tokens. Masking first and transforming each admissible segment separately prevents this leakage. Autoformer (Wu et al. 2021) aggregates rolled sequences at estimated delays for forecasting. Our offsets index bounded segments and never wrap around the window.
 
-Fractional orders can be learned by differentiation (Koç et al. 2024), and DCFAD (Jia et al. 2026) also studies learnable fractional transforms and cross-attention. LEFT (Wang et al. 2026) uses multiscale fusion and cycle decoding, TFMAE (Fang et al. 2024) masks in two domains, and TFCAD (He et al. 2027) combines lifting wavelets with Granger graph learning. Here we share a basis over the visible candidates that compete for a particular patch. The transform preserves information. Its possible advantage comes from restricting the subsequent comparisons to corresponding bands.
+\textbf{What changes with the input?} Fractional orders can be learned by differentiation (Koç et al. 2024). The \href{https://github.com/Jia-xw1/DCFAD/blob/69df7cf59dd4fcabbfdc46b3b5d491068c8a6c2a/DCFAD/model/DCFAD.py}{DCFAD implementation} (Jia et al. 2026) uses two learned scalars, one for each branch. It transforms across channels for temporal attention and across time for channel attention. CoLDM (Fan et al. 2026) uses statistical lead--lag cues as a soft prior and fuses two component representations. We use delays to index visible samples directly. The order changes with the masked context but stays common to all candidates for a patch. This distinction motivates a comparison with a single learned order in the same detector.
+
+LEFT (Wang et al. 2026) uses multiscale fusion and cycle decoding, TFMAE (Fang et al. 2024) masks in two domains, and TFCAD (He et al. 2027) combines lifting wavelets with Granger graph learning. Our transform preserves information. Its possible advantage comes from restricting the subsequent comparison to corresponding bands.
 
 \textbf{Learning across systems.} TimeRCD (Lan et al. 2026) trains on synthetic contextual discrepancies. DADA (Shentu et al. 2025) uses adaptive bottlenecks and adversarial decoding. CANDI (Kim et al. 2026) selects observations for adaptation, and MOSAD (Lai et al. 2024) uses labeled examples with specialized heads. We study ordinary replay and event ranking as ways of training one detector under different data permissions. The effect of unlabeled training is measured against replay on the sources alone.
 
@@ -159,11 +161,11 @@ Each view's shared encoder is the complete MMA 16-to-64 patch projection followe
 
 \subsubsection{4.2 A common fractional coordinate for physically aligned observations}\label{a-common-fractional-coordinate-for-physically-aligned-observations}
 
-To preserve physical timing, we align a sender at a lag in samples before changing coordinates. The lag is an offset in observations. It need not correspond to the same wall-clock duration across datasets. For patch \(p\) and \(\ell\in\mathcal L=\{0,1,2,4,8,16,32\}\), let \(u_{p\ell j}=Pp+j-\ell\) for \(0\le j<P\). The allowed pairs in view \(h\) are \begin{equation}
+Shifting a coefficient index after transformation would generally change the basis function rather than select an earlier observation. We therefore slice each visible signal on its original time axis. Offsets count samples and can represent different durations across datasets. For patch \(p\) and \(\ell\in\mathcal L=\{0,1,2,4,8,16,32\}\), let \(u_{p\ell j}=Pp+j-\ell\) for \(0\le j<P\). The allowed pairs in view \(h\) are \begin{equation}
 \mathcal K_p^{(h)}=\{(d,\ell):1\le d\le J,\ \ell\in\mathcal L,\
 0\le u_{p\ell 0},\ u_{p\ell,P-1}<W,\
 \textstyle\sum_j\nu^{(h)}_{d,u_{p\ell j}}>0\}.
-\end{equation} Each legal candidate has values \(z_{p,d,\ell,j}=\nu_{d,u_{p\ell j}}X_{d,u_{p\ell j}}\) and a complete visibility vector. We omit view superscripts below. Candidate lags remain discrete. A pulse may spread across many Fourier coefficients, whereas a sustained oscillation may occupy only a few. A common trainable coordinate lets the detector compare senders with different delays in one basis for the current patch.
+\end{equation} Each legal candidate has values \(z_{p,d,\ell,j}=\nu_{d,u_{p\ell j}}X_{d,u_{p\ell j}}\) and a complete visibility vector. We omit view superscripts below. If each sender learned a separate rotation for this patch, a given band could refer to different basis functions in different candidates. Sharing the rotation fixes the meaning of a band inside an attention comparison.
 
 For a local transient, a time coordinate preserves position. A periodic response may be easier to compare in frequency. To let visible context determine the coordinate, set \(\alpha_p=\operatorname{sigmoid}(\operatorname{MLP}(\operatorname{mean}_c e_{c,p}))\). Every segment at patch \(p\) in this view uses \begin{equation}
 F_{\alpha_p}=E\operatorname{diag}(\exp(-i\pi\alpha_p n/2))E^\top.
@@ -179,7 +181,7 @@ r_{c,p}=W_o\operatorname{concat}_{b=1}^{4}\left[
 \right].
 \end{equation} The bias-free projection \(W_o\) starts at zero. An empty set gives zero read. Within a band, two legal candidates \(i,j\) have log attention ratio \(q^\top W_K(t_i-t_j)/4\), where \(W_K\) is the linear part of \(K\). A common key offset cancels. The band code still affects the query. For a fixed sender its encoding also cancels from this comparison, leaving the segment, mask and offset to distinguish delays.
 
-Two windows that agree on the visible samples in a view produce identical orders, candidates and predictions in that view. A sender encoding may summarize other visible patches, so the lag identifies the raw segment without restricting the entire receptive field.
+Two windows that agree on the visible samples in a view produce identical orders, candidates and predictions in that view. The encoder can summarize any visible patch in the arrived window, including positions later than an internal reconstruction target. The lag specifies the raw segment, not the entire receptive field.
 
 \subsubsection{4.3 Restoring the receiver scale}\label{restoring-the-receiver-scale}
 
@@ -214,7 +216,7 @@ Known-normal training (N) uses only target data. Random and source initializatio
 
 Few-shot F uses \(L_F=L_{\mathrm{normal\ support}}+\tfrac12 L_\mathrm{TEP}+\tfrac12 L_\mathrm{HAI}+L_\mathrm{rank}\). For a support event window \(X_i^+\) and matched normal \(X_i^-\), \begin{equation}
 L_{\mathrm{rank}}=\sum_i w_i\operatorname{softplus}\left(1+\frac{S_\theta(X_i^-)-S_\theta(X_i^+)}{a}\right).
-\end{equation} The eligible positive endpoints of the support event are partitioned chronologically into three strata with sizes \(n_1,n_2,n_3\). Each step draws five positive endpoints per stratum and negative endpoints sampled independently in the known-normal support. Pair \(i\) with positive stratum \(h\) uses \(w_i=n_h/(5\sum_g n_g)\), preserving eligible event mass. The median absolute deviation of training scores on the normal sources defines \(a\), with a \(10^{-6}\) lower bound. Normal-support continuation omits the rank term. Random-init F retains support and replay permissions and uses its own source-normal scale. U and F independently start from Z. F and its controls use the fixed 240-step budget.
+\end{equation} The eligible positive endpoints of the support event are partitioned chronologically into three strata with sizes \(n_1,n_2,n_3\). Each step draws five positive endpoints per stratum and negative endpoints sampled independently in the known-normal support. Pair \(i\) with positive stratum \(h\) uses \(w_i=n_h/(5\sum_g n_g)\), preserving eligible event mass. The median absolute deviation of pooled training scores on 120 TEP and 128 HAI windows defines \(a\), with a \(10^{-6}\) lower bound. Normal-support continuation omits the rank term. Random-init F retains support and replay permissions and uses its own source-normal scale. U and F independently start from Z. F and its controls use the fixed 240-step budget.
 
 At the endpoint, the absolute error measures the discrepancy in the current reading. A cosine distance compares the shape of the final patch in the same embedding used for training. Neither score requires the identity of a failed sensor. With five fixed complementary mask pairs, deployment averages the endpoint evidence \begin{equation}
 S_\theta(X)=\tfrac15\sum_{j=1}^{5}\tfrac1J\sum_{c=1}^{J}
@@ -334,15 +336,17 @@ Table 3 crosses the choice of coordinate with access to nonzero delays. The four
 
 With nonzero lags available, the adaptive order improves mean AP over both fixed coordinates on PSM and SMD but loses on SWaT. On SMD it gains 0.0039 over Fourier. On PSM and SMD, removing peer access costs more AP than removing nonzero lags. Binding individual values to keys improves all four SMD metrics in every run over group means. SWaT AP favors group means.
 
+\textbf{Does the order need to vary?} Under matched training, a single learned order comes close to the contextual model (Appendix E). The mean AP gains from conditioning are 0.00190 on PSM, 0.00097 on SWaT and 0.00023 on SMD. Each dataset has two positive differences and one negative. Only SWaT ROC-AUC improves in all three runs. The order affects reconstruction, but these comparisons provide little evidence of a consistent ranking benefit from conditioning.
+
 \textbf{Testing the combined design.} Let \(M_{ij}\) be a ranking metric with \(i\) indicating adaptive order and \(j\) indicating access to nonzero lags. All four cells retain multivariate reading. The total gain \(M_{11}-M_{00}\) compares against synchronous time-domain reading. The interaction \((M_{11}-M_{01})-(M_{10}-M_{00})\) measures how much access to delayed candidates changes the effect of learning the coordinate. We pair observations within the same machine and training repetition before averaging. An interaction on a ranking metric need not imply a physical interaction between sensors. Appendix C reports the contrasts.
 
-On SMD the full model exceeds the synchronous time-domain control in all four metrics in each repetition. The AP gain is 0.0101. The conditional gains are 0.0094 from adapting the coordinate when delays are available and 0.0082 from admitting delays under the adaptive coordinate. Both are positive in every repetition. The AP interaction averages 0.0074 but ranges from \(-0.0007\) to \(+0.0134\). The interaction therefore varies in sign. Across machines (Figure 6), 15 of 28 improve on average and 13 in every run, the median change is 0.0034 and the three largest gains account for 56.9\% of the sum of positive changes.
+On SMD the full model exceeds the synchronous time-domain control in all four metrics in each repetition. The AP gain is 0.0101. In a post hoc comparison, the global-order read also gains 0.0099 AP over synchronous time-domain reading, improving in all three runs. With multiple lags, the contextual model gains 0.0094 AP over the time basis. With contextual orders, allowing nonzero lags adds 0.0082 AP. Both are positive in every repetition. The AP interaction averages 0.0074 but ranges from \(-0.0007\) to \(+0.0134\). The interaction therefore varies in sign. Across machines (Figure 6), 15 of 28 improve on average and 13 in every run, the median change is 0.0034 and the three largest gains account for 56.9\% of the sum of positive changes.
 
-The contrast with PSM is informative. Synchronous reading already raises mean AP from 0.4424 to 0.4815. The additional 0.0036 from the full design changes sign across repetitions. On SWaT the full model loses 0.0048 AP and 0.0184 VUS-PR relative to synchronous reading. The VUS-PR interaction is positive there even though the combined change is negative. A positive interaction can therefore arise when combining two individually costly choices attenuates their losses.
+On PSM, synchronous reading raises AP from 0.4424 to 0.4815. The additional 0.0036 from the full design varies in sign. On SWaT, the full model loses 0.0048 AP and 0.0184 VUS-PR against synchronous reading. The positive VUS-PR interaction there reflects smaller combined losses than the sum of the individual losses.
 
-The fixed platform contrast favors the proposed method over group-mean reading for persistent violations. Both models also score legitimate platforms above clean records. This last AUC measures sensitivity to a permitted change and cannot be interpreted as a false alarm rate. The eight-point \(0.35\sigma\) edit produces near-chance system results. The original delay test averages three sets of simulated records per run. The pulse test changes the receiver endpoint by approximately 0.589 under normal propagation and 1.503 under additional delay. Even a mean absolute endpoint magnitude score gives AUC 0.6286 and 0.6185 on the two banks. That comparison alone does not identify timing sensitivity.
+The full read separates persistent violations from legitimate plateaus better than group means. Both score legitimate plateaus above clean records, which measures sensitivity to a permitted change. The eight-point \(0.35\sigma\) shift yields near-chance discrimination. In the original delay test, averaged across three samples per run, the receiver's endpoint changes by about 0.589 under normal propagation and 1.503 under extra delay. Even mean absolute endpoint magnitude gives AUC 0.6286 and 0.6185 on the two samples below. This contrast cannot isolate timing sensitivity.
 
-\textbf{Balanced timing.} For each base trajectory, we pair the sender's early or late pulse with the receiver's early or late response, offset by the normal physical lag. EE and LL preserve alignment, while EL and LE perturb relative timing in opposite directions. EL and EE reproduce the original inputs. The two classes share each channel's complete edit multiset, which also matches their endpoint magnitude and energy multisets. This separate analysis uses two banks with 96 base records per bank, lag 4/8/16 and noise 0.04/0.4. All variants share normal background, noise, variable order and the five masks. We measure the excess score for misalignment within each record by \begin{equation}
+\textbf{Balanced timing.} For each base trajectory, we pair the sender's early or late pulse with the receiver's early or late response, offset by the normal physical lag. EE and LL preserve alignment, while EL and LE perturb relative timing in opposite directions. EL and EE reproduce the original inputs. The two classes share each channel's complete edit multiset, which also matches their endpoint magnitude and energy multisets. Each of two samples uses 96 base records per lag (4, 8, 16) and noise level (0.04, 0.4), with record indices reused across conditions. All variants share normal background, noise, variable order and the five masks. We measure the excess score for misalignment within each record by \begin{equation}
 D_{\rm rel}=\tfrac12(S_{\rm EL}+S_{\rm LE}-S_{\rm EE}-S_{\rm LL}).
 \end{equation} Balanced AUC ranks pooled EL and LE against pooled EE and LL scores. We divide only the interaction by the clean score standard deviation for the same model and condition. A sum of independent channel scores gives zero interaction.
 
@@ -366,11 +370,11 @@ Endpoint magnitude & 0.6286 / 0.6185 & 0.3703 / 0.3848 & 0.4996 / 0.5008 & 0.500
 Normal conditional residual & 0.6728 / 0.6650 & 0.6738 / 0.6564 & 0.6728 / 0.6605 & 0.9502 / 0.9289 & 6.49e-01 / 6.14e-01\\
 \bottomrule\end{tabular}\par\endgroup
 
-The endpoint magnitude, complete MMA, and self-only controls give zero interaction up to floating-point tolerance in every record. For the proposed system, mean balance AUC is 0.4994 and 0.5002 and the average clean-normalized interactions are \(-1.18\times10^{-4}\) and \(-3.5\times10^{-5}\). Signs vary with lag and training seed. With the same balanced inputs, an all-channel endpoint conditional residual using the known normal generator reaches 0.6728 and 0.6605, with consistently positive interactions. Its known normal pairs and lag define a diagnostic predictor with additional information. These outcomes establish that useful timing information survives the balancing.
+The endpoint magnitude, complete MMA, and self-only controls give zero interaction up to floating-point tolerance in every record. For the proposed system, mean balance AUC is 0.4994 and 0.5002 and the average clean-normalized interactions are \(-1.18\times10^{-4}\) and \(-3.5\times10^{-5}\). Signs vary with lag and training seed. With the same balanced inputs, an all-channel endpoint conditional residual using the known normal generator reaches 0.6728 and 0.6605, with positive mean interactions in all twelve sample and condition combinations. Its known normal pairs and lag define a diagnostic predictor with additional information. These outcomes establish that useful timing information survives the balancing.
 
-\textbf{Which timing cues are available?} At lags 4 and 8 the true candidate is legal in about 80\% of receiver-hidden views, but the sender sample aligned to the endpoint is visible in only 55--56\% of all such views. At lag 16 both rates are 46--48\%. Among legal non-self candidates with estimable correlation on at least sixteen jointly visible historical samples, correlation ranks the true pair first whenever eligible. Attention ranks it first in 0\%, 3.57\% and 0\% of cases at lags 4, 8 and 16. Restricting the comparison to lags of the true sender gives 0\%, 31\% and 0\%. These ranks describe routing, not the causal effect of a candidate on the final score.
+\textbf{Which timing cues are available?} At lags 4 and 8 the true candidate is legal in about 80\% of receiver-hidden views, but the sender sample aligned to the endpoint is visible in only 55--56\% of all such views. At lag 16 both rates are 46--48\%. Among legal non-self candidates with estimable correlation on at least sixteen jointly visible historical samples, correlation ranks the true pair first whenever eligible. Pooling views across runs, noise levels and both samples, attention ranks it first in 0/4,644, 166/4,644 (3.57\%) and 0/2,658 cases at lags 4, 8 and 16. Restricting the comparison to lags of the true sender gives 0\%, 31\% and 0\%. These ranks describe routing, not the causal effect of a candidate on the final score.
 
-We also retained each receiver's mask while revealing every observed sample of the other channels. With the score embedding held fixed on the original delay task, the conditional predictor gained 0.0353 and 0.0359 system AUC. The frozen detector changed little. Its separate weak-change comparison stayed close to chance even for the conditional predictor. The balanced analysis above further isolates relative timing from marginal amplitude.
+Revealing all other channels while retaining the receiver mask and score embedding increased the conditional predictor's original delay AUC by 0.0353 and 0.0359. The frozen detector changed little. Even the conditional predictor stayed near chance on weak shifts.
 
 \textbf{Magnitude control.} Relative to direct addition, controlling the read magnitude improves AP in all nine dataset-by-run comparisons, averaging +0.0090, +0.0077 and +0.0242 on PSM, SWaT and SMD. Standard unit normalization reproduces the resulting AP to within 0.000023 on each dataset. Appendix D examines why the two operations behave so similarly.
 
@@ -419,13 +423,13 @@ At 25 channels and batch size one the full read costs 1.58 times the backbone's 
 
 \textbf{Is the extra computation justified?} A synchronous read captures most of the PSM gain, and it scores higher on SWaT and SKAB. SMD provides the clearest reason to retain the full read. Even there, the mean improvement conceals substantial variation across machines. The cost in Table 4 compares the full method with MMA. The synchronous control computes masked candidate slots, so it cannot establish the latency of an optimized synchronous alternative.
 
-\textbf{What do the controls identify?} Admitting nonzero delays also admits earlier segments of the receiver itself and more partially visible candidates. At zero lag a sender's encoding can already carry information from other times. The factorial comparison measures the effect of changing the candidate set. It cannot identify recovery of a physical delay. Likewise, the fixed endpoints of the fractional transform do not tell us whether a single learned order could match patch-specific orders.
+\textbf{What do the controls identify?} Admitting nonzero delays also admits earlier segments of the receiver itself and more partially visible candidates. At zero lag a sender's encoding can already carry information from other times. The factorial comparison measures the effect of changing the candidate set. It cannot identify recovery of a physical delay. The learned scalar comparison changes both input dependence and the parameter count of the order predictor. It does not isolate a particular physical interpretation of the chosen basis.
 
 \textbf{What transfers?} The final advantage over adapted MMA on SMD exceeds the additional benefit attributable to mixed data. Much of the advantage is present before adaptation. One labeled event helps on PSM, but fixed support limits inference about other events. A shared fault may itself be predictable from neighbors, while an isolated fault can have little weight in a channel average. Both mechanisms could suppress weak anomalies. The balanced test establishes a failure of system discrimination without identifying its cause. Development exposure and the single additional rig further limit generalization.
 
 \subsection{7. Conclusion}\label{conclusion}
 
-Masking before alignment makes it possible to compare delayed sensor segments in a shared fractional basis without exposing the prediction target. The resulting detector improves over matched MMA on PSM and SMD. The more demanding comparison with synchronous cross-channel prediction favors the full design most consistently on SMD. The same dataset shows a benefit from mixed adaptation over continued source training. Neither result establishes reliable detection of small shifts or timing violations. For applications where timing itself defines the fault, the controlled results argue against relying on this score alone.
+Masking before alignment makes it possible to compare delayed sensor segments in a shared fractional basis without exposing the prediction target. The resulting detector improves over matched MMA on PSM and SMD. The more demanding comparison with synchronous cross-channel prediction favors the full design most consistently on SMD. The advantage over synchronous reading does not establish that the order must vary by patch. A single learned order yields similar average precision. Mixed adaptation improves on continued source training on SMD and loses on PSM. Benchmark gains do not establish reliable detection of small shifts or timing violations. For applications where timing itself defines the fault, the controlled results argue against relying on this score alone.
 
 \subsection{References}\label{references}
 
@@ -442,6 +446,9 @@ Deng, Ailin, and Bryan Hooi. 2021. {``Graph Neural Network-Based Anomaly Detecti
 
 \needspace{49pt}\bibitem[\citeproctext]{ref-tep1993}
 Downs, J. J., and E. F. Vogel. 1993. {``A Plant-Wide Industrial Process Control Problem.''} \emph{Computers \& Chemical Engineering} 17 (3): 245--55. \url{https://doi.org/10.1016/0098-1354(93)80018-I}.
+
+\needspace{49pt}\bibitem[\citeproctext]{ref-coldm2026}
+Fan, Yaqi, Wenhui Lin, Kexin Chen, Xiangchao Wang, Jie Yang, and Yuanyuan Qiao. 2026. {``{CoLDM}: Componentwise Lead--Lag-Aware Dependence Modeling for Multivariate Time-Series Anomaly Detection in {IoT}.''} \emph{IEEE Internet of Things Journal} 13 (11): 24792--805. \url{https://doi.org/10.1109/JIOT.2026.3674919}.
 
 \needspace{49pt}\bibitem[\citeproctext]{ref-tfmae2024}
 Fang, Yuchen, Jiandong Xie, Yan Zhao, Lu Chen, Yunjun Gao, and Kai Zheng. 2024. {``Temporal-Frequency Masked Autoencoders for Time Series Anomaly Detection.''} \emph{IEEE International Conference on Data Engineering}. \url{https://ieeexplore.ieee.org/document/10597757}.
@@ -554,7 +561,7 @@ Public score indices & \([611,87744)\) & \([495611,944856)\) & Common indices \\
 Query score indices & \([23115,87744)\) & \([608634,944856)\) & \([u+1155,q)\) \\
 \end{longtable}
 
-PSM and SMD have separate normal and test files. SWaT uses the original index offset for the test file. Public SMD starts at index 611 and ends at the machine-specific common stop. The supplement gives every stop, the CATCH intersection and the fixed support intervals. These common boundaries are more restrictive than the 191 preceding samples needed by the model. A window ending at \(t\) uses \([t-191,t+1)\). The earliest permitted training endpoint is 611 samples after the mixed interval begins. Even the earliest query window starts after the mixed interval ends. No fit or validation window straddles two records. Public and query results cannot be pooled. Public results use only frozen or target-normal training. For PSM and SWaT the scaler includes normal validation observations, so validation is temporally separate for weight updates but shares preprocessing statistics.
+PSM and SMD have separate normal and test files. SWaT uses the original index offset for the test file. Public SMD starts at index 611 and ends at the machine-specific common stop. The supplement gives every stop, the CATCH intersection and the fixed support intervals. These common boundaries are more restrictive than the 191 preceding samples needed by the model. A window ending at \(t\) uses \([t-191,t+1)\). Mixed training permits endpoints starting at offset 611 from the mixed interval origin. Even the earliest query window starts after the mixed interval ends. No fit or validation window straddles two records. Public and query results cannot be pooled. Public results use only frozen or target-normal training. For PSM and SWaT the scaler includes normal validation observations, so validation is temporally separate for weight updates but shares preprocessing statistics.
 
 \textbf{Normal sources.} The 52-channel fault-free TEP runs 1--20 determine both training examples and the pooled scaler. Runs 61--65 are reserved for selection. For 79-channel HAI, training files 1 and 3 are standardized separately, and file 2 uses pooled training statistics for validation. Within each source, training samples a record uniformly and then a legal window uniformly within it. Validation uses 255 TEP and 256 HAI windows with fixed masks.
 
@@ -638,7 +645,7 @@ Ours & S & Source & 0.5010 & 0.7006 & 0.5484 & 0.7416 & 0.7857 & 0.8512 & 0.6439
 \end{longtable}\endgroup
 \noindent{\footnotesize ROC denotes ROC-AUC. V-PR and V-ROC denote VUS-PR and VUS-ROC. One training repetition for each method. The time indices agree within each device. LEFT scores are retrospective by up to 191 samples and its width-specific networks have different source pools and exposures. SMD uses all 28 devices on the per-device intersection.\par}
 
-\textbf{Fixed support and optimization.} On the ten eligible machines, event training exceeds mixed training by 0.0061 AP on average, with four positive differences. VUS-PR and VUS-ROC fall by 0.0079 and 0.0087. The budgets and information differ. The comparison with normal support isolates the ranking term. On one machine both architectures produced identical final weights and metrics with and without that term in each repetition. The saved results do not identify why. All ten machines remain in the average. Initialization comparisons for F include the corresponding initial score scale.
+\textbf{Fixed support and optimization.} On the ten eligible machines, event training exceeds mixed training by 0.0061 AP on average, with four positive differences. VUS-PR and VUS-ROC fall by 0.0079 and 0.0087. The budgets and information differ. The comparison with normal support isolates the ranking term. On one machine both architectures produced identical final weights and metrics with and without that term in each repetition. Appendix E examines all updates for that case. All ten machines remain in the average. Initialization comparisons for F include the corresponding initial score scale.
 
 \clearpage
 
@@ -720,5 +727,57 @@ LayerNorm & SMD & +0.001472 ± 0.009983 & +0.001649 ± 0.005919 & -0.005039 ± 0
 \bottomrule\end{tabular}\par\endgroup
 
 The AP difference from unit normalization changes sign across repetitions in every dataset. The largest absolute single-run AP difference is below 0.00013. Across SMD machines, the mean paired AP differences span approximately −0.00042 to +0.00024. These data support scale control relative to unrestricted addition, with no material evidence that adapting the radius to the encoder adds detection value over unit normalization. This is an empirical comparison at the tested widths and training budget, without a formal equivalence margin. LayerNorm also changes the feature mean and typical radius. Its PSM AP deficit coexists with a higher SMD VUS-PR and a higher SWaT VUS-ROC.
+
+\clearpage
+
+\subsection{Appendix E. Learned order and support-pair diagnostics}\label{appendix-e.-learned-order-and-support-pair-diagnostics}
+
+\textbf{Table E1. Learning a global or contextual order.} Public test means ± sample standard deviations across three paired training runs. Differences are contextual minus global. On SMD we pair within each of 28 machines and average machines equally within each run.
+
+\begingroup\centering\fontsize{8.6}{10}\selectfont
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Dataset & Order & AP & ROC-AUC & VUS-PR & VUS-ROC\\\midrule
+PSM & Global & 0.48316 ± 0.00262 & 0.65273 ± 0.00247 & 0.52521 ± 0.00545 & 0.69597 ± 0.00298\\
+PSM & Contextual & 0.48506 ± 0.00142 & 0.65270 ± 0.00329 & 0.52704 ± 0.00401 & 0.69572 ± 0.00257\\
+PSM & Contextual - Global & 0.00190 ± 0.00381 & -0.00004 ± 0.00368 & 0.00183 ± 0.00365 & -0.00025 ± 0.00385\\
+SWaT & Global & 0.71631 ± 0.00483 & 0.81609 ± 0.00558 & 0.48768 ± 0.02395 & 0.67272 ± 0.01766\\
+SWaT & Contextual & 0.71727 ± 0.00426 & 0.81763 ± 0.00607 & 0.49394 ± 0.00671 & 0.67697 ± 0.00781\\
+SWaT & Contextual - Global & 0.00097 ± 0.00222 & 0.00154 ± 0.00067 & 0.00626 ± 0.01885 & 0.00424 ± 0.00987\\
+SMD & Global & 0.47713 ± 0.00218 & 0.85849 ± 0.00317 & 0.51598 ± 0.00352 & 0.91004 ± 0.00195\\
+SMD & Contextual & 0.47737 ± 0.00271 & 0.86174 ± 0.00254 & 0.51771 ± 0.00356 & 0.91205 ± 0.00240\\
+SMD & Contextual - Global & 0.00023 ± 0.00487 & 0.00325 ± 0.00500 & 0.00174 ± 0.00665 & 0.00201 ± 0.00394\\
+\bottomrule\end{tabular}\par\endgroup
+
+\textbf{Training comparison.} The control replaces the order network with \(\alpha=\operatorname{sigmoid}(\theta)\), initially \(\theta=0\). The scalar is shared across patches, views, windows, lags and channels. This changes the number of trainable parameters from 180,533 to 178,421. Both models retain the multi-lag read and use the same initialization for all shared parameters, source batches, masks and validation rule. Each run starts from its corresponding pretrained backbone. The contextual network has its original random initialization. The selected scalar orders were 0.52694, 0.53138 and 0.50247. After the last update they were 0.52724, 0.53138 and 0.50310.
+
+\textbf{Table E2. Variation of the contextual order and effects of fixing it at inference.} We sampled 256 evenly spaced public endpoints per task and run without labels. For each endpoint we used both views of all five mask pairs and all twelve patches.
+
+\begingroup\centering\fontsize{8.4}{10}\selectfont
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Dataset & Mean & SD & Q05 & Median & Q95 & Window SD & Patch SD & Prediction & Score\\\midrule
+PSM & 0.35245 & 0.02299 & 0.31497 & 0.35236 & 0.39056 & 0.01764 & 0.01309 & 0.11105 & 0.05160\\
+SWaT & 0.35023 & 0.01039 & 0.33330 & 0.35026 & 0.36729 & 0.00670 & 0.00692 & 0.31193 & 0.09189\\
+SMD & 0.37362 & 0.02276 & 0.33388 & 0.37579 & 0.40692 & 0.01852 & 0.01077 & 0.25290 & 0.08324\\
+\bottomrule\end{tabular}\par\endgroup
+
+Each task and run contributes a distribution over 30,720 orders. We average its summaries with equal weight. Window SD measures variation across window means. Patch SD averages the within-view standard deviation across the twelve patches. Prediction and score give the mean absolute changes in the stitched reconstruction and final score when setting the order to 0.5 at fixed weights. For scores we average the five pairs before taking absolute changes. The intervention changes the typical order as well as removing its variation. This intervention tests sensitivity. Only Table E1 tests anomaly ranking against a retrained scalar.
+
+\textbf{Table E3. Contextual minus global order across SMD machines.} Each change is a three-run mean for one machine. The last column gives the share of the sum of positive changes attributable to the three largest gains.
+
+\begingroup\centering\fontsize{9.0}{10}\selectfont
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Metric & Median & Minimum & Maximum & Positive & Tied & Negative & Top three share\\\midrule
+AP & 0.00197 & -0.11199 & 0.03598 & 19 & 0 & 9 & 0.445\\
+ROC-AUC & 0.00248 & -0.00691 & 0.01536 & 19 & 0 & 9 & 0.322\\
+VUS-PR & 0.00432 & -0.11441 & 0.03551 & 17 & 0 & 11 & 0.374\\
+VUS-ROC & 0.00107 & -0.00619 & 0.01361 & 18 & 0 & 10 & 0.406\\
+\bottomrule\end{tabular}\par\endgroup
+
+Average precision increased on 19 of 28 machines, but the single largest decrease on machine-3-7 outweighed the three largest gains combined. The small positive mean therefore conceals large effects in both directions.
+
+\textbf{An event with a large initial margin.} On SMD machine-3-4 the event outranked its paired normal windows by at least 7.445 score units throughout training. The six source scales ranged from 0.15677 to 0.20768. Thus the largest observed softplus argument was \(-35.20\). Of 21,600 terms, 13,244 evaluated to zero in single precision. Ranking gradients were measurable before accumulation in 1,437 of 1,440 updates. Only 25 updates retained a difference in the accumulated gradient, at most \(2.61\times10^{-37}\) in norm. At every update we copied the current optimizer state and compared the parameter steps with and without ranking, including clipping. All steps agreed exactly, and replay reproduced both final models and optimizer states for each pair. The event supplied no effective update on this machine. It remains in the ten-machine comparison.
 
 \end{document}

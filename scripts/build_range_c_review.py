@@ -14,6 +14,7 @@ import shutil
 from range_c_main_tables import paper_frames, markdown, latex
 from range_c_paper_supplement import WORK
 from range_factorial import paper as factorial
+from range_order_review import publication as order_comparison
 from range_final_tables import write_tables, render, as_markdown
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -135,7 +136,7 @@ def architecture(output):
         a.plot(9+x*.34,y+sig,color="#b9c9c9",lw=.9)
         sl=slice(48-lag,64-lag)
         a.plot(9+x[sl]*.34,y+sig[sl],color=teal,lw=2.4)
-    t(2,29.4,"No wraparound or look-ahead",9)
+    t(2,29.4,"No wrap or samples after t",9)
     arrow(31,40,35,40,teal)
     t(36,49.8,"Shared rotation",11,teal,bold=True)
     a.add_patch(Circle((44,40),6,fill=False,color="#9bb7ba"))
@@ -381,6 +382,7 @@ def new_results():
 
 
 def document():
+    order_results, order_spread, order_devices = order_comparison()
     postread, cost = new_results()
     paired, _ = factorial()
     text = DRAFT.read_text(encoding="utf-8")
@@ -391,6 +393,8 @@ def document():
                        ("archive_support", markdown(frames["B1"], "B1")),
                        ("archive_left", markdown(frames["B2"], "B2")),
                        ("paired",paired), ("transfer_effects", transfer_effects()),
+                       ("order_results",order_results), ("order_spread",order_spread),
+                       ("order_devices",order_devices),
                        ("postread",postread),("efficiency",cost),("timing", balanced_timing()),("target_repeats", repeated_targets())):
         pattern = rf"(<!-- BEGIN GENERATED {name} -->)\n.*?(<!-- END GENERATED {name} -->)"
         text, count = re.subn(pattern, lambda m: f"{m[1]}\n\n{body}\n\n{m[2]}", text, flags=re.DOTALL)
@@ -446,7 +450,8 @@ def main():
             printable, count = re.subn(pattern, lambda m: m[1]+block, printable, flags=re.DOTALL)
             assert count == 1, name
         # Wide supplemental tables need fixed numeric columns, not wrapped cell text.
-        for name, size in (("transfer_effects","9.3"), ("paired","8.4"), ("postread", "7.7"), ("efficiency", "8.3"), ("timing", "8.2")):
+        for name, size in (("transfer_effects","9.3"), ("paired","8.4"), ("postread", "7.7"),
+                           ("order_results","8.6"), ("order_spread","8.4"), ("order_devices","9.0"), ("efficiency", "8.3"), ("timing", "8.2")):
             section = printable.split("<!-- BEGIN GENERATED "+name+" -->",1)[1].split("<!-- END GENERATED "+name+" -->",1)[0]
             line_table = re.search(r"(?m)(?:^\|.*\n)+",section)[0]
             entries = [[v.strip() for v in line.strip("|").split("|")] for line in line_table.splitlines()]

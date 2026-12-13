@@ -24,10 +24,28 @@
 - [MMA 作者代码](https://github.com/richard-tang199/MMA/tree/01ab3687f620e04fd47dba2b8d2d6a345d237c47) 的 patch_detector.py 与 PatchContrastLayer.py，以及[本地归属说明](../../../src/hybrid_tsad/lag_masked/vendor/NOTICE.md)确认遮挡、编码和对比路径。原编码器已经近单位化。尺度约束采用常规思路，普通 L2 的匹配训练将每域平均 AP 的差距压到 0.000023 以内，不能据公式差异主张独立贡献。
 - [TimeRadar 前向](https://github.com/mala-lab/TimeRadar/blob/4e06d0ad2bbe4c7e349c5a230fa5787d186e1eb2/models/TimeRadar.py#L55-L122)可核对展开通道、汇总输入、旋转和遮挡顺序。[可训练分数阶变换](https://doi.org/10.1109/LSP.2024.3372779)及[离散基实现](https://github.com/tunakasif/torch-frft/blob/main/torch_frft/dfrft_module.py)是已有技术。与本文的差别落在候选取样和阶次共享范围。
 - [CATCH 作者实现](https://github.com/decisionintelligence/CATCH/tree/3647c69be5eb56649b072596cf89098e689e20c3/ts_benchmark/baselines/catch) 的 models/CATCH_model.py 与 CATCH.py 分别显示变换、通道交互与时频误差合成。[Autoformer](https://github.com/thuml/Autoformer/blob/51c7d416ae120b805fd5beef2f4ccf7de496a6ff/layers/AutoCorrelation.py#L40)可查滚动聚合。[TFCAD](https://github.com/Du-Team/TFCAD/tree/10f4d18d820720c19617cbda190e54135cd30373)可查 TFCAD/model.py 的预测与重构。[CANDI](https://github.com/kimanki/CANDI/blob/28c9679e503832f59e351208cde63657fcb51cad/tta/candi/adapter_candi.py#L166-L196)可查在线选择及下游更新。LEFT 的[作者仓库](https://github.com/DezhengWang/Left)与论文名称有异，细节按论文及本项目实际可用时间解释，未以仓库标题推定版本等价。
-- [DCFAD，CIKM 2026](https://doi.org/10.1145/3799682.3840774) 和 [CoLDM，IEEE IoT Journal](https://doi.org/10.1109/JIOT.2026.3674919) 直接涉及可学习分数阶与交叉注意力、领先滞后依赖。仅取得出版条目或部分描述，未取得可逐式核查的全文和作者实现。掩码位置、阶次共享、候选构造、损失与读出均不能据标题推断。此处是优先权判断的实质不确定性。
+
+## 分数阶与领先滞后近邻的补核
+
+[CIKM 2026，A149](https://cikm2026.diag.uniroma1.it/cikm-program/program.html)和[出版记录](https://doi.org/10.1145/3799682.3840774)用于确认 DCFAD 身份。以下操作逐一来自作者提交 `69df7cf` 的内层 DCFAD 目录。没有取得可逐式复核的出版全文。这里区分实现与论文描述，尤其不按路径名称推测变换轴。
+
+|问题|DCFAD 作者实现|本文完整模型|
+|---|---|---|
+|阶次|[构造与前向](https://github.com/Jia-xw1/DCFAD/blob/69df7cf59dd4fcabbfdc46b3b5d491068c8a6c2a/DCFAD/model/DCFAD.py#L61-L119)有两个形状为标量的参数 t_alpha、c_alpha，各自以 0 初始化，经过 sigmoid。每条路径内，样本、通道和位置共享一个阶次，训练后输入不会改变阶次。|对每个样本、每个视图、每个片段，用可见编码的通道平均经 MLP 产生一个阶次。该位置所有接收变量、发送端和滞后共享。新增单标量对照只改变这一生成规则。|
+|轴和顺序|输入为批次 × 时间 × 变量。可选 RevIN 后，逐通道多核卷积、BN、GELU。时间注意力分支先沿**变量**轴做 DFRFT，变量注意力分支先沿**时间**轴做 DFRFT。变换后分别在对应轴拼接实虚部。|先隔离原始观测，按物理偏移切取可见片段，再沿 16 点时间轴变换，四组系数保留实虚部。|
+|可见信息|[注意力模块](https://github.com/Jia-xw1/DCFAD/blob/69df7cf59dd4fcabbfdc46b3b5d491068c8a6c2a/DCFAD/model/crossattn.py)接受可选 mask，主前向没有传入。整窗观测参与卷积和重构。|各视图从输入到阶次及 K/V 均隔离隐藏值。位置可以读取同一窗内其他已到达的可见位置。|
+|时间对齐|卷积与注意力利用上下文，代码未枚举物理偏移片段。|以 0、1、2、4、8、16、32 个采样为偏移，排除越界或完全不可见片段。|
+|交互|[嵌入](https://github.com/Jia-xw1/DCFAD/blob/69df7cf59dd4fcabbfdc46b3b5d491068c8a6c2a/DCFAD/model/embed.py)及[调用](https://github.com/Jia-xw1/DCFAD/blob/69df7cf59dd4fcabbfdc46b3b5d491068c8a6c2a/DCFAD/model/DCFAD.py#L89-L119)显示，沿时间注意时 Q 来自卷积输出，K/V 来自跨通道变换。沿变量注意时 Q 来自时间变换，K/V 来自未变换的卷积序列。两路投影后按固定系数相加。|同一片段、同一频带内，接收端编码发出 Q，发送者的系数、可见性、偏移及同视图编码产生 K/V。读出经幅度控制后重构。|
+|学习与评分|[学习](https://github.com/Jia-xw1/DCFAD/blob/69df7cf59dd4fcabbfdc46b3b5d491068c8a6c2a/DCFAD/solver.py#L72-L148)优化完整重构 MSE，以验证 MSE 早停。[推理](https://github.com/Jia-xw1/DCFAD/blob/69df7cf59dd4fcabbfdc46b3b5d491068c8a6c2a/DCFAD/solver.py#L150-L231)按点对通道平方误差取均值，将完整不重叠测试块铺平。连续分数与二值评价不同，后者使用训练和测试能量合并分位与预设异常比例。|隐藏重构 MSE 和原生 patch 对比项。用原始观测的绝对偏差及共享嵌入余弦偏离，五组互补遮挡平均，窗末发布。|
+|维度与训练权限|卷积、时间嵌入及输出层依赖通道数，通道嵌入依赖窗口长度。按数据集拟合和标准化。|共享正常源模型跨变量数，零更新转移使用目标正常缩放。|
+
+**外部比较资格。** [入口分派](https://github.com/Jia-xw1/DCFAD/blob/69df7cf59dd4fcabbfdc46b3b5d491068c8a6c2a/DCFAD/data_factory/data_loader.py#L996)包括 MSL、SMAP、PSM、SMD、SWaT 等。[唯一配置](https://github.com/Jia-xw1/DCFAD/blob/69df7cf59dd4fcabbfdc46b3b5d491068c8a6c2a/DCFAD/config/MSL.conf)为 MSL 的 55 变量、窗长 100、宽度 256、两层、批量 256、8 轮及融合系数 0.5。未提供本研究三域的逐数据集配置、SMD 分机映射或固定 SWaT 通道映射。[PSM 验证输入](https://github.com/Jia-xw1/DCFAD/blob/69df7cf59dd4fcabbfdc46b3b5d491068c8a6c2a/DCFAD/data_factory/data_loader.py#L16-L60)使用测试序列，验证损失未使用测试标签。[SMD 和 SWaT](https://github.com/Jia-xw1/DCFAD/blob/69df7cf59dd4fcabbfdc46b3b5d491068c8a6c2a/DCFAD/data_factory/data_loader.py#L154-L238)以训练尾段作验证，梯度训练仍可见该段。完整块中的前部得分在块末才可用，末尾不足整块也无法直接覆盖。可比复现还需要确定验证权限、配置与逐设备训练、评分时间戳及末段交集。自行改为逐点滑窗与独立选权会得到项目移植版本。三域主表不新增 DCFAD 数字。本文的单标量对照同样不能代表 DCFAD。
+
+**CoLDM 的证据层级。** [IEEE 条目](https://ieeexplore.ieee.org/document/11435994/)与[注册元数据](https://api.crossref.org/works/10.1109/JIOT.2026.3674919)确认身份。[公开摘要](https://www.researchgate.net/publication/402636386_CoLDM_Component-Wise_Lead-Lag-Aware_Dependency_Modeling_for_Multivariate_Time-Series_Anomaly_Detection_in_IoT)说明无监督重构、由统计领先滞后信息形成的软结构先验、结构偏好调制、组件双分支及自适应潜在融合。本文将偏移直接用于构造可见原始片段，保留掩码和物理位置供条件读取。未取得 CoLDM 可核验的正式全文或作者代码，无法判断其隐藏规则、阶次、逐层交互、是否也有显式切片、损失细节及异常评分。没有据此排除技术重叠。
 
 ## 独立贡献的限度
 
 1. 可辩护的算法对象是接收变量在同一可见集合上比较延迟片段的条件重构。它限定原始样本进入路径，保留物理偏移和缺失模式，统一候选间的分数阶基。键的公共频带偏置对组内 softmax 消去，发送者编码对同发送者的 lag 排序也消去。剩余的滞后和可见性特征可能影响排名。没有证明注意力恢复真实关系。
 2. 匹配 MMA 证明整体增量。同步时域、时域多滞后、自适应同步、自适应多滞后构成四格，只能解释开放这些操作的效果。SMD 同步以外的增量可重复，PSM 不稳，SWaT 及独立测试台均值有代价。分数阶坐标在全部场景必要、正确物理滞后被识别、两者存在稳定协同的表述均应删除。
-3. 源重放、正常重构和事件排序属于学习条件。SMD 的额外目标数据效应小于最终系统差异。不同数据集方向不同，不主张混合抗污染。正式论文只保留完成核对且用于论证的来源。额外案例如 CARMA、DACAD 和 CoLDM 仅用于此次优先权审查。其余文献与使用处见[引文核查](CITATION_AUDIT.md)。
+3. [单个全局阶次对照](../../../docs/experiments/lag_masked/range_restoration/global_order/README.md)显示动态阶次在三个基准的 AP 均值增量均小于 0.002，每域都有反向重复。共享坐标使同一次注意力内各候选的频带定义一致，现有比较不足以证明阶次必须逐片段变化。同步对照与全局阶次对照回答不同问题。
+4. 源重放、正常重构和事件排序属于学习条件。SMD 的额外目标数据效应小于最终系统差异。不同数据集方向不同，不主张混合抗污染。正式论文只保留完成核对且用于论证的来源。额外案例如 CARMA 和 DACAD 仅用于此次优先权审查。其余文献与使用处见[引文核查](CITATION_AUDIT.md)。

@@ -61,6 +61,11 @@ class LagRead(nn.Module):
         self.band_weight = nn.Linear(D,4)
         self.output = nn.Linear(D,D,bias=False)
         nn.init.zeros_(self.output.weight)
+        if self.arm == "global_order":
+            # Consume exactly the same initialization draws as the full read.
+            # Remove the unused MLP from both state_dict and optimizer.
+            del self.order
+            self.theta = nn.Parameter(torch.zeros(()))
         self.register_buffer("basis", _get_dfrft_evecs(P, approx_order=2, device="cpu").float())
         self.register_buffer("modes", _dfrft_index(P).float())
         index = torch.arange(N)[:,None,None]*P + torch.arange(P)[None,None,:] - torch.tensor(LAGS)[None,:,None]
@@ -72,7 +77,10 @@ class LagRead(nn.Module):
         # hidden B,C,N,D; raw visible and valid B,C,W. No original patch argument.
         b,c,_,_ = hidden.shape
         # Self control removes peer information from the order context as well as K/V.
-        alpha = self.order(hidden if self.arm=="self" else hidden.mean(1)).squeeze(-1).sigmoid()
+        if self.arm == "global_order":
+            alpha = self.theta.sigmoid().expand(b, N)
+        else:
+            alpha = self.order(hidden if self.arm=="self" else hidden.mean(1)).squeeze(-1).sigmoid()
         if self.arm in ("alpha0","alpha1","sync_time"):
             alpha = torch.full_like(alpha, float(self.arm=="alpha1"))
         if alpha_override is not None:
@@ -135,7 +143,7 @@ class LagRead(nn.Module):
 class MaskedDetector(nn.Module):
     def __init__(self, arm="base", *, restore_range=False, post_norm=None):
         super().__init__()
-        if arm not in ("base","full","alpha0","alpha1","self","lag0","group_mean","sync_time"):
+        if arm not in ("base","full","alpha0","alpha1","self","lag0","group_mean","sync_time","global_order"):
             raise ValueError(arm)
         self.arm=arm
         if post_norm not in (None, "l2", "layer_norm") or (post_norm and (restore_range or arm != "full")):

@@ -1,6 +1,6 @@
 # Masked Cross-Channel Reconstruction with Lag-Aligned Fractional Fourier Features for Multivariate Anomaly Detection
 
-Use main.tex as the root document. All tables, figures and citations needed for the article and its four appendices are local. Compile from this directory with Tectonic, or run XeLaTeX twice. The engine needs its normal LaTeX packages. No experimental code, data, attachment, Pandoc installation or bibliography processor is needed for this direct build.
+Use main.tex as the root document. All tables, figures and citations needed for the article and its five appendices are local. Compile from this directory with Tectonic, or run XeLaTeX twice. The engine needs its normal LaTeX packages. No experimental code, data, attachment, Pandoc installation or bibliography processor is needed for this direct build.
 
     tectonic main.tex
 

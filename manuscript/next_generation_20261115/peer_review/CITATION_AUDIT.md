@@ -1,5 +1,18 @@
 # 引用核查报告
 
+## 2026-12-13 定向补核
+
+本节更新下方历史记录中 DCFAD 的证据状态，另增加 CoLDM。旧稿行号、数量与旧建议保留作历史参照。
+
+|引文|正文依据|使用边界|
+|---|---|---|
+|dcfad2026|[A149 摘要](https://cikm2026.diag.uniroma1.it/cikm-program/program.html)、[DOI](https://doi.org/10.1145/3799682.3840774)、[作者固定实现](https://github.com/Jia-xw1/DCFAD/blob/69df7cf59dd4fcabbfdc46b3b5d491068c8a6c2a/DCFAD/model/DCFAD.py#L83-L115)|两条路径各用可训练标量且输入无关，轴顺序与 Q/K/V 来自代码。出版全文未逐式核对。见[详细核对](RELATED.md)。|
+|coldm2026|[Crossref](https://api.crossref.org/works/10.1109/JIOT.2026.3674919)、[公开摘要](https://www.researchgate.net/publication/402636386_CoLDM_Component-Wise_Lead-Lag-Aware_Dependency_Modeling_for_Multivariate_Time-Series_Anomaly_Detection_in_IoT)|仅用于统计先验、分支及融合的描述。作者姓名与题名采用出版注册信息。|
+
+按 DOI、准确题名、作者和代码名检索出版方、预印本、GitHub 及作者资料。[CoLDM 开放状态](https://api.openalex.org/works/https://doi.org/10.1109/JIOT.2026.3674919)为 closed，未找到可验证的开放全文或作者实现。检索无结果不能证明不存在。未从摘要补写公式。
+
+## 原始核查记录
+
 内部模拟评审 · 同系列单一审阅者 · 暂定 WARN · 2026-12-13 · 版本 bc8f5116
 
 27 条均有对应来源，31 处引用中 2 处缺具体数据版本证据。建议更新 3 条记录。

@@ -1,6 +1,6 @@
 # Numerical supplement and reproduction guide
 
-This revision edits the article at bc8f5116e8d4848742a7118fdbebf92a54de2c1d. The frozen measurements come from 965ea0ca71ab578a9c1fe76430c4dd2cb812c9ca and earlier studies. No fitting, inference, threshold calibration or checkpoint selection is involved in the article rebuild. This directory and the supplied numeric archive contain derived measurements, excluding raw records, weights and private infrastructure.
+The revision builds on 98036a1ca33e9a31657b11ed5854837acf8bb6ba. Existing public results, transfer results and the controlled tests retain their earlier identities. Appendix E adds the learned scalar order, a descriptive panel and an event replay. No fitting, inference, threshold calibration or checkpoint selection is involved in the article rebuild. This directory and the supplied numeric archive contain derived measurements, excluding raw records, weights and private infrastructure.
 
 The simulated review and editorial recommendations are separate from this reproducibility package.
 
@@ -13,11 +13,14 @@ The simulated review and editorial recommendations are separate from this reprod
 - The full-precision public, transfer and structural tables use the table1_long, table2_long and table3_long CSVs built by the table command. B1 and B2 are separate single-run reference tables. For the lower panels consult factorial/skab/summary.csv, u_repeats/tables/table3_mechanisms.csv and propagation_timing/sealed/summary.csv under docs/experiments/lag_masked/range_restoration. File-level SKAB exclusions are in factorial/skab/files.csv. The four structural cells and paired differences are in factorial/device_run.csv, device.csv and run.csv. Sample SD is across runs.
 - The editorial Detection-Tables.tex and Abstract-and-contributions.tex are preserved in the sibling templates folder. The main PDF reads the generated table files and the revised opening in submission/. The editorial sample checks row order and all 588 four-decimal entries. Unrounded CSV measurements determine the values and the comparison groups determine the emphasis. The fixed-event experiment repeats training with the same support selection.
 
+- The global_order folder under docs/experiments/lag_masked/range_restoration contains all three runs, device-level pairs, distribution summaries and event replay records. Its checksums cover the measured exports. Rebuilding with scripts/range_order_review.py writes only derived CSVs. The non-self timing ranks use paper_completion/localization_records.csv.gz and the common candidate columns.
+
 ## Reproduce
 
 Run these commands from the repository root or the extracted supplement root with Python 3.11+, pandas, numpy, matplotlib and tabulate. The PDF build also uses Pandoc with Citeproc and Tectonic. The first command replays the supplied sensitivity script in a temporary directory and checks its estimates independently against per-run files, including the direction and magnitude for every omitted unit. It checks time indices and paired denominators, reconstructs initialization and support comparisons, verifies LEFT replay rounding, and writes the derived checks in this folder.
 
     python manuscript/next_generation_20261115/evidence/verify.py
+    python scripts/range_order_review.py
     python scripts/range_c_main_tables.py build/tables --pdf
     python scripts/build_range_c_review.py --output build/article --pdf
 
