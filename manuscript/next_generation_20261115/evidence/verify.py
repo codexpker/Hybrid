@@ -87,6 +87,44 @@ def check():
                              ((unit.sum()-unit)/(n-1),"mean_AP_difference_if_omitted")]:
             np.testing.assert_allclose(values,ref[field],rtol=0,atol=1e-13)
 
+    # Further descriptive checks added in the independent paper review.
+    event = full.query("panel=='query' and task=='machine-3-4' and mode in ['F','normal_support']")
+    by_run = event.groupby(["arm","seed"])
+    assert len(event)==12 and len(by_run)==6 and by_run["mode"].nunique().eq(2).all()
+    assert by_run[["checkpoint",*METRICS]].nunique().eq(1).all().all()
+    assert by_run["bank"].nunique().eq(2).all()  # different score-bank identifiers
+    q = full.query("panel=='query' and arm=='C' and task.str.startswith('machine')",engine="python")
+    q = q.set_index(["mode","task","seed"])[METRICS]
+    fu = (q.loc["F"] - q.loc["U"].loc[q.loc["F"].index]).groupby(level="task").mean()
+    assert len(fu)==10 and (fu.AP>0).sum()==4
+    assert np.allclose(fu.mean()[["AP","VUS_PR","VUS_ROC"]],[.0061,-.0079,-.0087],atol=.00005)
+    effect = smd["Adaptive delayed"]-smd["Time synchronous"]
+    machine = effect.groupby(level="task").mean()
+    assert (effect.groupby(level="task").min()>0).sum()==13
+    assert round(machine.nsmallest(25).mean(),4)==.0012
+    loc = read("propagation_timing/sealed/localization.csv")
+    visibility = loc.groupby(["lag","bank"])[["legal","endpoint_visible"]].mean()
+    assert visibility.shape==(6,2)
+    assert visibility.loc[[4,8],"endpoint_visible"].between(.55,.56).all()
+    # Confirmation includes the original repetition. Verify it without counting it twice.
+    pulse = read("confirmation/sealed/mechanism.csv")
+    cols = ["arm","lag","noise","bank","comparison","unit"]
+    original = read("sealed/mechanism.csv").query("mode=='Z' and arm in ['A','C']")
+    inherited = pulse.query("seed==2025 and arm in ['A','C']")
+    pd.testing.assert_series_equal(original.set_index(cols).AUC.sort_index(),
+                                   inherited.set_index(cols).AUC.sort_index(),check_exact=True)
+    pulse = pd.concat([pulse, read("u_repeats/sealed/mechanism.csv")])
+    pulse = pulse.query("unit=='system' and bank=='fixed_same_process_warmup_discarded' "
+                        "and noise!=0.1 and arm in ['A','C','group_mean']")
+    key = ["arm","seed","comparison","lag","noise"]
+    assert not pulse.duplicated(key).any()
+    assert pulse.groupby(key[:3]).size().tolist()==[6]*27
+    auc = pulse.groupby(["comparison","arm"]).AUC.mean().unstack()
+    assert np.array_equal(auc.loc[["propagated-clean","delay-propagated","weak-clean"],
+                                  ["A","group_mean","C"]].round(4).values,
+                          [[.5654,.5654,.5671],[.6246,.6227,.6237],[.5037,.5036,.5031]])
+    print("Support, matched event endpoints, concentration, visibility and boundary checks passed.")
+
 
 if __name__=="__main__":
     check()

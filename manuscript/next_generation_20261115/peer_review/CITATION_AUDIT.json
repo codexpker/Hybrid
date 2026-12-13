@@ -1,0 +1,776 @@
+{
+  "audit_skill": "citation-audit",
+  "verdict": "WARN",
+  "reason_code": "metadata_drift",
+  "summary": "27 条均有对应来源，31 处引用中 2 处缺具体数据版本证据。建议更新 3 条记录。",
+  "audited_input_hashes": {
+    "submission/main.tex": "sha256:8bf26a0cd3e99ff12554c938c02d7dc9902e4285b78a327aafa801f095b8e26a",
+    "submission/references.bib": "sha256:d049372498644bd4a4c9aafedabf165c4cd4aa940ac138c4aaf73f02f4a949b3",
+    "submission/Abstract-and-contributions.tex": "sha256:a1dca1901ea7843a6bda253aeb6b78ba72d66dd0b323453e740c50e76ede8cee"
+  },
+  "source_commit": "bc8f5116e8d4848742a7118fdbebf92a54de2c1d",
+  "trace_path": null,
+  "thread_id": "/root/citation_auditor",
+  "executor_model": "GPT-6 Codex",
+  "executor_family": "openai",
+  "reviewer_model": "GPT-6 Codex",
+  "reviewer_family": "openai",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "reviewer_reasoning": null,
+  "generated_at": "2026-12-13T05:43:23.667387+00:00",
+  "scope": "Internal simulated review. One reviewer across 27 keys. Git blob hashes relative to manuscript/next_generation_20261115. No raw data inspection or acceptance gate.",
+  "details": {
+    "total_entries": 27,
+    "total_uses": 31,
+    "counts": {
+      "KEEP": 24,
+      "FIX": 3,
+      "REPLACE": 0,
+      "REMOVE": 0
+    },
+    "per_entry": [
+      {
+        "key": "timeradar2026",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 442,
+        "authors": "He, Hui and Qiao, Hezhe and Chen, Yutong and Yi, Kun and Pang, Guansong",
+        "title": "{TimeRadar}: A Domain-Rotatable Foundation Model for Time Series Anomaly Detection",
+        "year": "2026",
+        "venue": "Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 136,
+            "verdict": "SUPPORTS",
+            "sentence": "TimeRadar (He et al. 2026) rotates an input series before patching and masking in the transformed domain.",
+            "note": "先按输入旋转，再在分数域分块、互补遮蔽，顺序准确。"
+          }
+        ],
+        "note": "先按输入旋转，再在分数域分块、互补遮蔽，顺序准确。",
+        "urls": [
+          "https://doi.org/10.1145/3770855.3818062",
+          "https://ink.library.smu.edu.sg/sis_research/11305/",
+          "https://arxiv.org/abs/2602.19068"
+        ]
+      },
+      {
+        "key": "left2026",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 496,
+        "authors": "Wang, Dezheng and Chen, Tong and Pang, Guansong and Chen, Congyan and Li, Shihua and Yin, Hongzhi",
+        "title": "{LEFT}: Learnable Fusion of Tri-view Tokens for Unsupervised Time Series Anomaly Detection",
+        "year": "2026",
+        "venue": "Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 138,
+            "verdict": "SUPPORTS",
+            "sentence": "LEFT (Wang et al. 2026) fuses temporal, frequency and multiscale tokens with cycle decoding.",
+            "note": "时间、频率、多尺度三视图与时频循环一致性有依据。宜用 cycle consistency 明确约束。"
+          }
+        ],
+        "note": "时间、频率、多尺度三视图与时频循环一致性有依据。宜用 cycle consistency 明确约束。",
+        "urls": [
+          "https://doi.org/10.1145/3770855.3818044",
+          "https://ink.library.smu.edu.sg/sis_research/11302/",
+          "https://arxiv.org/abs/2602.08638"
+        ]
+      },
+      {
+        "key": "catch2025",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 502,
+        "authors": "Wu, Xingjian and Qiu, Xiangfei and Li, Zhengyu and Wang, Yihang and Hu, Jilin and Guo, Chenjuan and Xiong, Hui and Yang, Bin",
+        "title": "{CATCH}: Channel-Aware Multivariate Time Series Anomaly Detection via Frequency Patching",
+        "year": "2025",
+        "venue": "International Conference on Learning Representations",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 136,
+            "verdict": "SUPPORTS",
+            "sentence": "CATCH (Wu et al. 2025) learns channel interactions within frequency patches.",
+            "note": "频域分块内学习通道关系。ICLR 2025 论文与预印本对应。"
+          }
+        ],
+        "note": "频域分块内学习通道关系。ICLR 2025 论文与预印本对应。",
+        "urls": [
+          "https://arxiv.org/abs/2410.12261",
+          "https://openreview.net/pdf?id=m08aK3xxdJ"
+        ]
+      },
+      {
+        "key": "candi2026",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 463,
+        "authors": "Kim, HyunGi and Mok, Jisoo and Lee, Hyungyu and Shin, Juhyeon and Yoon, Sungroh",
+        "title": "{CANDI}: Curated Test-Time Adaptation for Multivariate Time-Series Anomaly Detection Under Distribution Shift",
+        "year": "2026",
+        "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 140,
+            "verdict": "SUPPORTS",
+            "sentence": "CANDI (Kim et al. 2026) curates observations for adaptation, and MOSAD (Lai et al. 2024) uses labeled examples with specialized heads.",
+            "note": "依据异常分数和隐空间相似性筛选适配样本。"
+          }
+        ],
+        "note": "依据异常分数和隐空间相似性筛选适配样本。",
+        "urls": [
+          "https://doi.org/10.1609/aaai.v40i17.38524"
+        ]
+      },
+      {
+        "key": "lan2026timercd",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 472,
+        "authors": "Lan, Tian and Le, Hao Duong and Li, Jinbo and He, Wenjun and Wang, Meng and Liu, Chenghao and Zhang, Chen",
+        "title": "Towards Foundation Models for Zero-Shot Time Series Anomaly Detection: Leveraging Synthetic Data and Relative Context Discrepancy",
+        "year": "2026",
+        "venue": "Proceedings of the 43rd International Conference on Machine Learning",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 140,
+            "verdict": "SUPPORTS",
+            "sentence": "\\textbf{Transfer and feature scale.} TimeRCD (Lan et al. 2026) trains with synthetic contextual discrepancies.",
+            "note": "PMLR 306 卷收录。合成数据使用依赖上下文的异常标签。"
+          }
+        ],
+        "note": "PMLR 306 卷收录。合成数据使用依赖上下文的异常标签。",
+        "urls": [
+          "https://proceedings.mlr.press/v306/lan26b.html"
+        ]
+      },
+      {
+        "key": "mma2024",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 490,
+        "authors": "Tang, Qideng and Dai, Chaofan and Wu, Yahui and Zhou, Haohao",
+        "title": "{MLP}-Mixer Based Masked Autoencoders Are Effective, Explainable and Robust for Time Series Anomaly Detection",
+        "year": "2024",
+        "venue": "Proceedings of the VLDB Endowment",
+        "metadata": "作者、题名、期卷相符。采用 2024 年印本年，Crossref 另列 2025 年在线日期。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 134,
+            "verdict": "SUPPORTS",
+            "sentence": "\\textbf{What can inform a reconstruction?} MMA (Tang et al. 2024) uses complementary masks, a patch contrastive loss and an MLP-Mixer.",
+            "note": "原文及代码支持互补掩码、共享头、补丁对比损失和 common_channel 配置。请注明实际复用的代码版本。"
+          },
+          {
+            "file": "submission/main.tex",
+            "line": 513,
+            "verdict": "SUPPORTS",
+            "sentence": "The encoder, reconstruction head design and patch contrast follow the authors' MMA implementation (Tang et al. 2024).",
+            "note": "原文及代码支持互补掩码、共享头、补丁对比损失和 common_channel 配置。请注明实际复用的代码版本。"
+          }
+        ],
+        "note": "原文及代码支持互补掩码、共享头、补丁对比损失和 common_channel 配置。请注明实际复用的代码版本。",
+        "urls": [
+          "https://doi.org/10.14778/3712221.3712243",
+          "https://www.vldb.org/pvldb/vol18/p798-qideng.pdf",
+          "https://github.com/richard-tang199/MMA/blob/main/model/patch_detector.py",
+          "https://github.com/richard-tang199/MMA/blob/main/config/patchDetectorConfig.py"
+        ]
+      },
+      {
+        "key": "tfmae2024",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 439,
+        "authors": "Fang, Yuchen and Xie, Jiandong and Zhao, Yan and Chen, Lu and Gao, Yunjun and Zheng, Kai",
+        "title": "Temporal-Frequency Masked Autoencoders for Time Series Anomaly Detection",
+        "year": "2024",
+        "venue": "IEEE International Conference on Data Engineering",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 138,
+            "verdict": "SUPPORTS",
+            "sentence": "TFMAE (Fang et al. 2024) masks in two domains, TFCAD (He et al. 2027) combines lifting wavelets with Granger graph learning, and DCFAD (Jia et al. 2026) also studies learnable fractional transforms with cross-attention.",
+            "note": "时域窗口与频域振幅两种掩码。ICDE 论文页 1228–1241。"
+          }
+        ],
+        "note": "时域窗口与频域振幅两种掩码。ICDE 论文页 1228–1241。",
+        "urls": [
+          "https://ieeexplore.ieee.org/document/10597757",
+          "https://doi.org/10.1109/ICDE60146.2024.00099"
+        ]
+      },
+      {
+        "key": "trainablefrft2024",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 466,
+        "authors": "Koç, Emirhan and Alikaşifoğlu, Tuna and Aras, Arda Can and Koç, Aykut",
+        "title": "Trainable Fractional Fourier Transform",
+        "year": "2024",
+        "venue": "IEEE Signal Processing Letters",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 136,
+            "verdict": "SUPPORTS",
+            "sentence": "\\textbf{Which coordinate and which time index?} Differentiating a fractional Fourier transform with respect to its order is established (Koç et al. 2024).",
+            "note": "可训练阶数有依据。离散基与索引另见 torch-frft 的 dfrftmtx，宜注明实际软件版本。"
+          },
+          {
+            "file": "submission/main.tex",
+            "line": 513,
+            "verdict": "SUPPORTS",
+            "sentence": "The discrete eigenbasis and order indices follow the torch-frft implementation (Koç et al. 2024).",
+            "note": "可训练阶数有依据。离散基与索引另见 torch-frft 的 dfrftmtx，宜注明实际软件版本。"
+          }
+        ],
+        "note": "可训练阶数有依据。离散基与索引另见 torch-frft 的 dfrftmtx，宜注明实际软件版本。",
+        "urls": [
+          "https://doi.org/10.1109/LSP.2024.3372779",
+          "https://github.com/tunakasif/torch-frft/blob/main/torch_frft/dfrft_module.py"
+        ]
+      },
+      {
+        "key": "dada2025",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 484,
+        "authors": "Shentu, Qichao and Li, Beibu and Zhao, Kai and Shu, Yang and Rao, Zhongwen and Pan, Lujia and Yang, Bin and Guo, Chenjuan",
+        "title": "Towards a General Time Series Anomaly Detector with Adaptive Bottlenecks and Dual Adversarial Decoders",
+        "year": "2025",
+        "venue": "International Conference on Learning Representations",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 140,
+            "verdict": "SUPPORTS",
+            "sentence": "DADA (Shentu et al. 2025) uses adaptive bottlenecks and adversarial decoding.",
+            "note": "ICLR 定稿明确自适应瓶颈和双对抗解码器。"
+          }
+        ],
+        "note": "ICLR 定稿明确自适应瓶颈和双对抗解码器。",
+        "urls": [
+          "https://arxiv.org/abs/2405.15273",
+          "https://openreview.net/pdf/113417bc58e0051c55d98a9bb060a55e38ce47c9.pdf"
+        ]
+      },
+      {
+        "key": "tfcad2027",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 445,
+        "authors": "He, Wenxuan and Du, Mingjing and Zhang, Wenbin",
+        "title": "{TFCAD}: Time--Frequency Causal Anomaly Detection for Multivariate Time Series",
+        "year": "2027",
+        "venue": "Information Processing \\& Management",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 138,
+            "verdict": "SUPPORTS",
+            "sentence": "TFMAE (Fang et al. 2024) masks in two domains, TFCAD (He et al. 2027) combines lifting wavelets with Granger graph learning, and DCFAD (Jia et al. 2026) also studies learnable fractional transforms with cross-attention.",
+            "note": "出版方摘要支持提升小波和 Granger 有向图。卷期 64(2)，2027 年 2 月，文章号 105120，保留 2027。"
+          }
+        ],
+        "note": "出版方摘要支持提升小波和 Granger 有向图。卷期 64(2)，2027 年 2 月，文章号 105120，保留 2027。",
+        "urls": [
+          "https://doi.org/10.1016/j.ipm.2026.105120",
+          "https://www.sciencedirect.com/science/article/pii/S0306457326005108"
+        ]
+      },
+      {
+        "key": "dcfad2026",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 454,
+        "authors": "Jia, Xiaowei and Wang, Shengxi and Yang, Kaikai and Du, Liang and Hu, Zhiguo",
+        "title": "{DCFAD}: Dual-Path Cross-Attention with Learnable Fractional Fourier Transform for Time Series Anomaly Detection",
+        "year": "2026",
+        "venue": "ACM International Conference on Information and Knowledge Management",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 138,
+            "verdict": "SUPPORTS",
+            "sentence": "TFMAE (Fang et al. 2024) masks in two domains, TFCAD (He et al. 2027) combines lifting wavelets with Granger graph learning, and DCFAD (Jia et al. 2026) also studies learnable fractional transforms with cross-attention.",
+            "note": "CIKM 2026 题名足以核实正文所说的可学习分数阶变换与交叉注意力。未核实全文，不能据此排除更细的方法重叠。"
+          }
+        ],
+        "note": "CIKM 2026 题名足以核实正文所说的可学习分数阶变换与交叉注意力。未核实全文，不能据此排除更细的方法重叠。",
+        "urls": [
+          "https://doi.org/10.1145/3799682.3840774",
+          "https://api.crossref.org/works/10.1145/3799682.3840774"
+        ]
+      },
+      {
+        "key": "vus2022",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 481,
+        "authors": "Paparrizos, John and Boniol, Paul and Palpanas, Themis and Tsay, Ruey S. and Elmore, Aaron and Franklin, Michael J.",
+        "title": "Volume Under the Surface: A New Accuracy Evaluation Measure for Time-Series Anomaly Detection",
+        "year": "2022",
+        "venue": "Proceedings of the VLDB Endowment",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 240,
+            "verdict": "SUPPORTS",
+            "sentence": "We report AP, ROC-AUC, VUS-PR and VUS-ROC (Paparrizos et al. 2022; Liu and Paparrizos 2024) on PSM (Abdulaal et al. 2021), SWaT ({iTrust, Singapore University of Technology and Design}, n.d.) (the fixed 31-channel version), and SMD (Su et al. 2019).",
+            "note": "论文支持 VUS 范围评价。100 和 250 属于实现参数，另见 TSB-AD 代码。"
+          },
+          {
+            "file": "submission/main.tex",
+            "line": 552,
+            "verdict": "SUPPORTS",
+            "sentence": "The range implementation (Paparrizos et al. 2022; Liu and Paparrizos 2024) averages the areas over integer buffer sizes from 0 through 100.",
+            "note": "论文支持 VUS 范围评价。100 和 250 属于实现参数，另见 TSB-AD 代码。"
+          }
+        ],
+        "note": "论文支持 VUS 范围评价。100 和 250 属于实现参数，另见 TSB-AD 代码。",
+        "urls": [
+          "https://doi.org/10.14778/3551793.3551830",
+          "https://www.vldb.org/pvldb/vol15/p2774-paparrizos.pdf"
+        ]
+      },
+      {
+        "key": "tsbad2024",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 475,
+        "authors": "Liu, Qinghua and Paparrizos, John",
+        "title": "The Elephant in the Room: Towards A Reliable Time-Series Anomaly Detection Benchmark",
+        "year": "2024",
+        "venue": "Advances in Neural Information Processing Systems",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 240,
+            "verdict": "SUPPORTS",
+            "sentence": "We report AP, ROC-AUC, VUS-PR and VUS-ROC (Paparrizos et al. 2022; Liu and Paparrizos 2024) on PSM (Abdulaal et al. 2021), SWaT ({iTrust, Singapore University of Technology and Design}, n.d.) (the fixed 31-channel version), and SMD (Su et al. 2019).",
+            "note": "基准及代码支持 VUS，默认最大窗口 100、排序抽样 250。稿件单列 AP 定义，避免混同梯形 PR 面积。"
+          },
+          {
+            "file": "submission/main.tex",
+            "line": 552,
+            "verdict": "SUPPORTS",
+            "sentence": "The range implementation (Paparrizos et al. 2022; Liu and Paparrizos 2024) averages the areas over integer buffer sizes from 0 through 100.",
+            "note": "基准及代码支持 VUS，默认最大窗口 100、排序抽样 250。稿件单列 AP 定义，避免混同梯形 PR 面积。"
+          }
+        ],
+        "note": "基准及代码支持 VUS，默认最大窗口 100、排序抽样 250。稿件单列 AP 定义，避免混同梯形 PR 面积。",
+        "urls": [
+          "https://doi.org/10.52202/079017-3437",
+          "https://github.com/thedatumorg/TSB-AD/blob/main/TSB_AD/evaluation/metrics.py",
+          "https://github.com/thedatumorg/TSB-AD/blob/main/TSB_AD/evaluation/basic_metrics.py"
+        ]
+      },
+      {
+        "key": "psm2021",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 427,
+        "authors": "Abdulaal, Ahmed and Liu, Zhuanghua and Lancewicki, Tomer",
+        "title": "Practical Approach to Asynchronous Multivariate Time Series Anomaly Detection and Localization",
+        "year": "2021",
+        "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 240,
+            "verdict": "SUPPORTS",
+            "sentence": "We report AP, ROC-AUC, VUS-PR and VUS-ROC (Paparrizos et al. 2022; Liu and Paparrizos 2024) on PSM (Abdulaal et al. 2021), SWaT ({iTrust, Singapore University of Technology and Design}, n.d.) (the fixed 31-channel version), and SMD (Su et al. 2019).",
+            "note": "eBay 仓库提供 Pooled Server Metrics 数据。文内切分为本研究设计。"
+          }
+        ],
+        "note": "eBay 仓库提供 Pooled Server Metrics 数据。文内切分为本研究设计。",
+        "urls": [
+          "https://doi.org/10.1145/3447548.3467174",
+          "https://github.com/eBay/RANSynCoders"
+        ]
+      },
+      {
+        "key": "swatdata",
+        "verdict": "FIX",
+        "axis_failures": [
+          "METADATA",
+          "CONTEXT"
+        ],
+        "existence": "YES",
+        "bibliography_line": 451,
+        "authors": "{iTrust, Singapore University of Technology and Design}",
+        "title": "{SWaT} Secure Water Treatment Dataset",
+        "year": "n.d.",
+        "venue": "Dataset documentation",
+        "metadata": "机构及页面可核，n.d. 可用。若适用，按官网补全 iTrust, Centre for Research in Cyber Security, Singapore University of Technology and Design。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 240,
+            "verdict": "WEAK",
+            "sentence": "We report AP, ROC-AUC, VUS-PR and VUS-ROC (Paparrizos et al. 2022; Liu and Paparrizos 2024) on PSM (Abdulaal et al. 2021), SWaT ({iTrust, Singapore University of Technology and Design}, n.d.) (the fixed 31-channel version), and SMD (Su et al. 2019).",
+            "note": "官方 A1 描述 51 个传感器和执行器。请说明本文 31 通道衍生版本的来源、列名、删除规则及数据版本，核对适用的署名要求。"
+          }
+        ],
+        "note": "官方 A1 描述 51 个传感器和执行器。请说明本文 31 通道衍生版本的来源、列名、删除规则及数据版本，核对适用的署名要求。",
+        "urls": [
+          "https://www.sutd.edu.sg/itrust/itrust-labs/datasets/dataset-characteristics/swat/",
+          "https://www.sutd.edu.sg/itrust/itrust-labs/datasets/terms-of-usage/"
+        ]
+      },
+      {
+        "key": "smd2019",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 487,
+        "authors": "Su, Ya and Zhao, Youjian and Niu, Chenhao and Liu, Rong and Sun, Wei and Pei, Dan",
+        "title": "Robust Anomaly Detection for Multivariate Time Series through Stochastic Recurrent Neural Network",
+        "year": "2019",
+        "venue": "ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 240,
+            "verdict": "SUPPORTS",
+            "sentence": "We report AP, ROC-AUC, VUS-PR and VUS-ROC (Paparrizos et al. 2022; Liu and Paparrizos 2024) on PSM (Abdulaal et al. 2021), SWaT ({iTrust, Singapore University of Technology and Design}, n.d.) (the fixed 31-channel version), and SMD (Su et al. 2019).",
+            "note": "作者仓库说明 SMD 含 28 台设备，符合正文。"
+          }
+        ],
+        "note": "作者仓库说明 SMD 含 28 台设备，符合正文。",
+        "urls": [
+          "https://doi.org/10.1145/3292500.3330672",
+          "https://github.com/NetManAIOps/OmniAnomaly/blob/master/README.md"
+        ]
+      },
+      {
+        "key": "tranad2022",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 493,
+        "authors": "Tuli, Shreshth and Casale, Giuliano and Jennings, Nicholas R.",
+        "title": "{TranAD}: Deep Transformer Networks for Anomaly Detection in Multivariate Time Series Data",
+        "year": "2022",
+        "venue": "Proceedings of the VLDB Endowment",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 134,
+            "verdict": "SUPPORTS",
+            "sentence": "TranAD (Tuli et al. 2022) uses reconstruction errors to condition a second pass.",
+            "note": "利用第一阶段重构误差生成后续输入中的聚焦分数。"
+          }
+        ],
+        "note": "利用第一阶段重构误差生成后续输入中的聚焦分数。",
+        "urls": [
+          "https://doi.org/10.14778/3514061.3514067",
+          "https://www.vldb.org/pvldb/vol15/p1201-tuli.pdf"
+        ]
+      },
+      {
+        "key": "anomalytransformer2022",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 505,
+        "authors": "Xu, Jiehui and Wu, Haixu and Wang, Jianmin and Long, Mingsheng",
+        "title": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy",
+        "year": "2022",
+        "venue": "International Conference on Learning Representations",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 134,
+            "verdict": "SUPPORTS",
+            "sentence": "Anomaly Transformer (Xu et al. 2022) models discrepancies in temporal associations.",
+            "note": "时间关联差异与 ICLR 论文相符。"
+          }
+        ],
+        "note": "时间关联差异与 ICLR 论文相符。",
+        "urls": [
+          "https://arxiv.org/abs/2110.02642",
+          "https://openreview.net/pdf/b3974b079de39a5b7e379db64e3fe6b27d3bc07f.pdf"
+        ]
+      },
+      {
+        "key": "gdn2021",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 433,
+        "authors": "Deng, Ailin and Hooi, Bryan",
+        "title": "Graph Neural Network-Based Anomaly Detection in Multivariate Time Series",
+        "year": "2021",
+        "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 134,
+            "verdict": "SUPPORTS",
+            "sentence": "GDN (Deng and Hooi 2021) forecasts using a learned graph with sensor embeddings.",
+            "note": "图结构学习、传感器嵌入与预测均有依据。"
+          }
+        ],
+        "note": "图结构学习、传感器嵌入与预测均有依据。",
+        "urls": [
+          "https://bhooi.github.io/papers/gdn_aaai2021.pdf",
+          "https://doi.org/10.1609/aaai.v35i5.16523"
+        ]
+      },
+      {
+        "key": "autoformer2021",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 499,
+        "authors": "Wu, Haixu and Xu, Jiehui and Wang, Jianmin and Long, Mingsheng",
+        "title": "{Autoformer}: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting",
+        "year": "2021",
+        "venue": "Advances in Neural Information Processing Systems",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 136,
+            "verdict": "SUPPORTS",
+            "sentence": "Autoformer (Wu et al. 2021) aggregates rolled representations at selected delays for forecasting.",
+            "note": "自相关模块按时延滚动并聚合序列，用于预测。"
+          }
+        ],
+        "note": "自相关模块按时延滚动并聚合序列，用于预测。",
+        "urls": [
+          "https://proceedings.neurips.cc/paper/2021/file/bcc0d400288793e8bdcd7c19a8ac0c2b-Paper.pdf"
+        ]
+      },
+      {
+        "key": "ba2016",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 430,
+        "authors": "Ba, Jimmy Lei and Kiros, Jamie Ryan and Hinton, Geoffrey E.",
+        "title": "Layer Normalization",
+        "year": "2016",
+        "venue": "arXiv:1607.06450",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 140,
+            "verdict": "SUPPORTS",
+            "sentence": "Normalization and magnitude control have extensive precedents (Ba et al. 2016; Nguyen and Salazar 2019; Karras et al. 2024).",
+            "note": "层归一化为特征尺度控制提供背景。"
+          }
+        ],
+        "note": "层归一化为特征尺度控制提供背景。",
+        "urls": [
+          "https://arxiv.org/abs/1607.06450"
+        ]
+      },
+      {
+        "key": "scalenorm2019",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 478,
+        "authors": "Nguyen, Toan Q. and Salazar, Julian",
+        "title": "Transformers without Tears: Improving the Normalization of Self-Attention",
+        "year": "2019",
+        "venue": "Proceedings of the 16th International Conference on Spoken Language Translation",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 140,
+            "verdict": "SUPPORTS",
+            "sentence": "Normalization and magnitude control have extensive precedents (Ba et al. 2016; Nguyen and Salazar 2019; Karras et al. 2024).",
+            "note": "ScaleNorm 使用单一尺度参数与 L2 归一化。"
+          }
+        ],
+        "note": "ScaleNorm 使用单一尺度参数与 L2 归一化。",
+        "urls": [
+          "https://aclanthology.org/2019.iwslt-1.17/"
+        ]
+      },
+      {
+        "key": "edm2024",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 457,
+        "authors": "Karras, Tero and Aittala, Miika and Lehtinen, Jaakko and Hellsten, Janne and Aila, Timo and Laine, Samuli",
+        "title": "Analyzing and Improving the Training Dynamics of Diffusion Models",
+        "year": "2024",
+        "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 140,
+            "verdict": "SUPPORTS",
+            "sentence": "Normalization and magnitude control have extensive precedents (Ba et al. 2016; Nguyen and Salazar 2019; Karras et al. 2024).",
+            "note": "CVPR 论文明确控制激活、权重和更新幅值。"
+          }
+        ],
+        "note": "CVPR 论文明确控制激活、权重和更新幅值。",
+        "urls": [
+          "https://arxiv.org/abs/2312.02696",
+          "https://openaccess.thecvf.com/content/CVPR2024/papers/Karras_Analyzing_and_Improving_the_Training_Dynamics_of_Diffusion_Models_CVPR_2024_paper.pdf"
+        ]
+      },
+      {
+        "key": "mosad2024",
+        "verdict": "FIX",
+        "axis_failures": [
+          "METADATA"
+        ],
+        "existence": "YES",
+        "bibliography_line": 469,
+        "authors": "Lai, Thomas and Ho, Thi Kieu Khanh and Armanfard, Narges",
+        "title": "Open-Set Multivariate Time-Series Anomaly Detection",
+        "year": "2024",
+        "venue": "arXiv:2310.12294v3",
+        "metadata": "作者和题名相符，arXiv v3 日期为 2024-08-07。已有 ECAI 2024 版本，建议更新载体。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 140,
+            "verdict": "SUPPORTS",
+            "sentence": "CANDI (Kim et al. 2026) curates observations for adaptation, and MOSAD (Lai et al. 2024) uses labeled examples with specialized heads.",
+            "note": "少量异常标签和不同检测头有依据。优先采用 ECAI 2024 正式记录。"
+          }
+        ],
+        "note": "少量异常标签和不同检测头有依据。优先采用 ECAI 2024 正式记录。",
+        "urls": [
+          "https://arxiv.org/abs/2310.12294",
+          "https://doi.org/10.3233/FAIA240716"
+        ]
+      },
+      {
+        "key": "tep1993",
+        "verdict": "KEEP",
+        "axis_failures": [
+          "CONTEXT"
+        ],
+        "existence": "YES",
+        "bibliography_line": 436,
+        "authors": "Downs, J. J. and Vogel, E. F.",
+        "title": "A plant-wide industrial process control problem",
+        "year": "1993",
+        "venue": "Computers \\& Chemical Engineering",
+        "metadata": "作者顺序、题名、年份和载体相符。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 207,
+            "verdict": "WEAK",
+            "sentence": "Source pretraining uses equal weights on fault-free Tennessee Eastman Process (TEP) simulations (Downs and Vogel 1993) and normal records from HAI 21.03 (ICS Dataset Team 2021).",
+            "note": "支持 TEP 过程本身。第 548 行的 52 通道、训练及验证运行编号还需给出模拟数据来源或生成配置。Rieth 等数据集仅供核对，不能直接认定。"
+          }
+        ],
+        "note": "支持 TEP 过程本身。第 548 行的 52 通道、训练及验证运行编号还需给出模拟数据来源或生成配置。Rieth 等数据集仅供核对，不能直接认定。",
+        "urls": [
+          "https://doi.org/10.1016/0098-1354(93)80018-I",
+          "https://doi.org/10.7910/DVN/6C3JR1"
+        ]
+      },
+      {
+        "key": "hai2021",
+        "verdict": "FIX",
+        "axis_failures": [
+          "METADATA"
+        ],
+        "existence": "YES",
+        "bibliography_line": 448,
+        "authors": "{ICS Dataset Team}",
+        "title": "{HIL}-based Augmented {ICS} ({HAI}) Security Dataset, release 21.03",
+        "year": "2021",
+        "venue": "Dataset documentation",
+        "metadata": "题名和版本相符，未确认 ICS Dataset Team 为正式署名。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 207,
+            "verdict": "SUPPORTS",
+            "sentence": "Source pretraining uses equal weights on fault-free Tennessee Eastman Process (TEP) simulations (Downs and Vogel 1993) and normal records from HAI 21.03 (ICS Dataset Team 2021).",
+            "note": "21.03 版与年份可核。按仓库 Citation 节给 21.03 的指定文献补引 Shin 等 2021，保留版本链接。"
+          }
+        ],
+        "note": "21.03 版与年份可核。按仓库 Citation 节给 21.03 的指定文献补引 Shin 等 2021，保留版本链接。",
+        "urls": [
+          "https://github.com/icsdataset/hai",
+          "https://github.com/icsdataset/hai#citation",
+          "https://doi.org/10.1145/3474718.3474719"
+        ]
+      },
+      {
+        "key": "skab",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "existence": "YES",
+        "bibliography_line": 460,
+        "authors": "Katser, Iurii D. and Kozitsin, Vyacheslav O.",
+        "title": "Skoltech Anomaly Benchmark ({SKAB})",
+        "year": "2020",
+        "venue": "Kaggle",
+        "metadata": "DataCite 的作者、年份与发布方一致，题名采用仓库提供的引文写法。",
+        "uses": [
+          {
+            "file": "submission/main.tex",
+            "line": 260,
+            "verdict": "SUPPORTS",
+            "sentence": "\\textbf{Transfer to an additional physical system.} We fixed the evaluation protocol before scoring the eight-channel Skoltech Anomaly Benchmark v0.9 (Katser and Kozitsin 2020).",
+            "note": "仓库支持 v0.9 和八个测量变量。注明实际清单和排除记录以解释第 668 行的 33 次实验。"
+          }
+        ],
+        "note": "仓库支持 v0.9 和八个测量变量。注明实际清单和排除记录以解释第 668 行的 33 次实验。",
+        "urls": [
+          "https://doi.org/10.34740/KAGGLE/DSV/1693952",
+          "https://github.com/waico/SKAB",
+          "https://api.datacite.org/dois/10.34740/KAGGLE/DSV/1693952"
+        ]
+      }
+    ]
+  }
+}

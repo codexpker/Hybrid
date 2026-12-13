@@ -1,6 +1,9 @@
-# Lag-Aligned Cross-Channel Reconstruction in a Shared Fractional Fourier Basis for Multivariate Anomaly Detection
+# Masked Cross-Channel Reconstruction with Lag-Aligned Fractional Fourier Features for Multivariate Anomaly Detection
 
-[Three tables](submission/tables/main_tables.pdf) · [Pre-submission review](PRE_SUBMISSION_REVIEW.pdf) · [Supporting evidence and checks](evidence/README.md) · [Editorial templates](templates/)
+[Current assessment and author checklist](peer_review/DECISION.md) · [Simulated review](peer_review/REFEREE.md) · [Related work](peer_review/RELATED.md) · [Journal comparison](peer_review/JOURNALS.md) · [Citation audit](peer_review/CITATION_AUDIT.md)
+
+
+[Three tables](submission/tables/main_tables.pdf) · [Previous review](PRE_SUBMISSION_REVIEW.pdf) · [Supporting evidence and checks](evidence/README.md) · [Editorial templates](templates/)
 
 [Current English PDF](submission/main.pdf) · [Standalone LaTeX](submission/main.tex) · [References](submission/references.bib) · [Editable article](draft.md) · [Current tables, paired effects and SKAB](../../docs/experiments/lag_masked/range_restoration/factorial/README.md) · [Normalization controls and efficiency](../../docs/experiments/lag_masked/range_restoration/normalization/README.md)
 

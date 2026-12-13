@@ -1,6 +1,8 @@
 # Numerical supplement and reproduction guide
 
-The frozen study is based on revision 965ea0ca71ab578a9c1fe76430c4dd2cb812c9ca. No fitting, inference, threshold calibration or checkpoint selection is involved in the article rebuild. This directory and the supplied numeric archive contain derived measurements, excluding raw records, weights and private infrastructure.
+This revision edits the article at bc8f5116e8d4848742a7118fdbebf92a54de2c1d. The frozen measurements come from 965ea0ca71ab578a9c1fe76430c4dd2cb812c9ca and earlier studies. No fitting, inference, threshold calibration or checkpoint selection is involved in the article rebuild. This directory and the supplied numeric archive contain derived measurements, excluding raw records, weights and private infrastructure.
+
+The simulated review and editorial recommendations are separate from this reproducibility package.
 
 ## Read the evidence
 

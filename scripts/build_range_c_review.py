@@ -318,21 +318,21 @@ def repeated_targets():
     two_share = gains.nlargest(2).sum()/gains[gains>0].sum()
     return (
         "**Does multi-source initialization help target-normal training?** "
-        f"With the subsequent normal training held fixed, source initialization changes query AP by {init} "
+        f"With subsequent training held fixed, source initialization changes query AP by {init} "
         f"on PSM, SWaT and SMD, respectively. Complete MMA shows the same signs ({reference}). "
         "On SMD both models benefit on all four measures. On SWaT the proposed model also loses "
         "0.0026 VUS-PR and 0.0270 VUS-ROC here, reversing the small gains on the public interval.\n\n"
         "**What does the labeled event add?** "
-        f"On the same three datasets, the proposed model's AP changes by {event} against normal-support "
-        f"continuation and by {frozen} against its frozen model. Source-initialized F changes AP by {random} "
-        "against random-initialized F under identical support and replay permissions. On PSM the labeled event "
+        f"Across PSM, SWaT and SMD, the event changes AP by {event} relative to normal-support "
+        f"continuation and by {frozen} relative to Z. The corresponding differences are {random} "
+        "for source versus random initialization. On PSM the labeled event "
         "helps the proposed model, yet its final AP (0.5342) remains below complete MMA F (0.5532). "
         "On SWaT the event lowers all four measures against normal support.\n\n"
-        f"On the ten eligible SMD devices, the proposed model with event support exceeds MMA with the same support in {int(backbone.wins)} cases "
+        f"Given the same event support, the proposed detector outperforms MMA on {int(backbone.wins)} of ten SMD machines "
         f"(mean AP difference {backbone['mean']:+.4f}, median {backbone['median']:+.4f}). "
-        f"The gains from event supervision itself are concentrated. "
-        f"Of ten devices, {int(support.wins)} gain, {int(support.losses)} lose and {int(support.ties)} is unchanged. "
-        f"The median change is {support['median']:+.4f} and the largest positive device contributes "
+        f"Yet adding the event to normal support improves AP on only {int(support.wins)} machines. "
+        f"AP falls on {int(support.losses)} and stays unchanged on one. "
+        f"The median change is {support['median']:+.4f} and the largest gain accounts for "
         f"{support.largest_positive_share:.1%} of the summed gains. The two largest gains together account for "
         f"{two_share:.2%}. All repetitions share the same support "
         "event within a device."
@@ -489,8 +489,8 @@ def main():
         title = text.splitlines()[0].removeprefix("# ")
         source = source.replace(r"\begin{document}",r"\hypersetup{pdftitle={"+title+"}}\n"+r"\begin{document}")
         source = source.replace(r"\begin{figure}",r"\begin{figure}[htbp]")
-        source = re.sub(r"\\section\{(Lag-Aligned .*?)\}\\label\{[^}]+\}",
-                        lambda m: r"\begin{center}\LARGE\bfseries "+m[1]+r"\end{center}",source)
+        source = re.sub(r"\\section\{(Masked Cross-Channel .*?)\}\\label\{[^}]+\}",
+                        lambda m: r"\begin{center}\Large\bfseries "+m[1].replace(" Fractional Fourier",r"\\Fractional Fourier")+r"\end{center}",source)
         source = source.replace(r"\subsection{Abstract}\label{abstract}",
                                 r"\noindent\textbf{Abstract.}\enspace\ignorespaces").replace(
                                 "\\ignorespaces\n\n",r"\ignorespaces ")
@@ -498,6 +498,8 @@ def main():
         source = re.sub(r"(?<!\\)\\\[\n(.*?)\n\\\]",lambda m:r"\begin{equation}"+"\n"+m[1]+"\n"+r"\end{equation}",source,flags=re.S)
         source = re.sub(r"\\includegraphics\[keepaspectratio,alt=\{SWaT event",
                         lambda m: m[0].replace("keepaspectratio",r"width=.66\linewidth,keepaspectratio"),source)
+        # Keep bibliographic entries together at page boundaries.
+        source = source.replace(r"\bibitem[\citeproctext]",r"\needspace{49pt}\bibitem[\citeproctext]")
         opening = source.index(r"\noindent\textbf{Abstract.}")
         stop = source.index(r"\subsection{2. Related Work}",opening)
         (output/"Abstract-and-contributions.tex").write_text(source[opening:stop].rstrip()+"\n",encoding="utf8")
