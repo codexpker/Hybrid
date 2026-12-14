@@ -15,8 +15,20 @@ from .correspondence_data import batches, generated
 from .correspondence_predict import ROOT, Z, checkpoint, validate, forward, full
 
 
-def initial(kind):
-    E.configure(46025)
+def initial(kind, seed=2025, root=ROOT):
+    E.configure(44000 + seed)
+    if seed != 2025:
+        assert kind == "real" and seed in (2026, 2027) and root != ROOT
+        folder = root / "Z"
+        info = json.loads((folder / "done.json").read_text())
+        path = folder / "selected.pt"
+        assert (
+            info["seed"] == seed
+            and info["arm"] == "D"
+            and digest(path) == info["selected_sha"]
+        )
+        return load(path)[0], info["selected_sha"]
+    assert root == ROOT
     if kind == "real":
         assert (
             digest(Z)
@@ -30,8 +42,8 @@ def optimizer(m):
     return torch.optim.AdamW(m.parameters(), lr=1e-4, weight_decay=1e-4)
 
 
-def native(m, source, target, step):
-    torch.manual_seed(2025000000 + step * 10)
+def native(m, source, target, step, seed=2025):
+    torch.manual_seed(seed * 1000000 + step * 10)
     values = {}
     if source is None:
         x = np.stack(
@@ -47,7 +59,7 @@ def native(m, source, target, step):
                 m, target.get(target.plan["u"][step]), 1.0, 4, eval_training=True
             )
         for d in range(2):
-            torch.manual_seed(2025000000 + step * 10 + d + 1)
+            torch.manual_seed(seed * 1000000 + step * 10 + d + 1)
             x = src.windows(d, plan[f"id{d}"][step], plan[f"end{d}"][step])
             values[f"source{d}"] = E.fit_batch(
                 m, torch.as_tensor(x, device="cuda"), 0.5, 4, eval_training=True
@@ -117,12 +129,14 @@ def pools(kind, n):
     return [batches(kind, "fit", d, n) for d in range(2 if kind == "real" else 1)]
 
 
-def calibrate(kind):
-    m, netsha = initial(kind)
+def calibrate(kind, seed=2025, root=ROOT):
+    m, netsha = initial(kind, seed, root)
     src = Source()
-    plan, sha = src.schedule(2025, "adapt", 2000, 8)
+    plan, sha = src.schedule(seed, "adapt", 2000, 8)
     source = (src, plan) if kind == "real" else None
-    receipt = list(check_base(m, source, sha, netsha)) if source else []
+    receipt = (
+        list(check_base(m, source, sha, netsha)) if source and seed == 2025 else []
+    )
     scales = []
     panel = []
     for it in pools(kind, 64):
@@ -147,7 +161,7 @@ def calibrate(kind):
     for step, blocks in enumerate(zip(*pools_)):
         data = [[torch.as_tensor(x, device="cuda") for x in b] for b in blocks]
         m.zero_grad(set_to_none=True)
-        native(m, source, None, step)
+        native(m, source, None, step, seed)
         g = vectors(m, True)
         row = dict(step=step, normal=g.norm().item())
         for i, name in enumerate(names):
@@ -166,9 +180,9 @@ def calibrate(kind):
     effects = []
     data_ = [next(it) for it in pools(kind, 2)]
     for i, name in enumerate(["Base"] + names):
-        model, _ = initial(kind)
+        model, _ = initial(kind, seed, root)
         opt = optimizer(model)
-        native(model, source, None, 0)
+        native(model, source, None, 0, seed)
         if i:
             aux_grad(
                 model,
@@ -206,7 +220,7 @@ def calibrate(kind):
             if i:
                 assert effects[-1]["function_mae"] > 0 and effects[-1]["difference"] > 0
     write(
-        ROOT / kind / "fixed.json",
+        root / kind / "fixed.json",
         dict(
             scale=scales,
             weight=coeff,
@@ -221,26 +235,30 @@ def calibrate(kind):
     print(scales, coeff, effects, flush=True)
 
 
-def run(tag):
+def run(tag, seed=2025, root=ROOT):
     kind = "syn" if tag.startswith("Syn") else "real"
     mode = tag[-1] if kind == "real" else None
     name = tag[:-1] if mode else tag[3:]
     assert (
-        kind == "real" and tag in ("RelationS", "RelationU", "GenericS", "GenericU")
+        kind == "real"
+        and (
+            tag in ("RelationS", "RelationU", "GenericS", "GenericU")
+            or (seed != 2025 and tag in ("BaseS", "BaseU"))
+        )
     ) or tag in ("SynBase", "SynRelation")
-    config = json.loads((ROOT / kind / "fixed.json").read_text())
-    m, netsha = initial(kind)
+    config = json.loads((root / kind / "fixed.json").read_text())
+    m, netsha = initial(kind, seed, root)
     assert config["parent"] == netsha
     opt = optimizer(m)
     assert not opt.state
-    dest = ROOT / tag
+    dest = root / tag
     dest.mkdir(exist_ok=True)
     assert not (dest / "final.pt").exists()
     target = Target("PSM") if mode == "U" else None
     source = None
     if mode:
         src = Source()
-        plan, sha = src.schedule(2025, "adapt", 2000, 8)
+        plan, sha = src.schedule(seed, "adapt", 2000, 8)
         assert config["plan"] == sha
         source = (src, plan)
     coef = config["weight"].get(name, 0.0)
@@ -250,7 +268,7 @@ def run(tag):
     for step in range(2000):
         m.eval()
         opt.zero_grad(set_to_none=True)
-        row = native(m, source, target, step)
+        row = native(m, source, target, step, seed)
         if index:
             blocks = [next(it) for it in pool]
             rows = aux_grad(
@@ -278,12 +296,12 @@ def run(tag):
             print(tag, row, flush=True)
     meta = dict(
         tag=tag,
-        seed=2025,
+        seed=seed,
         scale=config["scale"],
         weight=coef,
         plan=config["plan"],
         parent=netsha,
-        config=digest(ROOT / kind / "fixed.json"),
+        config=digest(root / kind / "fixed.json"),
         pairs=[digest(ROOT / kind / f"fit{d}.npz") for d in range(len(pool))]
         if index
         else [],

@@ -115,17 +115,17 @@ def validate(a, b):
 
 
 @torch.no_grad()
-def run(tag, lane, lanes):
+def run(tag, lane, lanes, *, root_dir=ROOT, model_path=None):
     from .innovation_train import load
     from .data import digest, write
     from .innovation_real import entries
 
     torch.set_num_threads(1)
-    path = checkpoint(tag)
+    path = checkpoint(tag) if model_path is None else model_path
     m, ck = load(path)
     sha = digest(path)
-    assert ck["step"] == 2000 and m.cell == "D"
-    root = ROOT / "banks" / tag
+    assert m.cell == "D" and (tag == "Z" or ck["step"] == 2000)
+    root = root_dir / "banks" / tag
     root.mkdir(parents=True, exist_ok=True)
     size = 96
     width = 0
@@ -154,7 +154,7 @@ def run(tag, lane, lanes):
         path = root / (task + ".npz")
         if path.with_suffix(".json").exists():
             continue
-        if task == "PSM" and tag == "BaseS":
+        if task == "PSM" and tag == "BaseS" and root_dir == ROOT:
             panels = {"public": panels["public"]}
         lo = min(a for a, b in panels.values())
         hi = max(b for a, b in panels.values())

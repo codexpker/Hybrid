@@ -1,0 +1,19 @@
+# Source discrimination and mixed-target adaptation
+
+## Matched comparison
+
+We examined whether source-side discrimination improves detection after adaptation to a mixture of unlabeled target windows. For each of three training seeds, we selected a common source checkpoint on held-out normal reconstruction and patch loss. We then compared the original objective with two source-side ranking tasks. One task exchanged whole channel trajectories between two non-overlapping normal windows, preserving the pooled univariate content of each channel. The other applied Gaussian edits of matched energy to the same channels and backgrounds. The ranking term compared normal and edited system scores across backgrounds within each source. Training cycled through the five complementary mask pairs, applying the softplus loss to one pair per update. Evaluation averaged the five system scores.
+
+We ran each objective for 2,000 updates both with and without unlabeled PSM data. The two conditions used identical source exposure and source loss coefficients. We evaluated all checkpoints on the same 64,629 held-out PSM endpoints. We report paired differences within each training seed. Dispersion across seeds describes training variability on a fixed set of previously studied records.
+
+## Final ranking and the effect of target data
+
+Both auxiliary objectives improved final average precision (AP) over standard mixed-target training in all three runs. Mean AP increased from 0.47586 to 0.47931 with trajectory exchange and to 0.48150 with Gaussian edits. The corresponding paired gains were 0.00345 ± 0.00204 and 0.00564 ± 0.00450, respectively (mean ± sample standard deviation). ROC-AUC, VUS-PR, VUS-ROC and sensitivity at 5% empirical false positive rate also improved in each paired comparison with the original objective. The ROC operating point uses evaluation labels and does not establish a deployment threshold. Gaussian edits led trajectory exchange in two runs, with a mean AP advantage of 0.00219 and a paired standard deviation of 0.00333.
+
+Source-only continuation yielded mean AP values of 0.49259, 0.49404 and 0.49470 for the original objective, trajectory exchange and Gaussian edits, respectively. Adding target data reduced mean AP by 0.01673, 0.01473 and 0.01321. The reduction was smaller on average with Gaussian edits, but the change in the target effect ranged from −0.00213 to +0.01140 across seeds. Both auxiliary objectives exceeded their matched source-only control in only one run. The final adapted models also fell below the shared source initialization on average (AP 0.49093).
+
+## Generality and attribution
+
+On the public SMD panel, Gaussian edits improved source-only macro AP over the original objective by 0.01454, 0.00013 and 0.01144. Of 28 machines, 18, 17 and 13 improved in the respective runs. The three largest positive differences accounted for 50–70% of the sum of positive differences. Mean AP decreased by 0.00067 on SWaT and by 0.01005 on SKAB. These comparisons measure transfer from source training alone.
+
+We also bypassed cross-variable reading at fixed weights and compared absolute residuals under a common readout. With Gaussian edits, the mean AP difference between the joint and own paths rose from 0.04858 to 0.06516. The own path lost 0.01519 AP and the joint path gained only 0.00139. On the formal score, the mean normal percentile of event points increased from 0.69333 to 0.69875 when weighted by event duration, whereas the equally weighted event mean changed from 0.83703 to 0.83587. Thus, the ranking gain provides limited evidence for systematic preservation of event deviations. The comparison supports Gaussian edits as a practical source-side training choice for this detector. It leaves open whether correspondence-specific supervision improves weak-change or delay discrimination.

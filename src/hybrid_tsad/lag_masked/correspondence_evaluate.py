@@ -23,9 +23,9 @@ TAGS = ["Z", "BaseS", "BaseU", "RelationS", "RelationU", "GenericS", "GenericU"]
 SYN = ["SynZ", "SynBase", "SynRelation"]
 
 
-def save(name, data):
-    TABLE.mkdir(exist_ok=True)
-    pd.DataFrame(data).to_csv(TABLE / (name + ".csv"), index=False)
+def save(name, data, table=TABLE):
+    table.mkdir(exist_ok=True)
+    pd.DataFrame(data).to_csv(table / (name + ".csv"), index=False)
 
 
 def selected(tag):
@@ -39,11 +39,11 @@ def selected(tag):
 
 
 @torch.no_grad()
-def holdout(tag):
+def holdout(tag, *, root=ROOT, select_model=selected):
     torch.set_num_threads(1)
     start = time.monotonic()
-    model, sha = selected(tag)
-    out = ROOT / "holdout"
+    model, sha = select_model(tag)
+    out = root / "holdout"
     out.mkdir(exist_ok=True)
     kind = "syn" if tag.startswith("Syn") else "real"
     scores = {}
@@ -111,7 +111,7 @@ def holdout(tag):
             .numpy()
         )
         assert len(scores["normal"]) == 510
-    save("hold_" + tag, stat)
+    save("hold_" + tag, stat, root / "tables")
     path = out / (tag + ".npz")
     np.savez(path, **scores)
     write(
@@ -152,27 +152,29 @@ def summarize_syn():
         save(table, data)
 
 
-def fetch(tag, task, panel):
-    if tag == "Z" or (panel == "query" and tag.startswith("Base")):
+def fetch(tag, task, panel, *, root_dir=ROOT, resolve=checkpoint):
+    if root_dir == ROOT and (
+        tag == "Z" or (panel == "query" and tag.startswith("Base"))
+    ):
         mode = tag[-1]
         root = OLD / "banks/D" / mode
         path = root / (task + ".npz")
         meta = read(path.with_suffix(".json"))
-        assert meta["sha"] == digest(path) and meta["model"] == digest(checkpoint(tag))
+        assert meta["sha"] == digest(path) and meta["model"] == digest(resolve(tag))
         a, b = meta["panels"][panel]
         with np.load(path) as v:
             j = v["residual"].astype(float)
             o = j + (v["prediction"].astype(float) - v["own"])
             s = np.c_[v["scores"][:, 0], abs(o).mean(1), abs(j).mean(1)]
         return a, b, s[a - meta["start"] : b - meta["start"]]
-    root = ROOT / "banks" / tag
+    root = root_dir / "banks" / tag
     paths = sorted(root.glob(task + "_?of6.json")) or [root / (task + ".json")]
     last = None
     pieces = []
     for p in paths:
         meta = read(p)
         assert meta["sha"] == digest(p.with_suffix(".npz")) and meta["model"] == digest(
-            checkpoint(tag)
+            resolve(tag)
         )
         if pieces:
             assert last == meta["start"]
@@ -187,7 +189,7 @@ def fetch(tag, task, panel):
     return a, b, s[a - origin : b - origin].astype(float)
 
 
-def evaluate(args):
+def evaluate(args, *, root_dir=ROOT, resolve=checkpoint):
     task, panel = args
     if task.startswith("sk_"):
         seg = pd.read_csv(SK / "segments.csv").iloc[int(task[3:])]
@@ -206,15 +208,15 @@ def evaluate(args):
     for tag in TAGS:
         if panel == "public" and tag.endswith("U"):
             continue
-        a, b, s = fetch(tag, task, panel)
+        a, b, s = fetch(tag, task, panel, root_dir=root_dir, resolve=resolve)
         assert [a, b] == zmeta["panels"][panel]
-        if panel == "query" and tag == "BaseS":
+        if root_dir == ROOT and panel == "query" and tag == "BaseS":
             aa, bb, old = fetch(tag, task, "public")
             np.testing.assert_allclose(old[a - aa : b - aa], s, atol=2e-5, rtol=2e-5)
         assert np.isfinite(s).all()
-        hold = ROOT / "holdout" / (tag + ".npz")
+        hold = root_dir / "holdout" / (tag + ".npz")
         meta = read(hold.with_suffix(".json"))
-        assert meta["sha"] == digest(hold) and meta["model"] == digest(checkpoint(tag))
+        assert meta["sha"] == digest(hold) and meta["model"] == digest(resolve(tag))
         normal = np.load(hold)["normal"]
         cuts = np.sort(normal, axis=0)[int(np.ceil(0.95 * (len(normal) + 1))) - 1]
         key = dict(tag=tag, domain=domain, file=name, task=task, panel=panel)
@@ -227,12 +229,14 @@ def evaluate(args):
     return metrics, events
 
 
-def rank_parts():
+def rank_parts(*, root_dir=ROOT, resolve=checkpoint):
     """Same two-way rank decomposition as innovation_gain.ranked, PSM QUERY only."""
     y = labels("PSM")
     parts = []
     for tag in TAGS:
-        start, stop, score = fetch(tag, "PSM", "query")
+        start, stop, score = fetch(
+            tag, "PSM", "query", root_dir=root_dir, resolve=resolve
+        )
         pos = np.asarray(y[start:stop]) > 0
 
         def percentile(i, j):
@@ -262,7 +266,7 @@ def rank_parts():
                     event_side=event[sl].mean(),
                 )
             )
-    save("rank_parts", parts)
+    save("rank_parts", parts, root_dir / "tables")
 
 
 def real():
