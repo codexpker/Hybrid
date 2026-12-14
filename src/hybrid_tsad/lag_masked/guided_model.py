@@ -187,6 +187,9 @@ class GuidedRead(LagRead):
                     None, None, None
                 ]
             )
+        if getattr(self, "peers_only", False):
+            ids = torch.arange(c, device=legal.device)
+            allow = allow & (ids[:, None] != ids.repeat_interleave(len(LAGS))[None, :])
         bias = (
             self.guide_bias(visible, valid)[:, None, None]
             if hasattr(self, "guide")
