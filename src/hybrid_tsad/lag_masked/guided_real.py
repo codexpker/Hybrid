@@ -108,6 +108,9 @@ def graph_runner(m, x, pars):
         g.replay()
         return output.clone()
 
+    # Graph arguments are borrowed device pointers. Retain mask and all other
+    # input storages for the entire lifetime, not just the first replay.
+    run.keepalive = evaluate
     return run
 
 
@@ -141,6 +144,17 @@ def execute(arm, seed, mode, names, bs=48, bench=False):
         for a in range(lo, min(hi, lo + bs * 24) if bench else hi, bs):
             n = min(bs, hi - a)
             batches.append(run(t.get(np.arange(a, a + bs).clip(max=hi - 1)))[:n])
+            if len(batches) == 2 or a + bs >= hi or len(batches) % 128 == 0:
+                fresh = t.get(np.arange(a, a + bs).clip(max=hi - 1))
+                ref = extract_fixed(
+                    fresh, m, evaluation_masks(fresh.shape[-1], "cuda")
+                )[0]
+                expected = torch.stack(
+                    [system(score(ref, p["params"])[0]) for p in pars], 1
+                )
+                torch.testing.assert_close(
+                    batches[-1], expected[:n], rtol=2e-5, atol=2e-5
+                )
             if len(batches) == 20:
                 torch.cuda.synchronize()
                 print(

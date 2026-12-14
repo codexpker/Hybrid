@@ -6,10 +6,10 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from .data import digest
 from .guided_model import Guided
 from .guided_score import READS, channel_score
 from .model import MaskedDetector
+from .weak_readout import digest
 
 
 @torch.no_grad()
@@ -26,7 +26,7 @@ def predict(windows, checkpoint, calibration, device):
     net.load_state_dict(weights)
     net.to(device).eval()
     cal = torch.load(calibration, map_location=device, weights_only=False)
-    if "network" in cal and cal["network"] != digest(checkpoint):
+    if "network" in cal and cal["network"] != digest(Path(checkpoint)):
         raise ValueError("Mismatched calibration")
     threshold = cal["threshold"]
     if threshold.ndim == 2:

@@ -28,13 +28,26 @@ def repeat(x, keys, values):
 
 
 def real(root, d):
+    if (root / "operating.csv").exists():
+        d = d.merge(
+            pd.read_csv(root / "operating.csv"),
+            how="left",
+            on=["bank", "panel", "read", "permission"],
+            validate="1:1",
+        )
+        assert d[d.arm != "C_archived"].tpr5.notna().all()
+    else:
+        d["tpr5"] = np.nan
+    d["net"] = d.tpr - d.fpr
     d["domain"] = d.task.where(~d.task.str.startswith("machine"), "SMD")
     dims = ["domain", "arm", "seed", "mode", "panel", "permission", "read"]
-    m = aggregate(d, dims, METRICS + ["fpr", "tpr"])
+    m = aggregate(d, dims, METRICS + ["fpr", "tpr", "net", "tpr5"])
     m["devices"] = d.groupby(dims).size().values
     m.to_csv(root / "domains.csv", index=False)
     rep = repeat(
-        m.query("arm=='C'"), [v for v in dims if v != "seed"], METRICS + ["fpr", "tpr"]
+        m.query("arm=='C'"),
+        [v for v in dims if v != "seed"],
+        METRICS + ["fpr", "tpr", "net", "tpr5"],
     )
     rep.to_csv(root / "c_repeats.csv", index=False)
     paired = []
@@ -78,6 +91,23 @@ def real(root, d):
                     src(arm, r, "U"),
                     src("C_archived", "official", "U"),
                 )
+    for arm in ["B1", "B2"]:
+        match(arm + " A2 − C official", src(arm, "A2"), src("C"))
+        d1 = allrows[src(arm, "A2")] - allrows[src(arm)]
+        d2 = allrows[src("C", "A2")] - allrows[src("C")]
+        paired.append((d1 - d2).dropna().reset_index().assign(contrast=arm + " × A2"))
+    for r in ["official", "A2"]:
+        delta = allrows[src("B2", r, "U")] - allrows[src("B2", r, "S")]
+        old = (
+            allrows[src("C_archived", "official", "U")]
+            - allrows[src("C_archived", "official", "S")]
+        )
+        paired.append(
+            (delta - old)
+            .dropna()
+            .reset_index()
+            .assign(contrast="B2 " + r + " − C official / U−S")
+        )
     if paired:
         pairs = pd.concat(paired, ignore_index=True)
         pairs.to_csv(root / "contrasts.csv", index=False)
@@ -151,6 +181,75 @@ def synthetic(root):
     )
 
 
+def plot(panels, low, high, base):
+    out = [
+        '<svg role="img" aria-label="逐方法配对比较" viewBox="0 0 960 320" width="100%" style="min-width:620px;font-size:14px">'
+    ]
+    for side, (title, data, labels) in enumerate(panels):
+        left = side * 480 + 112
+
+        def xpos(v):
+            return left + 285 * (v - low) / (high - low)
+
+        out.append(
+            f'<text x="{left - 95}" y="26" font-size="17" fill="#152f39" font-weight="bold">{title}</text>'
+        )
+        for x in (low, base, high):
+            xx = xpos(x)
+            out.append(
+                f'<path d="M{xx} 46v216" stroke="#9cacae" stroke-dasharray="3 3"/><text x="{xx}" y="283" text-anchor="middle">{x:.3f}</text>'
+            )
+        for j, (label, (a, b)) in enumerate(data.iterrows()):
+            y = 65 + j * 34
+            out.append(
+                f'<text x="{left - 100}" y="{y + 4}">{label}</text><path d="M{xpos(a)} {y}H{xpos(b)}" stroke="#94aba9" stroke-width="3"/>'
+            )
+            for v, color, offset in [(a, "#b26438", -3), (b, "#00726a", 3)]:
+                out.append(
+                    f'<circle cx="{xpos(v)}" cy="{y + offset}" r="4.5" fill="{color}"/>'
+                )
+            out.append(
+                f'<text x="{left + 304}" y="{y + 4}" fill="#00665f">{b:.4f}</text>'
+            )
+        for i, val in enumerate(labels):
+            out.append(
+                f'<text x="{left + 120 * i}" y="311" fill="{["#b26438", "#00726a"][i]}">● {val}</text>'
+            )
+    return '<div class="grid">' + "".join(out) + "</svg></div>"
+
+
+def curves(root):
+    df = pd.read_csv(root / "curves.csv").query("role=='synthetic'")
+    out = [
+        '<svg viewBox="0 0 960 270" width="100%" style="min-width:580px;font-size:14px">'
+    ]
+    for j, (metric, title, maximum) in enumerate(
+        [("gain", "可见驱动响应斜率", 0.85), ("visible_rmse", "可见位置 RMSE", 1)]
+    ):
+        left = 55 + 480 * j
+        out.append(f'<text x="{left}" y="18" font-weight="bold">{title}</text>')
+        for a in (0, 0.2, 0.4, 0.6, 0.8):
+            y = 216 - 165 * a / maximum
+            out.append(
+                f'<path d="M{left} {y}h360" stroke="#d9dfdd"/><text x="{left - 34}" y="{y + 4}">{a:.1f}</text>'
+            )
+        for t in (0, 1000, 2000, 3000, 4000):
+            out.append(
+                f'<text x="{left + t * 0.09}" y="241" text-anchor="middle">{t}</text>'
+            )
+        for i, (arm, color) in enumerate(
+            zip(["B0", "B1", "B2"], ["#536497", "#00726a", "#b26438"])
+        ):
+            a = df[df.arm == arm].groupby("step")[metric].mean()
+            points = " ".join(
+                f"{left + t * 0.09},{216 - 165 * v / maximum}" for t, v in a.items()
+            )
+            out.append(
+                f'<polyline fill="none" points="{points}" stroke="{color}" stroke-width="2.5"/><text x="{left + i * 90}" y="264" fill="{color}">● {arm}</text>'
+            )
+    return '<div class="grid">' + "".join(out) + "</svg></div>"
+
+
 def build(root):
     synthetic(root)
 
@@ -208,6 +307,32 @@ def build(root):
     for title, body in read_notes(root):
         if title == "摘要":
             add('<div class="box">' + html.escape(body) + "</div>")
+
+    def dots(x):
+        return (
+            x.query("level=='system'")
+            .pivot(index="arm", columns="read", values="auc")
+            .loc[ORDER, ["A0", "A2"]]
+        )
+
+    add(
+        plot(
+            [
+                ("末八点弱变化 · 系统 AUC", dots(w), ["共享 A0", "条件 A2"]),
+                (
+                    "配平时序复验 · 系统 AUC",
+                    dots(d.query("bank==2")),
+                    ["共享 A0", "条件 A2"],
+                ),
+            ],
+            0.48,
+            0.84,
+            0.5,
+        )
+    )
+    para(
+        "图中棕色和绿色分别是共享尺度与条件融合，数字为绿色读出。时序与幅度任务共用标尺和判据。"
+    )
     section("pred", "01　关系识别与条件预测")
     para(
         "每个窗口重新排列四对变量。模型在两端共同可见的前 160 点估计带截距回归和相关强度。B1 用接收变量特异的注意力偏置引导时频读取，B2 在拟合支持范围内直接混合发送端预测。冻结模型是原 C，B0 是第三轮同预算正常续训。所有合成网络各三个训练重复。回归和已知生成关系参照各计算一次。"
@@ -229,9 +354,17 @@ def build(root):
         "arm seed lag noise visible_rmse missing_rmse gain visible pair",
         "按噪声、滞后与训练重复拆分",
     )
+    add(curves(root))
+    para("横轴为更新步数，曲线为正常 SELECT 上三个种子、六层等权平均。")
+    para(
+        "选择器对每个接收变量和候选计算证据 z = √(n−3) atanh|ρ|。B1 在各频带的 QKᵀ/4 上加一个五维特征的线性投影。特征为截断的 z−4、相关、样本数/80、斜率的双曲正切和拟合决定系数。合法掩码、原时间轴滞后切片、共享 FrFT 阶次、幅度恢复和解码器照旧。B2 仅在 z≥4、发送点可见且拟合支持充分时，在解码预测和带截距回归间做可学习凸组合。训练仍为 MSE 加 0.005 倍原生 patch 目标。"
+    )
     section("weak", "02　未知异常位置与方向的末八点偏移")
     para(
         "0.35 倍创新标准差。每层 1024 个独立确认背景，各含原轨迹和正负成对编辑。各方向半权，正常和异常总权相同。六层等权宏平均。区间读出扫描 1、2、4、8、16、32 点的双侧累积偏离及全部变量。official 沿用原末点分数，abs 只取末点绝对残差，A0 共用尺度，channel 使用接收变量可见水平和波动，A1 加关系可靠性，A2 再按视图估计精度加权。"
+    )
+    para(
+        "各遮挡方向在前 112 点选择关系，再在其后 48 点验证误差。末 32 点不参与这一尺度估计。以估计方差倒数归一化后的权重融合有符号残差和。用另一组正常记录直接拟合融合区间和的中心与尺度，取全部变量、全部长度上绝对标准化偏离的最大值。"
     )
     table(w.query("level=='system'"), "arm read auc auc_sd ap fpr tpr net tpr5")
     para(
@@ -251,6 +384,17 @@ def build(root):
         rd("attribution"),
         "arm read driver_top alarm_driver_share localized",
         "正常首位、正常报警中驱动占比、编辑后定位命中率",
+    )
+    table(
+        rd("identification"),
+        "method lag noise n sender delay pair",
+        "发送点可见时的简单回归与前缀估计器",
+    )
+    cal = rd("calibration").query("length==8 and arm in ['B1','B2'] and read=='A2'")
+    table(
+        aggregate(cal, ["arm", "noise", "low", "high"], ["scale", "rms", "tail"]),
+        "arm noise low high scale rms tail",
+        "八点区间按可靠性分箱的正常校准",
     )
     section("timing", "03　仅改变相对时序")
     para(
@@ -280,7 +424,7 @@ def build(root):
     )
     table(
         public.query("permission=='source' and read in ['official','A2']"),
-        "domain arm read devices AP ROC_AUC VUS_PR VUS_ROC fpr tpr",
+        "domain arm read devices AP ROC_AUC VUS_PR VUS_ROC fpr tpr net tpr5",
     )
     table(
         rd("c_repeats").query("panel=='public'"),
@@ -289,8 +433,27 @@ def build(root):
     )
     table(
         public,
-        "domain arm permission read devices AP ROC_AUC VUS_PR VUS_ROC fpr tpr",
+        "domain arm permission read devices AP ROC_AUC VUS_PR VUS_ROC fpr tpr net tpr5",
         "全部读出与额外目标正常权限",
+    )
+    add(
+        plot(
+            [
+                (
+                    name + " · 公共 AP",
+                    public[
+                        (public.domain == name) & (public.permission == "source")
+                    ].pivot(index="arm", columns="read", values="AP")[
+                        ["official", "A2"]
+                    ],
+                    ["原末点", "条件 A2"],
+                )
+                for name in ["PSM", "SWAT"]
+            ],
+            0.0,
+            1.0,
+            0.5,
+        )
     )
     section("transfer", "05　同一隔离 QUERY 上的目标学习")
     para(
@@ -316,11 +479,12 @@ def build(root):
         "domain contrast AP ROC_AUC VUS_PR VUS_ROC median wins units",
         "结构、读出与纯时域对照配对差",
     )
+    section("findings", "06　证据解释与取舍")
     for title, body in read_notes(root):
         if title != "摘要":
             add("<h3>" + html.escape(title) + "</h3>")
             para(body)
-    section("tools", "06　数据与复现")
+    section("tools", "07　数据与复现")
     para(
         "实验为研发比较。真实三个域及原机制银行已有开发暴露。新合成确认集只复验相同生成假设。所有时间窗在末点发布。配对区间固定已训练权重，按背景聚类，用 AUC 的正负样本联合影响函数和成对报警差估计标准误。离散度列为训练重复的样本标准差。"
     )
@@ -328,6 +492,12 @@ def build(root):
         rd("models").query("role=='real'"),
         "arm stage step seconds mix",
         "训练预算与实际耗时",
+    )
+    para(
+        "本次四张 A40 并行，首批任务到核验约 3 小时 38 分。新训练进程累计 6.82 小时，有效真实评分进程累计 15.23 小时。不同进程共享设备，累计值不能换算为独占卡时。另计原生训练复核 1.52 进程小时，隔离的首轮无效评分记录 7.54 进程小时。"
+    )
+    para(
+        "八条经过图加速的适配均通过原生全程回放，模型与 Adam 逐张量相同。首次推理发现图输入遮挡存储生命周期问题，隔离受影响银行后修复并逐批抽查。全部 180 个冻结 C 评价面板复核的最大绝对误差除以 1 加原值绝对值小于 4.26×10⁻⁷。生成数据评分走独立原生入口。"
     )
     add('<a href="PROTOCOL.md">固定协议</a><a href="README.md">运行与方法说明</a>')
     for path in sorted(root.glob("*.csv")):
