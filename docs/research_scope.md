@@ -31,6 +31,7 @@
 | 12 月 13 日 | 投稿前独立审读及精修 | 完成[模拟审稿与作者确认清单](../manuscript/next_generation_20261115/peer_review/DECISION.md)、近邻及期刊核验和[英文稿修订](../manuscript/next_generation_20261115/submission/main.pdf)。实验、模型与协议冻结。保留迁移及机制限制，等待作者和导师反馈，未投稿。 |
 | 12 月 13 日 | 投稿前定向证据补强 | [全局可学习阶次](experiments/lag_masked/range_restoration/global_order/README.md)三次匹配训练与三域公共比较完成，动态阶次未显示稳定 AP 优势。[单事件回放](experiments/lag_masked/range_restoration/global_order/EVENT.md)复现有效更新为零。完成近邻核验与[稿件复审](../manuscript/next_generation_20261115/peer_review/REVISION_98036.md)。保留原完整模型与三组结果，停止实验，等待作者和导师反馈。 |
 | 12 月 14 日 | 自身历史之外的跨变量信息 | [关系引导](experiments/lag_masked/range_restoration/guided_relation/README.md)、[评分融合](experiments/lag_masked/range_restoration/evidence_fusion/README.md)与[联合重构四格](experiments/lag_masked/range_restoration/innovation_read/README.md)均已完成。自身条件化在 PSM 和 SKAB 有局部支持，PSM 混合数据对 AP 的独立作用仍为负。[同权读取检验](experiments/lag_masked/range_restoration/innovation_read/read_gain/README.md)显示正常增益可跨段保持，但混合适配后读取的排序增量缩小。论文与其历史结果保持独立。 |
+| 12 月 14 日 | [完整轨迹对应判别](experiments/lag_masked/range_restoration/innovation_read/correspondence/README.md) | 同初态、同计划的 S/U 已完成。PSM 上交换监督的 U 超过普通 U，未超过等能量一般编辑 U。读取降秩事件仍有 18/50，配平时序增量小，弱变化未改善。该监督保留为机制对照。 |
 
 12 月 2 日已完成正常参考与关系可信度修订、三种子公开 Z/N、完整 SMD28 混合更新及合格十台 F。正常预测的外推错误得到修复；SWaT 的检测增量主要来自正常水平参考。弱异常、额外延迟和有效混合迁移仍缺少支持。12 月 11 日与 12 月 12 日节点保持。[本轮证据](experiments/native_normal_reference/RESULTS.md)
 
