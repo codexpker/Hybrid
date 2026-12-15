@@ -32,10 +32,16 @@ def last(m, x, mask):
     ok = (~mask).repeat_interleave(16, -1)
     raw = v.flatten(-2)
     past = r.history(raw, ok)
+    if m.cell == "Own":
+        out = past[..., -16:] + m.head(e)
+        return out, out
+    if m.cell not in ("C", "D"):
+        raise ValueError(m.cell)
     y = (raw - past) * ok
     idx = r.index[-1]
     keep = ok[:, :, idx]
-    phase = -math.pi / 2 * r.order(e.mean(1)).sigmoid() * r.modes
+    alpha = e.new_zeros((n, 1)) if m.cell == "C" else r.order(e.mean(1)).sigmoid()
+    phase = -math.pi / 2 * alpha * r.modes
 
     def transform(z):
         kernel = torch.einsum("if,bf,jf->bij", r.basis, z, r.basis)
@@ -124,7 +130,7 @@ def run(tag, lane, lanes, *, root_dir=ROOT, model_path=None):
     path = checkpoint(tag) if model_path is None else model_path
     m, ck = load(path)
     sha = digest(path)
-    assert m.cell == "D" and (tag == "Z" or ck["step"] == 2000)
+    assert m.cell in ("Own", "C", "D") and (tag == "Z" or ck["step"] == 2000)
     root = root_dir / "banks" / tag
     root.mkdir(parents=True, exist_ok=True)
     size = 96
@@ -145,7 +151,8 @@ def run(tag, lane, lanes, *, root_dir=ROOT, model_path=None):
                         lock.touch(exist_ok=False)
                     except FileExistsError:
                         continue
-                    yield task, get, panels, identity, part, count
+                    if not dest.exists():
+                        yield task, get, panels, identity, part, count
                     lock.unlink()
             else:
                 yield task, get, panels, identity, lane, lanes
@@ -224,9 +231,10 @@ def infer(checkpoint, windows, device="cpu", batch=16):
     if windows.ndim != 3 or windows.shape[1] != 192 or not np.isfinite(windows).all():
         raise ValueError("Expected finite [N,192,C] windows")
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
-    if state.get("model_type", "innovation_D") != "innovation_D":
-        raise ValueError("Expected innovation D checkpoint")
-    m = Joint("D")
+    cell = state["model_type"].removeprefix("innovation_")
+    if cell not in ("Own", "C", "D") or state["model_type"] != "innovation_" + cell:
+        raise ValueError("Expected an innovation Own, C or D checkpoint")
+    m = Joint(cell)
     m.load_state_dict(state["model"])
     m.to(device).eval()
     return torch.cat(

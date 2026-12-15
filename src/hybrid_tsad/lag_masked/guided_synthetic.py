@@ -76,7 +76,7 @@ def collect(m, data, order, lag, diagnose=False):
         parts.append(v)
         if diagnose:
             stats.append(detail(x.mT, pred, p, masks.repeat_interleave(16, -1), lag))
-            if not isinstance(m, str):
+            if not isinstance(m, str) and getattr(m, "cell", None) != "Own":
                 att.append(attention(x, m, p, masks, lag))
     return tuple(map(torch.cat, zip(*parts))), [
         torch.cat(s).cpu().numpy() if s else None for s in (stats, att)

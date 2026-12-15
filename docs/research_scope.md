@@ -33,6 +33,7 @@
 | 12 月 14 日 | 自身历史之外的跨变量信息 | [关系引导](experiments/lag_masked/range_restoration/guided_relation/README.md)、[评分融合](experiments/lag_masked/range_restoration/evidence_fusion/README.md)与[联合重构四格](experiments/lag_masked/range_restoration/innovation_read/README.md)均已完成。自身条件化在 PSM 和 SKAB 有局部支持，PSM 混合数据对 AP 的独立作用仍为负。[同权读取检验](experiments/lag_masked/range_restoration/innovation_read/read_gain/README.md)显示正常增益可跨段保持，但混合适配后读取的排序增量缩小。论文与其历史结果保持独立。 |
 | 12 月 14 日 | [完整轨迹对应判别](experiments/lag_masked/range_restoration/innovation_read/correspondence/README.md) | 同初态、同计划的 S/U 已完成。PSM 上交换监督的 U 超过普通 U，未超过等能量一般编辑 U。读取降秩事件仍有 18/50，配平时序增量小，弱变化未改善。该监督保留为机制对照。 |
 | 12 月 14–15 日 | [三种子训练目标复验](experiments/lag_masked/range_restoration/innovation_read/correspondence/repeat/README.md) | 已完成。D 续训研发默认选 Generic，Base 是必要基线，Relation 保留为机制对照。两种辅助任务的 PSM 最终 U 均三次超过 Base-U，但平均 U 低于对应 S 和 Z。SMD 的 Generic-S 宏平均 AP 三次提高，设备收益集中。 |
+| 12 月 15 日 | [固定 Generic 的结构与能力比较](experiments/lag_masked/range_restoration/innovation_read/generic_structure/README.md) | 已完成。后续研发采用 Time-G，保留独立 Own-G 与 FrFT-G 对照。跨变量读取在 PSM、SMD、SKAB 重复提高 AP，分数阶坐标在 SMD 部分指标有增量。配平时滞有局部支持，微弱变化仍接近随机。混合无标签适配留作下一问题。 |
 
 12 月 2 日已完成正常参考与关系可信度修订、三种子公开 Z/N、完整 SMD28 混合更新及合格十台 F。正常预测的外推错误得到修复；SWaT 的检测增量主要来自正常水平参考。弱异常、额外延迟和有效混合迁移仍缺少支持。12 月 11 日与 12 月 12 日节点保持。[本轮证据](experiments/native_normal_reference/RESULTS.md)
 

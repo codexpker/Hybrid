@@ -129,13 +129,15 @@ def pools(kind, n):
     return [batches(kind, "fit", d, n) for d in range(2 if kind == "real" else 1)]
 
 
-def calibrate(kind, seed=2025, root=ROOT):
-    m, netsha = initial(kind, seed, root)
+def calibrate(kind, seed=2025, root=ROOT, *, init=initial):
+    m, netsha = init(kind, seed, root)
     src = Source()
     plan, sha = src.schedule(seed, "adapt", 2000, 8)
     source = (src, plan) if kind == "real" else None
     receipt = (
-        list(check_base(m, source, sha, netsha)) if source and seed == 2025 else []
+        list(check_base(m, source, sha, netsha))
+        if source and seed == 2025 and root == ROOT
+        else []
     )
     scales = []
     panel = []
@@ -157,7 +159,7 @@ def calibrate(kind, seed=2025, root=ROOT):
         assert (gs[0][1] - gs[1][1]).norm() < gs[0][1].norm() * 1e-4
     probes = []
     pools_ = pools(kind, 2)
-    names = ["Relation", "Generic"] if source else ["Relation"]
+    names = ["Relation", "Generic"] if source or init is not initial else ["Relation"]
     for step, blocks in enumerate(zip(*pools_)):
         data = [[torch.as_tensor(x, device="cuda") for x in b] for b in blocks]
         m.zero_grad(set_to_none=True)
@@ -180,7 +182,7 @@ def calibrate(kind, seed=2025, root=ROOT):
     effects = []
     data_ = [next(it) for it in pools(kind, 2)]
     for i, name in enumerate(["Base"] + names):
-        model, _ = initial(kind, seed, root)
+        model, _ = init(kind, seed, root)
         opt = optimizer(model)
         native(model, source, None, 0, seed)
         if i:
@@ -235,19 +237,23 @@ def calibrate(kind, seed=2025, root=ROOT):
     print(scales, coeff, effects, flush=True)
 
 
-def run(tag, seed=2025, root=ROOT):
+def run(tag, seed=2025, root=ROOT, *, init=initial):
     kind = "syn" if tag.startswith("Syn") else "real"
     mode = tag[-1] if kind == "real" else None
     name = tag[:-1] if mode else tag[3:]
     assert (
-        kind == "real"
-        and (
-            tag in ("RelationS", "RelationU", "GenericS", "GenericU")
-            or (seed != 2025 and tag in ("BaseS", "BaseU"))
+        (
+            kind == "real"
+            and (
+                tag in ("RelationS", "RelationU", "GenericS", "GenericU")
+                or (seed != 2025 and tag in ("BaseS", "BaseU"))
+            )
         )
-    ) or tag in ("SynBase", "SynRelation")
+        or tag in ("SynBase", "SynRelation")
+        or (tag == "SynGeneric" and init is not initial)
+    )
     config = json.loads((root / kind / "fixed.json").read_text())
-    m, netsha = initial(kind, seed, root)
+    m, netsha = init(kind, seed, root)
     assert config["parent"] == netsha
     opt = optimizer(m)
     assert not opt.state

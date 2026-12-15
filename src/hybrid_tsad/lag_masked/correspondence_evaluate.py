@@ -189,7 +189,7 @@ def fetch(tag, task, panel, *, root_dir=ROOT, resolve=checkpoint):
     return a, b, s[a - origin : b - origin].astype(float)
 
 
-def evaluate(args, *, root_dir=ROOT, resolve=checkpoint):
+def evaluate(args, *, root_dir=ROOT, resolve=checkpoint, tags=TAGS):
     task, panel = args
     if task.startswith("sk_"):
         seg = pd.read_csv(SK / "segments.csv").iloc[int(task[3:])]
@@ -205,7 +205,7 @@ def evaluate(args, *, root_dir=ROOT, resolve=checkpoint):
     metrics = []
     events = []
     zmeta = read(OLD / "banks/D/Z" / (task + ".json"))
-    for tag in TAGS:
+    for tag in tags:
         if panel == "public" and tag.endswith("U"):
             continue
         a, b, s = fetch(tag, task, panel, root_dir=root_dir, resolve=resolve)

@@ -22,15 +22,26 @@ class PeerRead(GuidedRead):
         ).squeeze(-1)
 
 
+class HistoryOnly(nn.Module):
+    history = PeerRead.history
+
+    def __init__(self, read):
+        super().__init__()
+        self.register_buffer("offset", read.offset)
+        self.ar = read.ar
+
+
 class Joint(Guided):
     def __init__(self, cell):
-        assert cell in ("A", "B", "C", "D")
+        assert cell in ("A", "B", "C", "D", "Own")
         super().__init__("B1time" if cell in ("A", "C") else "B1")
         self.model_type = "innovation_" + cell
         self.cell = cell
         self.read.__class__ = PeerRead
         self.read.ar = nn.Linear(12, 1, bias=False)
         nn.init.zeros_(self.read.ar.weight)
+        if cell == "Own":
+            self.read = HistoryOnly(self.read)
 
     def view(self, x, mask, details=False, *, diagnose=False):
         patches = x.mT.unflatten(-1, (N, P))
@@ -39,6 +50,10 @@ class Joint(Guided):
         y = clean.flatten(-2)
         valid = (~mask).repeat_interleave(P, -1)
         p = self.read.history(y, valid)
+        if self.cell == "Own":
+            prior = p.unflatten(-1, (N, P))
+            out = prior + self.head(h)
+            return out, dict(past=prior, own=out)
         a = (y - p) * valid if self.cell in ("C", "D") else y
         result = self.read(h, a, valid, details=details)
         delta, info = result if details else (result, {})

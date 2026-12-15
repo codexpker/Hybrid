@@ -163,6 +163,11 @@ def train(root, out, seed):
                     step=step,
                     model=m.state_dict(),
                     validation=risk,
+                    **(
+                        {"model_type": m.model_type}
+                        if getattr(m, "cell", None) == "Own"
+                        else {}
+                    ),
                 )
                 if risk < best:
                     best = risk
