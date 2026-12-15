@@ -1,0 +1,1955 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>关系证据从哪里来？｜多变量异常检测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#172f40;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}
+main,header>div{max-width:1170px;padding:28px 4%;margin:auto}header{background:#113448;color:white}header p{color:#bee9e0}h1{font-size:clamp(27px,4vw,44px);line-height:1.25;margin:.6em 0}
+h2{font-size:25px;line-height:1.4;margin:40px 0 14px}h3{font-size:19px;margin:25px 0 10px}a{color:#086668;text-underline-offset:4px}nav a{color:#abe3dd;margin-right:16px;display:inline-block}
+article,details{padding:0 22px 15px;background:white;border:1px solid #dce4e8;border-radius:9px;margin:16px 0}details{padding:12px 16px}summary{cursor:pointer;font-weight:bold;color:#0d5564}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(203px,1fr));gap:12px}.grid div{padding:15px 19px;border-top:3px solid #078779;background:#fff}
+.grid b{display:block;font-size:24px}.neg{color:#a3442e}.note,small{font-size:14px;color:#4d6270}
+.flow{overflow:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums;background:white}td,th{white-space:nowrap;padding:7px 10px;text-align:right;border-bottom:1px solid #dfe7ec}td:first-child,th:first-child{text-align:left}th{background:#e5eef2;color:#1c475d}tr:hover{background:#eff8f6}
+.matrix table td,.matrix table th{text-align:left;white-space:normal;vertical-align:top;min-width:125px}.matrix h1{font-size:22px}.matrix table{line-height:1.7}.matrix{overflow:auto}svg{display:block;width:100%;height:auto;min-width:765px}
+.links a{display:inline-block;margin:0 10px 5px 0}strong{color:#00595d}.callout{border-left:4px solid #167f74;padding:8px 16px;background:#e1f2ee}code{overflow-wrap:anywhere}
+@media print{summary{display:none}details>*{display:block!important}table{font-size:10px}tr,svg{break-inside:avoid}header{background:white;color:#153344}header p{color:#153344}nav{display:none}.flow{overflow:visible}}
+</style></head><body><header><div><p>多变量时间序列异常检测　/　TEP 与 HAI 正常源训练　/　三次匹配重复</p>
+<h1>关系证据从哪里来？</h1>
+<p>单看合成时滞，附加读出优于联合重构。对照训练前的同一个读出，结论发生变化。</p>
+<nav><a href="#why">证据来源</a><a href="#real">真实检测</a><a href="#target">混合学习</a><a href="#mechanism">受控机制</a><a href="#matrix">文献定位</a><a href="#end">方法决策</a></nav></div></header>
+<main><div class="grid"><div>配平时滞 · 系统 AUC<b>0.551 → 0.698</b>训练前等权为 0.800</div><div>八点弱变化 · 系统 AUC<b>0.501 → 0.501</b>局部响应也接近随机</div><div>公开 AP · 配对方向<b class="neg">12 / 12 下降</b>四个域，各三次训练</div><div>QUERY · U 相对 S<b>&lt; 4 × 10⁻⁹</b>六次域内平均 AP 差的绝对值</div></div>
+<p class="callout"><strong>保留 Time-G + Generic-S 作为真实检测研发基线。</strong>独立关系证据对低噪声、稳定耦合的相对错位有辨别力。新增训练将权重几乎全部分配给残差差分，削弱了初始等权统计已有的辨别力。两种组合都没有提升四域平均 AP。</p>
+
+<h2 id="why">一　预测器学到了什么，统计读出又做了什么？</h2>
+<p>工业序列中，响应慢半拍可能比单点幅值更有意义。重构器能利用其他变量补全观测，但同样可能解释掉异常。这里把重构与响应失配分开测量，冻结预测器，单独检查无标签训练是否学到了更有用的失配判据。</p>
+<div class="flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 470" width="1140" height="470" role="img" aria-labelledby="title">
+<title id="title">Window-end reconstruction and a learned contrast of aligned responses</title>
+<defs>
+<marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#365166"/></marker>
+<g id="wave"><path d="M0 0l10 4 9-6 9 4 12-3 11-14 9 4 8 14 11 2 11-6 8 4 11-5 9-7 10 6 8-2 9 5" fill="none" stroke-width="2.8"/></g>
+<style>text{font-family:Arial,sans-serif;font-size:16px;fill:#22394c}.big{font-weight:700;font-size:19px}.dim{font-size:14px;fill:#526479}.arrow{stroke:#365166;stroke-width:2;fill:none;marker-end:url(#tip)}.ink{fill:#166392}.tea{fill:#007563}</style></defs>
+<rect width="1140" height="470" fill="white"/>
+<rect x="224" y="15" width="705" height="186" rx="16" fill="#edf5fc"/>
+<rect x="224" y="216" width="705" height="235" rx="16" fill="#e6f6f0"/>
+<text x="24" y="96" class="big">192 samples</text>
+<text x="24" y="122" class="dim">5 mask pairs</text>
+<g stroke="#166392"><use href="#wave" x="22" y="163"/><use href="#wave" x="38" y="204"/><use href="#wave" x="22" y="258"/></g>
+<g fill="#c9d5df"><path d="M40 141h22v30H40zM115 141h47v30h-47zM73 180h16v33H73zM142 180h41v33h-41zM25 234h39v34H25zM107 234h35v34h-35z"/></g>
+<text x="24" y="302">Hide the last</text><text x="24" y="325">receiver patch</text>
+<text x="24" y="354" class="dim">Score after arrival</text>
+<path class="arrow" d="M188 210H206V112H244"/><path class="arrow" d="M206 210V309H244"/>
+<text x="248" y="47" class="big ink">1   Own dynamics</text><text x="467" y="47" class="big ink">2   Cross-channel prediction</text>
+<text x="250" y="91">Past estimate p</text><text x="250" y="119">Masked encoder e</text><text x="250" y="149">Innovation x − p</text>
+<path class="arrow" d="M406 113H456"/>
+<text x="470" y="91">Lagged visible patches</text><text x="470" y="119">Biased attention · α = 0</text><text x="470" y="149">Norm control + head</text>
+<path class="arrow" d="M665 113H709"/>
+<text x="721" y="91">Endpoint error</text><text x="721" y="119">+ patch cosine gap</text><text x="721" y="149">Mean over channels</text>
+<text x="248" y="184" class="dim">Frozen Time-G  ·  normal sources and Generic supervision  ·  no gradients from the lower path</text>
+<text x="248" y="250" class="big tea">3   Independent response evidence</text>
+<text x="248" y="285">Visible prefix · 160</text>
+<g stroke="#007563"><use href="#wave" x="245" y="321"/><use href="#wave" x="267" y="351"/></g>
+<path class="arrow" d="M302 324l19 12M426 317H462"/>
+<text x="250" y="385" class="dim">Select peer and lag</text>
+<text x="470" y="285">Last patch · 16</text><text x="470" y="315">Response mismatch</text><text x="470" y="345">Endpoint · size · sum</text><text x="470" y="375">Adjacent differences</text>
+<path class="arrow" d="M665 318H709"/>
+<text x="721" y="285">Mean over views</text><text x="721" y="315">Channel RMS</text><text x="721" y="345">4 learned logits</text><text x="721" y="375">Source scaling</text>
+<path class="arrow" d="M895 113H1026V183"/><path class="arrow" d="M895 317H1026V248"/>
+<text x="952" y="101">T</text><text x="952" y="345">κ R</text>
+<circle cx="1026" cy="216" r="28" fill="#14384c"/><path d="M1013 216h26M1026 203v26" stroke="white" stroke-width="3"/>
+<text x="1068" y="221" class="big">E</text>
+<text x="249" y="428" class="dim">Train only the logits   ·   original order vs. reversed visible sender values   ·   source replay with optional target</text>
+</svg>
+</div>
+<article><h3>三个信息来源</h3>
+<ol><li><b>自身。</b>共享线性过去项使用 1、2、4、8、16、32 点的可见滞后，通道内编码可用已到达的其他可见片段。Own-G 独立训练。新增证据使用接收端前缀方差、均值及末片真实观测，后者只用于打分。</li>
+<li><b>窗口内的跨变量统计。</b>前 160 点共同可见位置上，用带支持数调整的相关强度选一个非自身变量和滞后。线性响应、截距、尺度都由本窗估计。末片用可见发送值计算有界失配，提取末点、平均绝对值、有符号和的幅值、相邻差分四项。五视图先按通道平均，再按通道取均方根。</li>
+<li><b>训练出的表示。</b>Time-G 用扣除过去线性项后的创新、注意力和重构头产生基础分 T。新统计量从原观测计算，不读取神经注意力或潜表示。新训练只更新四个共享 logit，既不改选边，也不改预测器。</li></ol>
+<p>最终分数 <b>E = T + κR</b>。R 为四个统计量按源正常 75 分位缩放后的凸组合，κ 在训练前用正常源四分位距匹配。训练对比同窗原序与合法发送值逆序，期望逆序失配更大。只逆序可见值，保持支持和取值多重集。该代理不提供真实异常标签。</p>
+<p><a href="METHOD.md">数学定义与训练目标</a>　<a href="architecture.svg">矢量方法图</a></p></article>
+
+<h3>0.800 对照的权限</h3>
+<p><b>Uniform</b> 仍含训练好的 T，只把新增读出的四项权重设为初始的各 1/4。<b>E-S</b> 使用正常源续训后的权重。<b>Relation</b> 在本报告的数值表中指训练后 R 单读，与历史轨迹交换训练任务分开。三种状态的窗口、五组遮挡、末点、前缀统计、源标尺及受控背景逐一匹配。额外的等权机制回放仅作归因，未参与选型或训练。</p>
+<p>两种组合都用被测窗口自身的可见统计。都不读未来、故障位置、真实发送端、生成滞后或目标标签。公开数据沿用原有目标正常缩放权限，没有为 Uniform 额外拟合目标统计分布。合成输入沿用生成单位。各读出的二值阈值按同一独立正常面板分别校准，AUC 不使用阈值。</p>
+<p>四格配平使每个单变量在两类中的完整波形多重集相同。只看一个通道无法按类别区分，多个通道组合的分布仍可不同。Time-G 本身已有学习到的关系。<strong>本轮 0.800 是统计读出加冻结模型的结果，不能归给新训练，也不能全部归给纯统计。</strong>这个对照与历史 B1+A2 的约 0.8 分属不同权重和读出。训练后的 R 单读为 0.693，完整 E-S 为 0.698。差值描述判别变化，不是对 AUC 的可加分解。</p>
+
+<h3>选边、滞后和视图是否改变</h3>
+<p>逐个回放三批配平记录。五组视图中，真实发送端和生成滞后在末片有可见支持的比例为 69.56%。在这些视图里，前缀统计首选命中 99.40%，冻结注意力四组均值的首选命中 95.44%。前者按前缀排序，后者还排除末片完全不可见的候选，两个比例不用于给选边器排名。所有视图一起统计时，前缀首选和注意力首选一致率为 66.46%。选中关系不代表当前有发送值可读。</p>
+<p>从等权到学习后，前缀候选、延迟、神经注意力及同权读取贡献均严格不变。十对视图间的候选一致率分别为 98.98% 和 49.60%。在真实接收端，读取使末点平方误差在协调传播时降低 0.654，在失配时也降低 0.277。该结果说明重构路径本身区分两类响应的程度有差异。</p>
+<div class="flow"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>stage</th>
+      <th>group</th>
+      <th>stat_view_agree</th>
+      <th>neural_view_agree</th>
+      <th>view_rank_sd</th>
+      <th>joint_gain</th>
+      <th>local_relation</th>
+      <th>system_relation</th>
+      <th>system</th>
+      <th>time</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>S</td>
+      <td>coordinated</td>
+      <td>0.98981</td>
+      <td>0.49604</td>
+      <td>0.22477</td>
+      <td>0.65377</td>
+      <td>1.31237</td>
+      <td>1.10880</td>
+      <td>3.85302</td>
+      <td>1.16669</td>
+    </tr>
+    <tr>
+      <td>S</td>
+      <td>shifted</td>
+      <td>0.98981</td>
+      <td>0.49604</td>
+      <td>0.22939</td>
+      <td>0.27681</td>
+      <td>2.24428</td>
+      <td>1.31739</td>
+      <td>4.39245</td>
+      <td>1.20075</td>
+    </tr>
+    <tr>
+      <td>Uniform</td>
+      <td>coordinated</td>
+      <td>0.98981</td>
+      <td>0.49604</td>
+      <td>0.22622</td>
+      <td>0.65377</td>
+      <td>0.49385</td>
+      <td>0.42258</td>
+      <td>2.19054</td>
+      <td>1.16669</td>
+    </tr>
+    <tr>
+      <td>Uniform</td>
+      <td>shifted</td>
+      <td>0.98981</td>
+      <td>0.49604</td>
+      <td>0.23197</td>
+      <td>0.27681</td>
+      <td>1.58471</td>
+      <td>0.73456</td>
+      <td>2.98052</td>
+      <td>1.20075</td>
+    </tr>
+  </tbody>
+</table></div>
+<p class="note">coordinated 为 EE/LL，shifted 为 EL/LE。view_rank_sd 是各视图内接收端 R 在同格 96 条记录中的百分秩跨视图标准差再取均值，越小越一致。joint_gain 是五个隐藏视图中自身旁路减联合预测的接收端末点平方误差。local_relation、system_relation 为不乘 κ 的 R。</p>
+<p>前缀选边时不要求该发送端在末片也可用，缺失时响应证据置零。只对生成候选在末片可读的样本统计命中率，仍不意味着两种算法的所有备选项都相同。训练后错位样本视图秩离散度从 0.232 小幅降至 0.229。系统 R 的错位减协调均值差从 0.312 缩至 0.209，E 的分差从 0.790 缩至 0.539。视图略趋一致，没有换来更大的类别间隔。</p>
+
+<h2 id="real">二　真实事件中，哪些增益抵得过代价？</h2>
+<p>下表先在每台设备或文件内计算，再做等权宏平均，最后汇总三次匹配训练。PSM、SWaT 各一条，SMD 全部 28 台。SKAB 按既有协议逐段，37 个有分数片段中 34 个可排名，文件内平均后汇总 33 个文件。所有域和受控银行已有开发暴露。Own、Time、FrFT 均经过匹配的正常源训练和 Generic 续训。E-S 比 Time 额外训练了轻量读出。</p>
+<div class="flow"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>domain</th>
+      <th>method</th>
+      <th>AP</th>
+      <th>ROC_AUC</th>
+      <th>VUS_PR</th>
+      <th>VUS_ROC</th>
+      <th>tpr5</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PSM</td>
+      <td>E-S</td>
+      <td>0.33499</td>
+      <td>0.56078</td>
+      <td>0.38130</td>
+      <td>0.60633</td>
+      <td>0.08502</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>FrFT</td>
+      <td>0.48613</td>
+      <td>0.66061</td>
+      <td>0.52893</td>
+      <td>0.70133</td>
+      <td>0.22989</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>Own</td>
+      <td>0.43113</td>
+      <td>0.61426</td>
+      <td>0.47043</td>
+      <td>0.65527</td>
+      <td>0.17485</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>Relation</td>
+      <td>0.30873</td>
+      <td>0.52646</td>
+      <td>0.35212</td>
+      <td>0.57056</td>
+      <td>0.06893</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>Time</td>
+      <td>0.48856</td>
+      <td>0.65974</td>
+      <td>0.53223</td>
+      <td>0.70122</td>
+      <td>0.23038</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>Uniform</td>
+      <td>0.31065</td>
+      <td>0.51600</td>
+      <td>0.35403</td>
+      <td>0.56920</td>
+      <td>0.08677</td>
+    </tr>
+    <tr>
+      <td>SKAB</td>
+      <td>E-S</td>
+      <td>0.57549</td>
+      <td>0.63274</td>
+      <td>0.61044</td>
+      <td>0.67652</td>
+      <td>0.23597</td>
+    </tr>
+    <tr>
+      <td>SKAB</td>
+      <td>FrFT</td>
+      <td>0.65320</td>
+      <td>0.72009</td>
+      <td>0.68571</td>
+      <td>0.75635</td>
+      <td>0.30119</td>
+    </tr>
+    <tr>
+      <td>SKAB</td>
+      <td>Own</td>
+      <td>0.64219</td>
+      <td>0.70254</td>
+      <td>0.67388</td>
+      <td>0.73940</td>
+      <td>0.28800</td>
+    </tr>
+    <tr>
+      <td>SKAB</td>
+      <td>Relation</td>
+      <td>0.44496</td>
+      <td>0.49061</td>
+      <td>0.48300</td>
+      <td>0.54507</td>
+      <td>0.08145</td>
+    </tr>
+    <tr>
+      <td>SKAB</td>
+      <td>Time</td>
+      <td>0.65839</td>
+      <td>0.72498</td>
+      <td>0.69018</td>
+      <td>0.76063</td>
+      <td>0.30797</td>
+    </tr>
+    <tr>
+      <td>SKAB</td>
+      <td>Uniform</td>
+      <td>0.61849</td>
+      <td>0.67142</td>
+      <td>0.64980</td>
+      <td>0.70947</td>
+      <td>0.28669</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>E-S</td>
+      <td>0.42855</td>
+      <td>0.84989</td>
+      <td>0.43891</td>
+      <td>0.89923</td>
+      <td>0.53157</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>FrFT</td>
+      <td>0.48870</td>
+      <td>0.87187</td>
+      <td>0.53395</td>
+      <td>0.91856</td>
+      <td>0.59506</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>Own</td>
+      <td>0.47171</td>
+      <td>0.85836</td>
+      <td>0.51388</td>
+      <td>0.91033</td>
+      <td>0.56619</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>Relation</td>
+      <td>0.17914</td>
+      <td>0.71428</td>
+      <td>0.18389</td>
+      <td>0.79107</td>
+      <td>0.27388</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>Time</td>
+      <td>0.48757</td>
+      <td>0.86811</td>
+      <td>0.53197</td>
+      <td>0.91589</td>
+      <td>0.58274</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>Uniform</td>
+      <td>0.45015</td>
+      <td>0.84946</td>
+      <td>0.47508</td>
+      <td>0.89966</td>
+      <td>0.53877</td>
+    </tr>
+    <tr>
+      <td>SWaT</td>
+      <td>E-S</td>
+      <td>0.69740</td>
+      <td>0.81984</td>
+      <td>0.66562</td>
+      <td>0.82516</td>
+      <td>0.62818</td>
+    </tr>
+    <tr>
+      <td>SWaT</td>
+      <td>FrFT</td>
+      <td>0.71716</td>
+      <td>0.81378</td>
+      <td>0.53323</td>
+      <td>0.72023</td>
+      <td>0.66078</td>
+    </tr>
+    <tr>
+      <td>SWaT</td>
+      <td>Own</td>
+      <td>0.71555</td>
+      <td>0.81463</td>
+      <td>0.54009</td>
+      <td>0.72581</td>
+      <td>0.65657</td>
+    </tr>
+    <tr>
+      <td>SWaT</td>
+      <td>Relation</td>
+      <td>0.07723</td>
+      <td>0.23824</td>
+      <td>0.08057</td>
+      <td>0.25177</td>
+      <td>0.02201</td>
+    </tr>
+    <tr>
+      <td>SWaT</td>
+      <td>Time</td>
+      <td>0.71710</td>
+      <td>0.81346</td>
+      <td>0.53474</td>
+      <td>0.72274</td>
+      <td>0.66142</td>
+    </tr>
+    <tr>
+      <td>SWaT</td>
+      <td>Uniform</td>
+      <td>0.57891</td>
+      <td>0.81657</td>
+      <td>0.54124</td>
+      <td>0.81045</td>
+      <td>0.62408</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Time 相对独立 Own 的 AP 增量为 PSM +0.05743、SWaT +0.00155、SMD +0.01585、SKAB +0.01620。FrFT 相对 Time 在 SMD 的范围 ROC 和点 ROC 有重复正项，AP 的三种子均值只高约 0.00113。没有跨域稳定的额外 AP 收益。</p>
+<p>新增 E-S 在每个域的三次训练中 AP 都低于 Time。SMD 逐机三种子平均后 4 台上升、24 台下降，中位差 −0.04482，前三台占全部正增量 99.89%。SKAB 7 个文件上升、26 个下降。SWaT 的 VUS-PR 从 0.535 升到 0.666，VUS-ROC 从 0.723 升到 0.825，仍需保留 AP 下降 0.01970 的代价。</p>
+<details><summary>逐种子公开差值 · E-S 减 Time</summary><div class="flow"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>domain</th>
+      <th>seed</th>
+      <th>AP</th>
+      <th>ROC_AUC</th>
+      <th>VUS_PR</th>
+      <th>VUS_ROC</th>
+      <th>tpr5</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PSM</td>
+      <td>2025</td>
+      <td>-0.14409</td>
+      <td>-0.08791</td>
+      <td>-0.13773</td>
+      <td>-0.08326</td>
+      <td>-0.13472</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>2026</td>
+      <td>-0.16170</td>
+      <td>-0.10792</td>
+      <td>-0.15938</td>
+      <td>-0.10361</td>
+      <td>-0.15119</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>2027</td>
+      <td>-0.15493</td>
+      <td>-0.10103</td>
+      <td>-0.15568</td>
+      <td>-0.09781</td>
+      <td>-0.15016</td>
+    </tr>
+    <tr>
+      <td>SKAB</td>
+      <td>2025</td>
+      <td>-0.08319</td>
+      <td>-0.09202</td>
+      <td>-0.07999</td>
+      <td>-0.08389</td>
+      <td>-0.07298</td>
+    </tr>
+    <tr>
+      <td>SKAB</td>
+      <td>2026</td>
+      <td>-0.08082</td>
+      <td>-0.08989</td>
+      <td>-0.07753</td>
+      <td>-0.08200</td>
+      <td>-0.06941</td>
+    </tr>
+    <tr>
+      <td>SKAB</td>
+      <td>2027</td>
+      <td>-0.08469</td>
+      <td>-0.09481</td>
+      <td>-0.08171</td>
+      <td>-0.08644</td>
+      <td>-0.07360</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>2025</td>
+      <td>-0.05234</td>
+      <td>-0.01661</td>
+      <td>-0.08505</td>
+      <td>-0.01556</td>
+      <td>-0.04979</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>2026</td>
+      <td>-0.05266</td>
+      <td>-0.01861</td>
+      <td>-0.08552</td>
+      <td>-0.01655</td>
+      <td>-0.04533</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>2027</td>
+      <td>-0.07206</td>
+      <td>-0.01946</td>
+      <td>-0.10861</td>
+      <td>-0.01785</td>
+      <td>-0.05837</td>
+    </tr>
+    <tr>
+      <td>SWAT</td>
+      <td>2025</td>
+      <td>-0.01646</td>
+      <td>0.00684</td>
+      <td>0.13992</td>
+      <td>0.10936</td>
+      <td>-0.02858</td>
+    </tr>
+    <tr>
+      <td>SWAT</td>
+      <td>2026</td>
+      <td>-0.01293</td>
+      <td>0.00713</td>
+      <td>0.13951</td>
+      <td>0.11174</td>
+      <td>-0.03435</td>
+    </tr>
+    <tr>
+      <td>SWAT</td>
+      <td>2027</td>
+      <td>-0.02971</td>
+      <td>0.00518</td>
+      <td>0.11319</td>
+      <td>0.08616</td>
+      <td>-0.03682</td>
+    </tr>
+  </tbody>
+</table></div></details>
+<h3>为什么事件有升有降，AP 却普遍下降</h3>
+<div class="flow"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>panel</th>
+      <th>domain</th>
+      <th>events</th>
+      <th>rise</th>
+      <th>rise_all</th>
+      <th>fall_all</th>
+      <th>equal_weight</th>
+      <th>duration_weight</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>public</td>
+      <td>PSM</td>
+      <td>71</td>
+      <td>29</td>
+      <td>24</td>
+      <td>38</td>
+      <td>-0.03625</td>
+      <td>-0.09895</td>
+    </tr>
+    <tr>
+      <td>public</td>
+      <td>SKAB</td>
+      <td>34</td>
+      <td>8</td>
+      <td>6</td>
+      <td>25</td>
+      <td>-0.08728</td>
+      <td>-0.09605</td>
+    </tr>
+    <tr>
+      <td>public</td>
+      <td>SMD</td>
+      <td>322</td>
+      <td>152</td>
+      <td>137</td>
+      <td>157</td>
+      <td>0.00606</td>
+      <td>-0.04051</td>
+    </tr>
+    <tr>
+      <td>public</td>
+      <td>SWAT</td>
+      <td>35</td>
+      <td>17</td>
+      <td>17</td>
+      <td>18</td>
+      <td>0.01245</td>
+      <td>0.00638</td>
+    </tr>
+    <tr>
+      <td>query</td>
+      <td>PSM</td>
+      <td>50</td>
+      <td>25</td>
+      <td>19</td>
+      <td>24</td>
+      <td>-0.01053</td>
+      <td>-0.12417</td>
+    </tr>
+    <tr>
+      <td>query</td>
+      <td>SMD</td>
+      <td>226</td>
+      <td>108</td>
+      <td>95</td>
+      <td>112</td>
+      <td>0.00636</td>
+      <td>-0.02986</td>
+    </tr>
+  </tbody>
+</table></div>
+<p class="note">每个事件先求各点相对于同序列正常点的平均百分秩，再计算 E-S 减 Time。rise 指三次均值上升，rise_all / fall_all 指三次同向。最后两列分别按事件等权、按长度加权。多设备行是跨事件汇总，与逐设备宏平均不同。</p>
+<p>PSM QUERY 的 50 个事件里，25 个平均升秩，19 个三次都升。起点 76537 的单点事件提高 0.601，起点 65741 的两点事件下降 0.758，短事件并非一致获益。最长事件从 60023 开始，持续 4852 点，百分秩从 0.941 降至 0.657。PSM 的事件等权差为 −0.011，按长度加权为 −0.124。SMD 公开事件等权微升，按长度则下降。事件升秩数量不能代表顶部精度。</p>
+<div class="flow"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>domain</th>
+      <th>panel</th>
+      <th>normal_T_iqr</th>
+      <th>normal_R_iqr</th>
+      <th>gap_T</th>
+      <th>gap_R</th>
+      <th>gap_total</th>
+      <th>p_at_count_T</th>
+      <th>p_at_count_total</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PSM</td>
+      <td>public</td>
+      <td>0.11026</td>
+      <td>0.69895</td>
+      <td>0.08917</td>
+      <td>0.09575</td>
+      <td>0.18491</td>
+      <td>0.46705</td>
+      <td>0.32853</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>query</td>
+      <td>0.11871</td>
+      <td>0.69296</td>
+      <td>0.09167</td>
+      <td>0.12498</td>
+      <td>0.21665</td>
+      <td>0.49969</td>
+      <td>0.33183</td>
+    </tr>
+    <tr>
+      <td>SKAB</td>
+      <td>public</td>
+      <td>0.30061</td>
+      <td>0.55706</td>
+      <td>2.41454</td>
+      <td>-0.01889</td>
+      <td>2.39565</td>
+      <td>0.62677</td>
+      <td>0.55093</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>public</td>
+      <td>0.95422</td>
+      <td>0.73011</td>
+      <td>13.68883</td>
+      <td>0.95209</td>
+      <td>14.64092</td>
+      <td>0.47687</td>
+      <td>0.42170</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>query</td>
+      <td>0.98941</td>
+      <td>0.72930</td>
+      <td>16.04469</td>
+      <td>1.06257</td>
+      <td>17.10726</td>
+      <td>0.51174</td>
+      <td>0.46922</td>
+    </tr>
+    <tr>
+      <td>SWAT</td>
+      <td>public</td>
+      <td>0.38389</td>
+      <td>0.38198</td>
+      <td>2.15012</td>
+      <td>-0.27514</td>
+      <td>1.87498</td>
+      <td>0.65889</td>
+      <td>0.62893</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>PSM 公开区间正常点上，加权关系项的四分位距为 0.699，远大于 T 的 0.110。异常与正常的均分差增大，顶部异常占比却从 46.7% 降到 32.9%。SWaT 和 SKAB 的关系项本身异常均分低于正常。SMD 的少数高分事件抬高均值，也未保住顶部精度。源侧固定标尺没有保证跨域可比。</p>
+<p class="note">gap 列为异常点均值减正常点均值，R 列含 κ。p_at_count 是按真实正点数 K 回看最高 K 点中的阳性比例，只用来解释排序。没有将 K 用作报警条件。</p>
+<h3>正常共同变化是否受到损害</h3>
+<div class="flow"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>panel</th>
+      <th>domain</th>
+      <th>method</th>
+      <th>rank</th>
+      <th>top5</th>
+      <th>fpr</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>public</td>
+      <td>PSM</td>
+      <td>E-S</td>
+      <td>0.50253</td>
+      <td>0.04432</td>
+      <td>0.73392</td>
+    </tr>
+    <tr>
+      <td>public</td>
+      <td>PSM</td>
+      <td>Time</td>
+      <td>0.54935</td>
+      <td>0.07185</td>
+      <td>0.26796</td>
+    </tr>
+    <tr>
+      <td>public</td>
+      <td>SKAB</td>
+      <td>E-S</td>
+      <td>0.52891</td>
+      <td>0.06671</td>
+      <td>0.97565</td>
+    </tr>
+    <tr>
+      <td>public</td>
+      <td>SKAB</td>
+      <td>Time</td>
+      <td>0.56096</td>
+      <td>0.08396</td>
+      <td>1.00000</td>
+    </tr>
+    <tr>
+      <td>public</td>
+      <td>SMD</td>
+      <td>E-S</td>
+      <td>0.58826</td>
+      <td>0.09358</td>
+      <td>0.57528</td>
+    </tr>
+    <tr>
+      <td>public</td>
+      <td>SMD</td>
+      <td>Time</td>
+      <td>0.60458</td>
+      <td>0.09897</td>
+      <td>0.70851</td>
+    </tr>
+    <tr>
+      <td>public</td>
+      <td>SWAT</td>
+      <td>E-S</td>
+      <td>0.85524</td>
+      <td>0.34359</td>
+      <td>0.09811</td>
+    </tr>
+    <tr>
+      <td>public</td>
+      <td>SWAT</td>
+      <td>Time</td>
+      <td>0.85082</td>
+      <td>0.64175</td>
+      <td>0.95002</td>
+    </tr>
+    <tr>
+      <td>query</td>
+      <td>PSM</td>
+      <td>E-S</td>
+      <td>0.49936</td>
+      <td>0.04267</td>
+      <td>0.72878</td>
+    </tr>
+    <tr>
+      <td>query</td>
+      <td>PSM</td>
+      <td>Time</td>
+      <td>0.54277</td>
+      <td>0.07242</td>
+      <td>0.29243</td>
+    </tr>
+    <tr>
+      <td>query</td>
+      <td>SMD</td>
+      <td>E-S</td>
+      <td>0.58953</td>
+      <td>0.09359</td>
+      <td>0.59016</td>
+    </tr>
+    <tr>
+      <td>query</td>
+      <td>SMD</td>
+      <td>Time</td>
+      <td>0.60123</td>
+      <td>0.09970</td>
+      <td>0.73916</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>这是一项事后检查。在完整 192 点都标为正常的窗口，若至少四分之一变量的最后两片均值绝对差大于前 160 点自身标准差（下限 0.05），记为共同变化。不假设这些变化一定有物理协作关系。表中 rank 为相对于本记录完整正常窗口的平均百分秩，top5 为进入该分布最高 5% 的比例，fpr 为超过各自源阈值的比例。仅统计有该组样本的记录，SKAB 覆盖 32 文件。</p>
+<p>共同变化没有在所有域被统一推高。PSM QUERY 的平均正常秩反而从 0.543 降至 0.499，但源阈值误报从 29.2% 升至 72.9%。SMD 正常尾部占比和源阈值误报均降低。SWaT 正常共同变化仍处高秩，源阈值误报则大幅降低。排序偏移和阈值失配需要分别处理。</p>
+
+<h2 id="target">三　混合目标更新是否带来增量？</h2>
+<p>既有两阶段框架保留。第一阶段用正常源建立预测器，第二阶段 S 为仅源续训，U 加混合无标签数据。历史 U0 使用普通目标重构，U1 均衡更新，U2 增强源项，U3 联用，U4 用窗口可靠性赋权。U2、U3 与 S 的源权重不同。表内 Time 即历史 S，Z 为历史正常源选中点。历史 FrFT 目标比较中 Generic-U 比 Base-U 高 0.00564 AP，仍比自身 S 低 0.01321，不能据此推定 Time-G 的 U 有效。</p>
+<p>新读出以冻结 Time-G + Generic-S 为共同预测器。E-Z 为源训练后的读出，E-S 重放相同源计划，E-U 只额外加入混合目标原序与逆序比较。每域每种子一个适配读出，SMD 共享一份，沿用原 28 台曝光。无目标正常性标签。所有 QUERY 窗口与适配足迹隔离。</p>
+<div class="flow"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>domain</th>
+      <th>method</th>
+      <th>AP</th>
+      <th>ROC_AUC</th>
+      <th>VUS_PR</th>
+      <th>VUS_ROC</th>
+      <th>tpr5</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PSM</td>
+      <td>E-S</td>
+      <td>0.33314</td>
+      <td>0.57805</td>
+      <td>0.37853</td>
+      <td>0.62461</td>
+      <td>0.08576</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>E-U</td>
+      <td>0.33314</td>
+      <td>0.57805</td>
+      <td>0.37853</td>
+      <td>0.62461</td>
+      <td>0.08576</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>E-Z</td>
+      <td>0.33315</td>
+      <td>0.57799</td>
+      <td>0.37854</td>
+      <td>0.62457</td>
+      <td>0.08576</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>Relation</td>
+      <td>0.30687</td>
+      <td>0.53807</td>
+      <td>0.34879</td>
+      <td>0.58490</td>
+      <td>0.07338</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>Time</td>
+      <td>0.49863</td>
+      <td>0.70222</td>
+      <td>0.54634</td>
+      <td>0.74217</td>
+      <td>0.23645</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>U0</td>
+      <td>0.48496</td>
+      <td>0.70239</td>
+      <td>0.54339</td>
+      <td>0.74667</td>
+      <td>0.21409</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>U1</td>
+      <td>0.48475</td>
+      <td>0.69978</td>
+      <td>0.54026</td>
+      <td>0.74294</td>
+      <td>0.21871</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>U2</td>
+      <td>0.48660</td>
+      <td>0.70278</td>
+      <td>0.54484</td>
+      <td>0.74666</td>
+      <td>0.21694</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>U3</td>
+      <td>0.48833</td>
+      <td>0.69939</td>
+      <td>0.54033</td>
+      <td>0.74152</td>
+      <td>0.22473</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>U4</td>
+      <td>0.48643</td>
+      <td>0.70361</td>
+      <td>0.54478</td>
+      <td>0.74749</td>
+      <td>0.21638</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>Uniform</td>
+      <td>0.30494</td>
+      <td>0.53552</td>
+      <td>0.34323</td>
+      <td>0.58442</td>
+      <td>0.08951</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>Z</td>
+      <td>0.49335</td>
+      <td>0.69452</td>
+      <td>0.54004</td>
+      <td>0.73511</td>
+      <td>0.23709</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>E-S</td>
+      <td>0.48355</td>
+      <td>0.85284</td>
+      <td>0.49595</td>
+      <td>0.90469</td>
+      <td>0.55341</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>E-U</td>
+      <td>0.48355</td>
+      <td>0.85284</td>
+      <td>0.49595</td>
+      <td>0.90469</td>
+      <td>0.55341</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>E-Z</td>
+      <td>0.48394</td>
+      <td>0.85302</td>
+      <td>0.49643</td>
+      <td>0.90480</td>
+      <td>0.55387</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>Relation</td>
+      <td>0.22256</td>
+      <td>0.73226</td>
+      <td>0.22510</td>
+      <td>0.81329</td>
+      <td>0.30541</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>Time</td>
+      <td>0.53487</td>
+      <td>0.87064</td>
+      <td>0.57154</td>
+      <td>0.91821</td>
+      <td>0.60154</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>U0</td>
+      <td>0.52926</td>
+      <td>0.87280</td>
+      <td>0.58354</td>
+      <td>0.92257</td>
+      <td>0.61117</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>U1</td>
+      <td>0.53097</td>
+      <td>0.86984</td>
+      <td>0.57987</td>
+      <td>0.91993</td>
+      <td>0.60714</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>U2</td>
+      <td>0.52922</td>
+      <td>0.87150</td>
+      <td>0.58265</td>
+      <td>0.92171</td>
+      <td>0.60998</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>U3</td>
+      <td>0.53203</td>
+      <td>0.86979</td>
+      <td>0.57797</td>
+      <td>0.91938</td>
+      <td>0.60531</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>U4</td>
+      <td>0.52977</td>
+      <td>0.87216</td>
+      <td>0.58373</td>
+      <td>0.92219</td>
+      <td>0.61134</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>Uniform</td>
+      <td>0.51044</td>
+      <td>0.85728</td>
+      <td>0.53147</td>
+      <td>0.90646</td>
+      <td>0.56638</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>Z</td>
+      <td>0.52204</td>
+      <td>0.86498</td>
+      <td>0.56201</td>
+      <td>0.91523</td>
+      <td>0.58378</td>
+    </tr>
+  </tbody>
+</table></div>
+<h3>E-U 减 E-S · 保留小数看实际更新</h3>
+<div class="flow"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>domain</th>
+      <th>seed</th>
+      <th>AP</th>
+      <th>ROC_AUC</th>
+      <th>VUS_PR</th>
+      <th>VUS_ROC</th>
+      <th>tpr5</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PSM</td>
+      <td>2025</td>
+      <td>-0.00000000140</td>
+      <td>0.00000000488</td>
+      <td>0.00000005866</td>
+      <td>0.00000013050</td>
+      <td>0.00000000000</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>2026</td>
+      <td>-0.00000000296</td>
+      <td>-0.00000000366</td>
+      <td>0.00000000000</td>
+      <td>0.00000000000</td>
+      <td>0.00000000000</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>2027</td>
+      <td>0.00000000244</td>
+      <td>0.00000000244</td>
+      <td>0.00000000000</td>
+      <td>0.00000000000</td>
+      <td>0.00000000000</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>2025</td>
+      <td>0.00000000000</td>
+      <td>0.00000000000</td>
+      <td>0.00000000000</td>
+      <td>0.00000000000</td>
+      <td>0.00000000000</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>2026</td>
+      <td>0.00000000380</td>
+      <td>0.00000000320</td>
+      <td>0.00000000000</td>
+      <td>0.00000000000</td>
+      <td>0.00000000000</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>2027</td>
+      <td>0.00000000016</td>
+      <td>0.00000000088</td>
+      <td>0.00000000000</td>
+      <td>0.00000000000</td>
+      <td>0.00000000000</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>六次配对中，四个特征的权重向量 L1 距离最大仅 1.76×10⁻⁷。两域 E-U 相对自身 E-Z 的平均 AP 变化分别约为 −0.00001 和 −0.00039。没有证据表明目标数据改进了失配判别，预测器冻结也没有消除基础分数被新增读出干扰的问题。</p>
+<div class="flow"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>domain</th>
+      <th>group</th>
+      <th>mean_abs</th>
+      <th>rank_abs</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PSM</td>
+      <td>all</td>
+      <td>0.0000000629</td>
+      <td>0.0000000185</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>event</td>
+      <td>0.0000000680</td>
+      <td>0.0000000222</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>normal</td>
+      <td>0.0000000609</td>
+      <td>0.0000000182</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>all</td>
+      <td>0.0000000282</td>
+      <td>0.0000000093</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>event</td>
+      <td>0.0000000411</td>
+      <td>0.0000000000</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>normal</td>
+      <td>0.0000000277</td>
+      <td>0.0000000094</td>
+    </tr>
+  </tbody>
+</table></div>
+<p class="note">mean_abs 为逐点 |E-U − E-S|，等于加权关系项变化。rank_abs 为组内百分秩变化绝对值均值。normal 是完整正常窗，event 是异常端点。全体最大分差为 1.36×10⁻⁶ 以内。实际事件没有可靠的故障关系真值，不能单凭混合数据来区分吸收污染和学习困难正常。</p>
+<details><summary>源阈值在真实 QUERY 上的误报和检出</summary><div class="flow"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>domain</th>
+      <th>method</th>
+      <th>fpr</th>
+      <th>tpr</th>
+      <th>event_rank</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PSM</td>
+      <td>E-S</td>
+      <td>0.72582</td>
+      <td>0.80941</td>
+      <td>0.80038</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>E-U</td>
+      <td>0.72582</td>
+      <td>0.80941</td>
+      <td>0.80038</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>E-Z</td>
+      <td>0.72212</td>
+      <td>0.80616</td>
+      <td>0.80062</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>Relation</td>
+      <td>0.71234</td>
+      <td>0.75237</td>
+      <td>0.75264</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>Time</td>
+      <td>0.26786</td>
+      <td>0.58064</td>
+      <td>0.81091</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>Uniform</td>
+      <td>0.03698</td>
+      <td>0.06994</td>
+      <td>0.80421</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>E-S</td>
+      <td>0.51126</td>
+      <td>0.90953</td>
+      <td>0.84251</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>E-U</td>
+      <td>0.51126</td>
+      <td>0.90953</td>
+      <td>0.84251</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>E-Z</td>
+      <td>0.50929</td>
+      <td>0.90888</td>
+      <td>0.84267</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>Relation</td>
+      <td>0.31667</td>
+      <td>0.65007</td>
+      <td>0.73217</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>Time</td>
+      <td>0.65171</td>
+      <td>0.94746</td>
+      <td>0.84811</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>Uniform</td>
+      <td>0.14854</td>
+      <td>0.61056</td>
+      <td>0.84054</td>
+    </tr>
+  </tbody>
+</table></div><p>阈值沿用与源选权窗口不重叠的 510 个 HAI 正常端点，取排序后第 486 个值，严格大于才报警。tpr5 是经验 ROC 插值，使用评价标签，与按源阈值实际取得的检出率分开。</p></details>
+
+<h2 id="mechanism">四　正常预测、微弱偏移与配平时滞</h2>
+<p>这里直接使用三种子真实源模型，未把以前在合成正常数据上训练的单种子成绩并入。高斯驱动产生四组随机排列的响应，系数 0.8，延迟 4、8、16，噪声标准差 0.04 或 0.4。每种条件 1024 个背景，正负方向等权，独立正常校准共 12288 窗。配平时滞使用三批每层 96 条背景，四格中两种协调传播对两种相对错位。先按条件计算指标再等权平均。同一背景的视图和编辑不是独立训练重复。</p>
+<div class="flow"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>method</th>
+      <th>driver</th>
+      <th>rmse</th>
+      <th>slope</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>FrFT</td>
+      <td>hidden</td>
+      <td>0.90309</td>
+      <td>-0.00002</td>
+    </tr>
+    <tr>
+      <td>FrFT</td>
+      <td>visible</td>
+      <td>0.47654</td>
+      <td>0.63026</td>
+    </tr>
+    <tr>
+      <td>Own</td>
+      <td>hidden</td>
+      <td>0.85237</td>
+      <td>0.00010</td>
+    </tr>
+    <tr>
+      <td>Own</td>
+      <td>visible</td>
+      <td>0.85276</td>
+      <td>0.00000</td>
+    </tr>
+    <tr>
+      <td>Time</td>
+      <td>hidden</td>
+      <td>0.89902</td>
+      <td>0.00001</td>
+    </tr>
+    <tr>
+      <td>Time</td>
+      <td>visible</td>
+      <td>0.48764</td>
+      <td>0.60387</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>可见驱动下，真实源 Time 从 Own 的近零响应斜率提高到 0.604，RMSE 从 0.853 降至 0.488。驱动隐藏时斜率回到零，联合误差甚至更大。新读出不改变这些量。正常预测增量已有证据，不能由此推出对小偏移敏感。</p>
+<div class="flow"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>experiment</th>
+      <th>method</th>
+      <th>auc</th>
+      <th>ap</th>
+      <th>fpr</th>
+      <th>tpr</th>
+      <th>tpr5</th>
+      <th>gap</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>control</td>
+      <td>E-S</td>
+      <td>0.50348</td>
+      <td>0.50355</td>
+      <td>0.04829</td>
+      <td>0.05002</td>
+      <td>0.05181</td>
+      <td>0.00800</td>
+    </tr>
+    <tr>
+      <td>control</td>
+      <td>FrFT</td>
+      <td>0.51145</td>
+      <td>0.51044</td>
+      <td>0.04861</td>
+      <td>0.05553</td>
+      <td>0.05575</td>
+      <td>0.00825</td>
+    </tr>
+    <tr>
+      <td>control</td>
+      <td>Own</td>
+      <td>0.50646</td>
+      <td>0.50663</td>
+      <td>0.05013</td>
+      <td>0.05379</td>
+      <td>0.05444</td>
+      <td>0.00498</td>
+    </tr>
+    <tr>
+      <td>control</td>
+      <td>Relation</td>
+      <td>0.50040</td>
+      <td>0.50163</td>
+      <td>0.04964</td>
+      <td>0.04956</td>
+      <td>0.05062</td>
+      <td>-0.00001</td>
+    </tr>
+    <tr>
+      <td>control</td>
+      <td>Time</td>
+      <td>0.51116</td>
+      <td>0.51011</td>
+      <td>0.04812</td>
+      <td>0.05417</td>
+      <td>0.05542</td>
+      <td>0.00802</td>
+    </tr>
+    <tr>
+      <td>control</td>
+      <td>Uniform</td>
+      <td>0.57456</td>
+      <td>0.56959</td>
+      <td>0.04850</td>
+      <td>0.08244</td>
+      <td>0.09361</td>
+      <td>0.07781</td>
+    </tr>
+    <tr>
+      <td>timing</td>
+      <td>E-S</td>
+      <td>0.69828</td>
+      <td>0.70718</td>
+      <td>0.04880</td>
+      <td>0.14988</td>
+      <td>0.29668</td>
+      <td>0.53943</td>
+    </tr>
+    <tr>
+      <td>timing</td>
+      <td>FrFT</td>
+      <td>0.55547</td>
+      <td>0.54916</td>
+      <td>0.08671</td>
+      <td>0.10426</td>
+      <td>0.06819</td>
+      <td>0.03759</td>
+    </tr>
+    <tr>
+      <td>timing</td>
+      <td>Own</td>
+      <td>0.49984</td>
+      <td>0.50455</td>
+      <td>0.10610</td>
+      <td>0.10561</td>
+      <td>0.05141</td>
+      <td>-0.00000</td>
+    </tr>
+    <tr>
+      <td>timing</td>
+      <td>Relation</td>
+      <td>0.69286</td>
+      <td>0.70338</td>
+      <td>0.04109</td>
+      <td>0.14525</td>
+      <td>0.30700</td>
+      <td>0.20859</td>
+    </tr>
+    <tr>
+      <td>timing</td>
+      <td>Time</td>
+      <td>0.55058</td>
+      <td>0.54551</td>
+      <td>0.08584</td>
+      <td>0.10031</td>
+      <td>0.06395</td>
+      <td>0.03407</td>
+    </tr>
+    <tr>
+      <td>timing</td>
+      <td>Uniform</td>
+      <td>0.79962</td>
+      <td>0.80223</td>
+      <td>0.06848</td>
+      <td>0.53279</td>
+      <td>0.50116</td>
+      <td>0.78998</td>
+    </tr>
+    <tr>
+      <td>weak</td>
+      <td>E-S</td>
+      <td>0.50093</td>
+      <td>0.50151</td>
+      <td>0.04829</td>
+      <td>0.04867</td>
+      <td>0.05067</td>
+      <td>0.00197</td>
+    </tr>
+    <tr>
+      <td>weak</td>
+      <td>FrFT</td>
+      <td>0.50140</td>
+      <td>0.50191</td>
+      <td>0.04861</td>
+      <td>0.04972</td>
+      <td>0.05100</td>
+      <td>0.00099</td>
+    </tr>
+    <tr>
+      <td>weak</td>
+      <td>Own</td>
+      <td>0.50082</td>
+      <td>0.50148</td>
+      <td>0.05013</td>
+      <td>0.05056</td>
+      <td>0.05143</td>
+      <td>0.00062</td>
+    </tr>
+    <tr>
+      <td>weak</td>
+      <td>Relation</td>
+      <td>0.50053</td>
+      <td>0.50115</td>
+      <td>0.04964</td>
+      <td>0.04997</td>
+      <td>0.04997</td>
+      <td>0.00040</td>
+    </tr>
+    <tr>
+      <td>weak</td>
+      <td>Time</td>
+      <td>0.50140</td>
+      <td>0.50192</td>
+      <td>0.04812</td>
+      <td>0.04940</td>
+      <td>0.05113</td>
+      <td>0.00099</td>
+    </tr>
+    <tr>
+      <td>weak</td>
+      <td>Uniform</td>
+      <td>0.50595</td>
+      <td>0.50591</td>
+      <td>0.04850</td>
+      <td>0.05100</td>
+      <td>0.05336</td>
+      <td>0.00600</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>weak 为原始 0.35σ × 8，control 为 1.0σ × 32。timing 行的 fpr 是协调传播窗口越过独立正常阈值的比例。所有受控 AP 中正负两类总权重相等，与真实数据的自然发生率不同。</p>
+<div class="flow"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>experiment</th>
+      <th>method</th>
+      <th>auc</th>
+      <th>ap</th>
+      <th>fpr</th>
+      <th>tpr</th>
+      <th>tpr5</th>
+      <th>gap</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>timing</td>
+      <td>E-S</td>
+      <td>0.76628</td>
+      <td>0.77247</td>
+      <td>0.05951</td>
+      <td>0.40220</td>
+      <td>0.43972</td>
+      <td>2.53276</td>
+    </tr>
+    <tr>
+      <td>timing</td>
+      <td>FrFT</td>
+      <td>0.67651</td>
+      <td>0.63564</td>
+      <td>0.18239</td>
+      <td>0.29543</td>
+      <td>0.09983</td>
+      <td>0.30338</td>
+    </tr>
+    <tr>
+      <td>timing</td>
+      <td>Own</td>
+      <td>0.50000</td>
+      <td>0.50000</td>
+      <td>0.25733</td>
+      <td>0.25733</td>
+      <td>0.05000</td>
+      <td>0.00000</td>
+    </tr>
+    <tr>
+      <td>timing</td>
+      <td>Relation</td>
+      <td>0.74201</td>
+      <td>0.74765</td>
+      <td>0.04659</td>
+      <td>0.31916</td>
+      <td>0.39554</td>
+      <td>0.93191</td>
+    </tr>
+    <tr>
+      <td>timing</td>
+      <td>Time</td>
+      <td>0.66153</td>
+      <td>0.62575</td>
+      <td>0.18393</td>
+      <td>0.28771</td>
+      <td>0.09693</td>
+      <td>0.27499</td>
+    </tr>
+    <tr>
+      <td>timing</td>
+      <td>Uniform</td>
+      <td>0.85743</td>
+      <td>0.86577</td>
+      <td>0.10802</td>
+      <td>0.71846</td>
+      <td>0.61198</td>
+      <td>2.91810</td>
+    </tr>
+    <tr>
+      <td>weak</td>
+      <td>E-S</td>
+      <td>0.50223</td>
+      <td>0.50266</td>
+      <td>0.05360</td>
+      <td>0.05436</td>
+      <td>0.05173</td>
+      <td>0.01233</td>
+    </tr>
+    <tr>
+      <td>weak</td>
+      <td>FrFT</td>
+      <td>0.50479</td>
+      <td>0.50502</td>
+      <td>0.04894</td>
+      <td>0.05043</td>
+      <td>0.05344</td>
+      <td>0.00687</td>
+    </tr>
+    <tr>
+      <td>weak</td>
+      <td>Own</td>
+      <td>0.50215</td>
+      <td>0.50320</td>
+      <td>0.04720</td>
+      <td>0.04763</td>
+      <td>0.05084</td>
+      <td>0.00495</td>
+    </tr>
+    <tr>
+      <td>weak</td>
+      <td>Relation</td>
+      <td>0.50100</td>
+      <td>0.50171</td>
+      <td>0.05729</td>
+      <td>0.05794</td>
+      <td>0.05119</td>
+      <td>0.00226</td>
+    </tr>
+    <tr>
+      <td>weak</td>
+      <td>Time</td>
+      <td>0.50476</td>
+      <td>0.50502</td>
+      <td>0.04709</td>
+      <td>0.04945</td>
+      <td>0.05320</td>
+      <td>0.00686</td>
+    </tr>
+    <tr>
+      <td>weak</td>
+      <td>Uniform</td>
+      <td>0.51445</td>
+      <td>0.51466</td>
+      <td>0.04617</td>
+      <td>0.05298</td>
+      <td>0.05887</td>
+      <td>0.03173</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>已知接收端，弱变化下 T、独立关系 R、E-S 的 AUC 分别为 0.50476、0.50100、0.50223，未知位置分别为 0.50140、0.50053、0.50093。等权读出从 0.51445 降到 0.50595。<strong>首先是局部判别不足，随后系统归约进一步稀释。</strong>局部 T 含余弦项，这里不能断言所有潜表示都没有信息。差分对持续偏移主要响应边界，片内恒定偏移在未截断且相邻发送均可见时相消。这能解释部分现象，不是排他性因果结论。</p>
+<h3>配平时滞的系统 AUC 按条件展开</h3><div class="flow"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>method</th>
+      <th>noise</th>
+      <th>lag</th>
+      <th>E-S</th>
+      <th>FrFT</th>
+      <th>Own</th>
+      <th>Relation</th>
+      <th>Time</th>
+      <th>Uniform</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th></th>
+      <td>0.04000</td>
+      <td>4</td>
+      <td>0.88364</td>
+      <td>0.58374</td>
+      <td>0.50020</td>
+      <td>0.88102</td>
+      <td>0.57474</td>
+      <td>0.97906</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>0.04000</td>
+      <td>8</td>
+      <td>0.90114</td>
+      <td>0.57913</td>
+      <td>0.50009</td>
+      <td>0.90163</td>
+      <td>0.57639</td>
+      <td>0.99294</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>0.04000</td>
+      <td>16</td>
+      <td>0.78077</td>
+      <td>0.53809</td>
+      <td>0.49922</td>
+      <td>0.77875</td>
+      <td>0.53039</td>
+      <td>0.94413</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>0.40000</td>
+      <td>4</td>
+      <td>0.54750</td>
+      <td>0.55678</td>
+      <td>0.50019</td>
+      <td>0.53441</td>
+      <td>0.55446</td>
+      <td>0.64358</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>0.40000</td>
+      <td>8</td>
+      <td>0.55168</td>
+      <td>0.55270</td>
+      <td>0.50003</td>
+      <td>0.53756</td>
+      <td>0.55102</td>
+      <td>0.64433</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>0.40000</td>
+      <td>16</td>
+      <td>0.52493</td>
+      <td>0.52239</td>
+      <td>0.49931</td>
+      <td>0.52379</td>
+      <td>0.51650</td>
+      <td>0.59371</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>低噪声下 Time、等权、训练读出组合为 0.561、0.972、0.855。高噪声下为 0.541、0.627、0.541。训练损失偏好能识别发送逆序的证据，这种代理没有要求保留低幅度持续偏移或真实故障的排序。仅把它当作响应错位的受控证据。</p>
+<details><summary>源正常预测与代理任务的分离</summary><div class="flow"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>mode</th>
+      <th>domain</th>
+      <th>mse_mean</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Own</td>
+      <td>TEP</td>
+      <td>0.82131</td>
+    </tr>
+    <tr>
+      <td>Own</td>
+      <td>HAI</td>
+      <td>0.14463</td>
+    </tr>
+    <tr>
+      <td>Time</td>
+      <td>TEP</td>
+      <td>0.70833</td>
+    </tr>
+    <tr>
+      <td>Time</td>
+      <td>HAI</td>
+      <td>0.12378</td>
+    </tr>
+    <tr>
+      <td>FrFT</td>
+      <td>TEP</td>
+      <td>0.70647</td>
+    </tr>
+    <tr>
+      <td>FrFT</td>
+      <td>HAI</td>
+      <td>0.12353</td>
+    </tr>
+  </tbody>
+</table></div><div class="flow"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>domain</th>
+      <th>own</th>
+      <th>joint</th>
+      <th>proxy_auc</th>
+      <th>paired_win</th>
+      <th>variation_share</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>HAI</td>
+      <td>0.16855</td>
+      <td>0.12546</td>
+      <td>0.99548</td>
+      <td>1.00000</td>
+      <td>0.99999</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>—</td>
+      <td>—</td>
+      <td>0.97798</td>
+      <td>0.99891</td>
+      <td>0.99999</td>
+    </tr>
+    <tr>
+      <td>SMD</td>
+      <td>—</td>
+      <td>—</td>
+      <td>0.97821</td>
+      <td>0.99981</td>
+      <td>0.99999</td>
+    </tr>
+    <tr>
+      <td>TEP</td>
+      <td>0.86303</td>
+      <td>0.70966</td>
+      <td>1.00000</td>
+      <td>1.00000</td>
+      <td>0.99999</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>上表取历史正常结构面板。下表的 own、joint 在源 SELECT 上使用五组遮挡和同权旁路。目标行只分析适配曝光。proxy_auc 将逆序当正类，paired_win 为同窗胜率。S 的差分权重均值约 99.9986%，源代理 AUC 超过 0.995。不能把代理成功解释成有能力判定目标窗口正常性。</p></details>
+<details><summary>推理成本与重复性</summary><div class="flow"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>task</th>
+      <th>model</th>
+      <th>channels</th>
+      <th>ms_per_window</th>
+      <th>peak_MiB</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PSM</td>
+      <td>base</td>
+      <td>25</td>
+      <td>1.00330</td>
+      <td>88.55713</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>extra</td>
+      <td>25</td>
+      <td>0.08634</td>
+      <td>303.67969</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td>combined</td>
+      <td>25</td>
+      <td>1.09659</td>
+      <td>303.68066</td>
+    </tr>
+    <tr>
+      <td>SWAT</td>
+      <td>base</td>
+      <td>31</td>
+      <td>1.22496</td>
+      <td>106.57764</td>
+    </tr>
+    <tr>
+      <td>SWAT</td>
+      <td>extra</td>
+      <td>31</td>
+      <td>0.10592</td>
+      <td>411.94727</td>
+    </tr>
+    <tr>
+      <td>SWAT</td>
+      <td>combined</td>
+      <td>31</td>
+      <td>1.33785</td>
+      <td>411.94824</td>
+    </tr>
+    <tr>
+      <td>machine-1-1</td>
+      <td>base</td>
+      <td>38</td>
+      <td>1.49836</td>
+      <td>127.95020</td>
+    </tr>
+    <tr>
+      <td>machine-1-1</td>
+      <td>extra</td>
+      <td>38</td>
+      <td>0.14438</td>
+      <td>557.95947</td>
+    </tr>
+    <tr>
+      <td>machine-1-1</td>
+      <td>combined</td>
+      <td>38</td>
+      <td>1.65059</td>
+      <td>557.96045</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>单张 A40，192 点，batch 64，输入和神经网络为 FP32，最终加权为 FP64，3 次预热、20 次同步计时，含五组，不计读盘。额外显存主要来自共同可见的相关矩阵。四卡分摊提取，136 份特征分片累计约 208 进程秒。每种子四份读出合计约 9 秒含标尺与校准，三卡并行。统计覆盖三个训练种子；标准差与逐机结果见下载区。</p></details>
+<section id="matrix" class="matrix"><h1>六篇工作与 Time-G 的差异</h1>
+<p>这里的核心区别是关系信号最后去哪里。作为条件时，其他变量帮助还原当前观测。作为监督时，模型另需还原变量依赖。作为证据时，关系失配可以独立改变异常排序。三者可以共存，但第一项的重构收益不能替后两项作证。</p>
+<table>
+<thead>
+<tr>
+  <th>方法与依据</th>
+  <th>科学问题与操作</th>
+  <th>学习信号或数学目标</th>
+  <th>数据权限、污染与目标更新</th>
+  <th>输出、实验协议与边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://arxiv.org/pdf/2610.35753">CLOSURE</a> §3.2–4，式 7–10</td>
+  <td>纯重构能否掩盖关系异常？独立去趋势路径，以其他通道经稀疏门控单跳预测接收端，避免目标轨迹回流</td>
+  <td>正常重构 MSE、独立 Huber 同伴预测及开门惩罚，参数分离</td>
+  <td>依赖正常训练、验证和校准，未把混合 U 作为同曝光对照</td>
+  <td>末点同伴误差相对窗内均值，分支正常标准化与 softplus 后等权。五个多变量数据集加两个场景，正常 70/15/15。长期失配可抬高分母。独立关系证据已有先例</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/pdf/2610.15250">CARMA</a> §3.2–4.1，式 6–11</td>
+  <td>单一重构监督难保留依赖结构。逐时潜变量和窗级相关潜变量共同解码，另还原相关向量</td>
+  <td>序列 MSE + 相关 Huber 与余弦距离 + 两项 KL。两个重构项各权重 10，KL 渐增</td>
+  <td>无需异常位置作为相关标签。使用基准调优划分，不等价于仅用正常源选择后跨域冻结</td>
+  <td>主判据为末时刻通道平均重构误差，另评平滑版。TSB-AD-M 180 序列及合成诊断。相关监督不等于独立关系分数，或显式延迟恢复</td>
+</tr>
+<tr>
+  <td><a href="https://www.sciencedirect.com/science/article/abs/pii/S0957417424004007">NegCo</a> 摘要、方法节录</td>
+  <td>受污染训练扭曲异常度量。用学习到的高斯中心生成正常代表，比较形态相似性与重构一致性</td>
+  <td>利用负相关进行软度量校准，避免先用阈值硬贴标签</td>
+  <td>无监督污染训练。不能假定有洁净目标异常边界，也没有证据表明做了这里的源续训配对</td>
+  <td>以校准的异常度量在不同污染情形检查 AUROC/AP。未核到逐时评分闭式、全部分割和代码，不能引申为本项目 QUERY 保证</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/pdf/2410.21322">PLDA 预印本</a> 算法 1–2、<a href="https://pubmed.ncbi.nlm.nih.gov/41512494/">期刊记录</a></td>
+  <td>高损失的困难正常与污染难区分。联合轻扰动后的参数响应和损失行为，迭代增强训练集</td>
+  <td>双维行为驱动数据增强，保留宿主检测器目标，并非单个残差权重</td>
+  <td>无监督，允许训练污染。多个时点需参数响应，成本随参数数和样本增长</td>
+  <td>依赖宿主分数，十数据集、四类检测器。对训练样本价值给出线索，不能凭损失判定异常。算法细节参照预印本</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/html/2404.11269v2">DACAD</a> §III–IV，式 4–6</td>
+  <td>源到目标迁移中拉开异常边界并对齐域。表示学习、域判别与中心分类协同</td>
+  <td>源监督对比、目标自监督对比、域判别与分类项</td>
+  <td>源有真实正常和异常标签，目标无标签。我们的 TEP/HAI 只有正常数据，无法复制源监督条件</td>
+  <td>到中心的平方距离。MSL、SMAP、SMD、Boiler 迁移。源标签增益与域对齐不能用这里的普通 U 代替</td>
+</tr>
+<tr>
+  <td><a href="https://doi.org/10.1016/j.ins.2024.120222">RiAD</a> <a href="https://www.sciencedirect.com/science/article/pii/S002002552400135X">摘要及章节节录</a></td>
+  <td>污染下错误拟合与边界不足。增强不确定性、记忆与异常注入</td>
+  <td>自适应重构损失降低可疑样本影响，注入模拟异常提供边界信号</td>
+  <td>无监督污染设定，多次增强有成本。注入仅代表设计者指定的偏离</td>
+  <td>十个真实数据集。未核到完整推断公式及各数据集参数，不猜测不确定性是否直接并入最终分数</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/codexpker/Hybrid/blob/74a32ba6419bafd13099d278f4e2d248a7606f3e/docs/experiments/lag_masked/range_restoration/innovation_read/generic_structure/METHOD.md">Time-G</a></td>
+  <td>自身历史与多滞后非自身读取联合重构</td>
+  <td>正常 MSE、patch、过去项和源 Generic 判别</td>
+  <td>TEP/HAI 正常源，保留目标正常缩放。U0–U4 以不同方式更新整网</td>
+  <td>五组末点绝对偏离与 patch 余弦距离，跨通道平均。四域公开测试及双域隔离 QUERY。共同重构可以同时解释正常和异常</td>
+</tr>
+<tr>
+  <td><a href="METHOD.md">本轮候选</a></td>
+  <td>在同一遮挡下，检验末片响应相对可见前缀关系是否失配</td>
+  <td>对同窗合法发送值保持集合的逆序作配对排序，只学习四个共享 logit</td>
+  <td>多源正常打底。混合窗口不赋正常类标签，只要求原序相对逆序更协调。冻结预测器，目标项只改读出</td>
+  <td>直接加回独立关系证据。原序若已污染或无稳定响应，比较前提可能失败。保留初始化、关系单读、合成与真实对照</td>
+</tr>
+</tbody>
+</table>
+<h2>创新定位与证据界线</h2>
+<ul>
+<li><strong>条件、监督、证据</strong>分别对应 Time-G 的预测输入、CARMA 的附加重构对象、CLOSURE 的独立决策量。候选保留第一项，对第三项做受控检验。它没有额外还原关联矩阵，也没有重训并比较三篇论文。</li>
+<li><strong>校准、选择、不确定性、对齐</strong>分别对应 NegCo、PLDA、RiAD、DACAD。本轮选择固定正常参考、只更新失配读出，避免整网样本扰动和缺失的源异常标签。没有对混合窗口做可信类别推断。相对排序仍可能接受异常原序。</li>
+<li>可以检验的新操作是按当前窗口重新选取合法非自身关系，在相同观测支持上对原序与逆序的响应残差进行排序学习，并隔离目标更新位置。它与 CLOSURE 的可训练同伴估计和窗内误差比不同。历史 <a href="https://github.com/codexpker/Hybrid/blob/74a32ba6419bafd13099d278f4e2d248a7606f3e/docs/experiments/lag_masked/range_restoration/evidence_fusion/report.html">双分支融合</a> 和 <a href="https://github.com/codexpker/Hybrid/blob/74a32ba6419bafd13099d278f4e2d248a7606f3e/docs/experiments/lag_masked/range_restoration/innovation_read/correspondence/repeat/README.md">Generic</a> 已使用独立评分或源代理。这里不主张首次融合、首次使用排序损失，或首次使用相关统计。</li>
+<li>以上为文献操作层比较。CLOSURE、CARMA 按可访问预印本核对。NegCo、RiAD 仅使用能核到的出版商内容。实现复用仓库的共享组件，没有移植这六篇论文的实现。</li>
+</ul>
+</section>
+<h2 id="end">五　方法决策</h2>
+<ol><li><b>独立证据</b>保留为低噪声、稳定响应关系的机制诊断。没有真实跨域部署依据。</li>
+<li><b>联合重构</b>保留。跨变量路径在三个公开域重复提高 AP，正常响应预测也有支持。FrFT 继续作为有条件的时频对照。</li>
+<li><b>分别学习再融合</b>本轮固定方案不采用。初始等权统计已有时滞辨别力，训练又压缩了互补证据，不能由此排除其他尚未检验的机制。</li>
+<li><b>完整候选</b>保留实验资产。真实默认排序模型仍为 Time-G + Generic-S。SWaT 范围指标的优势限于该评价问题。</li>
+<li><b>混合适配</b>这次没有可用净增量。目标没有改变预测器，读出也几乎不动。不能把稳定误写成学会区分污染。</li></ol>
+<p class="callout"><strong>下一阶段只优先回答一个问题。</strong>在接收端自身波动和多通道共同变化幅度可比时，跨变量条件偏离是否还能稳定区分合法工况切换与真实响应失配？如果没有这项独立证据，直接用逆序代理约束混合目标更新缺少依据。</p>
+<h3>复核材料</h3>
+<p><a href="REPRODUCTION.md">复现与独立推理</a> · <a href="index.json">特征及评分摘要</a> · <a href="composition.csv">分数构成</a> · <a href="MATRIX.md">文献矩阵</a></p>
+<p class="links"><a href="main.csv">main</a> <a href="by_seed.csv">by_seed</a> <a href="paired.csv">paired</a> <a href="paired_seeds.csv">paired_seeds</a> <a href="public_units.csv">public_units</a> <a href="query_units.csv">query_units</a> <a href="unit_pairs.csv">unit_pairs</a> <a href="spread.csv">spread</a> <a href="device_means.csv">device_means</a> <a href="metrics.csv">metrics</a> <a href="events.csv">events</a> <a href="PSM.csv">PSM</a> <a href="controlled.csv">controlled</a> <a href="controlled_seed.csv">controlled_seed</a> <a href="controlled_pairs.csv">controlled_pairs</a> <a href="response.csv">response</a> <a href="runtime.csv">runtime</a><a href="event_changes.csv">event_changes</a> <a href="event_summary.csv">event_summary</a> <a href="coord.csv">coord</a> <a href="coord_summary.csv">coord_summary</a> <a href="drift.csv">drift</a> <a href="view_summary.csv">view_summary</a> <a href="views2025.csv">views2025</a> <a href="views2026.csv">views2026</a> <a href="views2027.csv">views2027</a> <a href="syn2025.csv">syn2025</a> <a href="syn2026.csv">syn2026</a> <a href="syn2027.csv">syn2027</a> <a href="prediction2025.csv">prediction2025</a> <a href="prediction2026.csv">prediction2026</a> <a href="prediction2027.csv">prediction2027</a></p>
+<p class="note">设备、事件、随机遮挡和训练种子分别统计。三次训练的方向和样本标准差用于描述训练随机性，不代表未见域的总体不确定性。</p>
+</main></body></html>

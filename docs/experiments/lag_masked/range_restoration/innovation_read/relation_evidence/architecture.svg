@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 470" width="1140" height="470" role="img" aria-labelledby="title">
+<title id="title">Window-end reconstruction and a learned contrast of aligned responses</title>
+<defs>
+<marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#365166"/></marker>
+<g id="wave"><path d="M0 0l10 4 9-6 9 4 12-3 11-14 9 4 8 14 11 2 11-6 8 4 11-5 9-7 10 6 8-2 9 5" fill="none" stroke-width="2.8"/></g>
+<style>text{font-family:Arial,sans-serif;font-size:16px;fill:#22394c}.big{font-weight:700;font-size:19px}.dim{font-size:14px;fill:#526479}.arrow{stroke:#365166;stroke-width:2;fill:none;marker-end:url(#tip)}.ink{fill:#166392}.tea{fill:#007563}</style></defs>
+<rect width="1140" height="470" fill="white"/>
+<rect x="224" y="15" width="705" height="186" rx="16" fill="#edf5fc"/>
+<rect x="224" y="216" width="705" height="235" rx="16" fill="#e6f6f0"/>
+<text x="24" y="96" class="big">192 samples</text>
+<text x="24" y="122" class="dim">5 mask pairs</text>
+<g stroke="#166392"><use href="#wave" x="22" y="163"/><use href="#wave" x="38" y="204"/><use href="#wave" x="22" y="258"/></g>
+<g fill="#c9d5df"><path d="M40 141h22v30H40zM115 141h47v30h-47zM73 180h16v33H73zM142 180h41v33h-41zM25 234h39v34H25zM107 234h35v34h-35z"/></g>
+<text x="24" y="302">Hide the last</text><text x="24" y="325">receiver patch</text>
+<text x="24" y="354" class="dim">Score after arrival</text>
+<path class="arrow" d="M188 210H206V112H244"/><path class="arrow" d="M206 210V309H244"/>
+<text x="248" y="47" class="big ink">1   Own dynamics</text><text x="467" y="47" class="big ink">2   Cross-channel prediction</text>
+<text x="250" y="91">Past estimate p</text><text x="250" y="119">Masked encoder e</text><text x="250" y="149">Innovation x − p</text>
+<path class="arrow" d="M406 113H456"/>
+<text x="470" y="91">Lagged visible patches</text><text x="470" y="119">Biased attention · α = 0</text><text x="470" y="149">Norm control + head</text>
+<path class="arrow" d="M665 113H709"/>
+<text x="721" y="91">Endpoint error</text><text x="721" y="119">+ patch cosine gap</text><text x="721" y="149">Mean over channels</text>
+<text x="248" y="184" class="dim">Frozen Time-G  ·  normal sources and Generic supervision  ·  no gradients from the lower path</text>
+<text x="248" y="250" class="big tea">3   Independent response evidence</text>
+<text x="248" y="285">Visible prefix · 160</text>
+<g stroke="#007563"><use href="#wave" x="245" y="321"/><use href="#wave" x="267" y="351"/></g>
+<path class="arrow" d="M302 324l19 12M426 317H462"/>
+<text x="250" y="385" class="dim">Select peer and lag</text>
+<text x="470" y="285">Last patch · 16</text><text x="470" y="315">Response mismatch</text><text x="470" y="345">Endpoint · size · sum</text><text x="470" y="375">Adjacent differences</text>
+<path class="arrow" d="M665 318H709"/>
+<text x="721" y="285">Mean over views</text><text x="721" y="315">Channel RMS</text><text x="721" y="345">4 learned logits</text><text x="721" y="375">Source scaling</text>
+<path class="arrow" d="M895 113H1026V183"/><path class="arrow" d="M895 317H1026V248"/>
+<text x="952" y="101">T</text><text x="952" y="345">κ R</text>
+<circle cx="1026" cy="216" r="28" fill="#14384c"/><path d="M1013 216h26M1026 203v26" stroke="white" stroke-width="3"/>
+<text x="1068" y="221" class="big">E</text>
+<text x="249" y="428" class="dim">Train only the logits   ·   original order vs. reversed visible sender values   ·   source replay with optional target</text>
+</svg>
