@@ -35,6 +35,7 @@
 | 12 月 14–15 日 | [三种子训练目标复验](experiments/lag_masked/range_restoration/innovation_read/correspondence/repeat/README.md) | 已完成。D 续训研发默认选 Generic，Base 是必要基线，Relation 保留为机制对照。两种辅助任务的 PSM 最终 U 均三次超过 Base-U，但平均 U 低于对应 S 和 Z。SMD 的 Generic-S 宏平均 AP 三次提高，设备收益集中。 |
 | 12 月 15 日 | [固定 Generic 的结构与能力比较](experiments/lag_masked/range_restoration/innovation_read/generic_structure/README.md) | 已完成。后续研发采用 Time-G，保留独立 Own-G 与 FrFT-G 对照。跨变量读取在 PSM、SMD、SKAB 重复提高 AP，分数阶坐标在 SMD 部分指标有增量。配平时滞有局部支持，微弱变化仍接近随机。混合无标签适配留作下一问题。 |
 | 12 月 15 日 | [Time-G 混合目标适配](experiments/lag_masked/range_restoration/innovation_read/time_adapt/README.md) | 已完成双域三种子六个 U。PSM、SMD 共享适配相对 S 的 AP 分别变化 −0.01367、−0.00560，SMD 两项 VUS 与低误报区检出三次均提高。沿用 Generic 源续训 S，普通 U 留作对照。下一问题是目标损失的实际更新权重。 |
+| 12 月 15 日 | [目标更新均衡与源侧保持](experiments/lag_masked/range_restoration/innovation_read/time_balance/README.md) | 已完成 18 个端点。U3 相对 U0 的平均 AP 在 PSM 增加 0.00337、SMD 增加 0.00277，两个域均低于 S，源阈值下误报上升。默认用 Generic-S 排序，U3 保留作减损对照。下一问题为目标窗口的正常性判断。 |
 
 12 月 2 日已完成正常参考与关系可信度修订、三种子公开 Z/N、完整 SMD28 混合更新及合格十台 F。正常预测的外推错误得到修复；SWaT 的检测增量主要来自正常水平参考。弱异常、额外延迟和有效混合迁移仍缺少支持。12 月 11 日与 12 月 12 日节点保持。[本轮证据](experiments/native_normal_reference/RESULTS.md)
 
