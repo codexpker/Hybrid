@@ -237,7 +237,7 @@ def calibrate(kind, seed=2025, root=ROOT, *, init=initial):
     print(scales, coeff, effects, flush=True)
 
 
-def run(tag, seed=2025, root=ROOT, *, init=initial):
+def run(tag, seed=2025, root=ROOT, *, init=initial, mixed=None, snapshots=()):
     kind = "syn" if tag.startswith("Syn") else "real"
     mode = tag[-1] if kind == "real" else None
     name = tag[:-1] if mode else tag[3:]
@@ -260,7 +260,8 @@ def run(tag, seed=2025, root=ROOT, *, init=initial):
     dest = root / tag
     dest.mkdir(exist_ok=True)
     assert not (dest / "final.pt").exists()
-    target = Target("PSM") if mode == "U" else None
+    assert mixed is None or mode == "U"
+    target = mixed if mixed is not None else (Target("PSM") if mode == "U" else None)
     source = None
     if mode:
         src = Source()
@@ -295,6 +296,8 @@ def run(tag, seed=2025, root=ROOT, *, init=initial):
             torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0, error_if_nonfinite=True)
         )
         opt.step()
+        if step + 1 in snapshots:
+            E.save(dest / f"step{step + 1}.pt", m, opt, step + 1, parent=netsha)
         if step == 0 or (step + 1) % 100 == 0:
             row.update(step=step + 1, grad=grad, seconds=time.monotonic() - start)
             with open(dest / "curve.jsonl", "a") as f:

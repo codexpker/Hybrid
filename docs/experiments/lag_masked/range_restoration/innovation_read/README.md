@@ -1,6 +1,6 @@
 # 先预测自身，再读取其他变量
 
-[固定 Generic 的结构与能力比较](generic_structure/README.md) · [四窗对应关系判别](correspondence/README.md) · [同权读取与异常区分](read_gain/README.md) · [研究报告](report.html) · [开工合同](PROTOCOL.md) · [第五轮参照](../evidence_fusion/report.html) · [第四轮参照](../guided_relation/report.html)
+[Time-G 混合目标适配](time_adapt/README.md) · [固定 Generic 的结构与能力比较](generic_structure/README.md) · [四窗对应关系判别](correspondence/README.md) · [同权读取与异常区分](read_gain/README.md) · [研究报告](report.html) · [开工合同](PROTOCOL.md) · [第五轮参照](../evidence_fusion/report.html) · [第四轮参照](../guided_relation/report.html)
 
 ## 机制
 
