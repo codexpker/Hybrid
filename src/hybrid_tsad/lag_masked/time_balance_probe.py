@@ -32,7 +32,7 @@ from .correspondence_predict import predict
 
 
 @torch.no_grad()
-def normal(d, s, k, src):
+def normal(d, s, k, src, checkpoint=checkpoint):
     path = checkpoint(d, s, k)
     m, state = load(path)
     row = dict(domain=d, seed=s, stage=k, checkpoint=digest(path))
@@ -98,7 +98,9 @@ def adam(m, state, params, g):
     return inst, tr.vectors(inst) - tr.vectors(m)
 
 
-def probe(d, s, k, pool, src, windows, channels, steps):
+def probe(
+    d, s, k, pool, src, windows, channels, steps, *, checkpoint=checkpoint, weights=None
+):
     m, _ = load(checkpoint(d, s, "Z"))
     fit = read(ROOT / f"fit{s}.json")
     config = read(ref.old(s) / "real/fixed.json")
@@ -149,6 +151,9 @@ def probe(d, s, k, pool, src, windows, channels, steps):
                 if balance
                 else torch.ones_like(v)
             )
+            if weights is not None:
+                assert k == "U4" and not balance
+                w = w * weights[i, j]
             partial = (grads * w[:, None]).mean(0)
             cap = (
                 (fit["bound"] / partial.norm().clamp_min(1e-12)).clamp_max(1.0)
@@ -229,7 +234,7 @@ def probe(d, s, k, pool, src, windows, channels, steps):
         if i == 0:
             old = read(ref.paths(d, s) / "verified.json")
             assert old["parent"] == digest(path)
-            if not balance:
+            if not balance and weights is None:
                 m.zero_grad(set_to_none=True)
                 tr.native(m, (src, plan), pool, i, s)
                 tr.aux_grad(m, block, 0, config["scale"], config["weight"]["Generic"])
@@ -238,7 +243,7 @@ def probe(d, s, k, pool, src, windows, channels, steps):
         print(k, i, steps[-1], flush=True)
 
 
-def energy_grid(d, s, k, pool):
+def energy_grid(d, s, k, pool, *, checkpoint=checkpoint, weights=None):
     # Counterfactual window contributions at the same frozen trajectory age.
     path = checkpoint(d, s, k).with_name("step1000.pt")
     m, _ = load(path)
@@ -258,10 +263,15 @@ def energy_grid(d, s, k, pool):
             b = pool.get(pool.plan["u"][i])
             h = masks(m, b)
             v = fields(m, b[slot : slot + 1], h[slot : slot + 1])
-            raw, _ = gradient(m, v.mean(), True)
-            w = (fit["cap"] / v.detach().clamp_min(1e-12)).clamp_max(1.0)
-            reduced, _ = gradient(m, (v * w).mean())
-            cap = min(float(reduced.norm()), fit["bound"])
+            raw, _ = gradient(m, v.mean(), weights is None)
+            if weights is not None:
+                assert k == "U4"
+                reduced = raw * weights[i, slot]
+                cap = float(reduced.norm())
+            else:
+                w = (fit["cap"] / v.detach().clamp_min(1e-12)).clamp_max(1.0)
+                reduced, _ = gradient(m, (v * w).mean())
+                cap = min(float(reduced.norm()), fit["bound"])
             yield dict(
                 domain=d,
                 seed=s,
@@ -275,7 +285,7 @@ def energy_grid(d, s, k, pool):
                 raw=float(raw.norm()),
                 after_channels=float(reduced.norm()),
                 bounded=cap,
-                effective=cap if k in ("U1", "U3") else float(raw.norm()),
+                effective=cap if k in ("U1", "U3", "U4") else float(raw.norm()),
             )
 
 

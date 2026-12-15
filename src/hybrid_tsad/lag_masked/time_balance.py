@@ -174,9 +174,21 @@ def proxy(m, x, h, a):
     return gradient(m, y)[0], y.detach()
 
 
-def run(d, s, k, test=False):
+def run(d, s, k, test=False, *, selective=None):
+    root, dest, weights = (
+        selective if selective is not None else (ROOT, folder(d, s, k), None)
+    )
+    if weights is not None:
+        assert k == "U4" and weights.shape == (2000, 16) and not weights.requires_grad
+
+    def weighted(b, mask, w):
+        v = fields(m, b, mask).mean(1)
+        return gradient(m, (v * w).mean())[0], torch.stack(
+            [v.mean(), (v * w).mean()]
+        ).detach()
+
     m, sha = ref.init(s)
-    fit = read(ROOT / f"fit{s}.json")
+    fit = read(root / f"fit{s}.json")
     cfg = read(ref.old(s) / "real/fixed.json")
     src = Source()
     plan, ph = src.schedule(s, "adapt", 2000, 8)
@@ -187,7 +199,6 @@ def run(d, s, k, test=False):
         and base["parent"] == fit["parent"] == sha
         and base["plan"] == ph == fit["plan"]
     )
-    dest = folder(d, s, k)
     if not test:
         dest.mkdir(parents=True, exist_ok=True)
         assert not (dest / "curve.jsonl").exists()
@@ -198,10 +209,10 @@ def run(d, s, k, test=False):
     scale = fit["source"] if k in ("U2", "U3") else 1.0
     cache = {}
 
-    def graph(key, fn, x, h):
+    def graph(key, fn, x, h, *extra):
         if key not in cache:
-            cache[key] = Graph(fn, x, h)
-        return cache[key](x, h)
+            cache[key] = Graph(fn, x, h, *extra)
+        return cache[key](x, h, *extra)
 
     start = time.monotonic()
     for i in range(12 if test else 2000):
@@ -214,14 +225,43 @@ def run(d, s, k, test=False):
             count = sum(p.numel() for p in params)
             sizes = [p.numel() for p in params]
             assert count == len(gg)
-        gt, stats = zip(
-            *(
-                graph(
-                    "target", lambda b, mask: gradloss(m, b, mask, bound, fit), xx, hh
+        if weights is None:
+            gt, stats = zip(
+                *(
+                    graph(
+                        "target",
+                        lambda b, mask: gradloss(m, b, mask, bound, fit),
+                        xx,
+                        hh,
+                    )
+                    for xx, hh in zip(x.split(n), h.split(n))
                 )
-                for xx, hh in zip(x.split(n), h.split(n))
             )
-        )
+        else:
+            gt, stats = zip(
+                *(
+                    graph("target", weighted, xx, hh, w)
+                    for xx, hh, w in zip(x.split(n), h.split(n), weights[i].split(n))
+                )
+            )
+            if i == 0:
+                ones = torch.ones_like(weights[i])
+                unweighted = torch.stack(
+                    [
+                        graph("target", weighted, xx, hh, w)[0]
+                        for xx, hh, w in zip(x.split(n), h.split(n), ones.split(n))
+                    ]
+                ).mean(0)
+                # Independent per-window native losses include all three terms.
+                check = torch.stack(
+                    [
+                        gradient(m, m(xx, hh)["loss"])[0] * w
+                        for xx, hh, w in zip(x.split(1), h.split(1), weights[i])
+                    ]
+                ).mean(0)
+                assert (
+                    torch.stack(gt).mean(0) - check
+                ).norm() < 2e-4 * check.norm() + 1e-6
         gt = torch.stack(gt).mean(0)
         stats = torch.stack(stats)
         targets = stats.mean(0).reshape(-1)
@@ -261,7 +301,8 @@ def run(d, s, k, test=False):
             )
             orig = torch.cat([p.grad.flatten() for p in params])
             if not bound:
-                frac = float((gt + gs - orig).norm() / orig.norm())
+                verify = gt if weights is None else unweighted
+                frac = float((verify + gs - orig).norm() / orig.norm())
                 print("native relative gradient error", frac, flush=True)
                 assert frac < 1e-4
             np.testing.assert_allclose(raw["target"], float(targets[0]), rtol=1e-5)
@@ -293,6 +334,10 @@ def run(d, s, k, test=False):
                 grad=float(norm),
                 seconds=time.monotonic() - start,
             )
+            if weights is not None:
+                row.update(
+                    weighted=float(targets[1]), mean_weight=float(weights[i].mean())
+                )
             if bound:
                 row.update(
                     uncapped=float(targets[1]),
@@ -312,7 +357,8 @@ def run(d, s, k, test=False):
         steps=2000,
         source=scale,
         balance=bound,
-        fit=digest(ROOT / f"fit{s}.json"),
+        fit=digest(root / f"fit{s}.json"),
+        **({"adapt_sha": digest(dest / "adapt.npz")} if weights is not None else {}),
         **{
             b: base[b]
             for b in ("parent", "config", "weight", "scale", "pairs", "target", "plan")

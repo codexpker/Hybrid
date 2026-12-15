@@ -15,9 +15,9 @@ def bank(d, s, k, t):
 
 
 @torch.no_grad()
-def run():
+def run(*, jobs_list=JOBS, folder=folder, checkpoint=checkpoint, bank=bank):
     torch.set_num_threads(1)
-    jobs = [(d, s, k, t) for d, s, k in JOBS for t in ref.members(d)]
+    jobs = [(d, s, k, t) for d, s, k in jobs_list for t in ref.members(d)]
     runners = {}
     current = None
     for d, s, k, t in jobs:

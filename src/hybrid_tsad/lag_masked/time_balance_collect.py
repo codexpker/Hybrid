@@ -38,7 +38,18 @@ TAB = ROOT / "tables"
 STAGES = ("Z", "S", "U0", *ARMS)
 
 
-def archive():
+def archive(
+    *,
+    ROOT=ROOT,
+    TAB=TAB,
+    checkpoint=checkpoint,
+    ARMS=ARMS,
+    STAGES=STAGES,
+    filename="Balance.zip",
+    note="Includes Z, S, both U0 and all 18 new target models.",
+    example="PSM-U3",
+    extras=(),
+):
     TAB.mkdir(exist_ok=True, parents=True)
     rows = []
     curves = []
@@ -46,18 +57,20 @@ def archive():
     manifest = []
     fit = [read(ROOT / f"fit{s}.json") for s in SEEDS]
     write(TAB / "fit.json", fit)
-    with ZipFile(ROOT / "Balance.zip", "w", compression=ZIP_DEFLATED) as z:
+    with ZipFile(ROOT / filename, "w", compression=ZIP_DEFLATED) as z:
         with ZipFile(ref.ROOT / "TimeG.zip") as old:
             for n in old.namelist():
                 if n.startswith("src/"):
                     z.writestr(n, old.read(n))
+        for path, name in extras:
+            z.write(path, name)
         z.writestr(
             "README.md",
-            """# Time-G independent inference
-Includes Z, S, both U0 and all 18 new target models. Per seed, SMD shares a single set of parameters across the 28 machines. Use PyTorch, NumPy and torch-frft. Inputs are float32 arrays of shape (batch,192,channels) in the historical order and original standardized coordinates. Do not cross file boundaries.
+            f"""# Time-G independent inference
+{note} Per seed, SMD shares a single set of parameters across the 28 machines. Use PyTorch, NumPy and torch-frft. Inputs are float32 arrays of shape (batch,192,channels) in the historical order and original standardized coordinates. Do not cross file boundaries.
 
     export PYTHONPATH=src
-    python -m hybrid_tsad.lag_masked.correspondence_predict infer models/2025/PSM-U3.pt windows.npy scores.npy cpu
+    python -m hybrid_tsad.lag_masked.correspondence_predict infer models/2025/{example}.pt windows.npy scores.npy cpu
 
 Use Z.pt and S.pt for shared references. Column zero is the deployment score at the last sample. Columns one and two are own and joint diagnostic residuals. Verify MANIFEST.sha256 before use. For authorized internal use only.
 """,
@@ -188,7 +201,7 @@ def probes():
     pd.DataFrame(times).to_csv(TAB / "probes.csv", index=False)
 
 
-def evaluate(arg):
+def evaluate(arg, *, stages=STAGES, bank=bank, checkpoint=checkpoint, prior=()):
     d, s, t, threshold = arg
     info = read(ref.INPUT / t / "identity.json")
     a, b = info["panels"]["query"]
@@ -198,7 +211,7 @@ def evaluate(arg):
     ok = clean(truth, idx)
     out = {n: [] for n in ("metrics", "events", "risk", "banks")}
     prev = {}
-    for k in STAGES:
+    for k in (*prior, *stages):
         path = bank(d, s, k, t)
         h = read(path.with_suffix(".json"))
         assert (
@@ -207,6 +220,11 @@ def evaluate(arg):
             and h["input"] == info["numeric"]
             and (a, b) == (h["start"], h["stop"])
         )
+        if k in prior:
+            with np.load(path) as f:
+                prev[k] = f["values"][:, 0].astype(float)
+                assert len(prev[k]) == len(idx)
+            continue
         out["banks"].append(dict(h, stage=k))
         with np.load(path) as f:
             v = f["values"].astype(float)
