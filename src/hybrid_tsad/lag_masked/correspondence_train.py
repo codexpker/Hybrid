@@ -247,6 +247,8 @@ def run(tag, seed=2025, root=ROOT, *, init=initial, mixed=None, snapshots=()):
             and (
                 tag in ("RelationS", "RelationU", "GenericS", "GenericU")
                 or (seed != 2025 and tag in ("BaseS", "BaseU"))
+                # Explicit paired initialization also permits a non-legacy 2025 BaseS.
+                or (tag == "BaseS" and init is not initial)
             )
         )
         or tag in ("SynBase", "SynRelation")
