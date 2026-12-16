@@ -170,6 +170,34 @@ def check(root):
         pd.testing.assert_frame_equal(
             read("scale_ledger"), ledger(p).reset_index(drop=True)
         )
+    if (p / "tables/zero_sources.csv").is_file():
+        for partition, source, extra in [
+            ("secant", "zero_sources", []),
+            ("secant_devices", "zero_devices", ["task"]),
+        ]:
+            sec = read(partition)
+            data = read(source)
+            keys = m + extra
+            for item in ("case", "control", "gap"):
+                a = sec.pivot(index=keys + ["component"], columns="term", values=item)
+                near(a["signed"] + a["reference"], a["old"], 2e-5)
+                near(a["new"] + a["discarded"], a["signed"])
+                near(a["discarded"], a["other_positive"] + a["both_nonpositive"])
+                near(
+                    a["both_nonpositive"],
+                    a["both_negative"] + a["one_zero_other_negative"],
+                )
+                near(
+                    a.xs("end", level="component")["one_zero_other_negative"],
+                    data.groupby(keys)[item].sum(),
+                )
+        assert read("zero_flags").n.sum() == 50266
+    if (p / "README.md").is_file() and (p / "tables/secant.csv").is_file():
+        from .report_tables import table_blocks
+
+        article = (p / "README.md").read_text("utf8")
+        for key, block in table_blocks(p).items():
+            assert article.count(block) == 1, key
     print(
         "Verified source lock, 414 score banks by index, 1116 panel rows, "
         "all paired AP and sign identities, 58 plans and 72 controlled intervals."

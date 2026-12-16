@@ -190,3 +190,50 @@ def test_hidden_values_cannot_change_that_receivers_reference():
     y = torch.full((1, 16), 10.0)
     f = coordinates(y, -y, m, v, v + 1, v + 10, v + 1, v + 1)
     torch.testing.assert_close(f["new"], torch.tensor([[8.0, 0.5, 2.0, 0.0]]))
+
+
+def test_secant_side_projections_and_partition():
+    from hybrid_tsad.lag_masked.reference_excess.secant import terms
+
+    # Channel patterns differ. Projected sides differ from the RMS, but gaps agree.
+    s = np.array([[-2.0, -1.0, 1.0, -1.0], [-1.0, 0.0, 0.0, 1.0]])
+    v = np.repeat(np.repeat(s[:, None, :, None], 5, 1), 4, 3)
+    ref = np.full_like(v, 2.0)
+    src = dict(signed=v, new=v.clip(min=0), reference=ref, old=ref + v)
+    z, keys = terms(src, np.array([0]), np.array([1]))
+    u = dict(zip(keys, z[0]))
+    true = np.sqrt(np.mean((2.0 + s) ** 2, axis=1))
+    assert not np.allclose(u["old"][:, 0], true)
+    np.testing.assert_allclose(u["old"][0] - u["old"][1], true[0] - true[1])
+    np.testing.assert_allclose(
+        u["discarded"],
+        u["both_negative"] + u["one_zero_other_negative"] + u["other_positive"],
+    )
+    assert np.all(u["other_positive"][0] < 0)
+    np.testing.assert_allclose(u["other_positive"][1], 0, atol=1e-15)
+
+
+def test_zero_explanation_distinguishes_mask_from_clip():
+    from hybrid_tsad.lag_masked.reference_excess.zero_origin import classify, partition
+
+    delta = np.array([0.0, 0.0, 0.0, 0.0, -1.0, 1.0])
+    flags = classify(
+        delta,
+        np.array([0.0, 1.0, 1.0, 1.0, 1.0, 1.0]),
+        np.array([0, 0, 1, 1, 1, 1], bool),
+        np.array([1, 1, 1, 0, 0, 0], bool),
+    )
+    assert flags.tolist() == [1, 2, 3, 4, 0, 0]
+    signed = np.stack([delta, -np.ones_like(delta)])[:, None, :]
+    old = np.ones_like(signed[:, 0])
+    z = partition(
+        old,
+        signed,
+        np.stack([flags, np.zeros_like(flags)])[:, None, :],
+        np.array([0]),
+        np.array([1]),
+    )
+    assert z.shape == (1, 4, 4)
+    np.testing.assert_allclose(z[0, :, :2], 0)
+    np.testing.assert_allclose(z[0, :, 2], 1 / 6)
+    np.testing.assert_allclose(z[0, :, 3], -1 / 6)
