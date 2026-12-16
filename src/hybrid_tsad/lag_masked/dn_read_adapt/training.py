@@ -45,7 +45,7 @@ def run(seed, arm, test=False, *, reference=None):
         pool = None if arm == "S" else Pool(arm)
     else:
         assert not test and arm in ("PSM", "SMD")
-        pool, ref, directory = reference
+        pool, metadata, directory = reference
     if pool:
         assert pool.identity["plan"] == plan["targets"][arm]
     frozen = base.signature(m, "DN-Read")
@@ -177,10 +177,10 @@ def run(seed, arm, test=False, *, reference=None):
         meta.update(
             condition="NREF",
             domain=arm,
-            permission=ref["permission"],
-            original_plan=ref["original"],
-            target_plan=ref["target_plan"],
-            schedule=ref["file"],
+            permission=metadata["permission"],
+            original_plan=metadata["original"],
+            target_plan=metadata["target_plan"],
+            schedule=metadata["file"],
         )
     end = dst / "final.pt"
     dn.tr.E.save(end, m, opt, 2000, **meta)
