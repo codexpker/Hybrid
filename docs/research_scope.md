@@ -38,7 +38,8 @@
 | 12 月 15 日 | [目标更新均衡与源侧保持](experiments/lag_masked/range_restoration/innovation_read/time_balance/README.md) | 已完成 18 个端点。U3 相对 U0 的平均 AP 在 PSM 增加 0.00337、SMD 增加 0.00277，两个域均低于 S，源阈值下误报上升。默认用 Generic-S 排序，U3 保留作减损对照。下一问题为目标窗口的正常性判断。 |
 | 12 月 15 日 | [正常性引导的选择性适配](experiments/lag_masked/range_restoration/innovation_read/time_selective/README.md) | 六份 U4 已完成。相对 U0 的 AP 在 PSM、SMD 分别提高 0.00148、0.00051，仍低于 U3 和 S。相近误差下难以稳定识别混入异常的窗口。默认使用 Generic-S 排序，保留普通 U0 对照，收束本项。 |
 | 12 月 15 日 | [跨变量关系证据归因](experiments/lag_masked/range_restoration/innovation_read/relation_evidence/README.md) | 三次匹配训练与双域读出适配完成。配平时滞系统 AUC 从 0.551 提高到 0.698，低于同信息等权的 0.800。四域公开 AP 均下降，混合更新无实际增量。保留 Time-G + Generic-S 作为研发基线。 |
-| 12 月 16 日 | [边际动态匹配与原关系证据归因](experiments/lag_masked/range_restoration/innovation_read/relation_evidence/conditional_validity/README.md) | 三种子冻结分析完成。末点分量有条件区分力，原附加组合不用于一般检测。下一轮只检验相对共同可见均值的额外偏离。 |
+| 12 月 16 日 | [边际动态匹配与原关系证据归因](experiments/lag_masked/range_restoration/innovation_read/relation_evidence/conditional_validity/README.md) | 三种子冻结分析完成。末点分量有条件区分力，原附加组合不用于一般检测。据此登记相对共同可见均值的额外偏离。 |
+| 12 月 16 日 | [同边均值参考与额外偏离](experiments/lag_masked/range_restoration/innovation_read/relation_evidence/reference_excess/README.md) | 冻结核验完成。新确认批配平错位 AUC 为 0.6589，高于 Time-G 的 0.5485，低于 Uniform 的 0.7976。四域公共和两域 QUERY 的 AP 三次均下降。一般检测继续使用 Time-G + Generic-S。 |
 
 12 月 2 日已完成正常参考与关系可信度修订、三种子公开 Z/N、完整 SMD28 混合更新及合格十台 F。正常预测的外推错误得到修复；SWaT 的检测增量主要来自正常水平参考。弱异常、额外延迟和有效混合迁移仍缺少支持。12 月 11 日与 12 月 12 日节点保持。[本轮证据](experiments/native_normal_reference/RESULTS.md)
 
@@ -84,20 +85,26 @@
 
 **研究总纲。** 第二篇仍研究缺少可靠故障标注的多变量异常检测。联合利用自身时间演化、跨变量动态响应与时频结构，分别验证微弱变化、动态关联异常、时频与时序协同，以及混合无标签学习能否保持异常判别。正常源为 TEP、HAI。PSM、SWaT、SMD 全部 28 台为主要目标，SKAB 为补充域。企业现场 529 台设备不进入本文。论文 V2/V2.1 及其审阅材料保留原版本，不能据此覆盖研发身份。
 
-**接续版本。** [2ea0758 冻结研究](https://github.com/codexpker/Hybrid/commit/2ea0758e2d7a84ae7b93d412bf5d7d488be97934) → [3957263 事先固定协议](https://github.com/codexpker/Hybrid/commit/39572634be6067e58b2411de97b142a81969b306) → [37ce5e1 分析、索引与数值表](https://github.com/codexpker/Hybrid/commit/37ce5e1941ec3a3a720fd65e051aef65c8cef6a3)。下次从[本次结论](experiments/lag_masked/range_restoration/innovation_read/relation_evidence/conditional_validity/README.md)和[唯一改动](experiments/lag_masked/range_restoration/innovation_read/relation_evidence/conditional_validity/NEXT_MODEL_CHANGE.md)接续。当前研发与一般检测基线为 [Time-G + Generic-S](experiments/lag_masked/range_restoration/innovation_read/generic_structure/METHOD.md)。Own-G 独立训练，同权 own 只作函数旁路，FrFT-G 是匹配表示对照。第一阶段正常源选权得到 Z，第二阶段 S 含源侧 Generic，U 在同曝光上另加混合目标项，均沿用原末点分。历史 C、F 及四 logit 证据头分别保留原身份。
+**接续版本。** [2ea0758 冻结研究](https://github.com/codexpker/Hybrid/commit/2ea0758e2d7a84ae7b93d412bf5d7d488be97934) → [3957263 事先固定协议](https://github.com/codexpker/Hybrid/commit/39572634be6067e58b2411de97b142a81969b306) → [37ce5e1 分析、索引与数值表](https://github.com/codexpker/Hybrid/commit/37ce5e1941ec3a3a720fd65e051aef65c8cef6a3) → [ead39f0 条件归因](https://github.com/codexpker/Hybrid/commit/ead39f0f419e2466fbcd9a3d45e3f4c992fe4d9b) → [dff2052 事前登记](https://github.com/codexpker/Hybrid/commit/dff20522d695ed6d58e740be9f813c43e74cc444) → [1cf0a50 冻结实现与评分](https://github.com/codexpker/Hybrid/commit/1cf0a507aeb3c8d9a4552b32ecf21777f5c20d72) → [8dcaa00 零值归因与交互报告](https://github.com/codexpker/Hybrid/commit/8dcaa00e1d5b841041ae384dc6e4dd3a76bc8556)。
 
-### 文献提供了什么认识；本项目哪些结果支持或修正了它；本轮据此做了什么；下轮设计承接哪一条证据。
+**模型与训练。** 当前研发与一般检测基线为 [Time-G + Generic-S](experiments/lag_masked/range_restoration/innovation_read/generic_structure/METHOD.md)。Own-G 独立训练，同权 own 只作函数旁路，FrFT-G 是匹配表示对照。第一阶段正常源选权得到 Z，第二阶段 S 含源侧 Generic，U 在同曝光上另加混合目标项，均沿用原末点分。历史 C、F 及四 logit 证据头分别保留原身份。
 
-|文献认识及边界|实测支持或修正|本次动作|下轮承接|
-|---|---|---|---|
-|CLOSURE 分开重构与证据，CARMA 区分关系监督与条件输入|联合重构有真实增量，四 logit 没有学新表示|固定 T，分解局部量、单读和组合|保留 T，只改一条边的局部证据|
-|NegCo 的度量可靠性限所获摘录，PLDA 区分困难正常与污染|源标尺下高分正常和长事件能互相越位|匹配边际动态，分开 AUC、胜率、尾部与工作点|比较发送值相对前缀均值响应的额外偏离|
-|DACAD 需源异常标签，RiAD 的编辑覆盖认识限公开摘要|逆序容易识别，但弱变化、配平时滞和真实任务方向不同|用正常源、四格和真实事件共同核验|不增加有标签权限，不延长逆序头训练|
-|MMA 的通道内基础，TimeRadar、CATCH、LEFT 的表示与事件分析|纯时域读取在若干公开域有重复收益，时频优势依任务|区分独立对照、同权旁路和受控机制|时频与混合学习继续作为总目标|
+### 文献认识与实测边界
 
-**已尝试。** 联合重构、FrFT 表示对照、Base、等能高斯编辑 Generic、完整轨迹对应交换、A2、固定与可靠性融合、经验尾部、整网 U0–U4 及四 logit 逆序读出均保留。[精读矩阵](experiments/lag_masked/range_restoration/innovation_read/relation_evidence/MATRIX.md)供定点核对。现有弱变化仍近随机。整网 PSM、SMD 的 U−S 平均 AP 均为负，SMD 有范围指标收益。头部 E-U 与 E-S 几乎相同，不能据其外推全部混合学习。没有重新开放历史搜索。
+|认识及权限|本项目的判断依据|保留的决定|
+|---|---|---|
+|CLOSURE 区分关系证据与重构，CARMA 区分关系输入、监督和读出|同一冻结网络加入统计关系项能分辨部分合成错位，直接相加会损害真实排序。旧四个 logit 和本次等权读出都没有更新网络表示。|保留 Time-G 联合重构。额外统计项只作机制诊断。|
+|NegCo 提示度量与排名要分别核对，PLDA 提醒困难正常可能有高损失|同边正部使每个原始分量不增，但源标尺改变了有效系数。SWaT 完整正常窗有 79.19% 的附加分上升。|分开报告局部证据、系统排名和实际阈值。不能凭高分判污染。|
+|DACAD 使用源异常标签，RiAD 揭示编辑覆盖问题|本项目只用正常源定标。协调和错位的配平结果不能推出八点弱变化、真实故障或无标签适配收益。|保留权限差异和原强度检验。|
+|MMA 的单通道编码基础，TimeRadar、CATCH、LEFT 的表示与事件分析|独立训练的 Own-G 是结构比较对象。现有纯时域联合重构有重复收益，FrFT 价值随任务而变。|用独立结构对照、同权旁路和事件排名分别回答问题。|
 
-**当前断点。** 错位配平有用，训练前等权相加已伤及四域 AP。SMD QUERY 末点总分差 +0.1339，当前发送偏移分配项 +0.0531，PSM QUERY 分配项仅 +0.0071 且区间跨零。末点自身跳变仍未平衡。下一次只检验各视图按同一条边扣除平均响应下的局部偏离，逐项取正部。与同信息 Uniform 及 T 比较。若只缩小附加分或丢失错位区分，则推翻假设。未执行候选或新增训练。
+[文献矩阵](experiments/lag_masked/range_restoration/innovation_read/relation_evidence/MATRIX.md)中 NegCo、RiAD 限所获摘要和节录，PLDA 的算法细节依预印本。同边差分正部是本项目检验过的假设。
+
+**已尝试。** 联合重构、FrFT 表示对照、Base、等能高斯编辑 Generic、完整轨迹对应交换、A2、固定与可靠性融合、经验尾部、整网 U0–U4、四 logit 逆序读出、同边均值参照差分正部（Excess）均保留。[精读矩阵](experiments/lag_masked/range_restoration/innovation_read/relation_evidence/MATRIX.md)供定点核对。现有弱变化仍近随机。整网 PSM、SMD 的 U−S 平均 AP 均为负，SMD 有范围指标收益。头部 E-U 与 E-S 几乎相同，不能据其外推全部混合学习。没有重新开放历史搜索。
+
+**当前断点。** [原假设](experiments/lag_masked/range_restoration/innovation_read/relation_evidence/conditional_validity/NEXT_MODEL_CHANGE.md)已完成冻结验证。[主报告](experiments/lag_masked/range_restoration/innovation_read/relation_evidence/reference_excess/README.md) · [离线图表](experiments/lag_masked/range_restoration/innovation_read/relation_evidence/reference_excess/report.html) · [复现、配置与数据索引](experiments/lag_masked/range_restoration/innovation_read/relation_evidence/reference_excess/REPRODUCTION.md)。Excess 固定同一选中边、同一支持与局部分母，在每个视图和通道只保留实际发送值相对共同可见前缀均值使偏离增大的部分。两个错位方向相对 Time-G 都改善，弱变化系统 AUC 仍为 0.5038。完整轴上相对 Time-G 和 Uniform 的 AP 全部下降，超出事前 0.010 的代价上限。SMD QUERY 中三种子的逐机平均 AP 有 3 台高于 Time-G，25 台低于它。PSM QUERY 最长事件的平均正常百分秩由 94.11% 降至 50.49%。
+
+**为什么不采用。** SMD QUERY 原 0.50 匹配的末点分差中，发送偏移对应 +0.05308。沿原 RMS 分配，取正部舍去 +0.04857，其中 +0.04721 来自一侧为负、另一侧为零，零值主要与截断和发送端不可见有关。两侧均严格为负的净差仅 −0.00007。不能把历史差值全归因于学到了正常关系，也不能由此推断保留有符号项就能改善系统检测。各源标尺均未触底，重估后仍能放大目标正常尾部。按事前规则归为 D，保留错位诊断，结束该候选。当前没有新增训练、变体搜索或论文改写。以后若要主张混合学习增益，仍需独立 QUERY 上的同曝光 S/U 证据。
 
 ## 历史研究定位（保留原记录）
 
