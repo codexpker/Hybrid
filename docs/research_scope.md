@@ -47,6 +47,7 @@
 | 12 月 16 日 | [正常目标条件去噪](experiments/lag_masked/range_restoration/innovation_read/conditional_denoising/README.md) | 三个真实源种子和一条独立合成训练均已完成。SKAB 部分恢复，双向时滞判别保留，通用检测沿用历史 Time-Generic。 |
 | 12 月 16 日 | [保持自身与定向训练读取](experiments/lag_masked/range_restoration/innovation_read/preserved_own_read/README.md) | 完成三次同父训练比较。DN-Read 作为下一阶段统一研发起点，历史 Time-Generic 作为一般检测基准。保留 SKAB 和阈值代价。 |
 | 12 月 16 日 | [DN-Read 混合无标签目标学习](experiments/lag_masked/range_restoration/innovation_read/dn_read_adapt/README.md) | 九份续训完成。固定 QUERY 的 U−S AP 均值两域均负，保留适配前 DN-Read。 |
+| 12 月 16 日 | [DN-Read 已标注正常目标参照](experiments/lag_masked/range_restoration/innovation_read/dn_read_normal_reference/README.md) | 完成六个独立 NREF 端点。PSM、SMD 均属 B，只缓解混合 U 的损失。保留 DN-Read-Z，不追加无标签筛选。 |
 
 12 月 2 日已完成正常参考与关系可信度修订、三种子公开 Z/N、完整 SMD28 混合更新及合格十台 F。正常预测的外推错误得到修复；SWaT 的检测增量主要来自正常水平参考。弱异常、额外延迟和有效混合迁移仍缺少支持。12 月 11 日与 12 月 12 日节点保持。[本轮证据](experiments/native_normal_reference/RESULTS.md)
 
@@ -173,7 +174,7 @@ DN-Read 相对 DN-All 在 PSM、SWaT、SMD 上三次 AP 都提高。相对 G-M0�
 
 选择 DN-Read 作为下一阶段统一研发起点，G-M0 保持一般检测基准。决策基于主要域联合检测与动态响应两方面，不能推断通用部署、稳定的弱异常改善或目标适配收益。沿用 CLOSURE、CARMA 等对输入条件、监督和检测证据的区分。保持自身是工程性质，本轮没有分离每一组参数的独立作用。六条训练、冻结评价和方法选择已结束。研究总目标仍包括缺少可靠目标标签时的自身动态、跨变量响应、时频协同和混合无标签目标学习。
 
-### 当前决定与研究交接
+### 混合适配 U 的决定与研究交接
 
 [完整报告](experiments/lag_masked/range_restoration/innovation_read/dn_read_adapt/report.html) · [协议](experiments/lag_masked/range_restoration/innovation_read/dn_read_adapt/PROTOCOL.md) · [复现](experiments/lag_masked/range_restoration/innovation_read/dn_read_adapt/REPRODUCTION.md) · [归档文献认识](experiments/lag_masked/range_restoration/innovation_read/dn_read_adapt/../relation_evidence/MATRIX.md)
 
@@ -182,6 +183,16 @@ DN-Read 相对 DN-All 在 PSM、SWaT、SMD 上三次 AP 都提高。相对 G-M0�
 三个种子各自从同一个 Z 独立启动 S、PSM-U 和 SMD-U，源 N＋DN 完全匹配。保持自身且仅更新 8,345 个读取参数时，PSM 的 U−S AP 为 −0.00666，SMD 为 −0.00296，分别 0/3 与 1/3 正向，两域配对区间跨零。U−Z 分别 −0.00629 和 −0.00426。正常预测风险降低同时伴随异常重构误差降低，未转化为域级排名增益。SMD 13/28 台改善，配平时滞系统 AUC 从 S 的 0.62451 降至 0.60824。原八点弱变化仍接近随机，SKAB 的旧边界不变。
 
 保留源侧 DN-Read 作为研发起点，不采用普通混合 U。结果不证明目标数据普遍无用，也没有分离某个污染窗口的因果影响。本轮完成并收束，不启动新方案。
+
+### 当前决定与研究交接
+
+[已标注正常参照报告](experiments/lag_masked/range_restoration/innovation_read/dn_read_normal_reference/report.html) · [配对表](experiments/lag_masked/range_restoration/innovation_read/dn_read_normal_reference/paired.csv) · [复现及权重](experiments/lag_masked/range_restoration/innovation_read/dn_read_normal_reference/REPRODUCTION.md) · [已有文献矩阵](experiments/lag_masked/range_restoration/innovation_read/dn_read_normal_reference/../relation_evidence/MATRIX.md)
+
+从 b2f3bb9 的 DN-Read-Z 及其同曝光 S、混合 U 接续。研究总目标保留自身时间演化、跨变量响应、时频协同、微弱异常及缺标签条件下的目标学习。沿用 CLOSURE 与 CARMA 的启发，分别看条件预测、学习目标与最终判别。PLDA 提醒高损失也可能来自困难正常。本轮只在 ADAPT 使用额外标注确定完整正常窗口，冻结自身路径，仅训练 8,345 个读取参数。NREF 属于本项目的机会检验，权限独立于无标签 U。
+
+两个域均归 B。PSM、SMD 三种子平均 AP 的 NREF−U 为 +0.00241、+0.00081，配对区间均跨零。相对 S 为 −0.00425、−0.00215，相对 Z 为 −0.00389、−0.00345。替换同时改变工况、重复度与输入能量。相对 S，SMD 的 26 台正常风险下降，全部 28 台事件预测误差也下降，读取的纯残差 AP 增量变小。正常窗口更新仍会降低部分事件的异常证据。配平时滞系统 AUC 在 PSM、SMD 参照分别为 0.62684、0.61343，原弱变化约 0.502。
+
+保留源侧 DN-Read-Z 与一般检测参照 Time-Generic，论文 V2.1 保持原状。当前普通目标重构下没有继续开发无标签窗口筛选的净收益证据。后续若重启目标学习，首先需要独立依据说明如何保持事件与正常响应的可分性。此处不预设新变体。
 
 ## 历史研究定位（保留原记录）
 

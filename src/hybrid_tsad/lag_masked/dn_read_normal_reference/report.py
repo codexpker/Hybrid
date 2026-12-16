@@ -125,7 +125,7 @@ thead th{{position:sticky;top:0}}.x{{max-height:37rem}}
 {note("checks")}
 <details><summary>首步、中点和末步的梯度记录</summary>
 {tab(f("curve").query("step in [1,1000,2000]"), "seed role step N DN target source_grad target_grad grad clip", "种子 条件 步 源N 源DN 目标N 源梯度 目标梯度 合计 裁剪倍率")}</details>
-{links("README.md", "REPRODUCTION.md", "training.csv", "curve.csv", "preservation.csv", "reload.csv", "scores.csv")}</section></main></html>"""
+{links("README.md", "REPRODUCTION.md", "training.csv", "curve.csv", "preservation.csv", "reload.csv", "scores.csv", "failed_attempts.csv", "replay.csv")}</section></main></html>"""
     (root / "report.html").write_bytes(html.encode())
 
 
