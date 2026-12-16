@@ -138,7 +138,7 @@ def cache_last(m, x):
     return full, r.key(token) + r.band[None, :, None, :], r.value(token), forbid
 
 
-def last(m, x, mask, cache):
+def last_patch(m, x, mask, cache, *, with_own=False):
     # One masked receiver stream per group suffices because each encoder is univariate.
     full, key, val, forbid = cache
     r = m.read
@@ -155,7 +155,13 @@ def last(m, x, mask, cache):
         (v.transpose(1, 2) * r.band_weight(h).softmax(-1)[..., None]).flatten(-2)
     )
     pred = p[..., -16:] + m.head(restore_read_range(h, delta))
-    own = p[..., -1] + m.head(h)[..., -1]
+    if not with_own:
+        return pred
+    return pred, p[..., -1] + m.head(h)[..., -1]
+
+
+def last(m, x, mask, cache):
+    pred, own = last_patch(m, x, mask, cache, with_own=True)
     obs = x.mT[..., -16:]
     emb = m.encoder.patch_embedding
     cos = F.cosine_similarity(emb(obs), emb(pred), dim=-1, eps=1e-8)

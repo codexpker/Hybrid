@@ -1,0 +1,68 @@
+{
+  "base": "6c245035ea739cd0738dc1f38f6b9cda45a31bdd",
+  "parents": [
+    {
+      "kind": "real",
+      "seed": "2025",
+      "path": "results/lag_masked_time_generic_attribution_v1/real/2025/BaseS/final.pt",
+      "sha256": "009a9c3714c3585d520f258ae5ebb3e2f582713f68a73fc1acaf96f1e5280542",
+      "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "model_type": "innovation_C",
+      "masked": "4dab3c17dc0be1109cac1c87a0636c236c38773b9a3b7ae0a6f346f0e8982a5c",
+      "opened": "3f0adb31f8c1fd703630c58393d474b2455e8c129493e180fe9c7c7ae5952334",
+      "generic": "4819abd089ca24f361ac812688305e86f3b2289c16423a3397117e5d3566e2ee",
+      "stream": "f86e9877167e20538385dd21ed68164300d3df081ae8a0dde4ace13435a6e117"
+    },
+    {
+      "kind": "real",
+      "seed": "2026",
+      "path": "results/lag_masked_time_generic_attribution_v1/real/2026/BaseS/final.pt",
+      "sha256": "9ffde0391dc838e601f516a419ad02630356c72e6a6693eda024e0a636364578",
+      "plan": "594bffb299a5dbf37ef41bbaf93ec0636f97083c6a703935e0293e91377b3e12",
+      "model_type": "innovation_C",
+      "masked": "0a53081bca34c8c1f21d2772e5adb0cefbc6dd31d48ae055feabd37e8d639302",
+      "opened": "979510a648a98a0bd23a028ba803ae4b376f8af231ff72811918c2a438b59130",
+      "generic": "1fb35642e6dd149e95de10bb46e83323191d09207c0554750570ca87db66bba0",
+      "stream": "f86e9877167e20538385dd21ed68164300d3df081ae8a0dde4ace13435a6e117"
+    },
+    {
+      "kind": "real",
+      "seed": "2027",
+      "path": "results/lag_masked_time_generic_attribution_v1/real/2027/BaseS/final.pt",
+      "sha256": "5e9fa2e29101ffe9a0455f77d33f0586a64c031f3f5413b9bdddd8b44f242587",
+      "plan": "6051b53e0c25bef73563e090014de1132f5dd2d155c579e6e76ea2501d8ce4e3",
+      "model_type": "innovation_C",
+      "masked": "4ea02e45bda516d9be27a1270b7430cabed550832eb9ed0d89d949ae80012a4c",
+      "opened": "21cef10191b7f71dc98d729997204518392671826282e976ded661c10e45ea32",
+      "generic": "6a35c671fcc0eacf39ead9cba817be0f92d4ad5ce0b169e943f4c81748f536f7",
+      "stream": "f86e9877167e20538385dd21ed68164300d3df081ae8a0dde4ace13435a6e117"
+    },
+    {
+      "kind": "syn",
+      "seed": "2025",
+      "path": "results/lag_masked_time_generic_attribution_v1/syn/2025/SynBase/final.pt",
+      "sha256": "a0e011beedc58f31fdf38b4b702fb156186ed8c94b2675789bd722d629d92b3d",
+      "plan": "87300000+12*step+i",
+      "model_type": "innovation_C",
+      "masked": "bac4c8bed6cde4880727e60c4818d4c547d436a2918709b81c03f3bf46aa4211",
+      "opened": "30a1516ec283b27127db730511ff1439978ea15edd267f8ba6c9313dd0151ecb",
+      "generic": "0b9dfffae5f72bd60fdd4d5eaff430183c2bb644bd4c39fea9c800c3f9c6eb38",
+      "stream": "8adf7f5ba220253201bec5a28a1d914a98e473e824770f570f027fab62549fbc"
+    }
+  ],
+  "steps": 2000,
+  "fit": {
+    "real": [
+      "d94f5bd470644982c302d33b3a3324c5186c2f155d01d2d149e3d4391a0e8f04",
+      "16240cc44f249b430f5ef18df6944fd48154a12ff4f629941f5abcb817745086"
+    ],
+    "syn": [
+      "551cdbc900eb1b626e590124fe4178d675ec6a7cda04fac4dc44f32d061cdf3e"
+    ]
+  },
+  "attachment": "45c8330c1982f1c2f1ac4bb8d386248531da9c8f11b5cc731fcaae05a39a569f",
+  "objective": "DN",
+  "arm": "O-DN",
+  "probe_steps": 8,
+  "patch": 16
+}
