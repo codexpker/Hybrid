@@ -24,7 +24,9 @@ PAIR = (("Interaction", "Normal"), ("Interaction", "Pair"), ("Pair", "Normal"))
 assert [(c.seed, c.arm) for c in CELLS] == [(s, a) for s in SEEDS for a in ARMS]
 
 
-def panel_eval(task, file, panel, raws, positive, start, stop, out):
+def panel_eval(
+    task, file, panel, raws, positive, start, stop, out, cells=CELLS, pairs=PAIR
+):
     domain = (
         "SKAB"
         if task.startswith("sk_")
@@ -41,7 +43,7 @@ def panel_eval(task, file, panel, raws, positive, start, stop, out):
     spans = [slice(*np.searchsorted(pos, [a, b])) for a, b in slices]
     values = []
     markers = {}
-    for c in CELLS:
+    for c in cells:
         raw = raws[c][panel]
         assert raw.shape == (len(y), 7)
         # All new banks also contain per-view absolute and cosine terms on public.
@@ -116,7 +118,7 @@ def panel_eval(task, file, panel, raws, positive, start, stop, out):
         )
         out["metrics"].append(scores)
     for seed in SEEDS:
-        for arm, ref in PAIR:
+        for arm, ref in pairs:
             x, before = markers[seed, ref]
             z, after = markers[seed, arm]
             normal, case = parts(x, z, y)
@@ -136,10 +138,10 @@ def panel_eval(task, file, panel, raws, positive, start, stop, out):
     curves, k, b, sparse = full_draws(y, start, task, panel, values)
     assert k == len(slices)
     np.testing.assert_allclose(
-        curves[0], [r["AP"] for r in out["metrics"][-len(CELLS) :]], atol=1e-10
+        curves[0], [r["AP"] for r in out["metrics"][-len(cells) :]], atol=1e-10
     )
     out["blocks"].append(dict(**ids, events=k, negative_blocks=b, sparse=sparse))
-    return curves.reshape(len(curves), 3, 3)
+    return curves.reshape(len(curves), len(SEEDS), len(cells) // len(SEEDS))
 
 
 def evaluate(task):

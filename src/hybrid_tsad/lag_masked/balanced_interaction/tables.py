@@ -56,8 +56,8 @@ def file_spread(df, metrics, keep_seed=False):
     return pd.DataFrame(result)
 
 
-def models(metrics, hist):
-    assert len(metrics) == 93 * 9
+def models(metrics, hist, pairs=PAIRS, reference=REFERENCE, arm_count=3):
+    assert len(metrics) == 93 * 3 * arm_count
     assert not metrics.duplicated(RECORD + ["arm", "seed"]).any()
     assert (
         metrics.groupby(RECORD)[["lo", "hi", "n", "positives"]]
@@ -69,7 +69,7 @@ def models(metrics, hist):
     assert np.isfinite(metrics[M + READ]).all().all()
     full = metrics.groupby(FILE + ["seed", "arm"], as_index=False)[M + READ].mean()
     seed = full.groupby(PANEL + ["arm", "seed"], as_index=False)[M + READ].mean()
-    files = paired(full, FILE + ["seed"], M + READ)
+    files = paired(full, FILE + ["seed"], M + READ, pairs)
     diff = files.groupby(PANEL + ["comparison", "seed"], as_index=False)[
         M + READ
     ].mean()
@@ -80,7 +80,7 @@ def models(metrics, hist):
     combined = pd.concat([full[FILE + ["arm", "seed", *M]], history], ignore_index=True)
     combined_seed = combined.groupby(PANEL + ["arm", "seed"], as_index=False)[M].mean()
     extra = (
-        paired(combined, FILE + ["seed"], M, REFERENCE)
+        paired(combined, FILE + ["seed"], M, reference)
         .groupby(PANEL + ["seed", "comparison"], as_index=False)[M]
         .mean()
     )
@@ -107,7 +107,7 @@ def models(metrics, hist):
     )
 
 
-def events(rows, parts):
+def events(rows, parts, pairs=PAIRS):
     cols = [
         "rank",
         "precision",
@@ -130,7 +130,7 @@ def events(rows, parts):
     ]
     assert not rows.duplicated(EVENT + ["seed", "arm"]).any()
     assert np.isfinite(rows[cols]).all().all()
-    per = paired(rows, EVENT + ["seed"], cols)
+    per = paired(rows, EVENT + ["seed"], cols, pairs)
     joined = per.merge(
         parts,
         on=RECORD + ["start", "stop", "seed", "comparison"],
@@ -140,7 +140,7 @@ def events(rows, parts):
     check(joined["read_event_side"] + joined["read_normal_side"], joined["read_rank"])
     raw = rows.groupby(EVENT + ["arm"], as_index=False)[cols].mean()
     details = []
-    for a, b in PAIRS:
+    for a, b in pairs:
         f = joined.loc[joined.comparison.eq(a + "-" + b)]
         values = f.groupby(EVENT)[cols + ["normal_side", "event_side"]].mean()
         x = raw[raw.arm.eq(b)].set_index(EVENT)[cols]
@@ -246,11 +246,11 @@ def event_summary(frame):
     return pd.DataFrame(rows), pd.concat(chosen, ignore_index=True)
 
 
-def aggregate_risks(levels):
+def aggregate_risks(levels, pairs=PAIRS):
     f = levels[levels["count"] > 0].copy()
     g = f.groupby(FILE + ["seed", "arm", "group"], as_index=False)[DIAG].mean()
     each = g.groupby(PANEL + ["seed", "arm", "group"], as_index=False)[DIAG].mean()
-    b = paired(g, FILE + ["seed", "group"], DIAG)
+    b = paired(g, FILE + ["seed", "group"], DIAG, pairs)
     return dict(
         risk=each.groupby(PANEL + ["arm", "group"], as_index=False)[DIAG].mean(),
         risk_effects=b.groupby(PANEL + ["comparison", "group"], as_index=False)[

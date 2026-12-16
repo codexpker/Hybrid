@@ -101,14 +101,19 @@ def observe(model, data, order, masks, lag, mode, normal=False):
     ).cpu().numpy() if normal else None
 
 
-def run(kind, seed):
+def run(kind, seed, trained=False):
     g.setup(2025)
     g.timing.BANKS = (*g.timing.BANKS[:2], ("confirm", 2026135000, 2026136000))
     g.timing.CLEAN = (*g.timing.CLEAN[:2], 2026137000)
-    work = ROOT / f"{kind}{seed}"
+    work = ROOT / ("trained" if trained else ".") / f"{kind}{seed}"
     work.mkdir(exist_ok=True, parents=True)
     start = time.monotonic()
-    m, sha = load(Endpoint(kind, seed, "Normal"))
+    if trained:
+        from .score import Case
+
+        m, sha = Case(seed, "Candidate", kind).net()
+    else:
+        m, sha = load(Endpoint(kind, seed, "Normal"))
     masks = g.evaluation_masks(8, "cuda")
     tests = []
     for k in (0, 4):
@@ -137,7 +142,7 @@ def run(kind, seed):
             "kind==@kind and seed==@seed and arm=='Normal' and lag==@lag and noise==@sig"
         ).iloc[0]
         assert (
-            item.model == sha
+            (trained or item.model == sha)
             and digest(Path(item.base)) == item.sha256
             and digest(Path(item.strong)) == item.positive_sha
         )
@@ -162,7 +167,7 @@ def run(kind, seed):
                 arr = np.stack(values)
                 assert np.isfinite(arr).all()
                 result[name + str(mode)] = arr
-                if mode == 0 and reference is not None:
+                if not trained and mode == 0 and reference is not None:
                     for lev, v in (
                         ("local", reference[:, np.arange(len(order)), order[:, 4]]),
                         ("system", reference.mean(-1)),
@@ -218,16 +223,18 @@ def run(kind, seed):
             positive=item.positive_sha,
             masked_s=elapsed[0],
             open_s=elapsed[1],
-            error=max(errors),
+            error=max(errors) if errors else None,
             path=dest.as_posix(),
             sha256=digest(work / "partial.npz"),
         )
         pd.DataFrame([row]).to_csv(dest.with_suffix(".csv"), index=False)
         (work / "partial.npz").replace(dest)
         logs.append(row)
-        print(k, elapsed, max(errors), time.monotonic() - start, flush=True)
+        print(
+            k, elapsed, max(errors, default=None), time.monotonic() - start, flush=True
+        )
     pd.DataFrame(logs).to_csv(work / "complete.csv", index=False)
 
 
 if __name__ == "__main__":
-    run(sys.argv[1], int(sys.argv[2]))
+    run(sys.argv[1], int(sys.argv[2]), "--trained" in sys.argv)

@@ -13,12 +13,12 @@ def auc(a, b):
 
 
 def directions(z):
-    e, l, b, c = z
+    e, late, b, c = z
     return dict(
         auc=auc(z[:2], z[2:]),
         gEL=auc(e, b),
-        gLE=auc(l, c),
-        hEL=auc(l, b),
+        gLE=auc(late, c),
+        hEL=auc(late, b),
         hLE=auc(e, c),
         coordinated=z[:2].mean(),
         shifted=z[2:].mean(),
