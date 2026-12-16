@@ -1,0 +1,824 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>当单变量变化相近时，跨变量偏离还能区分异常吗？</title>
+<style>:root{--navy:#132e43;--ink:#1d3442;--quiet:#4b6476;--teal:#007364;--rust:#ad4525;--rule:#d5e1e3;--tint:#edf7f4;--wash:#f2f6f8;--width:1080px}
+*{box-sizing:border-box}html{scroll-padding-top:70px}body{margin:0;background:#fff;color:var(--ink);font:16px/1.9 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-underline-offset:.24em;text-decoration-thickness:1px}a:hover{color:var(--rust)}
+header{background:var(--navy);color:#fff;border-top:6px solid #4ed3b3}
+header div,nav div,main,footer{max-width:var(--width);margin:auto;padding-left:32px;padding-right:32px}
+header div{padding-top:38px;padding-bottom:35px}
+header p{margin:0;color:#a6ebdc;font:600 13px/1.8 "Segoe UI",sans-serif;letter-spacing:1px}
+header p span{float:right}h1{font-size:clamp(26px,3.6vw,41px);letter-spacing:-.025em;line-height:1.4;margin:20px 0 16px}
+header .deck{font:15px/1.7 "Microsoft YaHei",sans-serif;color:#cee0ec;letter-spacing:0}
+nav{background:#fff;border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:3}
+nav div{display:flex;gap:25px;overflow-x:auto;white-space:nowrap}
+nav a{display:inline-block;text-decoration:none;padding:13px 0;font-weight:600;font-size:14px}
+main{padding-top:24px;padding-bottom:60px}p,li{max-width:58em}p{margin:0 0 18px}strong{color:#102c3f}
+h2,h3,figure,summary,th{color:var(--navy)}
+h2{font-size:25px;line-height:1.5;margin:54px 0 22px;padding-top:23px;border-top:1px solid #afc7ca}
+h3{font-size:19px;margin-top:32px}section{border-top:4px solid var(--teal);margin-top:54px}
+section h2{border:0;margin-top:0}section h3{margin:24px 0 12px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.quick a{background:var(--wash);border-top:3px solid var(--teal);padding:18px 20px;text-decoration:none;display:block;font-size:14px}
+.quick a:last-child{border-color:var(--rust);color:var(--rust)}
+.quick b{display:block;font-size:26px;line-height:1.5}.quick small{color:var(--quiet);font-size:14px}
+.scroll{overflow:auto;margin:20px 0 25px;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65;text-align:right;white-space:nowrap}
+td,th{padding:9px 11px;border-bottom:1px solid var(--rule)}
+th{border-top:2px solid var(--navy);border-bottom:1px solid #8ea5b0;background:var(--wash);font-weight:600}
+tr:nth-child(even){background:#f7fafb}td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:2px solid var(--navy)}
+tr:hover td{background:var(--tint)}td:has(a),td[style*="left"],th[style*="left"],section td{white-space:normal;text-align:left;min-width:130px}
+#s7~.scroll td,.text-table td{white-space:normal;text-align:left;min-width:150px}
+#s7~.scroll th,section th{text-align:left}td code{overflow-wrap:anywhere}
+pre{padding:18px 20px;overflow:auto;background:#f2f7fa;color:#12374e;border-left:3px solid #5ba999;line-height:1.7}
+code{font:14px/1.7 Consolas,monospace;color:#134a62}pre code{white-space:pre}
+figure{border:1px solid #ccdcdf;border-radius:12px;padding:24px 28px;margin:25px 0}
+figcaption{font-size:18px;font-weight:700;margin-bottom:10px}.note,#units{font-size:14px;color:var(--quiet);line-height:1.75}
+.note:last-child{margin:12px 0 0}
+.group{display:grid;grid-template-columns:130px 1fr;align-items:center;font-size:14px;margin-top:12px}
+.bars{display:flex;align-items:center;gap:12px;height:21px}
+.bars div{flex:1;background:var(--wash);height:10px;position:relative}
+.bars div:after,.track:after{content:"";position:absolute;height:100%;border-left:1px dashed #8396a4;left:50%;top:0}
+.bars i{display:block;height:100%}.first{background:#9aabba}.second{background:var(--teal)}.third{background:#385783}
+.note i{display:inline-block;width:11px;height:11px}.bars span{min-width:49px}
+.switch{display:flex;gap:14px;flex-wrap:wrap;padding:10px 0}
+label{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600}
+select{font:inherit;color:var(--teal);padding:6px 7px;background:white;border:1px solid #95b6bc;border-radius:5px}
+#units{margin:6px 0 16px}
+.range{display:grid;grid-template-columns:117px minmax(85px,1fr) 195px;gap:14px;align-items:center;line-height:2.3;font-size:14px}
+.range:nth-child(6){margin-top:10px;padding-top:9px;border-top:1px solid var(--rule)}
+.range b{font-weight:500}.range span{text-align:right}.range em{font-style:normal;font-weight:700}
+.track{background:var(--wash);position:relative;height:20px}
+.track i,.track strong{display:block;position:absolute;top:9px;background:#49748c;height:3px}
+.track strong{top:4px;height:12px;width:12px;transform:translateX(-50%);border-radius:20px;background:var(--teal);z-index:1}
+summary{cursor:pointer;padding:10px 14px;font-weight:600;background:var(--wash);border-radius:6px}
+details{margin:18px 0}details .note{margin:14px 0}details[open] .scroll{max-height:570px}
+details[open] th{position:sticky;top:0}
+.up{color:var(--teal)}.down{color:var(--rust)}footer{text-align:center;border-top:1px solid var(--rule);padding:20px}
+@media(max-width:720px){body{font-size:15px;line-height:1.8}header div,nav div,main,footer{padding-left:16px;padding-right:16px}nav div{gap:18px}header div{padding-block:22px}header p span{float:none;display:block}
+h2{font-size:21px;margin-top:36px}h3{font-size:17px}.quick{grid-template-columns:1fr;gap:8px}.quick a{padding:11px 13px}.quick b{font-size:22px}
+figure{padding:15px 12px}select{min-width:90px}.group{grid-template-columns:78px 1fr}.range{font-size:13px;grid-template-columns:auto 1fr;gap:2px;line-height:1.65;margin:8px 0}.range .track{grid-column:1/-1;grid-row:2}.range span{white-space:nowrap}
+code,table{font-size:13px}td,th{padding:8px}p,li{overflow-wrap:anywhere}ol,ul{padding-left:20px}}
+@media print{nav,.switch,footer{display:none}header{background:white;color:black;border-top:0}header div{padding-block:5px}header p,header .deck{color:black}main{padding-top:0}body{font-size:10pt;line-height:1.4}
+h1{font-size:21pt}h2{font-size:15pt}h2,h3,summary{break-after:avoid}figure,.quick,tr{break-inside:avoid}table,code,pre{font-size:7.3pt;white-space:normal}
+td,th{padding:3px}details[open] .scroll,.scroll{overflow:visible;max-height:none}a{color:inherit}*{print-color-adjust:exact}}
+</style></head><body id="top">
+<header><div><p>HYBRID　 / 　MULTIVARIATE TIME SERIES <span>2026.12.16</span></p>
+<h1>当单变量变化相近时，跨变量偏离还能区分异常吗？</h1><p class="deck">Time-G + Generic-S　 ·　 三个训练重复　 ·　 冻结结果的条件归因</p></div></header>
+<nav aria-label="报告章节"><div><a href="#top">摘要</a><a href="#s2">代理</a><a href="#s3">机制</a><a href="#s4">条件匹配</a><a href="#s5">完整检测</a><a href="#s7">决策依据</a><a href="#next">下一项改动</a><a href="#protocol">协议</a><a href="#data">复现</a></div></nav>
+<main>
+
+<p><strong>有条件地能。</strong> 在逐通道波形严格配平的错位任务上，统计关系证据有明确增量。在真实数据上，最稳定的线索集中在 SMD 的末点分量。即使匹配了六项边际动态统计，瞬时跳变仍有残差不平衡。把原分差拆开后，实际发送值在 SMD QUERY 有额外贡献，在 PSM 尚不能确认。现有结果不支持把全部区分力归给跨变量关系，更不能把窗口统计的收益写成神经网络学到了物理传播时间。</p>
+<p><strong>损失分两处。</strong> 原序与逆序的排序训练强烈奖励相邻残差差分，削弱了配平错位判别。真实检测的损失出现得更早。训练前等权相加已经拉低四域 AP，尤其会改变长事件和高分正常点之间的顺序。当前证据不支持优先修改五视图平均。</p>
+<p><strong>保留 Time-G + Generic-S 作一般检测器。</strong> 下一轮只检验单条边上实际发送值相对历史均值响应造成的额外偏离。先扣除接收端基准，再沿用原归约，直接与 Uniform 比较。只要没有超出基础检测器的实际价值，就不采用附加分。</p>
+<div class="quick"><a href="#s3">配平错位 · 系统 AUC<b>0.551 → 0.800</b><small>Time-G 加入等权关系证据</small></a><a href="#s4">SMD QUERY · 末点分差<b>+0.053</b><small>当前发送值的分配项</small></a><a href="#s5">PSM QUERY · 完整 AP<b>−0.165</b><small>训练后组合相对 Time-G</small></a></div>
+<h2 id="s1">一　比较对象和可用信息</h2>
+<p>一台接收传感器出现波动时，至少有两个合理解释。它自身进入了变化较大的工况，或者另一台传感器的变化在此时本应引起不同的响应。本研究先检验两类窗口的边际动态是否可比，再检查关系偏离能否把异常排在正常之前。最后才检查这种偏离进入原系统分数后的实际作用。</p>
+<p><strong>基础检测器 T。</strong> Time-G 沿用 MMA 的通道内遮挡编码、线性重构头、原生 patch 目标和评分组成。每个 192 点窗口有 12 个片段，每组互补视图各隐藏 6 片。严格过去项 p 使用同通道在 1、2、4、8、16、32 点之前的可见样本和可见性。通道内表示还能读取同一视图中其他合法位置。多滞后读取在过去预测尚未解释的可见残差上计算关系偏置，在原时间轴取合法发送片段，恢复表示幅度后共同重构。采用零阶时域坐标。每个窗末绝对重构偏离与共享嵌入余弦偏离按原公式合成，再平均通道和五组分数。</p>
+<p>第一阶段从正常源学习并选权得到 Z。第二阶段的 S 继续使用正常源和 Generic 等能高斯编辑辅助目标。U 在相同源曝光外再加无标签目标项。本文的 T 是 S。独立 Own-G 单独训练，同权 own 是同一模型关闭读取的函数干预，FrFT-G 是读取内部的匹配表示对照。此前三个训练重复中，Time-G 相对 Own-G 的 AP 在 PSM、SMD、SKAB 分别提高 0.05743、0.01585、0.01620。SWaT 增加 0.00155，其他三项有代价。FrFT-G 在 SMD 有部分 ROC 与范围指标收益，未形成一致 AP 增量。<a href="https://github.com/codexpker/Hybrid/blob/2ea0758e2d7a84ae7b93d412bf5d7d488be97934/docs/experiments/lag_masked/range_restoration/innovation_read/generic_structure/README.md">结构对照</a></p>
+<p><strong>附加证据。</strong> 原附加读出从每个视图的标准化原观测估计统计关系。前 160 点只用共同可见位置，在非自身发送变量与 {0,1,2,4,8,16,32} 点滞后中按 √(n−3) atanh(|ρ|) 选候选，至少 16 对且两侧可估。以收端末片隐藏的视图为准。回归只用前缀。末片真值只形成检测偏离。</p>
+<pre><code class="language-text">d = m · clip((x − a − b·sender) / sqrt(var_visible(x)·(1−ρ²) + 0.05²), −8, 8)
+F = ρ² · (|d_last|, Σ|d|/16, |Σd|/4, Σ m_t m_(t−1) |d_t−d_(t−1)|/15)
+f = mean_views F                 u = sqrt(mean_channels f²)    [分别对四项]
+R₀ = mean(u/q)                   R = (u/q) · softmax(θ)
+Uniform = T + κR₀                E-S = T + κR
+</code></pre>
+<p>m 是对齐发送样本的合法可见标志。q 取两源原序 FIT 的逐项 75 分位。κ 用初始源窗使 κR₀ 和 T 的四分位距相同。Uniform 在任何读出训练前就可以计算。E-S 只学四个共享 logit，三个相对自由度。E-U 对同一头加入混合目标原序与逆序。选边、滞后、神经注意力和重构从始至终固定。输出中的 Relation 指 R 单读，与历史完整轨迹交换的 Relation 训练目标分开。<a href="https://github.com/codexpker/Hybrid/blob/2ea0758e2d7a84ae7b93d412bf5d7d488be97934/docs/experiments/lag_masked/range_restoration/innovation_read/relation_evidence/METHOD.md">精确定义</a></p>
+<h2 id="s2">二　四个分量为何给出不同答案</h2>
+<p>正负方向都保留。每格依次为<strong>原尺度平均分差 / 同对胜率 / 合并 ROC-AUC</strong>。代理用逆序减原序。时滞在同背景算 (EL+LE−EE−LL)/2，再用错位两格和协调两格计算 AUC。真实比较用事件等权，SMD 再按设备等权。不同分量单位不同。平手半胜，合并 AUC 允许跨背景或跨事件比较。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>系统分量</th>
+<th style="text-align:right">独立 HAI 逆序代理</th>
+<th style="text-align:right">配平时滞</th>
+<th style="text-align:right">PSM 公共匹配</th>
+<th style="text-align:right">SMD 公共匹配</th>
+<th style="text-align:right">PSM QUERY 匹配</th>
+<th style="text-align:right">SMD QUERY 匹配</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>末点绝对值</td>
+<td style="text-align:right">+.324 / .980 / .780</td>
+<td style="text-align:right">+.680 / .996 / .852</td>
+<td style="text-align:right">+.165 / .682 / .631</td>
+<td style="text-align:right">+.160 / .655 / .651</td>
+<td style="text-align:right">+.175 / .687 / .633</td>
+<td style="text-align:right">+.134 / .627 / .627</td>
+</tr>
+<tr>
+<td>平均绝对值</td>
+<td style="text-align:right">+.218 / 1.000 / .716</td>
+<td style="text-align:right">+.347 / .994 / .846</td>
+<td style="text-align:right">+.016 / .585 / .532</td>
+<td style="text-align:right">−.002 / .524 / .523</td>
+<td style="text-align:right">+.004 / .573 / .530</td>
+<td style="text-align:right">−.012 / .519 / .530</td>
+</tr>
+<tr>
+<td>有符号和幅值</td>
+<td style="text-align:right">−.059 / .188 / .483</td>
+<td style="text-align:right">+.618 / .994 / .807</td>
+<td style="text-align:right">+.032 / .589 / .523</td>
+<td style="text-align:right">−.039 / .515 / .513</td>
+<td style="text-align:right">−.034 / .570 / .517</td>
+<td style="text-align:right">−.063 / .525 / .520</td>
+</tr>
+<tr>
+<td>相邻差分</td>
+<td style="text-align:right">+.389 / 1.000 / .998</td>
+<td style="text-align:right">+.064 / .991 / .693</td>
+<td style="text-align:right">+.029 / .550 / .534</td>
+<td style="text-align:right">+.009 / .539 / .538</td>
+<td style="text-align:right">+.033 / .508 / .535</td>
+<td style="text-align:right">+.006 / .528 / .541</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="tables/directions.csv">方向矩阵</a> · <a href="tables/proxy.csv">两个源与两组混合曝光</a> · <a href="tables/proxy_scale.csv">标尺与梯度</a></p>
+<p>逆序在同一视图内保留可见位置和发送值多重集，改变它与接收轨迹的逐点配合。各接收端的改动未必对应同一个全局多变量窗口。TEP、HAI 的 FIT 差分 AUC 分别约 1.0000、0.9955，PSM、SMD 的已有混合曝光约 0.9780、0.9782。后两项只表明逆序仍可识别。独立 HAI 的 510 个正常窗未用于梯度更新，同时承担冻结阈值校准。</p>
+<p><strong>为何差分得到几乎全部权重。</strong> 设 δ=(u逆−u原)/q，w=softmax(θ)，h=w·δ。旧损失 softplus(−h) 对第 j 个 logit 的导数为 −sigmoid(−h) wⱼ(δⱼ−h)。按原等源曝光，在等权初态四项导数均值依次为 +0.0202、+0.0241、+0.0560、−0.1003。梯度下降只直接抬高最后一项。HAI 留出上，末点与差分的原分差为 0.324 和 0.389，除以 q 后变为 0.275 和 1.271。三个训练重复最终给差分约 99.9986% 权重。单个分量除以正常数不改自身 AUC，尺度却进入组合和梯度。没有另训未缩放模型，不能单独估计 q 的因果效果。</p>
+<p><strong>逆序对累积量的盲点。</strong> 固定候选、截距和支持后，未截断残差和为 (Σmx−aΣm−bΣm·sender)/D。逆序只在可见位置内置换，三项和不变。HAI 留出 78,285 个有效视图与接收端组合中，未截断最大差为 4.66×10⁻¹⁰。17,414 个至少一侧发生截断，9,523 个和幅值改变，未截断组没有超过 10⁻⁹ 的改变。逐点截断即可解释这里的偏离。这个代理容易奖励局部错配，却没有为持续同向偏离提供同等学习信号。<a href="tables/holdout_identity.csv">截断核对</a></p>
+<h2 id="s3">三　配平响应与八点弱变化</h2>
+<p>EE 和 LL 是协调变化，EL 和 LE 是相对错位。每个背景四格的单变量轨迹多重集配平。三批各 96 个背景，滞后 4、8、16 点，创新噪声标准差 0.04 或 0.4。所有系统读出都不知道接收位置、生成映射或真实滞后。已知接收端仅用于局部诊断。以下为复用的同背景比较，六个条件和各批等权。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>分数</th>
+<th style="text-align:right">时滞局部 AUC</th>
+<th style="text-align:right">时滞系统 AUC</th>
+<th style="text-align:right">低噪声系统</th>
+<th style="text-align:right">高噪声系统</th>
+<th style="text-align:right">0.35σ×8 局部</th>
+<th style="text-align:right">0.35σ×8 系统</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time-G</td>
+<td style="text-align:right">.6615</td>
+<td style="text-align:right">.5506</td>
+<td style="text-align:right">.5605</td>
+<td style="text-align:right">.5407</td>
+<td style="text-align:right">.5048</td>
+<td style="text-align:right">.5014</td>
+</tr>
+<tr>
+<td>等权关系 R₀</td>
+<td style="text-align:right">.8437</td>
+<td style="text-align:right">.8091</td>
+<td style="text-align:right">.9814</td>
+<td style="text-align:right">.6369</td>
+<td style="text-align:right">.5124</td>
+<td style="text-align:right">.5069</td>
+</tr>
+<tr>
+<td>等权组合 Uniform</td>
+<td style="text-align:right">.8574</td>
+<td style="text-align:right">.7996</td>
+<td style="text-align:right">.9720</td>
+<td style="text-align:right">.6272</td>
+<td style="text-align:right">.5144</td>
+<td style="text-align:right">.5059</td>
+</tr>
+<tr>
+<td>训练后关系 R</td>
+<td style="text-align:right">.7420</td>
+<td style="text-align:right">.6929</td>
+<td style="text-align:right">.8538</td>
+<td style="text-align:right">.5319</td>
+<td style="text-align:right">.5010</td>
+<td style="text-align:right">.5005</td>
+</tr>
+<tr>
+<td>训练后组合 E-S</td>
+<td style="text-align:right">.7663</td>
+<td style="text-align:right">.6983</td>
+<td style="text-align:right">.8552</td>
+<td style="text-align:right">.5414</td>
+<td style="text-align:right">.5022</td>
+<td style="text-align:right">.5009</td>
+</tr>
+</tbody>
+</table></div>
+<figure><figcaption>同一关系分量的三个读出位置</figcaption><p class="note">配平时滞 AUC　<i class="first"></i> 逐视图均值　<i class="second"></i> 已知接收端　<i class="third"></i> 全通道系统</p><div class="group"><b>末点绝对值</b><div><div class="bars"><div><i class="first" style="width:61.55400%"></i></div><span>0.616</span></div><div class="bars"><div><i class="second" style="width:89.72937%"></i></div><span>0.897</span></div><div class="bars"><div><i class="third" style="width:85.20606%"></i></div><span>0.852</span></div></div></div><div class="group"><b>平均绝对值</b><div><div class="bars"><div><i class="first" style="width:66.24189%"></i></div><span>0.662</span></div><div class="bars"><div><i class="second" style="width:88.38403%"></i></div><span>0.884</span></div><div class="bars"><div><i class="third" style="width:84.57453%"></i></div><span>0.846</span></div></div></div><div class="group"><b>有符号和幅值</b><div><div class="bars"><div><i class="first" style="width:64.25064%"></i></div><span>0.643</span></div><div class="bars"><div><i class="second" style="width:83.97247%"></i></div><span>0.840</span></div><div class="bars"><div><i class="third" style="width:80.70852%"></i></div><span>0.807</span></div></div></div><div class="group"><b>相邻差分</b><div><div class="bars"><div><i class="first" style="width:60.91073%"></i></div><span>0.609</span></div><div class="bars"><div><i class="second" style="width:74.20127%"></i></div><span>0.742</span></div><div class="bars"><div><i class="third" style="width:69.28560%"></i></div><span>0.693</span></div></div></div><p class="note">横轴 0–1，竖线为 0.5。每个遮挡在同一批背景上评价。</p></figure>
+<p>在配平时滞上，Uniform 比 T 的系统 AUC 高 <strong>0.2490</strong>，配对背景区间 [+0.2422,+0.2551]。E-S 相对 Uniform 下降 <strong>0.1013</strong> [−0.1068,−0.0942]。分量取舍在已知接收端就出现了。末点的单视图平均、五视图局部、系统 AUC 为 .6155 → .8973 → .8521，差分为 .6091 → .7420 → .6929。五视图有明显收益，通道归约损失了一部分，无法解释训练后方向偏移的全部。关系头的提升来自当前窗口的统计信息，无需获得生成关系。使用相同可见输入不意味着两种计算提取了相同信息。</p>
+<p>真实对应发送端末点在 0–2 组可见时，Uniform 系统 AUC 为 .7655，在 3–5 组为 .8402。按滞后 4、8、16 点分别为 .8113、.8186、.7689。两个方向 EL 对 EE、LE 对 LL，T 为 .6320、.4670，Uniform 为 .8243、.7732。它支持特定生成过程的相对错位区分，不能将某个统计候选解释为已恢复因果传播时间。<a href="tables/visibility.csv">可见性</a> · <a href="tables/mechanism_groups.csv">方向及分层</a> · <a href="tables/mechanism_strata.csv">全部批次</a></p>
+<p><strong>微弱变化仍未解决。</strong> 六层各 1,024 个背景，末 8 点施加 ±0.35σ，方向等权。四分量中有符号和幅值保留了一些信号，单视图、五视图局部、系统依次为 .5250、.5577、.5316。差分局部已只有 .5010。T 的正向和负向系统 AUC 分别为 .5017、.5011。把同背景正负两个编辑先平均，再与原背景相减，T 有约 96.2% 的差为正，分方向的胜率却只有 55.0% 和 50.4%。对称编辑可使绝对误差的平均值微升，跨背景分布仍高度重叠。不能用同对方向、强度更大的任务或时滞结果替代这项检测。</p>
+<p><a href="tables/mechanism.csv">局部与系统</a> · <a href="tables/mechanism_auc_contrasts.csv">配对区间</a> · <a href="https://github.com/codexpker/Hybrid/blob/2ea0758e2d7a84ae7b93d412bf5d7d488be97934/docs/experiments/lag_masked/range_restoration/innovation_read/relation_evidence/controlled.csv">机制原结果</a></p>
+<h2 id="s4">四　同一设备内，边际变化相近的事件还能被区分吗？</h2>
+<p>固定同一记录和评价面板。用前后两片均值差的绝对值中位数和 90 分位、相对背景波动的变化 90 分位、末 32 点一阶差分均方根的 90 分位、前 160 点波动的 90 分位，以及变化超过自身背景波动的通道比例匹配。距离不包含模型分、跨通道相关、相位、候选滞后或待检分量。最近正常窗须全 192 点正常且与病例足迹不重叠。所有种子复用一份计划。完整规则在查看配对结果前已<a href="https://github.com/codexpker/Hybrid/commit/39572634be6067e58b2411de97b142a81969b306">单独锁定</a>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>主宽度 0.50</th>
+<th style="text-align:right">支持设备</th>
+<th style="text-align:right">有对照的事件</th>
+<th style="text-align:right">有对照的异常末点</th>
+<th style="text-align:right">六项最大绝对均值差，匹配前 → 后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PSM 公共</td>
+<td style="text-align:right">1/1</td>
+<td style="text-align:right">51/71</td>
+<td style="text-align:right">17,896/24,287</td>
+<td style="text-align:right">1.084 → .038</td>
+</tr>
+<tr>
+<td>PSM QUERY</td>
+<td style="text-align:right">1/1</td>
+<td style="text-align:right">36/50</td>
+<td style="text-align:right">12,555/17,320</td>
+<td style="text-align:right">1.162 → .052</td>
+</tr>
+<tr>
+<td>SMD 公共</td>
+<td style="text-align:right">28/28</td>
+<td style="text-align:right">217/322</td>
+<td style="text-align:right">9,659/29,353</td>
+<td style="text-align:right">1.114 → .031</td>
+</tr>
+<tr>
+<td>SMD QUERY</td>
+<td style="text-align:right">28/28</td>
+<td style="text-align:right">153/226</td>
+<td style="text-align:right">6,156/22,355</td>
+<td style="text-align:right">1.207 → .036</td>
+</tr>
+</tbody>
+</table></div>
+<p>最后一列比较同一批有支持病例相对全正常池和相对匹配对照的差异，单位为各设备原正常分位宽度折算的距离。设备均值可能抵消，单机残余不平衡见<a href="tables/balance.csv">逐项平衡表</a>。未匹配点不补零，仍参与完整评价。PSM QUERY 的 14 个未匹配事件和 SMD 所有事件均在<a href="tables/event_support.csv">覆盖清单</a>。</p>
+<p>正常对照允许复用。PSM QUERY 的 12,555 对来自 8,819 个不同正常末点，单点最多复用 14 次。SMD QUERY 的 6,156 对来自 3,819 个正常末点，单点最多复用 16 次。复用带来的相关性进入时间块重抽样。</p>
+<p>下表为<strong>事件等权的同对胜率</strong>，区间只在末点列展示。每个事件内的匹配点等权，每台机器先单算，再等权平均。真实接收通道未知。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>主匹配</th>
+<th style="text-align:right">末点 [95% 区间]</th>
+<th style="text-align:right">差分</th>
+<th style="text-align:right">R₀</th>
+<th style="text-align:right">R</th>
+<th style="text-align:right">T</th>
+<th style="text-align:right">Uniform</th>
+<th style="text-align:right">E-S</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PSM 公共</td>
+<td style="text-align:right">.682 [.524,.806]</td>
+<td style="text-align:right">.550</td>
+<td style="text-align:right">.619</td>
+<td style="text-align:right">.550</td>
+<td style="text-align:right">.649</td>
+<td style="text-align:right">.705</td>
+<td style="text-align:right">.603</td>
+</tr>
+<tr>
+<td>PSM QUERY</td>
+<td style="text-align:right">.687 [.494,.818]</td>
+<td style="text-align:right">.508</td>
+<td style="text-align:right">.639</td>
+<td style="text-align:right">.508</td>
+<td style="text-align:right">.661</td>
+<td style="text-align:right">.701</td>
+<td style="text-align:right">.612</td>
+</tr>
+<tr>
+<td>SMD 公共</td>
+<td style="text-align:right">.655 [.603,.703]</td>
+<td style="text-align:right">.539</td>
+<td style="text-align:right">.569</td>
+<td style="text-align:right">.539</td>
+<td style="text-align:right">.674</td>
+<td style="text-align:right">.666</td>
+<td style="text-align:right">.632</td>
+</tr>
+<tr>
+<td>SMD QUERY</td>
+<td style="text-align:right">.627 [.579,.677]</td>
+<td style="text-align:right">.528</td>
+<td style="text-align:right">.577</td>
+<td style="text-align:right">.528</td>
+<td style="text-align:right">.654</td>
+<td style="text-align:right">.663</td>
+<td style="text-align:right">.654</td>
+</tr>
+</tbody>
+</table></div>
+<figure id="explorer">
+<figcaption>查看匹配后的异常区分</figcaption>
+<div class="switch">
+<label>记录<select id="domain"><option>SMD</option><option>PSM</option></select></label>
+<label>面板<select id="panel"><option value="query">QUERY</option><option value="public">公共</option></select></label>
+<label>宽度<select id="width"><option value=".5">主匹配 0.50</option><option value=".25">敏感性 0.25</option></select></label>
+<label>统计量<select id="quantity"><option value="win">同对胜率</option><option value="auc">合并 AUC</option></select></label>
+</div><div aria-live="polite" id="units"></div>
+<div id="forest"></div><p class="note">线段为 95% 描述区间，虚线为 0.5。横轴 0–1。详细分差与样本量见区间表。</p>
+<details id="machines"><summary>查看全部 28 台设备的匹配结果与原完整 AP</summary>
+<p class="note">改变宽度不会改变完整 AP。无支持记为“缺”，区间过稀的设备仍保留点估计。最后两列均为训练后组合减 Time-G。</p>
+<div class="scroll"><table><thead><tr><th>设备</th><th>有支持事件</th><th>匹配点</th><th>末点胜率</th><th>差分胜率</th><th>Δ胜率</th><th>Δ完整 AP</th></tr></thead><tbody id="machinebody"></tbody></table></div></details>
+<noscript>请用上方主表和下方 CSV 查阅固定数值。</noscript></figure>
+<p>SMD 公共和 QUERY 的末点胜率分别在 23/28、20/28 台超过一半。末点胜率相对 .5 的设备中位差分别为 +.167、+.151，前三台占正差总和的 24.8%、29.8%。其合并 AUC 分别为 .651 [.602,.692] 和 .627 [.581,.670]，相对差分高 .113 [.051,.164] 和 .086 [.025,.142]。PSM QUERY 的末点合并 AUC 为 .633 [.404,.785]，证据更不确定。SMD QUERY 同名通道逐视图的末点胜率为 .509，先平均五视图为 .523，通道 RMS 后为 .627。三个统计量的比较对象逐步从随机通道转向整个窗口，不能当作已知故障变量的恢复率。</p>
+<p><strong>更紧的匹配减少了支持。</strong> 唯一预定敏感性宽度 0.25 下，末点合并 AUC 在 PSM 公共和 QUERY 为 .559 和 .558，只剩 37/71、27/50 个事件。SMD 公共为 .622，27 台有支持，machine-2-8 缺失。QUERY 为 .564，26 台有支持，machine-2-8、machine-3-1 缺失。宽度变化同时改变了受支持的事件，不能把差额全归于控制变严格。完整评价始终保留全部设备。<a href="tables/matched.csv">配对汇总</a> · <a href="tables/cluster.csv">区间</a> · <a href="tables/SMD.csv">逐设备</a></p>
+<h3>末点分差有多少与当前发送值有关？</h3>
+<p>六项匹配描述一个局部时间段的动态分布。<strong>它们不保证孤立末点也可比。</strong> 事后检查显示，末点一步跳变绝对值的通道 90 分位，在 PSM、SMD QUERY 仍相差 +1.490、+1.069 个正常距离单位。这里没有把新变量加入匹配，也没有调整宽度。这是解释末点优势时必须保留的混杂因素。</p>
+<p>为判断是否含有超出这一因素的线索，在原匹配对上做了一个分差恒等式。固定已选边、ρ、可见支持和条件尺度。把发送值代入它在共同可见前缀内的均值，此时带截距拟合给出的预测等于接收端在相同位置的均值。记原末点分量在五视图平均后为 f，取均值响应时的相应量为 a，发送偏移项为 b=f−a。a 仍含选边和关系标尺，不能解释为纯自身历史。令 + 和 − 分别指病例和匹配正常，C 为通道数。使用平方差恒等式进行对称分配。</p>
+<pre><code class="language-text">h_i = (f_i⁺ + f_i⁻) / [C · (u⁺ + u⁻)]        两个范数均为零时取零
+u⁺ − u⁻ = Σ h_i (a_i⁺ − a_i⁻) + Σ h_i (b_i⁺ − b_i⁻)
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>主匹配</th>
+<th style="text-align:right">原末点分差</th>
+<th style="text-align:right">共同可见均值锚点项</th>
+<th style="text-align:right">发送偏移项 [95% 区间]</th>
+<th style="text-align:right">病例侧偏移</th>
+<th style="text-align:right">正常侧偏移</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PSM 公共</td>
+<td style="text-align:right">+.1647</td>
+<td style="text-align:right">+.1414</td>
+<td style="text-align:right">+.0233 [−.1148,+.1691]</td>
+<td style="text-align:right">−.1442</td>
+<td style="text-align:right">−.1676</td>
+</tr>
+<tr>
+<td>PSM QUERY</td>
+<td style="text-align:right">+.1755</td>
+<td style="text-align:right">+.1684</td>
+<td style="text-align:right">+.0071 [−.1584,+.1396]</td>
+<td style="text-align:right">−.1335</td>
+<td style="text-align:right">−.1406</td>
+</tr>
+<tr>
+<td>SMD 公共</td>
+<td style="text-align:right">+.1603</td>
+<td style="text-align:right">+.1390</td>
+<td style="text-align:right">+.0213 [−.0169,+.0623]</td>
+<td style="text-align:right">−.3341</td>
+<td style="text-align:right">−.3554</td>
+</tr>
+<tr>
+<td>SMD QUERY</td>
+<td style="text-align:right">+.1339</td>
+<td style="text-align:right">+.0808</td>
+<td style="text-align:right">+.0531 [+.0168,+.0898]</td>
+<td style="text-align:right">−.3190</td>
+<td style="text-align:right">−.3721</td>
+</tr>
+</tbody>
+</table></div>
+<p>在 SMD QUERY，实际发送值平均减小了两侧的偏离，正常侧减得更多。发送偏移项在 18/28 台为正，设备中位数 +.0504。公共面板为 14/28 台，中位数 −.0014。PSM 的两侧更接近。该恒等式只分配<strong>原始分差</strong>，没有独立识别因果影响，也不分配 AP。真实条件信息的可信范围因此比末点 AUC 直接暗示的范围窄。<a href="tables/endpoint_units.csv">逐机分解</a> · <a href="tables/endpoint.csv">额外平衡检查</a></p>
+<h2 id="s5">五　为什么加入关系分后，完整检测仍然下降？</h2>
+<p>下表保持原始评价比例，公共与隔离 QUERY 分开。T 是 Time-G + Generic-S。SWaT 和 SKAB 只复用旧银行，SKAB 先在同文件内归并连续段再平均文件。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>面板</th>
+<th style="text-align:right">T AP</th>
+<th style="text-align:right">Uniform AP</th>
+<th style="text-align:right">E-S AP</th>
+<th style="text-align:right">E-S − T</th>
+<th style="text-align:right">T → E-S 经验 TPR@5% FPR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PSM 公共</td>
+<td style="text-align:right">.48856</td>
+<td style="text-align:right">.31065</td>
+<td style="text-align:right">.33499</td>
+<td style="text-align:right">−.15357</td>
+<td style="text-align:right">.230 → .085</td>
+</tr>
+<tr>
+<td>SWaT 公共</td>
+<td style="text-align:right">.71710</td>
+<td style="text-align:right">.57891</td>
+<td style="text-align:right">.69740</td>
+<td style="text-align:right">−.01970</td>
+<td style="text-align:right">.661 → .628</td>
+</tr>
+<tr>
+<td>SMD 公共</td>
+<td style="text-align:right">.48757</td>
+<td style="text-align:right">.45015</td>
+<td style="text-align:right">.42855</td>
+<td style="text-align:right">−.05902</td>
+<td style="text-align:right">.583 → .532</td>
+</tr>
+<tr>
+<td>SKAB 公共</td>
+<td style="text-align:right">.65839</td>
+<td style="text-align:right">.61849</td>
+<td style="text-align:right">.57549</td>
+<td style="text-align:right">−.08290</td>
+<td style="text-align:right">.308 → .236</td>
+</tr>
+<tr>
+<td>PSM QUERY</td>
+<td style="text-align:right">.49863</td>
+<td style="text-align:right">.30494</td>
+<td style="text-align:right">.33314</td>
+<td style="text-align:right">−.16549</td>
+<td style="text-align:right">.236 → .086</td>
+</tr>
+<tr>
+<td>SMD QUERY</td>
+<td style="text-align:right">.53487</td>
+<td style="text-align:right">.51044</td>
+<td style="text-align:right">.48355</td>
+<td style="text-align:right">−.05132</td>
+<td style="text-align:right">.602 → .553</td>
+</tr>
+</tbody>
+</table></div>
+<details><summary>展开原评价范围的四指标与工作点</summary><div class="scroll"><table><thead><tr><th>数据</th><th>面板</th><th>读出</th><th>AP</th><th>ROC-AUC</th><th>VUS-PR</th><th>VUS-ROC</th><th>TPR@5%</th><th>源阈值 FPR</th><th>源阈值 TPR</th></tr></thead><tbody><tr><td>PSM</td><td>public</td><td>训练后组合</td><td>0.3350</td><td>0.5608</td><td>0.3813</td><td>0.6063</td><td>0.0850</td><td>0.7275</td><td>0.7936</td></tr><tr><td>PSM</td><td>public</td><td>训练后关系</td><td>0.3087</td><td>0.5265</td><td>0.3521</td><td>0.5706</td><td>0.0689</td><td>0.7190</td><td>0.7483</td></tr><tr><td>PSM</td><td>public</td><td>Time-G</td><td>0.4886</td><td>0.6597</td><td>0.5322</td><td>0.7012</td><td>0.2304</td><td>0.2385</td><td>0.4931</td></tr><tr><td>PSM</td><td>public</td><td>等权组合</td><td>0.3106</td><td>0.5160</td><td>0.3540</td><td>0.5692</td><td>0.0868</td><td>0.0373</td><td>0.0690</td></tr><tr><td>PSM</td><td>query</td><td>训练后组合</td><td>0.3331</td><td>0.5780</td><td>0.3785</td><td>0.6246</td><td>0.0858</td><td>0.7258</td><td>0.8094</td></tr><tr><td>PSM</td><td>query</td><td>E-U</td><td>0.3331</td><td>0.5780</td><td>0.3785</td><td>0.6246</td><td>0.0858</td><td>0.7258</td><td>0.8094</td></tr><tr><td>PSM</td><td>query</td><td>E-Z</td><td>0.3332</td><td>0.5780</td><td>0.3785</td><td>0.6246</td><td>0.0858</td><td>0.7221</td><td>0.8062</td></tr><tr><td>PSM</td><td>query</td><td>训练后关系</td><td>0.3069</td><td>0.5381</td><td>0.3488</td><td>0.5849</td><td>0.0734</td><td>0.7123</td><td>0.7524</td></tr><tr><td>PSM</td><td>query</td><td>Time-G</td><td>0.4986</td><td>0.7022</td><td>0.5463</td><td>0.7422</td><td>0.2365</td><td>0.2679</td><td>0.5806</td></tr><tr><td>PSM</td><td>query</td><td>等权组合</td><td>0.3049</td><td>0.5355</td><td>0.3432</td><td>0.5844</td><td>0.0895</td><td>0.0370</td><td>0.0699</td></tr><tr><td>SKAB</td><td>public</td><td>训练后组合</td><td>0.5755</td><td>0.6327</td><td>0.6104</td><td>0.6765</td><td>0.2360</td><td>0.9761</td><td>0.9887</td></tr><tr><td>SKAB</td><td>public</td><td>训练后关系</td><td>0.4450</td><td>0.4906</td><td>0.4830</td><td>0.5451</td><td>0.0814</td><td>0.2387</td><td>0.2236</td></tr><tr><td>SKAB</td><td>public</td><td>Time-G</td><td>0.6584</td><td>0.7250</td><td>0.6902</td><td>0.7606</td><td>0.3080</td><td>1.0000</td><td>1.0000</td></tr><tr><td>SKAB</td><td>public</td><td>等权组合</td><td>0.6185</td><td>0.6714</td><td>0.6498</td><td>0.7095</td><td>0.2867</td><td>0.7672</td><td>0.8983</td></tr><tr><td>SMD</td><td>public</td><td>训练后组合</td><td>0.4285</td><td>0.8499</td><td>0.4389</td><td>0.8992</td><td>0.5316</td><td>0.4855</td><td>0.8764</td></tr><tr><td>SMD</td><td>public</td><td>训练后关系</td><td>0.1791</td><td>0.7143</td><td>0.1839</td><td>0.7911</td><td>0.2739</td><td>0.3170</td><td>0.6218</td></tr><tr><td>SMD</td><td>public</td><td>Time-G</td><td>0.4876</td><td>0.8681</td><td>0.5320</td><td>0.9159</td><td>0.5827</td><td>0.6124</td><td>0.9306</td></tr><tr><td>SMD</td><td>public</td><td>等权组合</td><td>0.4501</td><td>0.8495</td><td>0.4751</td><td>0.8997</td><td>0.5388</td><td>0.1190</td><td>0.5568</td></tr><tr><td>SMD</td><td>query</td><td>训练后组合</td><td>0.4835</td><td>0.8528</td><td>0.4959</td><td>0.9047</td><td>0.5534</td><td>0.5113</td><td>0.9095</td></tr><tr><td>SMD</td><td>query</td><td>E-U</td><td>0.4835</td><td>0.8528</td><td>0.4959</td><td>0.9047</td><td>0.5534</td><td>0.5113</td><td>0.9095</td></tr><tr><td>SMD</td><td>query</td><td>E-Z</td><td>0.4839</td><td>0.8530</td><td>0.4964</td><td>0.9048</td><td>0.5539</td><td>0.5093</td><td>0.9089</td></tr><tr><td>SMD</td><td>query</td><td>训练后关系</td><td>0.2226</td><td>0.7323</td><td>0.2251</td><td>0.8133</td><td>0.3054</td><td>0.3167</td><td>0.6501</td></tr><tr><td>SMD</td><td>query</td><td>Time-G</td><td>0.5349</td><td>0.8706</td><td>0.5715</td><td>0.9182</td><td>0.6015</td><td>0.6517</td><td>0.9475</td></tr><tr><td>SMD</td><td>query</td><td>等权组合</td><td>0.5104</td><td>0.8573</td><td>0.5315</td><td>0.9065</td><td>0.5664</td><td>0.1485</td><td>0.6106</td></tr><tr><td>SWaT</td><td>public</td><td>训练后组合</td><td>0.6974</td><td>0.8198</td><td>0.6656</td><td>0.8252</td><td>0.6282</td><td>0.0143</td><td>0.5997</td></tr><tr><td>SWaT</td><td>public</td><td>训练后关系</td><td>0.0772</td><td>0.2382</td><td>0.0806</td><td>0.2518</td><td>0.0220</td><td>0.0084</td><td>0.0037</td></tr><tr><td>SWaT</td><td>public</td><td>Time-G</td><td>0.7171</td><td>0.8135</td><td>0.5347</td><td>0.7227</td><td>0.6614</td><td>0.5435</td><td>0.8375</td></tr><tr><td>SWaT</td><td>public</td><td>等权组合</td><td>0.5789</td><td>0.8166</td><td>0.5412</td><td>0.8105</td><td>0.6241</td><td>0.0652</td><td>0.6331</td></tr></tbody></table></div></details>
+<p><strong>分数尺度和排序。</strong> κ 按源 FIT 等权关系项确定，训练后沿用。PSM 公共端点阴性上的 IQR 为 T .1103、κR₀ .6299、κR .6990。完整正常窗口的 99 分位依次为 .591、3.524、4.636。HAI 校准窗的 κR 99 分位为 2.542。即使正常，关系分也常能改变排序。SMD 公共端点阴性上的 IQR 为 .9542、.6220、.7301。SMD 同样损失 AP，说明单一尺度比解释不完。</p>
+<p>对每一对，组合分差精确等于 ΔT+κΔR。在 T 排对时，若 κΔR 小于 −ΔT，组合就会排错。三次训练重复的事件等权平均，PSM QUERY 中 E-S 挽回 13.72%、损失 18.58%，净变化 −4.85 个百分点，区间约 [−21.1,+10.8]。SMD QUERY 挽回 11.54%、损失 11.51%，净变化 +0.03 个百分点 [−4.4,+4.1]。逐机 9 胜、2 平、17 负。三次训练重复下，PSM QUERY 的胜率变化范围为 −.0631 到 −.0382，样本标准差 .0130。SMD QUERY 为 −.0086 到 +.0091，标准差 .0089。<strong>等权关系分有条件信息，也未形成稳定的额外排序收益。</strong> <a href="tables/contrasts.csv">全部配对</a></p>
+<p><strong>事件持续时间改变结论。</strong> PSM QUERY 的 Uniform 同对胜率比 T 高 .040，改按匹配点等权却低 .176。按未筛选全轴，E-S 的事件等权百分秩变化为 −.0105，逐点为 −.1242。对每个阳性端点取其分数处的精确率，并列端点一起纳入，AP 就是这些精确率的平均。下表的 AP 项是每个事件内精确率变化之和除以全部阳性点数，沿用完整面板。它不同于事件自己的 AP，也不同于按模块分配的收益。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>预先规定的 PSM QUERY 案例 [起,止)</th>
+<th style="text-align:right">配对数 / 时长</th>
+<th style="text-align:right">T 胜率</th>
+<th style="text-align:right">Uniform 胜率</th>
+<th style="text-align:right">E-S 胜率</th>
+<th style="text-align:right">全轴正常百分秩变化</th>
+<th style="text-align:right">全轴 AP 项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>改善最多 [78365,78764)</td>
+<td style="text-align:right">386 / 399</td>
+<td style="text-align:right">.330</td>
+<td style="text-align:right">.384</td>
+<td style="text-align:right">.441</td>
+<td style="text-align:right">+.0848</td>
+<td style="text-align:right">−.00057</td>
+</tr>
+<tr>
+<td>损失最多 [53307,54120)</td>
+<td style="text-align:right">409 / 813</td>
+<td style="text-align:right">.866</td>
+<td style="text-align:right">.597</td>
+<td style="text-align:right">.440</td>
+<td style="text-align:right">−.3389</td>
+<td style="text-align:right">−.01273</td>
+</tr>
+<tr>
+<td>最长 [60023,64875)</td>
+<td style="text-align:right">4141 / 4852</td>
+<td style="text-align:right">.943</td>
+<td style="text-align:right">.571</td>
+<td style="text-align:right">.620</td>
+<td style="text-align:right">−.2844</td>
+<td style="text-align:right">−.08540</td>
+</tr>
+</tbody>
+</table></div>
+<details><summary>按时间查阅 PSM QUERY 的全部 50 个事件</summary><div class="scroll"><table><thead><tr><th>起点</th><th>终点不含</th><th>支持比例</th><th>T 百分秩</th><th>E-S 百分秩</th><th>秩变化</th><th>AP 项</th></tr></thead><tbody><tr><td>23115</td><td>26852</td><td>43.9%</td><td>0.496</td><td>0.548</td><td>+0.0523</td><td>-0.01549</td></tr><tr><td>26853</td><td>26860</td><td>0.0%</td><td>0.651</td><td>0.678</td><td>+0.0273</td><td>-0.00004</td></tr><tr><td>29660</td><td>29663</td><td>33.3%</td><td>0.690</td><td>0.751</td><td>+0.0609</td><td>-0.00004</td></tr><tr><td>29681</td><td>29691</td><td>0.0%</td><td>0.869</td><td>0.887</td><td>+0.0175</td><td>-0.00006</td></tr><tr><td>30149</td><td>30150</td><td>100.0%</td><td>1.000</td><td>0.967</td><td>-0.0333</td><td>-0.00003</td></tr><tr><td>30155</td><td>30166</td><td>0.0%</td><td>0.850</td><td>0.983</td><td>+0.1328</td><td>-0.00003</td></tr><tr><td>32008</td><td>32009</td><td>100.0%</td><td>1.000</td><td>0.938</td><td>-0.0615</td><td>-0.00003</td></tr><tr><td>32502</td><td>32507</td><td>40.0%</td><td>0.563</td><td>0.931</td><td>+0.3674</td><td>+0.00002</td></tr><tr><td>32519</td><td>32549</td><td>0.0%</td><td>0.964</td><td>1.000</td><td>+0.0359</td><td>+0.00026</td></tr><tr><td>33884</td><td>33899</td><td>20.0%</td><td>0.981</td><td>0.994</td><td>+0.0127</td><td>-0.00010</td></tr><tr><td>33919</td><td>33920</td><td>0.0%</td><td>1.000</td><td>0.992</td><td>-0.0079</td><td>-0.00002</td></tr><tr><td>33967</td><td>33970</td><td>0.0%</td><td>0.979</td><td>0.980</td><td>+0.0010</td><td>-0.00004</td></tr><tr><td>33987</td><td>33990</td><td>0.0%</td><td>0.870</td><td>0.982</td><td>+0.1118</td><td>-0.00001</td></tr><tr><td>35199</td><td>35200</td><td>100.0%</td><td>1.000</td><td>0.994</td><td>-0.0058</td><td>-0.00002</td></tr><tr><td>35623</td><td>35703</td><td>75.0%</td><td>0.760</td><td>0.854</td><td>+0.0936</td><td>-0.00030</td></tr><tr><td>36405</td><td>36406</td><td>100.0%</td><td>1.000</td><td>0.947</td><td>-0.0530</td><td>-0.00004</td></tr><tr><td>36410</td><td>36411</td><td>0.0%</td><td>1.000</td><td>0.977</td><td>-0.0230</td><td>-0.00003</td></tr><tr><td>36418</td><td>36419</td><td>0.0%</td><td>1.000</td><td>0.985</td><td>-0.0150</td><td>-0.00003</td></tr><tr><td>36505</td><td>36508</td><td>33.3%</td><td>0.643</td><td>0.735</td><td>+0.0921</td><td>-0.00004</td></tr><tr><td>38424</td><td>38467</td><td>44.2%</td><td>0.843</td><td>0.961</td><td>+0.1179</td><td>+0.00006</td></tr><tr><td>41957</td><td>41959</td><td>100.0%</td><td>0.309</td><td>0.667</td><td>+0.3570</td><td>+0.00000</td></tr><tr><td>44757</td><td>45154</td><td>97.0%</td><td>0.387</td><td>0.376</td><td>-0.0112</td><td>-0.00098</td></tr><tr><td>47225</td><td>47249</td><td>54.2%</td><td>0.828</td><td>0.840</td><td>+0.0119</td><td>-0.00009</td></tr><tr><td>47279</td><td>47319</td><td>27.5%</td><td>0.771</td><td>0.935</td><td>+0.1643</td><td>+0.00001</td></tr><tr><td>48124</td><td>48941</td><td>30.7%</td><td>0.849</td><td>0.658</td><td>-0.1911</td><td>-0.01018</td></tr><tr><td>53307</td><td>54120</td><td>50.3%</td><td>0.902</td><td>0.563</td><td>-0.3389</td><td>-0.01273</td></tr><tr><td>54337</td><td>54340</td><td>100.0%</td><td>0.946</td><td>0.796</td><td>-0.1502</td><td>-0.00005</td></tr><tr><td>55525</td><td>56525</td><td>98.9%</td><td>0.864</td><td>0.629</td><td>-0.2343</td><td>-0.01274</td></tr><tr><td>57501</td><td>57504</td><td>100.0%</td><td>0.957</td><td>0.842</td><td>-0.1149</td><td>-0.00005</td></tr><tr><td>60023</td><td>64875</td><td>85.3%</td><td>0.941</td><td>0.657</td><td>-0.2844</td><td>-0.08540</td></tr><tr><td>65641</td><td>65643</td><td>100.0%</td><td>0.962</td><td>0.803</td><td>-0.1590</td><td>-0.00004</td></tr><tr><td>65741</td><td>65743</td><td>0.0%</td><td>0.967</td><td>0.209</td><td>-0.7576</td><td>-0.00004</td></tr><tr><td>65765</td><td>65781</td><td>0.0%</td><td>0.998</td><td>0.900</td><td>-0.0979</td><td>-0.00039</td></tr><tr><td>65812</td><td>65832</td><td>45.0%</td><td>0.983</td><td>0.723</td><td>-0.2602</td><td>-0.00043</td></tr><tr><td>65894</td><td>65935</td><td>0.0%</td><td>0.991</td><td>0.993</td><td>+0.0016</td><td>-0.00033</td></tr><tr><td>68805</td><td>68829</td><td>41.7%</td><td>0.849</td><td>0.881</td><td>+0.0313</td><td>-0.00026</td></tr><tr><td>68860</td><td>68898</td><td>78.9%</td><td>0.700</td><td>0.973</td><td>+0.2730</td><td>+0.00047</td></tr><tr><td>68904</td><td>68954</td><td>20.0%</td><td>0.989</td><td>0.997</td><td>+0.0075</td><td>-0.00023</td></tr><tr><td>72423</td><td>72534</td><td>89.2%</td><td>0.526</td><td>0.541</td><td>+0.0153</td><td>-0.00042</td></tr><tr><td>73785</td><td>73786</td><td>100.0%</td><td>1.000</td><td>0.967</td><td>-0.0326</td><td>-0.00003</td></tr><tr><td>74445</td><td>74448</td><td>33.3%</td><td>0.783</td><td>0.899</td><td>+0.1153</td><td>-0.00002</td></tr><tr><td>74477</td><td>74478</td><td>0.0%</td><td>0.986</td><td>0.908</td><td>-0.0776</td><td>-0.00002</td></tr><tr><td>75977</td><td>75995</td><td>16.7%</td><td>0.966</td><td>0.967</td><td>+0.0012</td><td>-0.00028</td></tr><tr><td>76537</td><td>76538</td><td>100.0%</td><td>0.306</td><td>0.907</td><td>+0.6015</td><td>+0.00000</td></tr><tr><td>76909</td><td>77066</td><td>29.9%</td><td>0.706</td><td>0.487</td><td>-0.2181</td><td>-0.00141</td></tr><tr><td>78365</td><td>78764</td><td>96.7%</td><td>0.321</td><td>0.406</td><td>+0.0848</td><td>-0.00057</td></tr><tr><td>80599</td><td>81827</td><td>82.2%</td><td>0.546</td><td>0.528</td><td>-0.0177</td><td>-0.00658</td></tr><tr><td>82581</td><td>82851</td><td>93.3%</td><td>0.468</td><td>0.415</td><td>-0.0535</td><td>-0.00074</td></tr><tr><td>82861</td><td>82862</td><td>0.0%</td><td>1.000</td><td>0.980</td><td>-0.0198</td><td>-0.00003</td></tr><tr><td>84715</td><td>87744</td><td>91.1%</td><td>0.583</td><td>0.488</td><td>-0.0955</td><td>-0.01587</td></tr></tbody></table></div></details>
+<p>前两行限定有支持且至少 192 点的事件，以 E-S 相对 T 的配对胜率变化选两端。改善最多的事件仍不足一半，且不足以增加全轴精确率。最长事件占本域总 AP 下降约 52%。PSM QUERY 有支持点与无支持点贡献分别为 −.11721、−.04828。SMD QUERY 分别为 −.00814、−.04317，<strong>大部分下降落在这次匹配无法覆盖的点上</strong>。SMD 完整 AP 逐机 6 胜 22 负，中位差 −.0478，前三台占正增量 89.0%。machine-1-3 的 AP 提高 .1339、配对胜率提高 .0496，machine-1-4 的 AP 提高 .0707、配对胜率却下降 .1251。两种估计都要保留。<a href="tables/event_rank.csv">全部事件</a> · <a href="tables/full_changes.csv">AP 记账</a> · <a href="tables/device_summary.csv">正增量集中度</a></p>
+<p><strong>域间差异。</strong> 读出训练相对 Uniform 将 PSM、SWaT 公共 AP 分别提高 .02434、.11849，但 SMD 和 SKAB 分别下降 .02160、.04299。R 单读的公共 AP 依次为 PSM .3087、SWaT .0772、SMD .1791、SKAB .4450。PSM 的训练后组合比等权组合少损失一些，不能由此把原序与逆序目标判为普遍有益或普遍有害。</p>
+<p><strong>工作点与适配。</strong> PSM QUERY 沿用独立 HAI 正常 95% 门槛，T、Uniform、E-S 的实际 FPR/TPR 依次为 .268/.581、.037/.070、.726/.809。上方完整面板表的经验 TPR@5% 使用真实评价标签定位 ROC，不能当作源门槛承诺。SWaT 的 E-S 虽降低 AP，ROC 从 .8135 增至 .8198，VUS-PR 从 .5347 增至 .6656。SKAB 的 T 源门槛几乎全部触发。完整数据、受限校准和无阈值排名差异见<a href="tables/full.csv">完整指标与种子范围</a>。</p>
+<p>六次附加头 E-U 与 E-S 的 AP 差绝对值都低于 4×10⁻⁹，只能说明饱和的四权重头几乎未变。另一个问题是更新 Time-G 主体。此前同曝光 U−S 的 AP 在 PSM、SMD 分别为 −.01367、−.00560，SMD 的两项 VUS 和经验低误报位置 TPR 有增量。现有结果没有证明混合学习改善关系异常检测。<a href="tables/readout_adaptation.csv">读出 U−S</a> · <a href="https://github.com/codexpker/Hybrid/blob/2ea0758e2d7a84ae7b93d412bf5d7d488be97934/docs/experiments/lag_masked/range_restoration/innovation_read/time_adapt/README.md">整网适配</a></p>
+<h2 id="s6">六　如何理解证据强度</h2>
+<p>每个区间用 2,000 次聚类重抽。时滞按批次内背景号成组，六层与四格共享权重。弱变化的正负方向和所有视图随各自背景一起抽。真实对比按完整事件与 1,536 点正常时间块共同加权，复用同一正常块的对共享权重。SMD 按固定设备集合报告，主匹配公共 1 台、QUERY 3 台因事件或正常块过少而固定其点估计，不给这些设备虚假的单机区间。正常边际统计在该间隔仍有 143/348 个设备、面板与协变量组合的绝对相关超过 .10。区间只描述固定匹配下的样本波动，不保证长程独立，也未做多重比较校正。</p>
+<p>三个训练种子共享真实事件和统计选边。跨种子样本标准差与上述区间分列。public 与 QUERY 具有交叠时间点，均曾用于开发。相同方向不构成两次独立外部确认。匹配标签只用于事后分析。所有未配设备或事件继续进入原完整面板，不用匹配样本计算部署 AP。</p>
+<h2 id="s7">七　从文献认识到单一模型决定</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>文献认识</th>
+<th>本项目已有证据</th>
+<th>本次检查</th>
+<th>带来的决定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLOSURE 区分重构与关系证据</td>
+<td>Time-G 联合重构有重复收益</td>
+<td>拆分 T、R₀、R 与组合</td>
+<td>保留联合读取，单独检验证据含义</td>
+</tr>
+<tr>
+<td>CARMA 区分关系监督和读取</td>
+<td>四 logit 未改神经表示</td>
+<td>追踪梯度与四项方向</td>
+<td>不把统计选边写成表示学习</td>
+</tr>
+<tr>
+<td>NegCo 提醒度量可靠性</td>
+<td>源尺度跨域失配</td>
+<td>分列尾部、排序和工作点</td>
+<td>不能只靠阈值修复 AP</td>
+</tr>
+<tr>
+<td>PLDA 区分难正常与污染</td>
+<td>高波动正常也能得高分</td>
+<td>保留正常大变幅，查剩余不平衡</td>
+<td>在同一边上扣除接收端基准</td>
+</tr>
+<tr>
+<td>DACAD 依赖监督权限</td>
+<td>只有正常源可用</td>
+<td>真实标签仅作事后配对</td>
+<td>不借用源故障监督</td>
+</tr>
+<tr>
+<td>RiAD 的人工编辑有覆盖边界</td>
+<td>逆序极易识别</td>
+<td>比较配平错位、弱变化和真实事件</td>
+<td>不沿原代理追加训练</td>
+</tr>
+<tr>
+<td>MMA 提供通道内基础</td>
+<td>独立 Own-G 与同权 own 不同</td>
+<td>核对实际重构和附加路径</td>
+<td>固定基础检测器</td>
+</tr>
+<tr>
+<td>TimeRadar、CATCH、LEFT 以具体困难组织证据</td>
+<td>FrFT 有局部指标收益</td>
+<td>连接表示对照、全域及事件</td>
+<td>把时频协同作为待验证目标</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://github.com/codexpker/Hybrid/blob/2ea0758e2d7a84ae7b93d412bf5d7d488be97934/docs/experiments/lag_masked/range_restoration/innovation_read/relation_evidence/MATRIX.md">文献原矩阵</a>保留 NegCo、RiAD 出版正文访问限制及 PLDA 的核验范围。本次判断来自项目数据。真实支持最明确的是联合重构的价值和 SMD 部分背景的条件区分。严格单变量内容配平后的错位收益目前只在受控生成过程成立。真实物理时滞、原强度弱异常、普遍时频优势和污染条件下的正迁移仍待验证。</p>
+<p><strong>下一项只改局部证据定义。</strong> 同一条边、同一掩码下，比较实测发送值和前缀均值响应产生的四项偏离，逐项只留下正增量，再用现有等权归约和源定标规则。若只是减小附加分、回到基础排序，或丢掉独立配平背景上的区分，便不能支持该假设。<a href="#next">一项候选的具体定义、对照与推翻条件</a></p>
+<section id="next"><h2>下一轮只检验扣除同一条边上的接收端基准偏离</h2>
+<p><strong>决定。</strong> 继续使用 Time-G + Generic-S 进行一般异常检测。下一轮只改附加关系证据在<strong>每个视图、每个接收通道</strong>上的形成方式。把“根据发送值作预测后仍有多大误差”改成“实际发送值相对该边的平均响应，额外造成了多少偏离”。这是一个待推翻的判别假设。本轮没有运行这个候选。</p>
+<h3>为什么先改这里</h3>
+<ul>
+<li>同一生成背景中，时序配平后等权组合把系统 AUC 从 0.55058 提到 0.79962。四 logit 学习后只剩 0.69828。逆序最奖励差分，但在 SMD 主匹配中，末点与差分的合并 AUC 差为公共 +0.113、QUERY +0.086。现有监督确实偏向了不同的偏离。</li>
+<li>即使完全不学这四个权重，等权组合在四个公共域的 AP 也都低于 Time-G。只把逆序改成另一种排序代理，仍然解释不了训练前的损失。合成已知接收端末点 AUC 从单视图平均 0.6155 到五视图 0.8973，再到系统 0.8521。当前没有充分理由先改视图或通道归约。</li>
+<li>在固定的主匹配对上，单变量末点跳变仍不平衡。PSM QUERY 的末点平均分差 0.1755 中，用拟合前缀的共同可见均值作锚点，实际发送偏移的对称分配项为 +0.0071，区间跨零。SMD QUERY 为 +0.0531，95% 描述区间 [+0.0168,+0.0898]，公共面板为 +0.0213，区间跨零。这给出一个具体的辨别问题。显式剥离接收端自身偏离，能否让新增证据少干扰 Time-G 已排对的事件，同时保留真正的错位信号？<a href="#top">原分差恒等式</a>不等价于运行下面的非负候选。</li>
+</ul>
+<h3>从哪一行改起</h3>
+<p>从 <a href="https://github.com/codexpker/Hybrid/blob/2ea0758e2d7a84ae7b93d412bf5d7d488be97934/src/hybrid_tsad/lag_masked/relation_evidence.py">relation_evidence.feature</a> 的 <code>compute(sender)</code> 内、四个局部量生成之后且 <code>views.mean(1)</code> 之前分出唯一候选。原入口作为对照保留。对原来选中的非自身发送端与 lag，令 J 为前 160 点接收端与对齐发送端共同可见的合法索引。拟合截距 a、斜率 b、相关系数 ρ 及分母 D 仍用冻结代码。接收端基准 μ 等于 J 中接收观测的均值，也就是发送端取其前缀均值时的拟合响应 μ=a+b·mean_J(sender)。这只需多返回选中边的共同可见均值，不能用全窗口均值或末片观测估计。</p>
+<pre><code class="language-text">for receiver, view in the existing hidden-last-patch views
+    retain selected sender, lag, support m, rho, a, b and D
+    if no valid edge, return four zeros
+    mu = mean(receiver[J])
+    d_peer = m * clip((receiver_tail - a - b * sender_aligned_tail) / D, -8, 8)
+    d_ref  = m * clip((receiver_tail - mu) / D, -8, 8)
+    F_new  = rho**2 * positive_part(phi(d_peer, m) - phi(d_ref, m))
+    use the original view mean and per-component channel RMS
+</code></pre>
+<p>φ 的四个坐标依次为末值绝对值、16 点绝对值之和除 16、有符号和的幅值除 4、相邻都可见的差分绝对值之和除 15。逐坐标相减后才取正部，然后按原规则汇总。若先把负差直接送入 RMS，会把发送端带来的正常解释收益也变成正异常证据。若实际发送值等于其历史均值，或无可见支持，新增量应为零。该基准同时使用选边、共同可见位置、相关性与条件尺度，不能看作独立 Own-G。真实接收端值只在最终形成偏离时使用。</p>
+<h3>一个候选与两个已有参照</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>保持条件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time-G + Generic-S 的 T</td>
+<td>原始权重与正式末点评分</td>
+<td>检验增加证据是否值得</td>
+</tr>
+<tr>
+<td>已有 Uniform</td>
+<td>原始 F、等权四分量、源标尺与 T 相加</td>
+<td>严格匹配的直接父对照</td>
+</tr>
+<tr>
+<td>唯一候选</td>
+<td>仅以上局部 F 替换，等权四分量、相同标尺规则与相加公式</td>
+<td>检验扣除基准偏离能否减少误排</td>
+</tr>
+</tbody>
+</table></div>
+<p>两条带附加项的路径都不更新神经参数或四个 logit，权重均为 1/4，训练步数均为零。<strong>比较父对象是 Uniform</strong>，原 E-S 只用作已知的代理学习背景。两者对每个种子分别按原规则定标。TEP 和 HAI 各 16,000 次原序 FIT 曝光确定对应 u 的 75 分位 q，下限 0.01。前 32 步两源共 512 窗用 IQR(T)/IQR(mean(u/q)) 定 κ，两项下限各为 10⁻⁶。保留 R₀=mean(u/q)、E=T+κR₀ 和独立 HAI 校准规则。记录进入下限的项、零值比例和正常尾部。事前固定这种等尺度比较，避免仅因分数缩小而趋近 T。若新增统计在正常源退化为零或标尺失去分辨率，按原规则披露，不另选常数。</p>
+<p>该改动既不更换 Generic 的等能高斯编辑，也不生成历史 Relation 的跨窗完整轨迹交换。它不做原序/逆序判别，不训练排序头。与既有 A2、H2/H3、尾部分组及 U0–U4 的区别在于改变一条合法边的局部证据含义，保持时间归约、通道归约、权重策略和网络更新权限相同。CLOSURE 提供将独立证据与重构分开检验的动机，CARMA 提醒监督和读出要分清，NegCo 与 PLDA 的认识要求同时看排序和困难正常。DACAD 和 RiAD 提醒监督权限与代理覆盖的边界。没有源故障标签或目标标签参与学习。</p>
+<h3>验证与推翻</h3>
+<ol>
+<li>先锁实现、标尺与输入摘要。在同样三组真实源权重、原始 5 组互补掩码及相同窗口上复用 T、Uniform，唯一需新增的是上述局部运算。逐背景保留原四格、原 0.35σ×8 的正负方向与全部层。新确认背景只按原生成器预登记独立随机数，在运行前做种子、轨迹摘要与旧批次去重。旧数据上的改动筛选不能宣称独立验证。现有四域没有在此登记为未暴露的真实时间块。</li>
+<li>用同一份匹配索引检查 SMD 与 PSM 的关系单读、对 T 的挽回和损害、瞬时跳变失衡及最长事件。同步报告未筛选公共、QUERY 的真实 AP、ROC-AUC、VUS-PR、VUS-ROC、源阈值误报和经验 TPR@5%。SMD 保留 28 台。SWaT 和 SKAB 按历史权限检查一般检测代价。不会按域选部署版本。</li>
+<li>若原来排错的配对没有得到更多修复、原来排对的损失也未减少，或仅因附加项退化而回到 T，放弃这项证据定义。若主匹配有所改善但更紧共同支持下不再出现，限定为背景依赖。若独立配平背景的区分消失，放弃“能保留错位信息”的解释。若只改善合成或弱变化依然近随机，分别限定主张。只有同轴完整指标与事件保持都支持时，才考虑替代 T。该对照不检验目标权重更新，混合学习价值仍需独立 S/U 比较。</li>
+</ol>
+<p>当前截止点为上述单一设计，不启动下一批作业。</p>
+</section><section id="protocol"><h2>跨变量条件偏离是否提供额外判别信息</h2>
+<p>2026-12-16 · 研究接续 <a href="https://github.com/codexpker/Hybrid/commit/2ea0758e2d7a84ae7b93d412bf5d7d488be97934">2ea0758</a>。本地和 origin/codex/latest 起点一致，已有未跟踪 tmp/ 不动。V2/V2.1 稿件独立保留。以下规则在关联匹配分数之前固定，已见的公开域、QUERY 和旧汇总均属开发证据。</p>
+<h3>从文献到本次决定</h3>
+<p>沿用<a href="https://github.com/codexpker/Hybrid/blob/2ea0758e2d7a84ae7b93d412bf5d7d488be97934/docs/experiments/lag_masked/range_restoration/innovation_read/relation_evidence/MATRIX.md">精读矩阵与引文边界</a>。文献说明为什么做这项检验，效果由同一数据上的比较确定。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>认识</th>
+<th>本项目已有观察</th>
+<th>本次检验</th>
+<th>影响的决定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLOSURE 区分重构和独立关系证据</td>
+<td>配平错位受益，真实 AP 下降</td>
+<td>拆开基础、关系、组合及其同对胜负</td>
+<td>证据定义或组合位置</td>
+</tr>
+<tr>
+<td>CARMA 的关系监督不同于条件读取</td>
+<td>此前只学四个 logit，神经表示不变</td>
+<td>代理分量方向与冻结头前后差</td>
+<td>改变监督对象是否有依据</td>
+</tr>
+<tr>
+<td>NegCo 提醒度量可靠性问题，限已取得的出版摘录</td>
+<td>正常关系项在 PSM 上分散</td>
+<td>分开检查秩、正尺度、正常分布及阈值</td>
+<td>尺度问题能解释哪部分损失</td>
+</tr>
+<tr>
+<td>PLDA 提醒困难正常与污染混淆，限已核实预印本</td>
+<td>正常协调变化也能获高分</td>
+<td>不丢弃大变幅正常，报告共同支持</td>
+<td>能否把大残差解释为关系异常</td>
+</tr>
+<tr>
+<td>DACAD 的监督权限决定可迁移部分</td>
+<td>TEP/HAI 无源故障标签</td>
+<td>真实标签限事后评价</td>
+<td>下一设计不能借用有标签源故障</td>
+</tr>
+<tr>
+<td>RiAD 的编辑有覆盖边界，限已取得摘要</td>
+<td>逆序代理近满分</td>
+<td>四分量比较代理、配平和实测方向</td>
+<td>是否值得继续使用原监督</td>
+</tr>
+<tr>
+<td>MMA 提供通道内编码、头、遮挡与 patch 评分</td>
+<td>独立 Own-G 与同权旁路估计对象不同</td>
+<td>保持独立模型与函数干预身份</td>
+<td>区分保留联合重构和单列关系分</td>
+</tr>
+<tr>
+<td>TimeRadar、CATCH、LEFT 由问题落实到表示和案例</td>
+<td>FrFT-G 为匹配对照</td>
+<td>将总体差异落实到同一事件和同一背景</td>
+<td>表示贡献与读出贡献分别判断</td>
+</tr>
+</tbody>
+</table></div>
+<h3>冻结对象</h3>
+<p>采用<a href="https://github.com/codexpker/Hybrid/blob/2ea0758e2d7a84ae7b93d412bf5d7d488be97934/docs/experiments/lag_masked/range_restoration/innovation_read/relation_evidence/METHOD.md">方法</a>与<a href="https://github.com/codexpker/Hybrid/blob/2ea0758e2d7a84ae7b93d412bf5d7d488be97934/docs/experiments/lag_masked/range_restoration/innovation_read/generic_structure/METHOD.md">结构定义</a>。第一阶段正常多源训练后得到 Z。第二阶段 S 使用源续训含 Generic，U 在相同源曝光上加无标签目标损失。这里 T 是三个已选 Time-G + Generic-S 检测器，种子 2025–2027。其神经读取基于扣去共享线性过去预测的可见残差。附加读出使用原尺度化观测选边，与神经读取无共享学习参数。附加头的 E-Z、E-S、E-U 另有自己的续训身份，冻结 T。不得用它们的差替代 Time-G 主体 U−S。</p>
+<p>按原代码对每个窗口、接收通道和互补遮挡取隐藏末片的视图。在前 160 点共同可见的非自身候选中选择发送端与滞后。末片四项依次为末点绝对残差、平均绝对残差、有符号和的幅值、相邻残差差分。严格沿用原可见支持、截断、分母和相关系数平方。局部 F 先平均 5 组得到 f，再逐项取通道 RMS 得到 u。保留原 q、κ、阈值和训练后 w。等权关系项 R₀=mean(u/q)，训练后 R=(u/q)·w，Uniform=T+κR₀，E-S=T+κR。仅分解已有量，不搜索读出。单项固定正缩放不改变该项 AUC。保存每个分量的原尺度、除 q 后及 κw/q 对分差的贡献，避免将排名或 AP 当线性量相加。</p>
+<h3>固定比较</h3>
+<ul>
+<li><strong>代理</strong>。TEP/HAI 各自完整 FIT 曝光和已有独立 HAI 正常留出，既有 PSM/SMD 曝光只作迁移诊断。原序为负类，逆序为正类。每个背景的差为逆序减原序。可见位置和发送值多重集相同，局部动态、残差粗糙度与变量间全局一致性未必保留。FIT、目标曝光、独立留出分列。</li>
+<li><strong>受控</strong>。复用原三批 EE、LL、EL、LE 与六个 lag×噪声层。系统分不读生成真值。每个背景的配平差为 (EL+LE−EE−LL)/2，同时列出两个方向。保留 0.35σ 末 8 点，正负同背景等权，分方向及噪声、lag 报告。按真实对应的末点在接收隐藏视图中可见 0–2 或 3–5 次分层，另记末片任何可见支持。只有合成诊断可定位真实接收通道。比较逐视图诊断、五视图均值及系统量。复用已有系统和局部读出，补取缺失的 F、u，不重训或重报旧四格为新实验。</li>
+<li><strong>真实</strong>。PSM 和全部 SMD28 分设备、分 public 与 QUERY。交叠时间点只计算一次输入和局部特征。保留既有评价端点、掩码、可用时间与正常标准化权限。SWaT、SKAB 只复用原始结果。原标签仅用于事后切分正常和事件、匹配评价及复核，不参与打分、候选选择、训练、权重或阈值。</li>
+</ul>
+<h3>真实边际匹配，关联分数前锁定</h3>
+<p>以零基窗末 t 为索引。按面板截取连续阳性段为事件，右端不含。每个阳性末点可作病例。正常对照末点也在同一面板，完整 192 点均为正常，且与该病例的完整足迹不重叠。保留所有正常工况。候选先按时间升序。</p>
+<p>用原标准化信号，逐通道计算 d=末 16 点均值和前一片均值之差的绝对值，s=max(前 160 点总体标准差,0.05)，r=末 32 点内 31 个一阶差分的均方根。六个无符号边际量为 d 的中位数、d 的 90 分位、d/s 的 90 分位、r 的 90 分位、s 的 90 分位、d&gt;s 的通道比例。前五项取 log(1+x)，分位数线性插值。通道同权。真实故障接收端未知，因此这是对同记录各变量自身动态分布的控制，不能保证逐变量或未观测工况完全平衡。禁止使用变量间相关性、符号协同、相位、滞后、残差、待测分数或模型排名。</p>
+<p>每设备每面板用合格完整正常末点的各维 (p90−p10)/2.563 作距离单位，下限前五项 0.05、比例项 1/通道数。以最大绝对标准化坐标差为距离，找不重叠的最近一个正常末点。精确同距先取欧氏距离小，再取最早时间。允许正常复用，记录复用量。主容许差为 0.50，唯一敏感性宽度为 0.25，复用同一个最近邻。没有共同支持的点或事件不外推，不补零，列出全部未配事件和设备。三个种子共享同一计划，先生成不读分数的时间索引、协变量平衡和摘要，再关联合规银行。</p>
+<h3>权重、统计与决定</h3>
+<ul>
+<li>主估计在每个有支持事件内等权平均其匹配点，再对事件等权。分差、同对胜率（平手半胜）、合并 ROC-AUC 分开。AUC 按同一事件权重构造两侧边际分布，跨事件比较。另报告事件分差中位数。匹配集不计算公共 AP。匹配前报告全部事件及支持子集对完整正常池的协变量差，匹配后报告同权配对差和绝对距离，给出覆盖与最大剩余不平衡。观察 T 上失去或挽回的配对秩，另核对全轴 AP 与旧报告阈值下的 FPR/TPR。代表事件取 PSM QUERY 有支持且原长至少 192 的事件中，E-S 对 T 配对胜率增减两端，并保留最长事件。并列取最早，列全表防止片面解释。没有已知接收端的真实数据只描述所有同名通道的等权诊断，不从异常中挑高分通道。</li>
+<li>每个设备内先配对。SMD 按有支持设备等权，28 台均列出，公布中位差、赢/平/输与前三台正增量占正增量总和的比例，分母为零留空。SMD 的完整指标始终包含 28 台。训练重复报告三次原数及样本标准差。共同统计量不因复用三份权重扩大样本量。</li>
+<li>分差和胜率给 95% 聚类百分位区间，固定随机根 20261216，2,000 次，每次同一组权重用于所有读出和种子。合成按背景 ID 成组重抽，时滞在批内抽，保持四格、同源各层、方向和遮挡相随，弱变化按各独立层抽。真实按事件和复用正常时间块给独立单位均值指数权重，同对取乘积再归一化。正常块按原时间原点每 1,536 点一块，覆盖 8 个窗口，超过 192 点重叠及旧范围指标的 100 点邻域。记录正常边际量在相同间隔的相关，长程相关和稀疏簇须谨慎。代理曝光以记录和同长度时间块聚类。少于两个独立簇不报对应区间。三个种子同对求均值后评估样本波动，不能把背景、窗口或设备当作训练重复。区间只作描述，不作多重检验显著性筛选。</li>
+<li>分开判断边际匹配后的信息、相对 T 的互补和实际加分收益。若错位集中在监督方向，优先修改监督。若局部信息在归约或组合中丢失，定位单一环节。若同背景下分量本身无效，优先检查证据定义。无法分开解释时选一个最小对照。完成后只登记下一项能被推翻的模型设计，不执行训练。</li>
+</ul>
+</section><section id="data"><h2>复现入口及结果字典</h2>
+<p>本目录的 <a href="#protocol">PROTOCOL.md</a> 在连接匹配成绩之前单独提交于 <a href="https://github.com/codexpker/Hybrid/commit/39572634be6067e58b2411de97b142a81969b306">3957263</a>。<a href="https://github.com/codexpker/Hybrid/blob/2ea0758e2d7a84ae7b93d412bf5d7d488be97934/docs/experiments/lag_masked/range_restoration/innovation_read/relation_evidence/REPRODUCTION.md">父研究记录</a>和<a href="https://github.com/codexpker/Hybrid/blob/2ea0758e2d7a84ae7b93d412bf5d7d488be97934/docs/experiments/lag_masked/range_restoration/innovation_read/relation_evidence/index.json">父索引</a>对应 2ea0758。后续的末点分差恒等式、额外边际平衡诊断和 AP 记账用于解释观察到的结果，未改变事先固定的主匹配、唯一敏感性宽度和评价分母。</p>
+<h3>读表或核对</h3>
+<p><a href="#top">离线报告</a>可以直接打开。附件内保留本目录、相对路径下的研究源码以及有关的旧记录。无需 GPU 即可从表生成报告。仓库根目录下运行，Windows PowerShell 可先用 <code>$env:PYTHONPATH="src"</code> 代替 export。</p>
+<pre><code class="language-bash">export PYTHONPATH=src
+M=hybrid_tsad.lag_masked.conditional_validity
+CV=docs/experiments/lag_masked/range_restoration/innovation_read/relation_evidence/conditional_validity
+python -m "$M.publish" "$CV"
+python -m pytest -q tests/test_conditional_validity.py
+</code></pre>
+<p>构表使用 NumPy、pandas、mistune 3、BeautifulSoup 4。数值测试另需 SciPy、scikit-learn、PyTorch、torch-frft 和仓库的原统计模块。测试覆盖同距离与足迹排除、因果时间边界与通道排列、并列秩和重复窗口、四格与合并 AUC、事件精确率恒等式、局部记录复建与逆序截断。测试不是新增模型实验。</p>
+<h3>持有原研究数据时重建</h3>
+<p>从仓库根目录使用完整源码和<a href="https://github.com/codexpker/Hybrid/blob/2ea0758e2d7a84ae7b93d412bf5d7d488be97934/docs/experiments/lag_masked/range_restoration/innovation_read/relation_evidence/REPRODUCTION.md">原版数据布局</a>。本研究使用 CPython 3.12.13、PyTorch 2.12.0+cu130、torch-frft 0.8.1、NumPy 2.4.6、pandas 2.3.3、SciPy 1.15.3、scikit-learn 1.7.2。旧输入放在 <code>results/native_fraction_v1/inputs</code>，包括各自的 identity 和 numeric。按原数据接口提供评价标签、TEP/HAI 源记录、<code>results/lag_masked_v1/plans</code> 和原混合窗口计划。<code>results/lag_masked_relation_evidence_v1</code> 下保留原 index.json、模型身份 JSON、源 FIT 和混合代理特征 NPY、test 分片、score 分片、metrics/events CSV 以及 <strong>mechanism/</strong> 下的六读出 controlled 与 syn 文件。根目录的老五读出不含 Uniform，不能替代。各类原始数据、窗口标识、逐窗强度、私有模型和大银行继续按原访问条件保留。</p>
+<pre><code class="language-bash">export PYTHONPATH=src
+export CUDA_VISIBLE_DEVICES=0,1,2,3
+M=hybrid_tsad.lag_masked.conditional_validity
+# Fresh relative directory for a separate reconstruction
+export CONDITIONAL_VALIDITY_OUT=results/lag_masked_conditional_validity_reproduction
+python -m "$M" plan
+python -m "$M" fields --gpus 4
+python -m "$M" summaries
+</code></pre>
+<p>三条命令也可合为 <code>python -m "$M" all --gpus 4</code>。计划阶段只读取原信号、输入身份、面板边界及事后标签。字段阶段使用 GPU 补取缺项，复算阶段只需要已有私有分析目录与旧银行。默认输出 <code>results/lag_masked_conditional_validity_v1</code>。在新的空目录运行，勿将路径设为旧目录。同一运行目录内不改变分片数。保存结果包括 <code>plans</code> 的每条原索引与距离、<code>layers</code> 的局部视图及未发布的锚点、<code>bootstrap</code>/<code>ranks</code>/<code>anchors</code> 的联合抽样、<code>tables</code> 的汇总。只有汇总和摘要进入 Git。输出不包含训练入口。</p>
+<h3>计算顺序</h3>
+<ol>
+<li><code>match.py</code> 在每个记录两轴并集一次计算协变量。正常最近邻用精确最大范数查询，同距依次按欧氏距离和时间打破。任一足迹不重叠的解至多需越过 383 个因重叠不合格的末点。无解记 −1。使用每个病例的同一最邻近对照得到两种宽度。另用穷举法检查 58 个面板中的 1,434 例，包括边界和未配病例。</li>
+<li><code>extract.py</code> 从以前的 62 个真实 u 分片及 174 份真实分数中复用原值。46,266 个面板内配对涉及 92,532 个窗末请求，跨面板、跨角色和重复使用去重后只需 50,266 份真实 F。三种子共用。另对 510 个 HAI 校准足迹补出原序和逆序分量。受控面板仅按原背景恢复缺失的局部关系量，读取 18 份既有六读出文件。未重新计算神经网络预测。</li>
+<li><code>endpoint.py</code> 只对相同 50,266 个窗末提取原拟合的共同可见均值。末点恒等式在 <code>README.md</code> 中给出。额外平衡诊断用末点一步跳变绝对值和末点偏离前一片均值的绝对值，各取通道 90 分位和最大值，再 log1p，单位沿用原正常分位宽度与 0.05 下限。它们未参与匹配或选权。</li>
+<li><code>proxy.py</code> 复用三种子正常源 FIT 计划与混合曝光。<code>mechanism.py</code> 和 <code>real.py</code> 分别取受控与实测对比。<code>statistics.py</code> 和 <code>rank_uncertainty.py</code> 以同一抽样权重计算分差、胜率和两侧边际合并 AUC，使用精确并列处理。<code>aggregate.py</code> 先设备再种子。<code>audit.py</code> 与 <code>checks.py</code> 核对原身份、量纲、各层得分、逐事件 AP 和表格之间的恒等式。</li>
+</ol>
+<h3>数值与统计复核</h3>
+<ul>
+<li>旧银行索引 SHA-256 为 <code>f342d2b1e5017aca87de27a322b2fd2a64e83a9c49115538a968b7cf1fc95d11</code>。核对实际使用的 244 个索引项，另记 18 份受控银行。每个训练种子沿用原 q、κ、w、模型摘要和 HAI 门槛。四张 A40 仅用于张量统计。主提取各工作进程内逐任务合计 8.08、3.52、3.80、4.61 秒，单卡峰值分配不超过 0.995 GB。这些时间不含进程启动、后续末点解释和 CPU 重抽样。</li>
+<li>局部量重建系统 u 的容差为 2×10⁻⁵。重建受控 E 的最大差低于 2×10⁻⁶。正式组合以旧银行为准。受控原有 864 个 AUC 逐项误差小于 4×10⁻¹⁶，870 个真实逐面板、种子和读出组合核对 AP、ROC 与工作点。VUS 直接取原同轴结果。复算 28 组总体绝对指标与旧 main.csv 的对应行，保留另 22 行历史对照原身份。</li>
+<li>时间块从记录的第零点起每 1,536 点分组。配对重抽对事件和正常块分别赋共同的指数权重，乘在事件内 1/n 的点权上再归一，两侧边际用同一对权重。给定设备集合先求单机统计，再逐次等权平均。事件或正常块少于两个的设备无单机区间，宏平均区间中固定该机的点估计，见 fixed_sparse。此区间不覆盖设备抽样和匹配规则选择。背景抽样按三批各 96 条记录分开，批内同一编号在 6 个条件中使用同一权重，弱变化按层抽 1,024 个背景。实际以 2,000 次的 2.5 和 97.5 分位报告。无参对比共享抽样，三次模型重复的标准差独立列出。</li>
+<li>汇总前检查原信号与模型输入摘要、匹配计划摘要、可见性、重组分数、所有旧事件起止和完整阳性分母。实际核对时，重新运行 CPU 分析后首批 46 份 CSV 逐字节一致。<code>plan_checks.csv</code> 单列独立抽查记录。不同硬件最后数位可能影响文件摘要，分数核对同时使用数值容差。</li>
+</ul>
+<h3>CSV 字典</h3>
+<p>所有文件在 <a href="tables/">tables</a> 下。<code>end / abs / sum / diff</code> 为四分量。<code>Time</code> 为 Time-G + Generic-S，<code>R0</code> 为等权关系项，<code>Relation</code> 为训练后独立关系项，<code>Uniform</code> 和 <code>E-S</code> 分别为加入两者的组合。<code>E-U</code> 只更新四个 logit。空格表示不适用或共同支持不足。详情见<a href="#protocol">协议</a>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>文件组</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="tables/directions.csv">directions</a>、<a href="tables/proxy.csv">proxy</a>、<a href="tables/proxy_scale.csv">proxy_scale</a>、<a href="tables/proxy_stages.csv">proxy_stages</a>、<a href="tables/head.csv">head</a>、<a href="tables/holdout_identity.csv">holdout_identity</a></td>
+<td>三类面板方向、分源/曝光诊断、q 与 κw 分解、HAI 归约、头部初始等权梯度与各阶段权重、截断代数核对。initial_grad 在各阶段行重复列出同一初始源导数</td>
+</tr>
+<tr>
+<td><a href="tables/mechanism.csv">mechanism</a>、<a href="tables/mechanism_strata.csv">逐层原数</a>、<a href="tables/mechanism_seed.csv">种子</a>、<a href="tables/mechanism_groups.csv">分组</a>、<a href="tables/mechanism_lag.csv">lag</a>、<a href="tables/mechanism_noise.csv">噪声</a>、<a href="tables/visibility.csv">可见性</a></td>
+<td>同背景判别。view 先逐掩码算统计再平均，local 先平均掩码再算统计，system 对所有通道作原归约。方向 EL−EE、LE−LL 和弱变化正负分别保留</td>
+</tr>
+<tr>
+<td><a href="tables/mechanism_scale.csv">机制标尺</a>、<a href="tables/mechanism_contrasts.csv">配对变化</a>、<a href="tables/mechanism_auc_contrasts.csv">配对 AUC 区间</a></td>
+<td>层间和读出之间的实际差异</td>
+</tr>
+<tr>
+<td><a href="tables/coverage.csv">coverage</a>、<a href="tables/balance.csv">balance</a>、<a href="tables/event_support.csv">event_support</a>、<a href="tables/plan_index.csv">plan_index</a>、<a href="tables/plan_checks.csv">plan_checks</a></td>
+<td>覆盖率及未配事件、匹配前后协变量、摘要与穷举核对。gap_all 对全部事件，before 对支持点和全正常池，after 对支持点和匹配对照</td>
+</tr>
+<tr>
+<td><a href="tables/matched.csv">matched</a>、<a href="tables/matched_seed.csv">逐种子</a>、<a href="tables/cluster.csv">cluster</a>、<a href="tables/contrasts.csv">contrasts</a>、<a href="tables/contrast_seed.csv">contrast_seed</a></td>
+<td>win 是同对胜率，auc 是事件等权的两侧边际合并 AUC，event_auc 先在事件内交叉比较再均值，point_win 为匹配点等权。配对差按行名左减右。统计重复的 std 使用 n−1</td>
+</tr>
+<tr>
+<td><a href="tables/SMD.csv">SMD</a>、<a href="tables/device_summary.csv">分布</a>、<a href="tables/device_seed.csv">单机种子</a>、<a href="tables/paired_seed.csv">配对</a>、<a href="tables/device_interval.csv">单机区间</a>、<a href="tables/device_auc_interval.csv">AUC 区间</a></td>
+<td>逐机两种宽度。完整 AP 在两种宽度重复列出，仅作定位，不按匹配集重算。胜负与前三正增量集中度按三种子配对均值计算。view、channel 为全部同名通道诊断，未给出虚构局部真值</td>
+</tr>
+<tr>
+<td><a href="tables/endpoint.csv">endpoint</a>、<a href="tables/endpoint_units.csv">endpoint_units</a>、<a href="tables/event_pairs.csv">event_pairs</a>、<a href="tables/cases.csv">cases</a></td>
+<td>原末点分差的锚点与发送偏移贡献、事后边际平衡、匹配事件和预定代表案例。未配事件见 event_support</td>
+</tr>
+<tr>
+<td><a href="tables/full.csv">full</a>、<a href="tables/full_seed.csv">full_seed</a>、<a href="tables/distribution.csv">distribution</a>、<a href="tables/source_scale.csv">source_scale</a>、<a href="tables/readout_adaptation.csv">readout_adaptation</a></td>
+<td>完整 prevalence 下的原公共与 QUERY 指标、正常分布与源参考、读出 U−S。fpr 和 tpr 使用原冻结阈值，tpr5 通过带标签的经验 ROC 取值。完整正常足迹另报 clean_fpr</td>
+</tr>
+<tr>
+<td><a href="tables/event_rank.csv">逐事件</a>、<a href="tables/attribution.csv">逐设备归因</a>、<a href="tables/full_changes.csv">宏平均</a></td>
+<td>事件的百分秩、精确率变化和 AP 加和项，按完整评分面板拆分为有支持和无支持点</td>
+</tr>
+<tr>
+<td><a href="tables/reused.csv">引用摘要</a>、<a href="tables/extraction.csv">局部恢复</a>、<a href="tables/rebuild.csv">受控复核</a></td>
+<td>实际使用的冻结文件身份及缺失字段的恢复误差，不含权重和原始信号</td>
+</tr>
+</tbody>
+</table></div>
+</section></main>
+<footer>Hybrid　 ·　跨变量条件证据研究　 / 　<a href="#top">回到首页 ↑</a></footer>
+<script>const payload={"stats":[{"domain":"PSM","panel":"public","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"end","value":0.570902505851,"lo":0.405413780128,"hi":0.720855815212},{"domain":"PSM","panel":"public","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"abs","value":0.569882584016,"lo":0.396459705511,"hi":0.719239280578},{"domain":"PSM","panel":"public","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"sum","value":0.572418618488,"lo":0.393417483843,"hi":0.724754801683},{"domain":"PSM","panel":"public","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"diff","value":0.461535423606,"lo":0.297460235932,"hi":0.621618829764},{"domain":"PSM","panel":"public","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"Time","value":0.550684111023,"lo":0.384358460843,"hi":0.699394948444},{"domain":"PSM","panel":"public","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"R0","value":0.573836344543,"lo":0.401633629654,"hi":0.726217821298},{"domain":"PSM","panel":"public","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"Relation","value":0.461535423606,"lo":0.297460235932,"hi":0.621618829764},{"domain":"PSM","panel":"public","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"Uniform","value":0.596243985968,"lo":0.42657142202,"hi":0.746209152359},{"domain":"PSM","panel":"public","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"E-S","value":0.518867379379,"lo":0.358373259978,"hi":0.668264242507},{"domain":"PSM","panel":"public","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"end","value":0.559417706245,"lo":0.366188365093,"hi":0.712768088934},{"domain":"PSM","panel":"public","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"abs","value":0.543049983782,"lo":0.353992688115,"hi":0.695525306293},{"domain":"PSM","panel":"public","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"sum","value":0.531538129941,"lo":0.342941201247,"hi":0.687074443082},{"domain":"PSM","panel":"public","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"diff","value":0.483432167953,"lo":0.353450589897,"hi":0.604365645349},{"domain":"PSM","panel":"public","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"Time","value":0.571126799556,"lo":0.385109862685,"hi":0.733705414872},{"domain":"PSM","panel":"public","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"R0","value":0.558372964128,"lo":0.373159663134,"hi":0.706116231343},{"domain":"PSM","panel":"public","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"Relation","value":0.483432253848,"lo":0.353450948776,"hi":0.604365609552},{"domain":"PSM","panel":"public","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"Uniform","value":0.576066101904,"lo":0.390982423149,"hi":0.720804201665},{"domain":"PSM","panel":"public","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"E-S","value":0.522856273735,"lo":0.385652917502,"hi":0.658562833002},{"domain":"PSM","panel":"public","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"end","value":0.681595505668,"lo":0.524003558021,"hi":0.806236359949},{"domain":"PSM","panel":"public","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"abs","value":0.584628673577,"lo":0.430174931688,"hi":0.732429308935},{"domain":"PSM","panel":"public","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"sum","value":0.588874556925,"lo":0.433749476684,"hi":0.741245070845},{"domain":"PSM","panel":"public","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"diff","value":0.550074581392,"lo":0.395558512868,"hi":0.700476155983},{"domain":"PSM","panel":"public","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"Time","value":0.648591144383,"lo":0.495212111352,"hi":0.767834663905},{"domain":"PSM","panel":"public","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"R0","value":0.618650557198,"lo":0.470517886053,"hi":0.758215194673},{"domain":"PSM","panel":"public","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"Relation","value":0.550074581392,"lo":0.395558512868,"hi":0.700476155983},{"domain":"PSM","panel":"public","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"Uniform","value":0.705104697887,"lo":0.552878969254,"hi":0.828051693944},{"domain":"PSM","panel":"public","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"E-S","value":0.602928700412,"lo":0.444809674714,"hi":0.742047709277},{"domain":"PSM","panel":"public","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"end","value":0.63060027772,"lo":0.462681283946,"hi":0.75742394638},{"domain":"PSM","panel":"public","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"abs","value":0.5317505846,"lo":0.377477588872,"hi":0.672121263613},{"domain":"PSM","panel":"public","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"sum","value":0.523048572909,"lo":0.372996746389,"hi":0.663283272348},{"domain":"PSM","panel":"public","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"diff","value":0.533979332294,"lo":0.422923280025,"hi":0.641645976877},{"domain":"PSM","panel":"public","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"Time","value":0.649345439011,"lo":0.483982727111,"hi":0.779122921295},{"domain":"PSM","panel":"public","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"R0","value":0.585125008058,"lo":0.43195031517,"hi":0.711988630091},{"domain":"PSM","panel":"public","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"Relation","value":0.533980307729,"lo":0.422924472171,"hi":0.641646125332},{"domain":"PSM","panel":"public","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"Uniform","value":0.632480254731,"lo":0.474743019071,"hi":0.750035699207},{"domain":"PSM","panel":"public","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"E-S","value":0.589604223411,"lo":0.463722151524,"hi":0.706734437944},{"domain":"PSM","panel":"query","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"end","value":0.614654770395,"lo":0.414112218656,"hi":0.776842891971},{"domain":"PSM","panel":"query","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"abs","value":0.54806979209,"lo":0.338380705733,"hi":0.727899116494},{"domain":"PSM","panel":"query","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"sum","value":0.547166708083,"lo":0.341983872299,"hi":0.726550161571},{"domain":"PSM","panel":"query","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"diff","value":0.437918069589,"lo":0.265741411137,"hi":0.627698860589},{"domain":"PSM","panel":"query","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"Time","value":0.598739197039,"lo":0.401849481727,"hi":0.76925099424},{"domain":"PSM","panel":"query","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"R0","value":0.575350323248,"lo":0.362208453947,"hi":0.757243412888},{"domain":"PSM","panel":"query","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"Relation","value":0.437918069589,"lo":0.265741411137,"hi":0.627698860589},{"domain":"PSM","panel":"query","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"Uniform","value":0.611362711808,"lo":0.417725455004,"hi":0.777531569326},{"domain":"PSM","panel":"query","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"E-S","value":0.557705422498,"lo":0.365631152939,"hi":0.725726647598},{"domain":"PSM","panel":"query","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"end","value":0.557767812456,"lo":0.335296160774,"hi":0.74530098429},{"domain":"PSM","panel":"query","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"abs","value":0.530609523319,"lo":0.308769620438,"hi":0.718222563432},{"domain":"PSM","panel":"query","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"sum","value":0.513760740807,"lo":0.296076408403,"hi":0.700419974742},{"domain":"PSM","panel":"query","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"diff","value":0.504891798858,"lo":0.353288339468,"hi":0.654766286813},{"domain":"PSM","panel":"query","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"Time","value":0.596060520328,"lo":0.392208596612,"hi":0.770134477562},{"domain":"PSM","panel":"query","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"R0","value":0.549946079491,"lo":0.329667078996,"hi":0.732125162468},{"domain":"PSM","panel":"query","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"Relation","value":0.504892004126,"lo":0.353288159644,"hi":0.654767023943},{"domain":"PSM","panel":"query","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"Uniform","value":0.570974746569,"lo":0.347273772761,"hi":0.748829204005},{"domain":"PSM","panel":"query","width":0.25,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"E-S","value":0.551751858838,"lo":0.392223573423,"hi":0.696487290186},{"domain":"PSM","panel":"query","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"end","value":0.687000117429,"lo":0.493582824387,"hi":0.817543393037},{"domain":"PSM","panel":"query","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"abs","value":0.573218980122,"lo":0.383126109286,"hi":0.736439116111},{"domain":"PSM","panel":"query","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"sum","value":0.570430532602,"lo":0.378679142325,"hi":0.734389751539},{"domain":"PSM","panel":"query","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"diff","value":0.508439011831,"lo":0.344833540254,"hi":0.671813156018},{"domain":"PSM","panel":"query","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"Time","value":0.6608245224,"lo":0.472180707273,"hi":0.797262403046},{"domain":"PSM","panel":"query","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"R0","value":0.639042181592,"lo":0.443564259804,"hi":0.78874154197},{"domain":"PSM","panel":"query","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"Relation","value":0.508439011831,"lo":0.344833540254,"hi":0.671813156018},{"domain":"PSM","panel":"query","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"Uniform","value":0.700734491214,"lo":0.502047632156,"hi":0.833473325004},{"domain":"PSM","panel":"query","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"win","score":"E-S","value":0.612290565916,"lo":0.428204167624,"hi":0.759929880714},{"domain":"PSM","panel":"query","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"end","value":0.633149269766,"lo":0.403531146841,"hi":0.785370691343},{"domain":"PSM","panel":"query","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"abs","value":0.529577338526,"lo":0.334257168922,"hi":0.692391159771},{"domain":"PSM","panel":"query","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"sum","value":0.516530816338,"lo":0.316368118225,"hi":0.684256515265},{"domain":"PSM","panel":"query","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"diff","value":0.535336772106,"lo":0.407750582112,"hi":0.646342256844},{"domain":"PSM","panel":"query","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"Time","value":0.657419716618,"lo":0.468917416563,"hi":0.804504408426},{"domain":"PSM","panel":"query","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"R0","value":0.586221286262,"lo":0.394424305146,"hi":0.731594122767},{"domain":"PSM","panel":"query","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"Relation","value":0.535337288148,"lo":0.407751230021,"hi":0.646342409279},{"domain":"PSM","panel":"query","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"Uniform","value":0.622982478281,"lo":0.41265022723,"hi":0.766609852834},{"domain":"PSM","panel":"query","width":0.5,"n_units":1,"fixed_sparse":0,"quantity":"auc","score":"E-S","value":0.590790396752,"lo":0.457112246188,"hi":0.704972139662},{"domain":"SMD","panel":"public","width":0.25,"n_units":27,"fixed_sparse":0,"quantity":"win","score":"end","value":0.6446737604,"lo":0.58416013554,"hi":0.700008066342},{"domain":"SMD","panel":"public","width":0.25,"n_units":27,"fixed_sparse":0,"quantity":"win","score":"abs","value":0.543985324129,"lo":0.480273635649,"hi":0.608138006045},{"domain":"SMD","panel":"public","width":0.25,"n_units":27,"fixed_sparse":0,"quantity":"win","score":"sum","value":0.513195407065,"lo":0.448427972691,"hi":0.573906248574},{"domain":"SMD","panel":"public","width":0.25,"n_units":27,"fixed_sparse":0,"quantity":"win","score":"diff","value":0.580914671148,"lo":0.517464349834,"hi":0.642123665753},{"domain":"SMD","panel":"public","width":0.25,"n_units":27,"fixed_sparse":0,"quantity":"win","score":"Time","value":0.622575804345,"lo":0.572874954794,"hi":0.675277523315},{"domain":"SMD","panel":"public","width":0.25,"n_units":27,"fixed_sparse":0,"quantity":"win","score":"R0","value":0.584017158938,"lo":0.517670933895,"hi":0.647835210884},{"domain":"SMD","panel":"public","width":0.25,"n_units":27,"fixed_sparse":0,"quantity":"win","score":"Relation","value":0.580914671148,"lo":0.517464349834,"hi":0.642123665753},{"domain":"SMD","panel":"public","width":0.25,"n_units":27,"fixed_sparse":0,"quantity":"win","score":"Uniform","value":0.632642775694,"lo":0.564888912122,"hi":0.696716576831},{"domain":"SMD","panel":"public","width":0.25,"n_units":27,"fixed_sparse":0,"quantity":"win","score":"E-S","value":0.628858263009,"lo":0.575011191197,"hi":0.682955927374},{"domain":"SMD","panel":"public","width":0.25,"n_units":27,"fixed_sparse":0,"quantity":"auc","score":"end","value":0.622247008081,"lo":0.56787504567,"hi":0.674583224473},{"domain":"SMD","panel":"public","width":0.25,"n_units":27,"fixed_sparse":0,"quantity":"auc","score":"abs","value":0.527786067538,"lo":0.471572379663,"hi":0.590446995785},{"domain":"SMD","panel":"public","width":0.25,"n_units":27,"fixed_sparse":0,"quantity":"auc","score":"sum","value":0.50452452336,"lo":0.4454519022,"hi":0.562686412317},{"domain":"SMD","panel":"public","width":0.25,"n_units":27,"fixed_sparse":0,"quantity":"auc","score":"diff","value":0.566871895625,"lo":0.514887292945,"hi":0.627192176195},{"domain":"SMD","panel":"public","width":0.25,"n_units":27,"fixed_sparse":0,"quantity":"auc","score":"Time","value":0.596123113985,"lo":0.557094182283,"hi":0.646279037544},{"domain":"SMD","panel":"public","width":0.25,"n_units":27,"fixed_sparse":0,"quantity":"auc","score":"R0","value":0.56088899127,"lo":0.501788368852,"hi":0.623218331505},{"domain":"SMD","panel":"public","width":0.25,"n_units":27,"fixed_sparse":0,"quantity":"auc","score":"Relation","value":0.566872764919,"lo":0.514888274464,"hi":0.627192349429},{"domain":"SMD","panel":"public","width":0.25,"n_units":27,"fixed_sparse":0,"quantity":"auc","score":"Uniform","value":0.608115968967,"lo":0.55108553643,"hi":0.673623474502},{"domain":"SMD","panel":"public","width":0.25,"n_units":27,"fixed_sparse":0,"quantity":"auc","score":"E-S","value":0.618991062381,"lo":0.570521548049,"hi":0.667661467156},{"domain":"SMD","panel":"public","width":0.5,"n_units":28,"fixed_sparse":1,"quantity":"win","score":"end","value":0.654944801667,"lo":0.602725966562,"hi":0.702503654536},{"domain":"SMD","panel":"public","width":0.5,"n_units":28,"fixed_sparse":1,"quantity":"win","score":"abs","value":0.523757555788,"lo":0.468106178158,"hi":0.579644050004},{"domain":"SMD","panel":"public","width":0.5,"n_units":28,"fixed_sparse":1,"quantity":"win","score":"sum","value":0.514992433163,"lo":0.460730283095,"hi":0.569849445227},{"domain":"SMD","panel":"public","width":0.5,"n_units":28,"fixed_sparse":1,"quantity":"win","score":"diff","value":0.538947921152,"lo":0.486907851195,"hi":0.591586628447},{"domain":"SMD","panel":"public","width":0.5,"n_units":28,"fixed_sparse":1,"quantity":"win","score":"Time","value":0.674134092409,"lo":0.629835538289,"hi":0.716329949926},{"domain":"SMD","panel":"public","width":0.5,"n_units":28,"fixed_sparse":1,"quantity":"win","score":"R0","value":0.569107933843,"lo":0.511736453805,"hi":0.625747469506},{"domain":"SMD","panel":"public","width":0.5,"n_units":28,"fixed_sparse":1,"quantity":"win","score":"Relation","value":0.538947921152,"lo":0.486907851195,"hi":0.591586628447},{"domain":"SMD","panel":"public","width":0.5,"n_units":28,"fixed_sparse":1,"quantity":"win","score":"Uniform","value":0.666483961121,"lo":0.606949190358,"hi":0.721916060107},{"domain":"SMD","panel":"public","width":0.5,"n_units":28,"fixed_sparse":1,"quantity":"win","score":"E-S","value":0.631667421535,"lo":0.581616492429,"hi":0.680779733751},{"domain":"SMD","panel":"public","width":0.5,"n_units":28,"fixed_sparse":1,"quantity":"auc","score":"end","value":0.65076361682,"lo":0.601802413135,"hi":0.691750727459},{"domain":"SMD","panel":"public","width":0.5,"n_units":28,"fixed_sparse":1,"quantity":"auc","score":"abs","value":0.52282120446,"lo":0.472953223193,"hi":0.575392716979},{"domain":"SMD","panel":"public","width":0.5,"n_units":28,"fixed_sparse":1,"quantity":"auc","score":"sum","value":0.512839840398,"lo":0.462561864936,"hi":0.562033856467},{"domain":"SMD","panel":"public","width":0.5,"n_units":28,"fixed_sparse":1,"quantity":"auc","score":"diff","value":0.538204700949,"lo":0.493623735183,"hi":0.586040369304},{"domain":"SMD","panel":"public","width":0.5,"n_units":28,"fixed_sparse":1,"quantity":"auc","score":"Time","value":0.655814391669,"lo":0.617147659967,"hi":0.692906959781},{"domain":"SMD","panel":"public","width":0.5,"n_units":28,"fixed_sparse":1,"quantity":"auc","score":"R0","value":0.570053278941,"lo":0.515227544742,"hi":0.618273282698},{"domain":"SMD","panel":"public","width":0.5,"n_units":28,"fixed_sparse":1,"quantity":"auc","score":"Relation","value":0.538205160006,"lo":0.493624068291,"hi":0.58604071787},{"domain":"SMD","panel":"public","width":0.5,"n_units":28,"fixed_sparse":1,"quantity":"auc","score":"Uniform","value":0.645715486499,"lo":0.596686842792,"hi":0.697551985815},{"domain":"SMD","panel":"public","width":0.5,"n_units":28,"fixed_sparse":1,"quantity":"auc","score":"E-S","value":0.615997462213,"lo":0.574557375118,"hi":0.65718417105},{"domain":"SMD","panel":"query","width":0.25,"n_units":26,"fixed_sparse":4,"quantity":"win","score":"end","value":0.57236933645,"lo":0.511537209546,"hi":0.641142927462},{"domain":"SMD","panel":"query","width":0.25,"n_units":26,"fixed_sparse":4,"quantity":"win","score":"abs","value":0.57945406459,"lo":0.514095768069,"hi":0.644650483856},{"domain":"SMD","panel":"query","width":0.25,"n_units":26,"fixed_sparse":4,"quantity":"win","score":"sum","value":0.589225720991,"lo":0.526495347184,"hi":0.649506600195},{"domain":"SMD","panel":"query","width":0.25,"n_units":26,"fixed_sparse":4,"quantity":"win","score":"diff","value":0.484568207136,"lo":0.421796951677,"hi":0.557523905204},{"domain":"SMD","panel":"query","width":0.25,"n_units":26,"fixed_sparse":4,"quantity":"win","score":"Time","value":0.632038246946,"lo":0.572926475255,"hi":0.691512155188},{"domain":"SMD","panel":"query","width":0.25,"n_units":26,"fixed_sparse":4,"quantity":"win","score":"R0","value":0.572630731719,"lo":0.506432691883,"hi":0.642757677456},{"domain":"SMD","panel":"query","width":0.25,"n_units":26,"fixed_sparse":4,"quantity":"win","score":"Relation","value":0.484568207136,"lo":0.421796951677,"hi":0.557523905204},{"domain":"SMD","panel":"query","width":0.25,"n_units":26,"fixed_sparse":4,"quantity":"win","score":"Uniform","value":0.607556999032,"lo":0.538333944007,"hi":0.675401109179},{"domain":"SMD","panel":"query","width":0.25,"n_units":26,"fixed_sparse":4,"quantity":"win","score":"E-S","value":0.585761161444,"lo":0.513182467085,"hi":0.65182083929},{"domain":"SMD","panel":"query","width":0.25,"n_units":26,"fixed_sparse":4,"quantity":"auc","score":"end","value":0.563828776122,"lo":0.508165183938,"hi":0.626965006259},{"domain":"SMD","panel":"query","width":0.25,"n_units":26,"fixed_sparse":4,"quantity":"auc","score":"abs","value":0.555101425747,"lo":0.498897936964,"hi":0.617092257507},{"domain":"SMD","panel":"query","width":0.25,"n_units":26,"fixed_sparse":4,"quantity":"auc","score":"sum","value":0.556112659443,"lo":0.507210459617,"hi":0.62167369041},{"domain":"SMD","panel":"query","width":0.25,"n_units":26,"fixed_sparse":4,"quantity":"auc","score":"diff","value":0.484669658699,"lo":0.430734231567,"hi":0.554308803775},{"domain":"SMD","panel":"query","width":0.25,"n_units":26,"fixed_sparse":4,"quantity":"auc","score":"Time","value":0.606724999824,"lo":0.555328380738,"hi":0.66612590606},{"domain":"SMD","panel":"query","width":0.25,"n_units":26,"fixed_sparse":4,"quantity":"auc","score":"R0","value":0.561213837173,"lo":0.504930640105,"hi":0.626812731027},{"domain":"SMD","panel":"query","width":0.25,"n_units":26,"fixed_sparse":4,"quantity":"auc","score":"Relation","value":0.484669613565,"lo":0.43073421837,"hi":0.554308793478},{"domain":"SMD","panel":"query","width":0.25,"n_units":26,"fixed_sparse":4,"quantity":"auc","score":"Uniform","value":0.586889113183,"lo":0.52680994524,"hi":0.655327638012},{"domain":"SMD","panel":"query","width":0.25,"n_units":26,"fixed_sparse":4,"quantity":"auc","score":"E-S","value":0.581206037138,"lo":0.519513057436,"hi":0.641804730546},{"domain":"SMD","panel":"query","width":0.5,"n_units":28,"fixed_sparse":3,"quantity":"win","score":"end","value":0.62687885162,"lo":0.579336383987,"hi":0.677232035225},{"domain":"SMD","panel":"query","width":0.5,"n_units":28,"fixed_sparse":3,"quantity":"win","score":"abs","value":0.518812722561,"lo":0.465427429364,"hi":0.578676573422},{"domain":"SMD","panel":"query","width":0.5,"n_units":28,"fixed_sparse":3,"quantity":"win","score":"sum","value":0.525306852159,"lo":0.473258683899,"hi":0.584169835059},{"domain":"SMD","panel":"query","width":0.5,"n_units":28,"fixed_sparse":3,"quantity":"win","score":"diff","value":0.528407224953,"lo":0.471311851938,"hi":0.587722964334},{"domain":"SMD","panel":"query","width":0.5,"n_units":28,"fixed_sparse":3,"quantity":"win","score":"Time","value":0.653656790123,"lo":0.609256455092,"hi":0.698679561466},{"domain":"SMD","panel":"query","width":0.5,"n_units":28,"fixed_sparse":3,"quantity":"win","score":"R0","value":0.577198771288,"lo":0.524729048087,"hi":0.636818109234},{"domain":"SMD","panel":"query","width":0.5,"n_units":28,"fixed_sparse":3,"quantity":"win","score":"Relation","value":0.528407224953,"lo":0.471311851938,"hi":0.587722964334},{"domain":"SMD","panel":"query","width":0.5,"n_units":28,"fixed_sparse":3,"quantity":"win","score":"Uniform","value":0.662533758287,"lo":0.61002622881,"hi":0.720711672205},{"domain":"SMD","panel":"query","width":0.5,"n_units":28,"fixed_sparse":3,"quantity":"win","score":"E-S","value":0.653969902322,"lo":0.596357756364,"hi":0.705966873117},{"domain":"SMD","panel":"query","width":0.5,"n_units":28,"fixed_sparse":3,"quantity":"auc","score":"end","value":0.626995116302,"lo":0.581117720452,"hi":0.669827504755},{"domain":"SMD","panel":"query","width":0.5,"n_units":28,"fixed_sparse":3,"quantity":"auc","score":"abs","value":0.530047602159,"lo":0.481963507842,"hi":0.58223846871},{"domain":"SMD","panel":"query","width":0.5,"n_units":28,"fixed_sparse":3,"quantity":"auc","score":"sum","value":0.519727893118,"lo":0.474480680063,"hi":0.573502846046},{"domain":"SMD","panel":"query","width":0.5,"n_units":28,"fixed_sparse":3,"quantity":"auc","score":"diff","value":0.541006323749,"lo":0.489815597414,"hi":0.594565946931},{"domain":"SMD","panel":"query","width":0.5,"n_units":28,"fixed_sparse":3,"quantity":"auc","score":"Time","value":0.635480463437,"lo":0.601260346127,"hi":0.679441063624},{"domain":"SMD","panel":"query","width":0.5,"n_units":28,"fixed_sparse":3,"quantity":"auc","score":"R0","value":0.569966169791,"lo":0.523371676504,"hi":0.622970366571},{"domain":"SMD","panel":"query","width":0.5,"n_units":28,"fixed_sparse":3,"quantity":"auc","score":"Relation","value":0.541006509229,"lo":0.489815699651,"hi":0.594566419195},{"domain":"SMD","panel":"query","width":0.5,"n_units":28,"fixed_sparse":3,"quantity":"auc","score":"Uniform","value":0.652284038234,"lo":0.602993011552,"hi":0.705512455942},{"domain":"SMD","panel":"query","width":0.5,"n_units":28,"fixed_sparse":3,"quantity":"auc","score":"E-S","value":0.640129287527,"lo":0.59321779497,"hi":0.690655065027}],"units":[{"task":"machine-1-1","panel":"public","width":0.25,"events":8,"supported":5,"cases":2694,"pairs":188,"blocks":11,"Time_AP":0.477581294297,"Uniform_AP":0.473657048452,"combined_AP":0.477862490327,"delta_AP":0.000281196031,"end_win":0.600923574348,"diff_win":0.555110841441,"r0_win":0.615054445484,"r_win":0.555110841441,"Time_win":0.572135604462,"Uniform_win":0.62595371334,"combined_win":0.614523830071,"delta_win":0.042388225609,"delta_lo":-0.030789124367,"delta_hi":0.144892499027,"peer_term":0.083616851021},{"task":"machine-1-1","panel":"public","width":0.5,"events":8,"supported":7,"cases":2694,"pairs":812,"blocks":16,"Time_AP":0.477581294297,"Uniform_AP":0.473657048452,"combined_AP":0.477862490327,"delta_AP":0.000281196031,"end_win":0.556834728173,"diff_win":0.396274311684,"r0_win":0.414736906766,"r_win":0.396274311684,"Time_win":0.467546133772,"Uniform_win":0.482736329065,"combined_win":0.459904866416,"delta_win":-0.007641267357,"delta_lo":-0.073672472564,"delta_hi":0.054256975923,"peer_term":-0.104467673484},{"task":"machine-1-1","panel":"query","width":0.25,"events":8,"supported":5,"cases":2694,"pairs":256,"blocks":8,"Time_AP":0.486389703187,"Uniform_AP":0.48713652816,"combined_AP":0.494315965821,"delta_AP":0.007926262634,"end_win":0.60237076819,"diff_win":0.5666290329,"r0_win":0.581136850062,"r_win":0.5666290329,"Time_win":0.574088886237,"Uniform_win":0.645022397263,"combined_win":0.61483347257,"delta_win":0.040744586334,"delta_lo":-0.075099044547,"delta_hi":0.13895936454,"peer_term":0.055905627292},{"task":"machine-1-1","panel":"query","width":0.5,"events":8,"supported":7,"cases":2694,"pairs":879,"blocks":12,"Time_AP":0.486389703187,"Uniform_AP":0.48713652816,"combined_AP":0.494315965821,"delta_AP":0.007926262634,"end_win":0.549084005834,"diff_win":0.400098124024,"r0_win":0.410601334581,"r_win":0.400098124024,"Time_win":0.444547924791,"Uniform_win":0.468751757605,"combined_win":0.440767869557,"delta_win":-0.003780055234,"delta_lo":-0.078071045598,"delta_hi":0.058518560484,"peer_term":-0.124017612548},{"task":"machine-1-2","panel":"public","width":0.25,"events":10,"supported":8,"cases":542,"pairs":72,"blocks":14,"Time_AP":0.297160859157,"Uniform_AP":0.370198377132,"combined_AP":0.117264807118,"delta_AP":-0.179896052039,"end_win":0.758333333333,"diff_win":0.552777777778,"r0_win":0.6525,"r_win":0.552777777778,"Time_win":0.631666666667,"Uniform_win":0.701388888889,"combined_win":0.560925925926,"delta_win":-0.070740740741,"delta_lo":-0.636511393582,"delta_hi":0.467141631555,"peer_term":0.064870233568},{"task":"machine-1-2","panel":"public","width":0.5,"events":10,"supported":10,"cases":542,"pairs":241,"blocks":16,"Time_AP":0.297160859157,"Uniform_AP":0.370198377132,"combined_AP":0.117264807118,"delta_AP":-0.179896052039,"end_win":0.858108053273,"diff_win":0.492201022316,"r0_win":0.739444744638,"r_win":0.492201022316,"Time_win":0.772756174162,"Uniform_win":0.80123852103,"combined_win":0.652034318039,"delta_win":-0.120721856124,"delta_lo":-0.36675107373,"delta_hi":0.097220312241,"peer_term":0.094854611783},{"task":"machine-1-2","panel":"query","width":0.25,"events":7,"supported":5,"cases":402,"pairs":41,"blocks":9,"Time_AP":0.372156830165,"Uniform_AP":0.394886782719,"combined_AP":0.140603570635,"delta_AP":-0.23155325953,"end_win":0.585714285714,"diff_win":0.688571428571,"r0_win":0.572857142857,"r_win":0.688571428571,"Time_win":0.54380952381,"Uniform_win":0.439523809524,"combined_win":0.724761904762,"delta_win":0.180952380952,"delta_lo":-0.117172321329,"delta_hi":0.712255528198,"peer_term":-0.060443520604},{"task":"machine-1-2","panel":"query","width":0.5,"events":7,"supported":7,"cases":402,"pairs":168,"blocks":11,"Time_AP":0.372156830165,"Uniform_AP":0.394886782719,"combined_AP":0.140603570635,"delta_AP":-0.23155325953,"end_win":0.881731127506,"diff_win":0.404488039347,"r0_win":0.68490573068,"r_win":0.404488039347,"Time_win":0.804961869985,"Uniform_win":0.817164716695,"combined_win":0.683071267109,"delta_win":-0.121890602877,"delta_lo":-0.326904372366,"delta_hi":-0.017308943683,"peer_term":0.115069339689},{"task":"machine-1-3","panel":"public","width":0.25,"events":11,"supported":4,"cases":793,"pairs":86,"blocks":12,"Time_AP":0.24499918169,"Uniform_AP":0.328101136567,"combined_AP":0.360071348609,"delta_AP":0.115072166919,"end_win":0.824242424242,"diff_win":0.764839572193,"r0_win":0.820707070707,"r_win":0.764839572193,"Time_win":0.491191325015,"Uniform_win":0.808273915627,"combined_win":0.809031491384,"delta_win":0.31784016637,"delta_lo":0.098924146323,"delta_hi":0.533463961648,"peer_term":-0.047458281481},{"task":"machine-1-3","panel":"public","width":0.5,"events":11,"supported":6,"cases":793,"pairs":141,"blocks":13,"Time_AP":0.24499918169,"Uniform_AP":0.328101136567,"combined_AP":0.360071348609,"delta_AP":0.115072166919,"end_win":0.774428124207,"diff_win":0.717310214666,"r0_win":0.834889985805,"r_win":0.717310214666,"Time_win":0.621857881551,"Uniform_win":0.776671155566,"combined_win":0.714565505671,"delta_win":0.092707624121,"delta_lo":-0.081706375252,"delta_hi":0.304356466769,"peer_term":-0.010494214933},{"task":"machine-1-3","panel":"query","width":0.25,"events":8,"supported":4,"cases":731,"pairs":85,"blocks":8,"Time_AP":0.292771535267,"Uniform_AP":0.406787251641,"combined_AP":0.426632070797,"delta_AP":0.13386053553,"end_win":0.761579226285,"diff_win":0.555657127716,"r0_win":0.785378025084,"r_win":0.555657127716,"Time_win":0.650172231055,"Uniform_win":0.766984631691,"combined_win":0.790951245363,"delta_win":0.140779014308,"delta_lo":0.000686868421,"delta_hi":0.370727273285,"peer_term":0.072439743285},{"task":"machine-1-3","panel":"query","width":0.5,"events":8,"supported":6,"cases":731,"pairs":141,"blocks":11,"Time_AP":0.292771535267,"Uniform_AP":0.406787251641,"combined_AP":0.426632070797,"delta_AP":0.13386053553,"end_win":0.701075930243,"diff_win":0.709150802901,"r0_win":0.814488366572,"r_win":0.709150802901,"Time_win":0.683248079081,"Uniform_win":0.786405723906,"combined_win":0.732830441164,"delta_win":0.049582362082,"delta_lo":-0.071413801912,"delta_hi":0.221438996326,"peer_term":-0.035554716448},{"task":"machine-1-4","panel":"public","width":0.25,"events":11,"supported":5,"cases":688,"pairs":23,"blocks":9,"Time_AP":0.1437527382,"Uniform_AP":0.176085333963,"combined_AP":0.225709448023,"delta_AP":0.081956709823,"end_win":0.966666666667,"diff_win":0.616666666667,"r0_win":0.85,"r_win":0.616666666667,"Time_win":0.805555555556,"Uniform_win":0.838888888889,"combined_win":0.694444444444,"delta_win":-0.111111111111,"delta_lo":-0.430211535734,"delta_hi":0.199156720877,"peer_term":0.035391389805},{"task":"machine-1-4","panel":"public","width":0.5,"events":11,"supported":7,"cases":688,"pairs":79,"blocks":15,"Time_AP":0.1437527382,"Uniform_AP":0.176085333963,"combined_AP":0.225709448023,"delta_AP":0.081956709823,"end_win":0.904761904762,"diff_win":0.783524015667,"r0_win":0.864357864358,"r_win":0.783524015667,"Time_win":0.714574314574,"Uniform_win":0.742424242424,"combined_win":0.62981000481,"delta_win":-0.084764309764,"delta_lo":-0.324255393025,"delta_hi":0.116436467053,"peer_term":0.113038906204},{"task":"machine-1-4","panel":"query","width":0.25,"events":10,"supported":5,"cases":635,"pairs":21,"blocks":6,"Time_AP":0.177082157686,"Uniform_AP":0.208250887703,"combined_AP":0.247786231527,"delta_AP":0.070704073841,"end_win":0.966666666667,"diff_win":0.533333333333,"r0_win":0.866666666667,"r_win":0.533333333333,"Time_win":0.805555555556,"Uniform_win":0.911111111111,"combined_win":0.572222222222,"delta_win":-0.233333333333,"delta_lo":-0.54302743953,"delta_hi":-0.020816728009,"peer_term":0.162354862562},{"task":"machine-1-4","panel":"query","width":0.5,"events":10,"supported":7,"cases":635,"pairs":77,"blocks":9,"Time_AP":0.177082157686,"Uniform_AP":0.208250887703,"combined_AP":0.247786231527,"delta_AP":0.070704073841,"end_win":0.899319727891,"diff_win":0.729931972789,"r0_win":0.861904761905,"r_win":0.729931972789,"Time_win":0.719841269841,"Uniform_win":0.75283446712,"combined_win":0.594784580499,"delta_win":-0.125056689342,"delta_lo":-0.364624288822,"delta_hi":0.003008206327,"peer_term":0.111825587516},{"task":"machine-1-5","panel":"public","width":0.25,"events":7,"supported":2,"cases":100,"pairs":5,"blocks":3,"Time_AP":0.508076701679,"Uniform_AP":0.517412485821,"combined_AP":0.490974818453,"delta_AP":-0.017101883226,"end_win":1.0,"diff_win":0.25,"r0_win":0.5,"r_win":0.25,"Time_win":0.0,"Uniform_win":0.5,"combined_win":0.0,"delta_win":0.0,"delta_lo":0.0,"delta_hi":0.0,"peer_term":0.245948774459},{"task":"machine-1-5","panel":"public","width":0.5,"events":7,"supported":2,"cases":100,"pairs":5,"blocks":3,"Time_AP":0.508076701679,"Uniform_AP":0.517412485821,"combined_AP":0.490974818453,"delta_AP":-0.017101883226,"end_win":1.0,"diff_win":0.25,"r0_win":0.5,"r_win":0.25,"Time_win":0.0,"Uniform_win":0.5,"combined_win":0.0,"delta_win":0.0,"delta_lo":0.0,"delta_hi":0.0,"peer_term":0.245948774459},{"task":"machine-1-5","panel":"query","width":0.25,"events":7,"supported":2,"cases":100,"pairs":5,"blocks":3,"Time_AP":0.511564769116,"Uniform_AP":0.52689117801,"combined_AP":0.502841671173,"delta_AP":-0.008723097942,"end_win":1.0,"diff_win":0.25,"r0_win":0.75,"r_win":0.25,"Time_win":0.0,"Uniform_win":0.583333333333,"combined_win":0.0,"delta_win":0.0,"delta_lo":0.0,"delta_hi":0.0,"peer_term":0.272767933377},{"task":"machine-1-5","panel":"query","width":0.5,"events":7,"supported":2,"cases":100,"pairs":5,"blocks":3,"Time_AP":0.511564769116,"Uniform_AP":0.52689117801,"combined_AP":0.502841671173,"delta_AP":-0.008723097942,"end_win":1.0,"diff_win":0.25,"r0_win":0.75,"r_win":0.25,"Time_win":0.0,"Uniform_win":0.583333333333,"combined_win":0.0,"delta_win":0.0,"delta_lo":0.0,"delta_hi":0.0,"peer_term":0.272767933377},{"task":"machine-1-6","panel":"public","width":0.25,"events":29,"supported":4,"cases":3702,"pairs":33,"blocks":7,"Time_AP":0.878597963537,"Uniform_AP":0.841995816902,"combined_AP":0.815038523184,"delta_AP":-0.063559440353,"end_win":0.455128205128,"diff_win":0.753205128205,"r0_win":0.435897435897,"r_win":0.753205128205,"Time_win":0.451923076923,"Uniform_win":0.397435897436,"combined_win":0.419871794872,"delta_win":-0.032051282051,"delta_lo":-0.13099816813,"delta_hi":-3.4911548e-05,"peer_term":0.026767795901},{"task":"machine-1-6","panel":"public","width":0.5,"events":29,"supported":6,"cases":3702,"pairs":246,"blocks":9,"Time_AP":0.878597963537,"Uniform_AP":0.841995816902,"combined_AP":0.815038523184,"delta_AP":-0.063559440353,"end_win":0.654044531619,"diff_win":0.710626203189,"r0_win":0.531360103156,"r_win":0.710626203189,"Time_win":0.674385238458,"Uniform_win":0.681595292579,"combined_win":0.666875522139,"delta_win":-0.00750971632,"delta_lo":-0.068295545166,"delta_hi":0.051463989622,"peer_term":0.007607365655},{"task":"machine-1-6","panel":"query","width":0.25,"events":18,"supported":2,"cases":3243,"pairs":4,"blocks":2,"Time_AP":0.952160140101,"Uniform_AP":0.919880428281,"combined_AP":0.88918269444,"delta_AP":-0.062977445661,"end_win":0.166666666667,"diff_win":0.333333333333,"r0_win":0.166666666667,"r_win":0.333333333333,"Time_win":0.5,"Uniform_win":0.444444444444,"combined_win":0.5,"delta_win":0.0,"delta_lo":0.0,"delta_hi":0.0,"peer_term":0.172217638067},{"task":"machine-1-6","panel":"query","width":0.5,"events":18,"supported":2,"cases":3243,"pairs":62,"blocks":4,"Time_AP":0.952160140101,"Uniform_AP":0.919880428281,"combined_AP":0.88918269444,"delta_AP":-0.062977445661,"end_win":0.319209039548,"diff_win":0.437853107345,"r0_win":0.344632768362,"r_win":0.437853107345,"Time_win":0.799435028249,"Uniform_win":0.665725047081,"combined_win":0.782485875706,"delta_win":-0.016949152542,"delta_lo":-0.062433912103,"delta_hi":0.022054350955,"peer_term":0.035528351594},{"task":"machine-1-7","panel":"public","width":0.25,"events":13,"supported":10,"cases":2398,"pairs":930,"blocks":16,"Time_AP":0.512587724819,"Uniform_AP":0.275154659024,"combined_AP":0.239054270773,"delta_AP":-0.273533454046,"end_win":0.565716956611,"diff_win":0.545295682376,"r0_win":0.471624460709,"r_win":0.545295682376,"Time_win":0.746204242045,"Uniform_win":0.52552767581,"combined_win":0.563996012474,"delta_win":-0.182208229571,"delta_lo":-0.384335753768,"delta_hi":-0.04209181498,"peer_term":-0.104879740257},{"task":"machine-1-7","panel":"public","width":0.5,"events":13,"supported":12,"cases":2398,"pairs":1610,"blocks":16,"Time_AP":0.512587724819,"Uniform_AP":0.275154659024,"combined_AP":0.239054270773,"delta_AP":-0.273533454046,"end_win":0.668456053535,"diff_win":0.615182644827,"r0_win":0.604510300197,"r_win":0.615182644827,"Time_win":0.776968277706,"Uniform_win":0.652398496577,"combined_win":0.66290451079,"delta_win":-0.114063766917,"delta_lo":-0.250514897984,"delta_hi":-0.029050613887,"peer_term":-0.047074216494},{"task":"machine-1-7","panel":"query","width":0.25,"events":7,"supported":5,"cases":151,"pairs":13,"blocks":6,"Time_AP":0.619046828181,"Uniform_AP":0.594680544322,"combined_AP":0.536818377868,"delta_AP":-0.082228450312,"end_win":0.7,"diff_win":0.7,"r0_win":0.65,"r_win":0.7,"Time_win":0.783333333333,"Uniform_win":0.65,"combined_win":0.7,"delta_win":-0.083333333333,"delta_lo":-0.431645184694,"delta_hi":0.022423078912,"peer_term":-0.1822525397},{"task":"machine-1-7","panel":"query","width":0.5,"events":7,"supported":7,"cases":151,"pairs":28,"blocks":7,"Time_AP":0.619046828181,"Uniform_AP":0.594680544322,"combined_AP":0.536818377868,"delta_AP":-0.082228450312,"end_win":0.757142857143,"diff_win":0.785714285714,"r0_win":0.742857142857,"r_win":0.785714285714,"Time_win":0.795238095238,"Uniform_win":0.742857142857,"combined_win":0.761904761905,"delta_win":-0.033333333333,"delta_lo":-0.198746861639,"delta_hi":0.011290015166,"peer_term":-0.074383221522},{"task":"machine-1-8","panel":"public","width":0.25,"events":20,"supported":7,"cases":763,"pairs":52,"blocks":13,"Time_AP":0.33159215171,"Uniform_AP":0.261773170747,"combined_AP":0.327620826897,"delta_AP":-0.003971324813,"end_win":0.772893772894,"diff_win":0.628205128205,"r0_win":0.809523809524,"r_win":0.628205128205,"Time_win":0.774114774115,"Uniform_win":0.795482295482,"combined_win":0.736874236874,"delta_win":-0.037240537241,"delta_lo":-0.18531399252,"delta_hi":0.048527818899,"peer_term":0.05946441869},{"task":"machine-1-8","panel":"public","width":0.5,"events":20,"supported":15,"cases":763,"pairs":275,"blocks":16,"Time_AP":0.33159215171,"Uniform_AP":0.261773170747,"combined_AP":0.327620826897,"delta_AP":-0.003971324813,"end_win":0.648668714798,"diff_win":0.497536268988,"r0_win":0.548703703704,"r_win":0.497536268988,"Time_win":0.735485293281,"Uniform_win":0.706016385049,"combined_win":0.720326563122,"delta_win":-0.015158730159,"delta_lo":-0.342217065158,"delta_hi":0.185497972093,"peer_term":0.032291419441},{"task":"machine-1-8","panel":"query","width":0.25,"events":9,"supported":1,"cases":289,"pairs":3,"blocks":2,"Time_AP":0.581461462227,"Uniform_AP":0.546196708013,"combined_AP":0.509421965897,"delta_AP":-0.07203949633,"end_win":1.0,"diff_win":0.0,"r0_win":1.0,"r_win":0.0,"Time_win":0.555555555556,"Uniform_win":0.666666666667,"combined_win":0.444444444444,"delta_win":-0.111111111111,"delta_lo":null,"delta_hi":null,"peer_term":0.280719824712},{"task":"machine-1-8","panel":"query","width":0.5,"events":9,"supported":6,"cases":289,"pairs":29,"blocks":8,"Time_AP":0.581461462227,"Uniform_AP":0.546196708013,"combined_AP":0.509421965897,"delta_AP":-0.07203949633,"end_win":0.416666666667,"diff_win":0.666666666667,"r0_win":0.231481481481,"r_win":0.666666666667,"Time_win":0.553703703704,"Uniform_win":0.551851851852,"combined_win":0.748148148148,"delta_win":0.194444444444,"delta_lo":-0.010424481642,"delta_hi":0.491141134456,"peer_term":0.115997521566},{"task":"machine-2-1","panel":"public","width":0.25,"events":13,"supported":11,"cases":1170,"pairs":131,"blocks":15,"Time_AP":0.196421975525,"Uniform_AP":0.156202927974,"combined_AP":0.158076565973,"delta_AP":-0.038345409552,"end_win":0.566515676635,"diff_win":0.559182697219,"r0_win":0.566265705049,"r_win":0.559182697219,"Time_win":0.595084563529,"Uniform_win":0.605573754926,"combined_win":0.660273508479,"delta_win":0.06518894495,"delta_lo":-0.155717032957,"delta_hi":0.260829282119,"peer_term":-0.030890199956},{"task":"machine-2-1","panel":"public","width":0.5,"events":13,"supported":13,"cases":1170,"pairs":463,"blocks":16,"Time_AP":0.196421975525,"Uniform_AP":0.156202927974,"combined_AP":0.158076565973,"delta_AP":-0.038345409552,"end_win":0.587976736677,"diff_win":0.515119093813,"r0_win":0.581106762648,"r_win":0.515119093813,"Time_win":0.564156496423,"Uniform_win":0.632180851728,"combined_win":0.600391171954,"delta_win":0.036234675531,"delta_lo":-0.1249927251,"delta_hi":0.232402639207,"peer_term":-0.015629432113},{"task":"machine-2-1","panel":"query","width":0.25,"events":11,"supported":10,"cases":1094,"pairs":77,"blocks":11,"Time_AP":0.258727544898,"Uniform_AP":0.20147309491,"combined_AP":0.192708794386,"delta_AP":-0.066018750513,"end_win":0.584761904762,"diff_win":0.539761904762,"r0_win":0.496825396825,"r_win":0.539761904762,"Time_win":0.643253968254,"Uniform_win":0.620714285714,"combined_win":0.607010582011,"delta_win":-0.036243386243,"delta_lo":-0.41542857271,"delta_hi":0.200798509222,"peer_term":-0.011966606813},{"task":"machine-2-1","panel":"query","width":0.5,"events":11,"supported":11,"cases":1094,"pairs":389,"blocks":11,"Time_AP":0.258727544898,"Uniform_AP":0.20147309491,"combined_AP":0.192708794386,"delta_AP":-0.066018750513,"end_win":0.564184424038,"diff_win":0.492650915854,"r0_win":0.548763938423,"r_win":0.492650915854,"Time_win":0.558345374237,"Uniform_win":0.606759691836,"combined_win":0.599427348925,"delta_win":0.041081974688,"delta_lo":-0.115360323157,"delta_hi":0.212936704903,"peer_term":-9.1945231e-05},{"task":"machine-2-2","panel":"public","width":0.25,"events":11,"supported":5,"cases":2833,"pairs":615,"blocks":13,"Time_AP":0.22505041311,"Uniform_AP":0.150674754342,"combined_AP":0.175137722211,"delta_AP":-0.049912690898,"end_win":0.344686964412,"diff_win":0.371413598294,"r0_win":0.347695929623,"r_win":0.371413598294,"Time_win":0.432797698394,"Uniform_win":0.369786430582,"combined_win":0.389446305196,"delta_win":-0.043351393198,"delta_lo":-0.179411773714,"delta_hi":0.07888237245,"peer_term":-0.000758174345},{"task":"machine-2-2","panel":"public","width":0.5,"events":11,"supported":6,"cases":2833,"pairs":1900,"blocks":14,"Time_AP":0.22505041311,"Uniform_AP":0.150674754342,"combined_AP":0.175137722211,"delta_AP":-0.049912690898,"end_win":0.31813453219,"diff_win":0.51211340774,"r0_win":0.325238909541,"r_win":0.51211340774,"Time_win":0.407210951521,"Uniform_win":0.336299061509,"combined_win":0.475287248351,"delta_win":0.068076296831,"delta_lo":-0.09345234125,"delta_hi":0.327995722916,"peer_term":-0.02986559503},{"task":"machine-2-2","panel":"query","width":0.25,"events":11,"supported":6,"cases":2833,"pairs":855,"blocks":9,"Time_AP":0.292143282246,"Uniform_AP":0.231312541237,"combined_AP":0.239051737618,"delta_AP":-0.053091544628,"end_win":0.498107634506,"diff_win":0.634020921173,"r0_win":0.542382726465,"r_win":0.634020921173,"Time_win":0.559998163776,"Uniform_win":0.517169152792,"combined_win":0.628210656203,"delta_win":0.068212492428,"delta_lo":-0.159734065176,"delta_hi":0.490134908795,"peer_term":0.025726666562},{"task":"machine-2-2","panel":"query","width":0.5,"events":11,"supported":6,"cases":2833,"pairs":2177,"blocks":10,"Time_AP":0.292143282246,"Uniform_AP":0.231312541237,"combined_AP":0.239051737618,"delta_AP":-0.053091544628,"end_win":0.443829874511,"diff_win":0.638493110316,"r0_win":0.484847447285,"r_win":0.638493110316,"Time_win":0.524225454264,"Uniform_win":0.460370800386,"combined_win":0.628550665827,"delta_win":0.104325211563,"delta_lo":-0.102927765639,"delta_hi":0.389998623295,"peer_term":0.017352036755},{"task":"machine-2-3","panel":"public","width":0.25,"events":10,"supported":2,"cases":269,"pairs":8,"blocks":7,"Time_AP":0.515165911281,"Uniform_AP":0.62176655143,"combined_AP":0.494907690924,"delta_AP":-0.020258220357,"end_win":0.833333333333,"diff_win":0.75,"r0_win":0.75,"r_win":0.75,"Time_win":0.388888888889,"Uniform_win":0.75,"combined_win":0.75,"delta_win":0.361111111111,"delta_lo":-0.167877963692,"delta_hi":0.869544991196,"peer_term":0.310898854259},{"task":"machine-2-3","panel":"public","width":0.5,"events":10,"supported":6,"cases":269,"pairs":21,"blocks":12,"Time_AP":0.515165911281,"Uniform_AP":0.62176655143,"combined_AP":0.494907690924,"delta_AP":-0.020258220357,"end_win":0.410714285714,"diff_win":0.761904761905,"r0_win":0.529761904762,"r_win":0.761904761905,"Time_win":0.587301587302,"Uniform_win":0.571428571429,"combined_win":0.761904761905,"delta_win":0.174603174603,"delta_lo":-0.009490886281,"delta_hi":0.401456189558,"peer_term":-0.025160042384},{"task":"machine-2-3","panel":"query","width":0.25,"events":6,"supported":1,"cases":165,"pairs":6,"blocks":5,"Time_AP":0.618285397738,"Uniform_AP":0.663080942759,"combined_AP":0.581988488247,"delta_AP":-0.036296909491,"end_win":0.5,"diff_win":0.333333333333,"r0_win":0.333333333333,"r_win":0.333333333333,"Time_win":0.611111111111,"Uniform_win":0.444444444444,"combined_win":0.333333333333,"delta_win":-0.277777777778,"delta_lo":null,"delta_hi":null,"peer_term":0.246753639141},{"task":"machine-2-3","panel":"query","width":0.5,"events":6,"supported":4,"cases":165,"pairs":13,"blocks":7,"Time_AP":0.618285397738,"Uniform_AP":0.663080942759,"combined_AP":0.581988488247,"delta_AP":-0.036296909491,"end_win":0.267857142857,"diff_win":0.607142857143,"r0_win":0.357142857143,"r_win":0.607142857143,"Time_win":0.583333333333,"Uniform_win":0.505952380952,"combined_win":0.607142857143,"delta_win":0.02380952381,"delta_lo":-0.213560969828,"delta_hi":0.2653603145,"peer_term":0.04753766635},{"task":"machine-2-4","panel":"public","width":0.25,"events":20,"supported":9,"cases":1694,"pairs":91,"blocks":13,"Time_AP":0.521019697389,"Uniform_AP":0.29923680764,"combined_AP":0.438450025674,"delta_AP":-0.082569671715,"end_win":0.63959455179,"diff_win":0.565352127547,"r0_win":0.606613170028,"r_win":0.565352127547,"Time_win":0.709356632527,"Uniform_win":0.649757153416,"combined_win":0.631847511116,"delta_win":-0.077509121412,"delta_lo":-0.474110064574,"delta_hi":0.207391151442,"peer_term":-0.035705742997},{"task":"machine-2-4","panel":"public","width":0.5,"events":20,"supported":13,"cases":1694,"pairs":478,"blocks":14,"Time_AP":0.521019697389,"Uniform_AP":0.29923680764,"combined_AP":0.438450025674,"delta_AP":-0.082569671715,"end_win":0.666846092997,"diff_win":0.573886253707,"r0_win":0.651414125546,"r_win":0.573886253707,"Time_win":0.795995807951,"Uniform_win":0.721499072393,"combined_win":0.670067231489,"delta_win":-0.125928576462,"delta_lo":-0.454703850918,"delta_hi":0.045357024308,"peer_term":-0.093932229387},{"task":"machine-2-4","panel":"query","width":0.25,"events":12,"supported":6,"cases":1388,"pairs":61,"blocks":9,"Time_AP":0.602197391879,"Uniform_AP":0.374407932952,"combined_AP":0.530974979702,"delta_AP":-0.071222412177,"end_win":0.721428571429,"diff_win":0.392658730159,"r0_win":0.529761904762,"r_win":0.392658730159,"Time_win":0.738624338624,"Uniform_win":0.731018518519,"combined_win":0.62996031746,"delta_win":-0.108664021164,"delta_lo":-0.301645742831,"delta_hi":0.009497235829,"peer_term":0.033268187134},{"task":"machine-2-4","panel":"query","width":0.5,"events":12,"supported":9,"cases":1388,"pairs":302,"blocks":11,"Time_AP":0.602197391879,"Uniform_AP":0.374407932952,"combined_AP":0.530974979702,"delta_AP":-0.071222412177,"end_win":0.532012277846,"diff_win":0.443070818071,"r0_win":0.491477581061,"r_win":0.443070818071,"Time_win":0.803505573644,"Uniform_win":0.605604452132,"combined_win":0.530879177407,"delta_win":-0.272626396238,"delta_lo":-0.630197803314,"delta_hi":-0.050874916038,"peer_term":-0.038097610548},{"task":"machine-2-5","panel":"public","width":0.25,"events":21,"supported":4,"cases":980,"pairs":22,"blocks":9,"Time_AP":0.563423421803,"Uniform_AP":0.362264821535,"combined_AP":0.387696689142,"delta_AP":-0.175726732661,"end_win":0.458333333333,"diff_win":0.15,"r0_win":0.09375,"r_win":0.15,"Time_win":0.583333333333,"Uniform_win":0.458333333333,"combined_win":0.110416666667,"delta_win":-0.472916666667,"delta_lo":-0.88237453989,"delta_hi":-0.13483515121,"peer_term":0.123815564244},{"task":"machine-2-5","panel":"public","width":0.5,"events":21,"supported":11,"cases":980,"pairs":49,"blocks":13,"Time_AP":0.563423421803,"Uniform_AP":0.362264821535,"combined_AP":0.387696689142,"delta_AP":-0.175726732661,"end_win":0.724747474747,"diff_win":0.381313131313,"r0_win":0.426136363636,"r_win":0.381313131313,"Time_win":0.784511784512,"Uniform_win":0.73063973064,"combined_win":0.623947811448,"delta_win":-0.160563973064,"delta_lo":-0.488449274715,"delta_hi":0.130543622969,"peer_term":0.132769755011},{"task":"machine-2-5","panel":"query","width":0.25,"events":14,"supported":2,"cases":669,"pairs":11,"blocks":7,"Time_AP":0.596414884726,"Uniform_AP":0.436796758981,"combined_AP":0.43618508966,"delta_AP":-0.160229795066,"end_win":0.354166666667,"diff_win":0.1875,"r0_win":0.1875,"r_win":0.1875,"Time_win":0.416666666667,"Uniform_win":0.416666666667,"combined_win":0.125,"delta_win":-0.291666666667,"delta_lo":-0.684226374569,"delta_hi":-0.059950397785,"peer_term":0.018416128051},{"task":"machine-2-5","panel":"query","width":0.5,"events":14,"supported":10,"cases":669,"pairs":31,"blocks":10,"Time_AP":0.596414884726,"Uniform_AP":0.436796758981,"combined_AP":0.43618508966,"delta_AP":-0.160229795066,"end_win":0.820588235294,"diff_win":0.395588235294,"r0_win":0.577941176471,"r_win":0.395588235294,"Time_win":0.797058823529,"Uniform_win":0.806862745098,"combined_win":0.589705882353,"delta_win":-0.207352941176,"delta_lo":-0.620348717622,"delta_hi":0.016432680137,"peer_term":0.067677535742},{"task":"machine-2-6","panel":"public","width":0.25,"events":8,"supported":5,"cases":424,"pairs":95,"blocks":16,"Time_AP":0.400444908672,"Uniform_AP":0.411488992894,"combined_AP":0.396790606249,"delta_AP":-0.003654302423,"end_win":0.452670807453,"diff_win":0.729347826087,"r0_win":0.432546583851,"r_win":0.729347826087,"Time_win":0.797463768116,"Uniform_win":0.545289855072,"combined_win":0.733167701863,"delta_win":-0.064296066253,"delta_lo":-0.283687485812,"delta_hi":0.124014121046,"peer_term":-0.118666274644},{"task":"machine-2-6","panel":"public","width":0.5,"events":8,"supported":7,"cases":424,"pairs":174,"blocks":18,"Time_AP":0.400444908672,"Uniform_AP":0.411488992894,"combined_AP":0.396790606249,"delta_AP":-0.003654302423,"end_win":0.565638507095,"diff_win":0.563736819298,"r0_win":0.413362926255,"r_win":0.563736819298,"Time_win":0.860133631114,"Uniform_win":0.624519161324,"combined_win":0.689925258429,"delta_win":-0.170208372686,"delta_lo":-0.484143148052,"delta_hi":0.039289817505,"peer_term":-0.119403192951},{"task":"machine-2-6","panel":"query","width":0.25,"events":5,"supported":4,"cases":346,"pairs":80,"blocks":11,"Time_AP":0.325542432902,"Uniform_AP":0.33687650371,"combined_AP":0.340348753833,"delta_AP":0.014806320931,"end_win":0.471103896104,"diff_win":0.691233766234,"r0_win":0.451298701299,"r_win":0.691233766234,"Time_win":0.782142857143,"Uniform_win":0.462229437229,"combined_win":0.69025974026,"delta_win":-0.091883116883,"delta_lo":-0.367613557824,"delta_hi":0.164855968397,"peer_term":-0.122460801888},{"task":"machine-2-6","panel":"query","width":0.5,"events":5,"supported":5,"cases":346,"pairs":169,"blocks":12,"Time_AP":0.325542432902,"Uniform_AP":0.33687650371,"combined_AP":0.340348753833,"delta_AP":0.014806320931,"end_win":0.653048091339,"diff_win":0.538684503902,"r0_win":0.445829008573,"r_win":0.538684503902,"Time_win":0.821783979805,"Uniform_win":0.628618383116,"combined_win":0.664519663245,"delta_win":-0.15726431656,"delta_lo":-0.542110396239,"delta_hi":0.083058934405,"peer_term":-0.127753469461},{"task":"machine-2-7","panel":"public","width":0.25,"events":20,"supported":5,"cases":417,"pairs":17,"blocks":10,"Time_AP":0.766958416693,"Uniform_AP":0.664856335212,"combined_AP":0.62467914524,"delta_AP":-0.142279271452,"end_win":0.723333333333,"diff_win":0.65,"r0_win":0.723333333333,"r_win":0.65,"Time_win":0.763333333333,"Uniform_win":0.773333333333,"combined_win":0.74,"delta_win":-0.023333333333,"delta_lo":-0.358168157497,"delta_hi":0.358436405268,"peer_term":0.11390852731},{"task":"machine-2-7","panel":"public","width":0.5,"events":20,"supported":8,"cases":417,"pairs":24,"blocks":11,"Time_AP":0.766958416693,"Uniform_AP":0.664856335212,"combined_AP":0.62467914524,"delta_AP":-0.142279271452,"end_win":0.65625,"diff_win":0.583333333333,"r0_win":0.53125,"r_win":0.583333333333,"Time_win":0.739583333333,"Uniform_win":0.71875,"combined_win":0.854166666667,"delta_win":0.114583333333,"delta_lo":-0.200617656344,"delta_hi":0.542503626822,"peer_term":-0.01093008336},{"task":"machine-2-7","panel":"query","width":0.25,"events":13,"supported":2,"cases":393,"pairs":9,"blocks":4,"Time_AP":0.803889876793,"Uniform_AP":0.724675139741,"combined_AP":0.692292291343,"delta_AP":-0.111597585451,"end_win":0.475,"diff_win":0.125,"r0_win":0.475,"r_win":0.125,"Time_win":0.616666666667,"Uniform_win":0.6,"combined_win":0.475,"delta_win":-0.141666666667,"delta_lo":-0.588929044324,"delta_hi":0.241007440117,"peer_term":0.186848534071},{"task":"machine-2-7","panel":"query","width":0.5,"events":13,"supported":3,"cases":393,"pairs":12,"blocks":5,"Time_AP":0.803889876793,"Uniform_AP":0.724675139741,"combined_AP":0.692292291343,"delta_AP":-0.111597585451,"end_win":0.361111111111,"diff_win":0.472222222222,"r0_win":0.361111111111,"r_win":0.472222222222,"Time_win":0.777777777778,"Uniform_win":0.444444444444,"combined_win":0.694444444444,"delta_win":-0.083333333333,"delta_lo":-0.388602568258,"delta_hi":0.178344749097,"peer_term":0.096648123753},{"task":"machine-2-8","panel":"public","width":0.25,"events":1,"supported":0,"cases":161,"pairs":0,"blocks":0,"Time_AP":0.967197528901,"Uniform_AP":0.96762749686,"combined_AP":0.964619126982,"delta_AP":-0.002578401918,"end_win":null,"diff_win":null,"r0_win":null,"r_win":null,"Time_win":null,"Uniform_win":null,"combined_win":null,"delta_win":null,"delta_lo":null,"delta_hi":null,"peer_term":null},{"task":"machine-2-8","panel":"public","width":0.5,"events":1,"supported":1,"cases":161,"pairs":4,"blocks":2,"Time_AP":0.967197528901,"Uniform_AP":0.96762749686,"combined_AP":0.964619126982,"delta_AP":-0.002578401918,"end_win":0.75,"diff_win":0.25,"r0_win":0.5,"r_win":0.25,"Time_win":1.0,"Uniform_win":0.75,"combined_win":0.25,"delta_win":-0.75,"delta_lo":null,"delta_hi":null,"peer_term":0.098539015208},{"task":"machine-2-8","panel":"query","width":0.25,"events":1,"supported":0,"cases":161,"pairs":0,"blocks":0,"Time_AP":0.967233375516,"Uniform_AP":0.967635347219,"combined_AP":0.964708870477,"delta_AP":-0.002524505039,"end_win":null,"diff_win":null,"r0_win":null,"r_win":null,"Time_win":null,"Uniform_win":null,"combined_win":null,"delta_win":null,"delta_lo":null,"delta_hi":null,"peer_term":null},{"task":"machine-2-8","panel":"query","width":0.5,"events":1,"supported":1,"cases":161,"pairs":1,"blocks":1,"Time_AP":0.967233375516,"Uniform_AP":0.967635347219,"combined_AP":0.964708870477,"delta_AP":-0.002524505039,"end_win":1.0,"diff_win":1.0,"r0_win":1.0,"r_win":1.0,"Time_win":0.0,"Uniform_win":1.0,"combined_win":1.0,"delta_win":1.0,"delta_lo":null,"delta_hi":null,"peer_term":-0.049404177689},{"task":"machine-2-9","panel":"public","width":0.25,"events":10,"supported":3,"cases":1755,"pairs":22,"blocks":12,"Time_AP":0.819957215707,"Uniform_AP":0.791996669356,"combined_AP":0.790857492773,"delta_AP":-0.029099722934,"end_win":0.777777777778,"diff_win":0.4,"r0_win":0.6,"r_win":0.4,"Time_win":0.888888888889,"Uniform_win":0.666666666667,"combined_win":0.7,"delta_win":-0.188888888889,"delta_lo":-0.587726207707,"delta_hi":-0.01715571496,"peer_term":0.11942399741},{"task":"machine-2-9","panel":"public","width":0.5,"events":10,"supported":5,"cases":1755,"pairs":105,"blocks":14,"Time_AP":0.819957215707,"Uniform_AP":0.791996669356,"combined_AP":0.790857492773,"delta_AP":-0.029099722934,"end_win":0.736521136521,"diff_win":0.473215523216,"r0_win":0.570131670132,"r_win":0.473215523216,"Time_win":0.791141141141,"Uniform_win":0.733783783784,"combined_win":0.728378378378,"delta_win":-0.062762762763,"delta_lo":-0.250461387902,"delta_hi":-0.006073385081,"peer_term":0.034397998023},{"task":"machine-2-9","panel":"query","width":0.25,"events":10,"supported":3,"cases":1755,"pairs":38,"blocks":10,"Time_AP":0.824273920225,"Uniform_AP":0.799083499613,"combined_AP":0.800239789292,"delta_AP":-0.024034130933,"end_win":0.709808709809,"diff_win":0.366096866097,"r0_win":0.552706552707,"r_win":0.366096866097,"Time_win":0.742368742369,"Uniform_win":0.663003663004,"combined_win":0.637362637363,"delta_win":-0.105006105006,"delta_lo":-0.252638464644,"delta_hi":-0.014979218071,"peer_term":0.147094090967},{"task":"machine-2-9","panel":"query","width":0.5,"events":10,"supported":6,"cases":1755,"pairs":139,"blocks":10,"Time_AP":0.824273920225,"Uniform_AP":0.799083499613,"combined_AP":0.800239789292,"delta_AP":-0.024034130933,"end_win":0.815979265269,"diff_win":0.394996619337,"r0_win":0.762902862294,"r_win":0.394996619337,"Time_win":0.742919389978,"Uniform_win":0.726579520697,"combined_win":0.710239651416,"delta_win":-0.032679738562,"delta_lo":-0.106699300507,"delta_hi":-0.003327521515,"peer_term":0.083566189992},{"task":"machine-3-1","panel":"public","width":0.25,"events":4,"supported":2,"cases":308,"pairs":52,"blocks":16,"Time_AP":0.590648113385,"Uniform_AP":0.531737043148,"combined_AP":0.50554245571,"delta_AP":-0.085105657675,"end_win":0.774509803922,"diff_win":0.813725490196,"r0_win":0.754901960784,"r_win":0.813725490196,"Time_win":0.555555555556,"Uniform_win":0.846405228758,"combined_win":0.849673202614,"delta_win":0.294117647059,"delta_lo":-0.186823545247,"delta_hi":0.644157421468,"peer_term":-0.003836611535},{"task":"machine-3-1","panel":"public","width":0.5,"events":4,"supported":4,"cases":308,"pairs":115,"blocks":18,"Time_AP":0.590648113385,"Uniform_AP":0.531737043148,"combined_AP":0.50554245571,"delta_AP":-0.085105657675,"end_win":0.767924528302,"diff_win":0.429559748428,"r0_win":0.644182389937,"r_win":0.429559748428,"Time_win":0.91713836478,"Uniform_win":0.926100628931,"combined_win":0.880031446541,"delta_win":-0.037106918239,"delta_lo":-0.212782778214,"delta_hi":0.10133916022,"peer_term":0.266756490909},{"task":"machine-3-1","panel":"query","width":0.25,"events":1,"supported":0,"cases":125,"pairs":0,"blocks":0,"Time_AP":0.995798157672,"Uniform_AP":0.99543139703,"combined_AP":0.995044477038,"delta_AP":-0.000753680634,"end_win":null,"diff_win":null,"r0_win":null,"r_win":null,"Time_win":null,"Uniform_win":null,"combined_win":null,"delta_win":null,"delta_lo":null,"delta_hi":null,"peer_term":null},{"task":"machine-3-1","panel":"query","width":0.5,"events":1,"supported":1,"cases":125,"pairs":3,"blocks":3,"Time_AP":0.995798157672,"Uniform_AP":0.99543139703,"combined_AP":0.995044477038,"delta_AP":-0.000753680634,"end_win":1.0,"diff_win":0.0,"r0_win":0.333333333333,"r_win":0.0,"Time_win":1.0,"Uniform_win":1.0,"combined_win":1.0,"delta_win":0.0,"delta_lo":null,"delta_hi":null,"peer_term":0.39948078137},{"task":"machine-3-10","panel":"public","width":0.25,"events":12,"supported":6,"cases":1044,"pairs":29,"blocks":10,"Time_AP":0.837854074708,"Uniform_AP":0.721243573395,"combined_AP":0.675741499836,"delta_AP":-0.162112574872,"end_win":0.703703703704,"diff_win":0.564814814815,"r0_win":0.657407407407,"r_win":0.564814814815,"Time_win":0.608024691358,"Uniform_win":0.697530864198,"combined_win":0.564814814815,"delta_win":-0.043209876543,"delta_lo":-0.669110410155,"delta_hi":0.523701237613,"peer_term":0.202647212031},{"task":"machine-3-10","panel":"public","width":0.5,"events":12,"supported":8,"cases":1044,"pairs":77,"blocks":11,"Time_AP":0.837854074708,"Uniform_AP":0.721243573395,"combined_AP":0.675741499836,"delta_AP":-0.162112574872,"end_win":0.775892857143,"diff_win":0.570535714286,"r0_win":0.7625,"r_win":0.570535714286,"Time_win":0.600099206349,"Uniform_win":0.788541666667,"combined_win":0.656101190476,"delta_win":0.056001984127,"delta_lo":-0.212696201225,"delta_hi":0.378883276996,"peer_term":0.173812063688},{"task":"machine-3-10","panel":"query","width":0.25,"events":7,"supported":4,"cases":870,"pairs":6,"blocks":4,"Time_AP":0.933157574574,"Uniform_AP":0.855801966759,"combined_AP":0.804946724487,"delta_AP":-0.128210850088,"end_win":0.75,"diff_win":0.5,"r0_win":0.5,"r_win":0.5,"Time_win":0.583333333333,"Uniform_win":0.5,"combined_win":0.5,"delta_win":-0.083333333333,"delta_lo":-0.564070341697,"delta_hi":0.51537022818,"peer_term":0.136684210418},{"task":"machine-3-10","panel":"query","width":0.5,"events":7,"supported":4,"cases":870,"pairs":14,"blocks":5,"Time_AP":0.933157574574,"Uniform_AP":0.855801966759,"combined_AP":0.804946724487,"delta_AP":-0.128210850088,"end_win":0.8,"diff_win":0.333333333333,"r0_win":0.716666666667,"r_win":0.333333333333,"Time_win":0.777777777778,"Uniform_win":0.766666666667,"combined_win":0.633333333333,"delta_win":-0.144444444444,"delta_lo":-0.510817770928,"delta_hi":0.369608575742,"peer_term":0.163128916615},{"task":"machine-3-11","panel":"public","width":0.25,"events":3,"supported":2,"cases":198,"pairs":10,"blocks":4,"Time_AP":0.246503023816,"Uniform_AP":0.23088995061,"combined_AP":0.187272615003,"delta_AP":-0.059230408813,"end_win":0.333333333333,"diff_win":0.761904761905,"r0_win":0.333333333333,"r_win":0.761904761905,"Time_win":0.380952380952,"Uniform_win":0.333333333333,"combined_win":0.595238095238,"delta_win":0.214285714286,"delta_lo":-0.062214858063,"delta_hi":0.563861744337,"peer_term":-0.163966080403},{"task":"machine-3-11","panel":"public","width":0.5,"events":3,"supported":2,"cases":198,"pairs":46,"blocks":8,"Time_AP":0.246503023816,"Uniform_AP":0.23088995061,"combined_AP":0.187272615003,"delta_AP":-0.059230408813,"end_win":0.422619047619,"diff_win":0.720238095238,"r0_win":0.458333333333,"r_win":0.720238095238,"Time_win":0.440476190476,"Uniform_win":0.458333333333,"combined_win":0.581349206349,"delta_win":0.140873015873,"delta_lo":0.008171094554,"delta_hi":0.288236189346,"peer_term":-0.19206260823},{"task":"machine-3-11","panel":"query","width":0.25,"events":3,"supported":2,"cases":198,"pairs":10,"blocks":5,"Time_AP":0.242707605006,"Uniform_AP":0.227278203736,"combined_AP":0.18476589178,"delta_AP":-0.057941713226,"end_win":0.333333333333,"diff_win":0.666666666667,"r0_win":0.333333333333,"r_win":0.666666666667,"Time_win":0.333333333333,"Uniform_win":0.333333333333,"combined_win":0.428571428571,"delta_win":0.095238095238,"delta_lo":-0.575241912966,"delta_hi":0.519422432212,"peer_term":-0.174000519043},{"task":"machine-3-11","panel":"query","width":0.5,"events":3,"supported":2,"cases":198,"pairs":47,"blocks":7,"Time_AP":0.242707605006,"Uniform_AP":0.227278203736,"combined_AP":0.18476589178,"delta_AP":-0.057941713226,"end_win":0.433139534884,"diff_win":0.610465116279,"r0_win":0.44476744186,"r_win":0.610465116279,"Time_win":0.541666666667,"Uniform_win":0.514534883721,"combined_win":0.544573643411,"delta_win":0.002906976744,"delta_lo":-0.509526080305,"delta_hi":0.281769454262,"peer_term":-0.172469644101},{"task":"machine-3-2","panel":"public","width":0.25,"events":9,"supported":7,"cases":1083,"pairs":663,"blocks":16,"Time_AP":0.062660231441,"Uniform_AP":0.060254233848,"combined_AP":0.056330510115,"delta_AP":-0.006329721326,"end_win":0.630860194545,"diff_win":0.397702757115,"r0_win":0.450846984692,"r_win":0.397702757115,"Time_win":0.556971435165,"Uniform_win":0.480263867402,"combined_win":0.466527033105,"delta_win":-0.09044440206,"delta_lo":-0.584835903909,"delta_hi":0.306721884126,"peer_term":0.10927601775},{"task":"machine-3-2","panel":"public","width":0.5,"events":9,"supported":8,"cases":1083,"pairs":1033,"blocks":16,"Time_AP":0.062660231441,"Uniform_AP":0.060254233848,"combined_AP":0.056330510115,"delta_AP":-0.006329721326,"end_win":0.634299624375,"diff_win":0.332044351484,"r0_win":0.417104698329,"r_win":0.332044351484,"Time_win":0.540010980843,"Uniform_win":0.500508866937,"combined_win":0.56977233457,"delta_win":0.029761353727,"delta_lo":-0.178430220412,"delta_hi":0.272475681216,"peer_term":0.106287153374},{"task":"machine-3-2","panel":"query","width":0.25,"events":8,"supported":5,"cases":246,"pairs":122,"blocks":10,"Time_AP":0.033779693981,"Uniform_AP":0.024922825846,"combined_AP":0.025996811156,"delta_AP":-0.007782882825,"end_win":0.579044117647,"diff_win":0.369424019608,"r0_win":0.675919117647,"r_win":0.369424019608,"Time_win":0.459987745098,"Uniform_win":0.574632352941,"combined_win":0.45823120915,"delta_win":-0.001756535948,"delta_lo":-0.386775880549,"delta_hi":0.299654564407,"peer_term":0.200861267023},{"task":"machine-3-2","panel":"query","width":0.5,"events":8,"supported":7,"cases":246,"pairs":230,"blocks":10,"Time_AP":0.033779693981,"Uniform_AP":0.024922825846,"combined_AP":0.025996811156,"delta_AP":-0.007782882825,"end_win":0.671177944862,"diff_win":0.284962406015,"r0_win":0.504887218045,"r_win":0.284962406015,"Time_win":0.537176274018,"Uniform_win":0.515246449457,"combined_win":0.525020885547,"delta_win":-0.012155388471,"delta_lo":-0.172424206992,"delta_hi":0.165351595612,"peer_term":0.144577355925},{"task":"machine-3-3","panel":"public","width":0.25,"events":26,"supported":15,"cases":632,"pairs":53,"blocks":12,"Time_AP":0.271480574927,"Uniform_AP":0.288444326527,"combined_AP":0.234647139713,"delta_AP":-0.036833435214,"end_win":0.668713450292,"diff_win":0.708187134503,"r0_win":0.637426900585,"r_win":0.708187134503,"Time_win":0.669493177388,"Uniform_win":0.655750487329,"combined_win":0.726510721248,"delta_win":0.05701754386,"delta_lo":-0.234094561063,"delta_hi":0.338896851192,"peer_term":-0.088274938097},{"task":"machine-3-3","panel":"public","width":0.5,"events":26,"supported":23,"cases":632,"pairs":208,"blocks":15,"Time_AP":0.271480574927,"Uniform_AP":0.288444326527,"combined_AP":0.234647139713,"delta_AP":-0.036833435214,"end_win":0.746440516006,"diff_win":0.798152572066,"r0_win":0.759733503212,"r_win":0.798152572066,"Time_win":0.743979048327,"Uniform_win":0.783764222895,"combined_win":0.84578046752,"delta_win":0.101801419193,"delta_lo":-0.060284693924,"delta_hi":0.305134697379,"peer_term":-0.059281697863},{"task":"machine-3-3","panel":"query","width":0.25,"events":16,"supported":9,"cases":580,"pairs":36,"blocks":7,"Time_AP":0.282758590695,"Uniform_AP":0.340849471782,"combined_AP":0.240240451262,"delta_AP":-0.042518139433,"end_win":0.798148148148,"diff_win":0.811111111111,"r0_win":0.807407407407,"r_win":0.811111111111,"Time_win":0.784567901235,"Uniform_win":0.807407407407,"combined_win":0.818518518519,"delta_win":0.033950617284,"delta_lo":-0.162403329494,"delta_hi":0.165041854149,"peer_term":-0.17628042358},{"task":"machine-3-3","panel":"query","width":0.5,"events":16,"supported":14,"cases":580,"pairs":174,"blocks":9,"Time_AP":0.282758590695,"Uniform_AP":0.340849471782,"combined_AP":0.240240451262,"delta_AP":-0.042518139433,"end_win":0.79979832641,"diff_win":0.824516886401,"r0_win":0.788429354043,"r_win":0.824516886401,"Time_win":0.83981498204,"Uniform_win":0.810974655349,"combined_win":0.829152368912,"delta_win":-0.010662613128,"delta_lo":-0.204548625987,"delta_hi":0.18343518372,"peer_term":-0.067383264917},{"task":"machine-3-4","panel":"public","width":0.25,"events":8,"supported":5,"cases":977,"pairs":181,"blocks":15,"Time_AP":0.900198809048,"Uniform_AP":0.900408377788,"combined_AP":0.829574910274,"delta_AP":-0.070623898774,"end_win":0.776428571429,"diff_win":0.697619047619,"r0_win":0.73619047619,"r_win":0.697619047619,"Time_win":0.829206349206,"Uniform_win":0.81873015873,"combined_win":0.85753968254,"delta_win":0.028333333333,"delta_lo":-0.08451121943,"delta_hi":0.184428504017,"peer_term":0.137112283778},{"task":"machine-3-4","panel":"public","width":0.5,"events":8,"supported":7,"cases":977,"pairs":328,"blocks":15,"Time_AP":0.900198809048,"Uniform_AP":0.900408377788,"combined_AP":0.829574910274,"delta_AP":-0.070623898774,"end_win":0.826649958229,"diff_win":0.375170068027,"r0_win":0.499683733142,"r_win":0.375170068027,"Time_win":0.804837490552,"Uniform_win":0.69910490512,"combined_win":0.645315670128,"delta_win":-0.159521820424,"delta_lo":-0.42281294647,"delta_hi":0.078149615107,"peer_term":0.038788267262},{"task":"machine-3-4","panel":"query","width":0.25,"events":5,"supported":4,"cases":112,"pairs":11,"blocks":4,"Time_AP":0.226154391374,"Uniform_AP":0.244769451275,"combined_AP":0.052891877518,"delta_AP":-0.173262513856,"end_win":0.65,"diff_win":0.625,"r0_win":0.7,"r_win":0.625,"Time_win":0.683333333333,"Uniform_win":0.7,"combined_win":0.75,"delta_win":0.066666666667,"delta_lo":0.001176109052,"delta_hi":0.243474863665,"peer_term":0.277776023488},{"task":"machine-3-4","panel":"query","width":0.5,"events":5,"supported":4,"cases":112,"pairs":38,"blocks":8,"Time_AP":0.226154391374,"Uniform_AP":0.244769451275,"combined_AP":0.052891877518,"delta_AP":-0.173262513856,"end_win":0.71645021645,"diff_win":0.472763347763,"r0_win":0.643217893218,"r_win":0.472763347763,"Time_win":0.755952380952,"Uniform_win":0.676226551227,"combined_win":0.638347763348,"delta_win":-0.117604617605,"delta_lo":-0.492377063455,"delta_hi":0.168359216531,"peer_term":0.106900676266},{"task":"machine-3-5","panel":"public","width":0.25,"events":11,"supported":6,"cases":426,"pairs":88,"blocks":14,"Time_AP":0.31312991864,"Uniform_AP":0.428093211189,"combined_AP":0.377968343699,"delta_AP":0.064838425059,"end_win":0.73254985755,"diff_win":0.840811965812,"r0_win":0.853276353276,"r_win":0.840811965812,"Time_win":0.730531813865,"Uniform_win":0.79012345679,"combined_win":0.853276353276,"delta_win":0.122744539411,"delta_lo":-0.130395472514,"delta_hi":0.372779983859,"peer_term":0.13184176833},{"task":"machine-3-5","panel":"public","width":0.5,"events":11,"supported":9,"cases":426,"pairs":187,"blocks":16,"Time_AP":0.31312991864,"Uniform_AP":0.428093211189,"combined_AP":0.377968343699,"delta_AP":0.064838425059,"end_win":0.787305421363,"diff_win":0.799986580784,"r0_win":0.826086956522,"r_win":0.799986580784,"Time_win":0.784330828413,"Uniform_win":0.843017534443,"combined_win":0.797369833602,"delta_win":0.013039005189,"delta_lo":-0.460345195333,"delta_hi":0.28912590487,"peer_term":0.061311372143},{"task":"machine-3-5","panel":"query","width":0.25,"events":9,"supported":4,"cases":271,"pairs":37,"blocks":6,"Time_AP":0.450512272384,"Uniform_AP":0.502857843369,"combined_AP":0.486515730546,"delta_AP":0.036003458163,"end_win":0.491379310345,"diff_win":0.655172413793,"r0_win":0.741379310345,"r_win":0.655172413793,"Time_win":0.719827586207,"Uniform_win":0.777298850575,"combined_win":0.66091954023,"delta_win":-0.058908045977,"delta_lo":-0.677920790607,"delta_hi":0.558103681886,"peer_term":0.15231870968},{"task":"machine-3-5","panel":"query","width":0.5,"events":9,"supported":7,"cases":271,"pairs":85,"blocks":9,"Time_AP":0.450512272384,"Uniform_AP":0.502857843369,"combined_AP":0.486515730546,"delta_AP":0.036003458163,"end_win":0.642857142857,"diff_win":0.660173160173,"r0_win":0.742424242424,"r_win":0.660173160173,"Time_win":0.561327561328,"Uniform_win":0.665945165945,"combined_win":0.647907647908,"delta_win":0.08658008658,"delta_lo":-0.248102110422,"delta_hi":0.468242063328,"peer_term":0.041236820249},{"task":"machine-3-6","panel":"public","width":0.25,"events":11,"supported":4,"cases":1194,"pairs":9,"blocks":5,"Time_AP":0.643166442672,"Uniform_AP":0.403505217146,"combined_AP":0.455434142601,"delta_AP":-0.187732300072,"end_win":0.3,"diff_win":0.55,"r0_win":0.25,"r_win":0.55,"Time_win":0.875,"Uniform_win":0.533333333333,"combined_win":0.983333333333,"delta_win":0.108333333333,"delta_lo":-0.047769264009,"delta_hi":0.605153220957,"peer_term":-0.089880275432},{"task":"machine-3-6","panel":"public","width":0.5,"events":11,"supported":7,"cases":1194,"pairs":85,"blocks":8,"Time_AP":0.643166442672,"Uniform_AP":0.403505217146,"combined_AP":0.455434142601,"delta_AP":-0.187732300072,"end_win":0.359706201321,"diff_win":0.411646784318,"r0_win":0.347283841073,"r_win":0.411646784318,"Time_win":0.840665976536,"Uniform_win":0.591580674138,"combined_win":0.793623407495,"delta_win":-0.04704256904,"delta_lo":-0.372004214253,"delta_hi":0.399085626166,"peer_term":-0.047372337728},{"task":"machine-3-6","panel":"query","width":0.25,"events":9,"supported":1,"cases":1033,"pairs":1,"blocks":1,"Time_AP":0.661093681839,"Uniform_AP":0.405378977344,"combined_AP":0.489527109254,"delta_AP":-0.171566572584,"end_win":0.0,"diff_win":0.0,"r0_win":0.0,"r_win":0.0,"Time_win":1.0,"Uniform_win":0.333333333333,"combined_win":1.0,"delta_win":0.0,"delta_lo":null,"delta_hi":null,"peer_term":-0.012131539288},{"task":"machine-3-6","panel":"query","width":0.5,"events":9,"supported":5,"cases":1033,"pairs":66,"blocks":6,"Time_AP":0.661093681839,"Uniform_AP":0.405378977344,"combined_AP":0.489527109254,"delta_AP":-0.171566572584,"end_win":0.279415204678,"diff_win":0.207446393762,"r0_win":0.239415204678,"r_win":0.207446393762,"Time_win":0.931725146199,"Uniform_win":0.636461988304,"combined_win":0.740675763483,"delta_win":-0.191049382716,"delta_lo":-0.481210525375,"delta_hi":-0.023177142283,"peer_term":0.053179323869},{"task":"machine-3-7","panel":"public","width":0.25,"events":5,"supported":3,"cases":434,"pairs":10,"blocks":7,"Time_AP":0.3525786492,"Uniform_AP":0.391132946886,"combined_AP":0.239331517929,"delta_AP":-0.113247131271,"end_win":0.666666666667,"diff_win":0.444444444444,"r0_win":0.666666666667,"r_win":0.444444444444,"Time_win":0.712962962963,"Uniform_win":0.62962962963,"combined_win":0.592592592593,"delta_win":-0.12037037037,"delta_lo":-0.27592008681,"delta_hi":-0.008173793829,"peer_term":-0.322766263377},{"task":"machine-3-7","panel":"public","width":0.5,"events":5,"supported":4,"cases":434,"pairs":69,"blocks":16,"Time_AP":0.3525786492,"Uniform_AP":0.391132946886,"combined_AP":0.239331517929,"delta_AP":-0.113247131271,"end_win":0.6668767507,"diff_win":0.528711484594,"r0_win":0.679551820728,"r_win":0.528711484594,"Time_win":0.52385620915,"Uniform_win":0.540196078431,"combined_win":0.464752567694,"delta_win":-0.059103641457,"delta_lo":-0.294186031509,"delta_hi":0.181069918378,"peer_term":-0.119743631006},{"task":"machine-3-7","panel":"query","width":0.25,"events":4,"supported":2,"cases":399,"pairs":6,"blocks":4,"Time_AP":0.385016140857,"Uniform_AP":0.422992765272,"combined_AP":0.275087510865,"delta_AP":-0.109928629993,"end_win":0.5,"diff_win":0.625,"r0_win":0.5,"r_win":0.625,"Time_win":0.625,"Uniform_win":0.5,"combined_win":0.5,"delta_win":-0.125,"delta_lo":-0.303986451475,"delta_hi":-0.00136037063,"peer_term":-0.36618864837},{"task":"machine-3-7","panel":"query","width":0.5,"events":4,"supported":3,"cases":399,"pairs":32,"blocks":9,"Time_AP":0.385016140857,"Uniform_AP":0.422992765272,"combined_AP":0.275087510865,"delta_AP":-0.109928629993,"end_win":0.577731092437,"diff_win":0.53256302521,"r0_win":0.5581232493,"r_win":0.53256302521,"Time_win":0.466503267974,"Uniform_win":0.459617180205,"combined_win":0.446195144725,"delta_win":-0.020308123249,"delta_lo":-0.238499438855,"delta_hi":0.28856940417,"peer_term":-0.163900784882},{"task":"machine-3-8","panel":"public","width":0.25,"events":6,"supported":6,"cases":1371,"pairs":200,"blocks":15,"Time_AP":0.518271234656,"Uniform_AP":0.478693107347,"combined_AP":0.478554516285,"delta_AP":-0.039716718371,"end_win":0.607053015835,"diff_win":0.40297754747,"r0_win":0.60845681975,"r_win":0.40297754747,"Time_win":0.747798887956,"Uniform_win":0.714192411057,"combined_win":0.593366361645,"delta_win":-0.154432526311,"delta_lo":-0.380342423517,"delta_hi":-0.044320501946,"peer_term":0.044089149941},{"task":"machine-3-8","panel":"public","width":0.5,"events":6,"supported":6,"cases":1371,"pairs":751,"blocks":16,"Time_AP":0.518271234656,"Uniform_AP":0.478693107347,"combined_AP":0.478554516285,"delta_AP":-0.039716718371,"end_win":0.638999912002,"diff_win":0.458028405931,"r0_win":0.630875317235,"r_win":0.458028405931,"Time_win":0.700541664619,"Uniform_win":0.682030185063,"combined_win":0.632177013716,"delta_win":-0.068364650903,"delta_lo":-0.160930705353,"delta_hi":-0.015687892954,"peer_term":0.077456595813},{"task":"machine-3-8","panel":"query","width":0.25,"events":6,"supported":6,"cases":1371,"pairs":302,"blocks":11,"Time_AP":0.529134606938,"Uniform_AP":0.494563185954,"combined_AP":0.496601437825,"delta_AP":-0.032533169113,"end_win":0.682322841417,"diff_win":0.449269396754,"r0_win":0.688845889233,"r_win":0.449269396754,"Time_win":0.720263587891,"Uniform_win":0.708144134847,"combined_win":0.640198945075,"delta_win":-0.080064642816,"delta_lo":-0.182579025159,"delta_hi":-0.021883397321,"peer_term":0.12016949646},{"task":"machine-3-8","panel":"query","width":0.5,"events":6,"supported":6,"cases":1371,"pairs":842,"blocks":11,"Time_AP":0.529134606938,"Uniform_AP":0.494563185954,"combined_AP":0.496601437825,"delta_AP":-0.032533169113,"end_win":0.649198605698,"diff_win":0.502426348824,"r0_win":0.652746757018,"r_win":0.502426348824,"Time_win":0.702742611259,"Uniform_win":0.684488565386,"combined_win":0.64815919061,"delta_win":-0.054583420649,"delta_lo":-0.120303373434,"delta_hi":-0.011567712575,"peer_term":0.089265872499},{"task":"machine-3-9","panel":"public","width":0.25,"events":4,"supported":2,"cases":303,"pairs":55,"blocks":15,"Time_AP":0.545395967411,"Uniform_AP":0.499192841857,"combined_AP":0.474176973911,"delta_AP":-0.0712189935,"end_win":0.472222222222,"diff_win":0.661111111111,"r0_win":0.544444444444,"r_win":0.661111111111,"Time_win":0.511111111111,"Uniform_win":0.57037037037,"combined_win":0.781481481481,"delta_win":0.27037037037,"delta_lo":0.039236688548,"delta_hi":0.539710884632,"peer_term":0.016693425389},{"task":"machine-3-9","panel":"public","width":0.5,"events":4,"supported":4,"cases":303,"pairs":133,"blocks":18,"Time_AP":0.545395967411,"Uniform_AP":0.499192841857,"combined_AP":0.474176973911,"delta_AP":-0.0712189935,"end_win":0.229608753316,"diff_win":0.589190981432,"r0_win":0.343280282935,"r_win":0.589190981432,"Time_win":0.686210580607,"Uniform_win":0.68619216033,"combined_win":0.65992484527,"delta_win":-0.026285735337,"delta_lo":-0.745735776913,"delta_hi":0.535801140547,"peer_term":-0.012355951777},{"task":"machine-3-9","panel":"query","width":0.25,"events":1,"supported":1,"cases":101,"pairs":1,"blocks":1,"Time_AP":0.954766983622,"Uniform_AP":0.957379766874,"combined_AP":0.96165178315,"delta_AP":0.006884799528,"end_win":0.0,"diff_win":1.0,"r0_win":1.0,"r_win":1.0,"Time_win":1.0,"Uniform_win":1.0,"combined_win":1.0,"delta_win":0.0,"delta_lo":null,"delta_hi":null,"peer_term":0.493997983212},{"task":"machine-3-9","panel":"query","width":0.5,"events":1,"supported":1,"cases":101,"pairs":3,"blocks":1,"Time_AP":0.954766983622,"Uniform_AP":0.957379766874,"combined_AP":0.96165178315,"delta_AP":0.006884799528,"end_win":0.0,"diff_win":1.0,"r0_win":0.666666666667,"r_win":1.0,"Time_win":0.777777777778,"Uniform_win":0.666666666667,"combined_win":0.888888888889,"delta_win":0.111111111111,"delta_lo":null,"delta_hi":null,"peer_term":0.377643405545}],"names":{"Time":"Time-G","R0":"等权关系","Relation":"训练后关系","Uniform":"等权组合","E-S":"训练后组合","Own":"Own-G","FrFT":"FrFT-G","end":"末点绝对值","abs":"平均绝对值","sum":"有符号和幅值","diff":"相邻差分"},"order":["Time","R0","Uniform","Relation","E-S","end","abs","sum","diff"]};
+(() => {
+  "use strict";
+  const el = id => document.getElementById(id);
+  const text = (v, signed=false) => v === null ? "缺" : (signed && v > 0 ? "+" : "") + v.toFixed(signed ? 4 : 3);
+  function refresh(){
+    const domain = el("domain").value;
+    const quantity = el("quantity").value;
+    const width = Number(el("width").value);
+    const use = row => row.panel === el("panel").value && row.width === width;
+    const rows = payload.stats.filter(row => use(row) && row.domain === domain && row.quantity === quantity);
+    const info = rows[0];
+    el("units").textContent = domain === "PSM" ? "PSM · 事件等权，未匹配部分仍保留在完整评价中" :
+      "SMD · " + info.n_units + " / 28 台有共同支持" + (info.fixed_sparse ? "，其中 " + info.fixed_sparse + " 台因簇数过少在宏平均区间内固定点估计" : "");
+    el("forest").innerHTML = payload.order.map(name => {
+      const r = rows.find(row => row.score === name);
+      return '<div class="range"><b>' + payload.names[name] + '</b>' +
+        '<div class="track" aria-hidden="true"><i style="left:' + 100*r.lo + '%;width:' + 100*(r.hi-r.lo) +
+        '%"></i><strong style="left:' + (r.value*100) + '%"></strong></div>' +
+        '<span><em>' + text(r.value) + '</em>　[' + text(r.lo) + ', ' + text(r.hi) + ']</span></div>';
+    }).join("");
+    el("machines").hidden = domain !== "SMD";
+    el("machinebody").innerHTML = payload.units.filter(use)
+      .sort((a,b) => a.task.localeCompare(b.task,"en",{numeric:true}))
+      .map(r => "<tr><td>" + r.task + "</td><td>" + r.supported + " / " + r.events + "</td><td>" +
+       r.pairs + "</td><td>" + text(r.end_win) + "</td><td>" + text(r.diff_win) + "</td>" +
+       [r.delta_win,r.delta_AP].map(v => '<td class="' + (v > 0 ? "up" : v < 0 ? "down" : "") +
+       '">' + text(v,true) + "</td>").join("") + "</tr>").join("");
+  }
+  document.querySelectorAll("select").forEach(node => node.addEventListener("change",refresh));
+  refresh();
+})();</script></body></html>

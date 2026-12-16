@@ -1,6 +1,6 @@
 # 研究范围与原方案对应
 
-## 唯一活跃逐日计划（截至 12 月 15 日）
+## 唯一活跃逐日计划（截至 12 月 16 日）
 
 | 节点 | 当前研究任务 | 实际进度 |
 |---|---|---|
@@ -38,6 +38,7 @@
 | 12 月 15 日 | [目标更新均衡与源侧保持](experiments/lag_masked/range_restoration/innovation_read/time_balance/README.md) | 已完成 18 个端点。U3 相对 U0 的平均 AP 在 PSM 增加 0.00337、SMD 增加 0.00277，两个域均低于 S，源阈值下误报上升。默认用 Generic-S 排序，U3 保留作减损对照。下一问题为目标窗口的正常性判断。 |
 | 12 月 15 日 | [正常性引导的选择性适配](experiments/lag_masked/range_restoration/innovation_read/time_selective/README.md) | 六份 U4 已完成。相对 U0 的 AP 在 PSM、SMD 分别提高 0.00148、0.00051，仍低于 U3 和 S。相近误差下难以稳定识别混入异常的窗口。默认使用 Generic-S 排序，保留普通 U0 对照，收束本项。 |
 | 12 月 15 日 | [跨变量关系证据归因](experiments/lag_masked/range_restoration/innovation_read/relation_evidence/README.md) | 三次匹配训练与双域读出适配完成。配平时滞系统 AUC 从 0.551 提高到 0.698，低于同信息等权的 0.800。四域公开 AP 均下降，混合更新无实际增量。保留 Time-G + Generic-S 作为研发基线。 |
+| 12 月 16 日 | [边际动态匹配与原关系证据归因](experiments/lag_masked/range_restoration/innovation_read/relation_evidence/conditional_validity/README.md) | 三种子冻结分析完成。末点分量有条件区分力，原附加组合不用于一般检测。下一轮只检验相对共同可见均值的额外偏离。 |
 
 12 月 2 日已完成正常参考与关系可信度修订、三种子公开 Z/N、完整 SMD28 混合更新及合格十台 F。正常预测的外推错误得到修复；SWaT 的检测增量主要来自正常水平参考。弱异常、额外延迟和有效混合迁移仍缺少支持。12 月 11 日与 12 月 12 日节点保持。[本轮证据](experiments/native_normal_reference/RESULTS.md)
 
@@ -78,6 +79,27 @@
 本轮回执依次记录模型对应的问题、实际运行、机制证据、正式矩阵缺项及成本。已完成正式包的结果和[历史合同](experiments/timeradar_history_deviation/PROTOCOL.md)继续按原协议引用。
 
 ## 当前研究定位
+
+### 长期研究交接（2026-12-16）
+
+**研究总纲。** 第二篇仍研究缺少可靠故障标注的多变量异常检测。联合利用自身时间演化、跨变量动态响应与时频结构，分别验证微弱变化、动态关联异常、时频与时序协同，以及混合无标签学习能否保持异常判别。正常源为 TEP、HAI。PSM、SWaT、SMD 全部 28 台为主要目标，SKAB 为补充域。企业现场 529 台设备不进入本文。论文 V2/V2.1 及其审阅材料保留原版本，不能据此覆盖研发身份。
+
+**接续版本。** [2ea0758 冻结研究](https://github.com/codexpker/Hybrid/commit/2ea0758e2d7a84ae7b93d412bf5d7d488be97934) → [3957263 事先固定协议](https://github.com/codexpker/Hybrid/commit/39572634be6067e58b2411de97b142a81969b306) → [37ce5e1 分析、索引与数值表](https://github.com/codexpker/Hybrid/commit/37ce5e1941ec3a3a720fd65e051aef65c8cef6a3)。下次从[本次结论](experiments/lag_masked/range_restoration/innovation_read/relation_evidence/conditional_validity/README.md)和[唯一改动](experiments/lag_masked/range_restoration/innovation_read/relation_evidence/conditional_validity/NEXT_MODEL_CHANGE.md)接续。当前研发与一般检测基线为 [Time-G + Generic-S](experiments/lag_masked/range_restoration/innovation_read/generic_structure/METHOD.md)。Own-G 独立训练，同权 own 只作函数旁路，FrFT-G 是匹配表示对照。第一阶段正常源选权得到 Z，第二阶段 S 含源侧 Generic，U 在同曝光上另加混合目标项，均沿用原末点分。历史 C、F 及四 logit 证据头分别保留原身份。
+
+### 文献提供了什么认识；本项目哪些结果支持或修正了它；本轮据此做了什么；下轮设计承接哪一条证据。
+
+|文献认识及边界|实测支持或修正|本次动作|下轮承接|
+|---|---|---|---|
+|CLOSURE 分开重构与证据，CARMA 区分关系监督与条件输入|联合重构有真实增量，四 logit 没有学新表示|固定 T，分解局部量、单读和组合|保留 T，只改一条边的局部证据|
+|NegCo 的度量可靠性限所获摘录，PLDA 区分困难正常与污染|源标尺下高分正常和长事件能互相越位|匹配边际动态，分开 AUC、胜率、尾部与工作点|比较发送值相对前缀均值响应的额外偏离|
+|DACAD 需源异常标签，RiAD 的编辑覆盖认识限公开摘要|逆序容易识别，但弱变化、配平时滞和真实任务方向不同|用正常源、四格和真实事件共同核验|不增加有标签权限，不延长逆序头训练|
+|MMA 的通道内基础，TimeRadar、CATCH、LEFT 的表示与事件分析|纯时域读取在若干公开域有重复收益，时频优势依任务|区分独立对照、同权旁路和受控机制|时频与混合学习继续作为总目标|
+
+**已尝试。** 联合重构、FrFT 表示对照、Base、等能高斯编辑 Generic、完整轨迹对应交换、A2、固定与可靠性融合、经验尾部、整网 U0–U4 及四 logit 逆序读出均保留。[精读矩阵](experiments/lag_masked/range_restoration/innovation_read/relation_evidence/MATRIX.md)供定点核对。现有弱变化仍近随机。整网 PSM、SMD 的 U−S 平均 AP 均为负，SMD 有范围指标收益。头部 E-U 与 E-S 几乎相同，不能据其外推全部混合学习。没有重新开放历史搜索。
+
+**当前断点。** 错位配平有用，训练前等权相加已伤及四域 AP。SMD QUERY 末点总分差 +0.1339，当前发送偏移分配项 +0.0531，PSM QUERY 分配项仅 +0.0071 且区间跨零。末点自身跳变仍未平衡。下一次只检验各视图按同一条边扣除平均响应下的局部偏离，逐项取正部。与同信息 Uniform 及 T 比较。若只缩小附加分或丢失错位区分，则推翻假设。未执行候选或新增训练。
+
+## 历史研究定位（保留原记录）
 
 **基线与实验基础较充分；原定主方法尚未确立。**
 

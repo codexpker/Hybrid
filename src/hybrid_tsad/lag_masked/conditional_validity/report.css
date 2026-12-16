@@ -1,0 +1,62 @@
+:root{--navy:#132e43;--ink:#1d3442;--quiet:#4b6476;--teal:#007364;--rust:#ad4525;--rule:#d5e1e3;--tint:#edf7f4;--wash:#f2f6f8;--width:1080px}
+*{box-sizing:border-box}html{scroll-padding-top:70px}body{margin:0;background:#fff;color:var(--ink);font:16px/1.9 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-underline-offset:.24em;text-decoration-thickness:1px}a:hover{color:var(--rust)}
+header{background:var(--navy);color:#fff;border-top:6px solid #4ed3b3}
+header div,nav div,main,footer{max-width:var(--width);margin:auto;padding-left:32px;padding-right:32px}
+header div{padding-top:38px;padding-bottom:35px}
+header p{margin:0;color:#a6ebdc;font:600 13px/1.8 "Segoe UI",sans-serif;letter-spacing:1px}
+header p span{float:right}h1{font-size:clamp(26px,3.6vw,41px);letter-spacing:-.025em;line-height:1.4;margin:20px 0 16px}
+header .deck{font:15px/1.7 "Microsoft YaHei",sans-serif;color:#cee0ec;letter-spacing:0}
+nav{background:#fff;border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:3}
+nav div{display:flex;gap:25px;overflow-x:auto;white-space:nowrap}
+nav a{display:inline-block;text-decoration:none;padding:13px 0;font-weight:600;font-size:14px}
+main{padding-top:24px;padding-bottom:60px}p,li{max-width:58em}p{margin:0 0 18px}strong{color:#102c3f}
+h2,h3,figure,summary,th{color:var(--navy)}
+h2{font-size:25px;line-height:1.5;margin:54px 0 22px;padding-top:23px;border-top:1px solid #afc7ca}
+h3{font-size:19px;margin-top:32px}section{border-top:4px solid var(--teal);margin-top:54px}
+section h2{border:0;margin-top:0}section h3{margin:24px 0 12px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.quick a{background:var(--wash);border-top:3px solid var(--teal);padding:18px 20px;text-decoration:none;display:block;font-size:14px}
+.quick a:last-child{border-color:var(--rust);color:var(--rust)}
+.quick b{display:block;font-size:26px;line-height:1.5}.quick small{color:var(--quiet);font-size:14px}
+.scroll{overflow:auto;margin:20px 0 25px;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65;text-align:right;white-space:nowrap}
+td,th{padding:9px 11px;border-bottom:1px solid var(--rule)}
+th{border-top:2px solid var(--navy);border-bottom:1px solid #8ea5b0;background:var(--wash);font-weight:600}
+tr:nth-child(even){background:#f7fafb}td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:2px solid var(--navy)}
+tr:hover td{background:var(--tint)}td:has(a),td[style*="left"],th[style*="left"],section td{white-space:normal;text-align:left;min-width:130px}
+#s7~.scroll td,.text-table td{white-space:normal;text-align:left;min-width:150px}
+#s7~.scroll th,section th{text-align:left}td code{overflow-wrap:anywhere}
+pre{padding:18px 20px;overflow:auto;background:#f2f7fa;color:#12374e;border-left:3px solid #5ba999;line-height:1.7}
+code{font:14px/1.7 Consolas,monospace;color:#134a62}pre code{white-space:pre}
+figure{border:1px solid #ccdcdf;border-radius:12px;padding:24px 28px;margin:25px 0}
+figcaption{font-size:18px;font-weight:700;margin-bottom:10px}.note,#units{font-size:14px;color:var(--quiet);line-height:1.75}
+.note:last-child{margin:12px 0 0}
+.group{display:grid;grid-template-columns:130px 1fr;align-items:center;font-size:14px;margin-top:12px}
+.bars{display:flex;align-items:center;gap:12px;height:21px}
+.bars div{flex:1;background:var(--wash);height:10px;position:relative}
+.bars div:after,.track:after{content:"";position:absolute;height:100%;border-left:1px dashed #8396a4;left:50%;top:0}
+.bars i{display:block;height:100%}.first{background:#9aabba}.second{background:var(--teal)}.third{background:#385783}
+.note i{display:inline-block;width:11px;height:11px}.bars span{min-width:49px}
+.switch{display:flex;gap:14px;flex-wrap:wrap;padding:10px 0}
+label{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600}
+select{font:inherit;color:var(--teal);padding:6px 7px;background:white;border:1px solid #95b6bc;border-radius:5px}
+#units{margin:6px 0 16px}
+.range{display:grid;grid-template-columns:117px minmax(85px,1fr) 195px;gap:14px;align-items:center;line-height:2.3;font-size:14px}
+.range:nth-child(6){margin-top:10px;padding-top:9px;border-top:1px solid var(--rule)}
+.range b{font-weight:500}.range span{text-align:right}.range em{font-style:normal;font-weight:700}
+.track{background:var(--wash);position:relative;height:20px}
+.track i,.track strong{display:block;position:absolute;top:9px;background:#49748c;height:3px}
+.track strong{top:4px;height:12px;width:12px;transform:translateX(-50%);border-radius:20px;background:var(--teal);z-index:1}
+summary{cursor:pointer;padding:10px 14px;font-weight:600;background:var(--wash);border-radius:6px}
+details{margin:18px 0}details .note{margin:14px 0}details[open] .scroll{max-height:570px}
+details[open] th{position:sticky;top:0}
+.up{color:var(--teal)}.down{color:var(--rust)}footer{text-align:center;border-top:1px solid var(--rule);padding:20px}
+@media(max-width:720px){body{font-size:15px;line-height:1.8}header div,nav div,main,footer{padding-left:16px;padding-right:16px}nav div{gap:18px}header div{padding-block:22px}header p span{float:none;display:block}
+h2{font-size:21px;margin-top:36px}h3{font-size:17px}.quick{grid-template-columns:1fr;gap:8px}.quick a{padding:11px 13px}.quick b{font-size:22px}
+figure{padding:15px 12px}select{min-width:90px}.group{grid-template-columns:78px 1fr}.range{font-size:13px;grid-template-columns:auto 1fr;gap:2px;line-height:1.65;margin:8px 0}.range .track{grid-column:1/-1;grid-row:2}.range span{white-space:nowrap}
+code,table{font-size:13px}td,th{padding:8px}p,li{overflow-wrap:anywhere}ol,ul{padding-left:20px}}
+@media print{nav,.switch,footer{display:none}header{background:white;color:black;border-top:0}header div{padding-block:5px}header p,header .deck{color:black}main{padding-top:0}body{font-size:10pt;line-height:1.4}
+h1{font-size:21pt}h2{font-size:15pt}h2,h3,summary{break-after:avoid}figure,.quick,tr{break-inside:avoid}table,code,pre{font-size:7.3pt;white-space:normal}
+td,th{padding:3px}details[open] .scroll,.scroll{overflow:visible;max-height:none}a{color:inherit}*{print-color-adjust:exact}}
