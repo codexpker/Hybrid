@@ -1,0 +1,41 @@
+{
+  "snapshot": "8f73757d392da20dd9eb997401c36ecebf366ab0",
+  "code": "ff2efdbdd562d2c79fbd65e729307cb1878cd053282bcf926797d8549ff9ecd5",
+  "files": 218,
+  "omitted": "reference_excess/publish.py",
+  "alternate_file": "reference_excess/verify.py",
+  "alternate_rev": "1cf0a507aeb3c8d9a4552b32ecf21777f5c20d72",
+  "edited_file": "reference_excess/report_tables.py",
+  "replacements_in_original_zero_based_lines": [
+    [
+      195,
+      200,
+      []
+    ],
+    [
+      202,
+      204,
+      [
+        "        (\"同边参考在旧分差中的项\", \"anchor\"),\n"
+      ]
+    ],
+    [
+      209,
+      211,
+      [
+        "        u = terms.loc[prefix + (\"_end\" if prefix == \"anchor\" else \"_gap_end\")]\n"
+      ]
+    ],
+    [
+      213,
+      216,
+      [
+        "        elif prefix == \"anchor\":\n",
+        "            pos, neg = (\n",
+        "                stage.loc[\"old\", [\"case\", \"control\"]]\n",
+        "                - terms.loc[[\"signed_case_end\", \"signed_normal_end\"], \"mean\"].values\n",
+        "            )\n"
+      ]
+    ]
+  ]
+}

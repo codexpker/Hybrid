@@ -1,0 +1,17 @@
+kind,representation,objective,seed,path,sha256,device,sample,windows,columns,max_abs_error
+real,Time,Base,2025,results/lag_masked_time_generic_attribution_v1/real/2025/BaseS/final.pt,009a9c3714c3585d520f258ae5ebb3e2f582713f68a73fc1acaf96f1e5280542,cpu,"PSM public first, middle, last",3,3,5.960464477539063e-08
+real,Time,Generic,2025,results/lag_masked_generic_structure_v1/real/Time/2025/GenericS/final.pt,92770607e086704db3e1a23c3f36eea36f07a67edd1e244286b8042d62e86a34,cpu,"PSM public first, middle, last",3,3,1.4901161193847656e-07
+real,FrFT,Base,2025,results/lag_masked_innovation_v1/real/D/S/final.pt,771ab8f3c776408486b0da8fe5c240426ae045e6d2ed7e57be97cb7a0285faae,cpu,"PSM public first, middle, last",3,3,4.470348358154297e-08
+real,FrFT,Generic,2025,results/lag_masked_swap_v1/GenericS/final.pt,7bd2d456f53b244b6b39b3cda0221bb38b11ccf790a2bd5cefc8560b387b9af3,cpu,"PSM public first, middle, last",3,3,3.725290298461914e-07
+real,Time,Base,2026,results/lag_masked_time_generic_attribution_v1/real/2026/BaseS/final.pt,9ffde0391dc838e601f516a419ad02630356c72e6a6693eda024e0a636364578,cpu,"PSM public first, middle, last",3,3,4.3213367462158203e-07
+real,Time,Generic,2026,results/lag_masked_generic_structure_v1/real/Time/2026/GenericS/final.pt,36be825d6ed0f773e84d9566a6051b7e54216fac162541fa9f6535254f058991,cpu,"PSM public first, middle, last",3,3,1.7285346984863281e-06
+real,FrFT,Base,2026,results/lag_masked_swap_repeat_v1/2026/BaseS/final.pt,2ba8bb1ca8effc0e74d00fdbade7634f9794a5563cf1a175e6103eb2c18be6e8,cpu,"PSM public first, middle, last",3,3,2.8312206268310547e-07
+real,FrFT,Generic,2026,results/lag_masked_swap_repeat_v1/2026/GenericS/final.pt,35b7400816bf7ea8c823627186810fabaeecc708c430a5f1b08dd4d61dbd2a40,cpu,"PSM public first, middle, last",3,3,2.9355287551879883e-06
+real,Time,Base,2027,results/lag_masked_time_generic_attribution_v1/real/2027/BaseS/final.pt,5e9fa2e29101ffe9a0455f77d33f0586a64c031f3f5413b9bdddd8b44f242587,cpu,"PSM public first, middle, last",3,3,2.682209014892578e-07
+real,Time,Generic,2027,results/lag_masked_generic_structure_v1/real/Time/2027/GenericS/final.pt,3e8bdaf20dbc7661a83d3bc3add09b66f15389c85bd91a47f41db766622a9c1f,cpu,"PSM public first, middle, last",3,3,8.344650268554688e-07
+real,FrFT,Base,2027,results/lag_masked_swap_repeat_v1/2027/BaseS/final.pt,33c0bc590601267571533049c42fb3072c18582f6a2665ee677dfffbf8695496,cpu,"PSM public first, middle, last",3,3,1.1920928955078125e-07
+real,FrFT,Generic,2027,results/lag_masked_swap_repeat_v1/2027/GenericS/final.pt,e1512ed486d98145639a61803dbaddcb8c133fa9200dd603c83a5d5561fc4308,cpu,"PSM public first, middle, last",3,3,4.76837158203125e-07
+syn,Time,Base,2025,results/lag_masked_time_generic_attribution_v1/syn/2025/SynBase/final.pt,a0e011beedc58f31fdf38b4b702fb156186ed8c94b2675789bd722d629d92b3d,cpu,normal confirm 65000000..65000002,3,1,5.9604645e-08
+syn,Time,Generic,2025,results/lag_masked_generic_structure_v1/syn/Time/2025/SynGeneric/final.pt,55ce2c1c57127662035b4e14e63af9faeb5c749f3295050e5e2d73d6c4bc6359,cpu,normal confirm 65000000..65000002,3,1,1.1920929e-07
+syn,FrFT,Base,2025,results/lag_masked_swap_v1/SynBase/final.pt,1231aceaa1777574a9c8ee6482459a0d144a0fd3e7c1ed8e14492db52d0c0c71,cpu,normal confirm 65000000..65000002,3,1,1.1920929e-07
+syn,FrFT,Generic,2025,results/lag_masked_generic_structure_v1/syn/FrFT/2025/SynGeneric/final.pt,7a22900edaf87078cadb010ef41d1168ded8f155e43a4df0fc03c97b40f6333d,cpu,normal confirm 65000000..65000002,3,1,5.9604645e-08

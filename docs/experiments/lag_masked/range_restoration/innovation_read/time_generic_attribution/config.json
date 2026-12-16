@@ -1,0 +1,31 @@
+{
+  "parent": "99b884a1e331fce3d3748590fad46d5e03fe9531",
+  "protocol": "fef335c5d5bf94438fd69c8655cf63a6174abe76",
+  "cell": {
+    "Time": "C",
+    "FrFT": "D"
+  },
+  "optimizer": "AdamW",
+  "lr": 0.0001,
+  "decay": 0.0001,
+  "clip": 1,
+  "steps": 2000,
+  "micro": 4,
+  "batch_real": [
+    8,
+    8
+  ],
+  "batch_syn": [
+    12
+  ],
+  "source_weights": [
+    0.5,
+    0.5
+  ],
+  "normal_mask": "1000000*seed+10*step + (d+1 if real else 0)",
+  "syn_flow": "87300000+12*step+i",
+  "ordinary": "masked MSE + 0.005 native patch + history MSE",
+  "mode": "eval+autograd",
+  "auxiliary": "Base 0, Generic frozen lambda, rotation step%5",
+  "inference": "5 complementary pairs; endpoint absolute + final patch cosine deviation"
+}
