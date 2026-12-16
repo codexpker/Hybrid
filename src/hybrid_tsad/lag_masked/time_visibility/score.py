@@ -392,11 +392,20 @@ def infer(
     assert (
         ck["step"] == 2000
         and ck["model_type"] == "innovation_C"
-        and ck["objective"] == ("Normal" if condition is None else "Generic")
+        and ck["objective"]
+        == (
+            "Normal"
+            if condition is None
+            else ("DN" if condition == "O-DN" else "Generic")
+        )
     )
     if condition is not None:
-        assert condition in ("M-G", "O-G") and ck["condition"] == condition
-        assert (condition == "O-G") == full == (ck["peer_information"] == "complete")
+        assert condition in ("M-G", "O-G", "O-DN") and ck["condition"] == condition
+        assert (
+            (condition in ("O-G", "O-DN"))
+            == full
+            == (ck["peer_information"] == "complete")
+        )
     from ..innovation_model import Joint
 
     m = Joint("C")

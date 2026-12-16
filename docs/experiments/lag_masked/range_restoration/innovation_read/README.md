@@ -1,5 +1,7 @@
 # 先预测自身，再读取其他变量
 
+[O-DN 正常目标条件去噪](conditional_denoising/README.md) · [完整报告](conditional_denoising/report.html) · [权重与复现](conditional_denoising/REPRODUCTION.md)
+
 [开放同伴与 Generic 的匹配四格](visibility_generic/README.md) · [完整报告](visibility_generic/report.html) · [权重、核验与复现](visibility_generic/REPRODUCTION.md)
 
 [Time 同伴可见性复验](time_visibility/README.md) · [训练与推理四格报告](time_visibility/report.html) · [复核入口](time_visibility/REPRODUCTION.md)

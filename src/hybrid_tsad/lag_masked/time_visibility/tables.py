@@ -27,9 +27,9 @@ HISTORY = (
 )
 
 
-def evaluate(root, pairs=PAIR, history=HISTORY):
+def evaluate(root, pairs=PAIR, history=HISTORY, arm_count=len(ARMS)):
     metrics = load(root, "metrics")
-    frames = models(metrics, load(root, "references"), pairs, history, len(ARMS))
+    frames = models(metrics, load(root, "references"), pairs, history, arm_count)
     frames.update(aggregate_risks(load(root, "levels"), pairs))
     frames["events"] = rank_counts(
         events(load(root, "events_seed"), load(root, "rank_parts"), pairs), metrics

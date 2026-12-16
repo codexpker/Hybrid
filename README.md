@@ -1,5 +1,7 @@
 # Hybrid TSAD 独立研究工程
 
+[O-DN 正常目标条件去噪](docs/experiments/lag_masked/range_restoration/innovation_read/conditional_denoising/README.md) · [完整报告](docs/experiments/lag_masked/range_restoration/innovation_read/conditional_denoising/report.html) · [权重与复现](docs/experiments/lag_masked/range_restoration/innovation_read/conditional_denoising/REPRODUCTION.md)
+
 [开放同伴与 Generic 的匹配四格](docs/experiments/lag_masked/range_restoration/innovation_read/visibility_generic/README.md) · [完整报告](docs/experiments/lag_masked/range_restoration/innovation_read/visibility_generic/report.html) · [权重、核验与复现](docs/experiments/lag_masked/range_restoration/innovation_read/visibility_generic/REPRODUCTION.md)
 
 [Time 同伴可见性复验](docs/experiments/lag_masked/range_restoration/innovation_read/time_visibility/README.md) · [训练与推理四格报告](docs/experiments/lag_masked/range_restoration/innovation_read/time_visibility/report.html) · [复核入口](docs/experiments/lag_masked/range_restoration/innovation_read/time_visibility/REPRODUCTION.md)

@@ -38,16 +38,24 @@ def weights():
     return w
 
 
-def collect():
-    out = ROOT / "mechanism"
+def collect(
+    *,
+    root=ROOT,
+    arms=ARMS,
+    entry=Entry,
+    modes=(0, 1),
+    changes=contrasts,
+    archived=("M-N", "O-N"),
+):
+    out = root / "mechanism"
     out.mkdir(parents=True, exist_ok=True)
     samples = weights()
     draws = defaultdict(list)
     metrics, risks, quartets, records, banks, components = [], [], [], [], [], []
     for kind, seed in SOURCES:
         tag = f"{kind}{seed}"
-        for arm in ARMS:
-            c = Entry(seed, arm, kind)
+        for arm in arms:
+            c = entry(seed, arm, kind)
             path = {"M-N": TV / tag, "O-N": TV / "trained" / tag}.get(
                 arm
             ) or c.controlled
@@ -66,7 +74,7 @@ def collect():
                     {
                         **r._asdict(),
                         "arm": arm,
-                        "source": "archived" if arm.endswith("N") else "new",
+                        "source": "archived" if arm in archived else "new",
                     }
                 )
                 with np.load(p) as f, np.load(TV / tag / p.name) as base:
@@ -79,9 +87,9 @@ def collect():
                                 f[name + key2], base[name + key2]
                             )
                         np.testing.assert_array_equal(
-                            f[name + "0"][..., 0], base[name + "0"][..., 0]
+                            f[name + str(modes[0])][..., 0], base[name + "0"][..., 0]
                         )
-                    for mode in (0, 1):
+                    for mode in modes:
                         condition = (
                             arm if mode == c.full else arm + ("→O" if mode else "→M")
                         )
@@ -159,7 +167,7 @@ def collect():
                                     )
                                     if (
                                         level == "system"
-                                        and condition in ARMS
+                                        and condition in arms
                                         and (
                                             task not in ("strong", "weak")
                                             or direction == "both"
@@ -184,8 +192,8 @@ def collect():
                                     )
     rows = []
     for kind, task, direction in sorted(set(k[:3] for k in draws)):
-        data = {a: np.mean(draws[kind, task, direction, a], axis=0) for a in ARMS}
-        for name, v in {**data, **contrasts(data)}.items():
+        data = {a: np.mean(draws[kind, task, direction, a], axis=0) for a in arms}
+        for name, v in {**data, **changes(data)}.items():
             lo, hi = np.quantile(v[1:], [0.025, 0.975])
             rows.append(
                 dict(

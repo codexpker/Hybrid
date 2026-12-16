@@ -28,13 +28,13 @@ def write(root, name, data):
     return data
 
 
-def cells(v, keys, columns):
+def cells(v, keys, columns, arms=ARMS, compare=contrasts):
     indexed = v.set_index(keys + ["arm"])[columns].sort_index()
     assert indexed.index.is_unique
-    tab = {a: indexed.xs(a, level="arm") for a in ARMS}
-    assert all(t.index.equals(tab["M-N"].index) for t in tab.values())
+    tab = {a: indexed.xs(a, level="arm") for a in arms}
+    assert all(t.index.equals(tab[arms[0]].index) for t in tab.values())
     return pd.concat(
-        [s.assign(comparison=k) for k, s in contrasts(tab).items()]
+        [s.assign(comparison=k) for k, s in compare(tab).items()]
     ).reset_index()
 
 
@@ -108,18 +108,26 @@ def lineage(root):
     print(len(x), "paired controlled rows and eight trajectories verified")
 
 
-def controlled(root):
-    lineage(root)
+def controlled(
+    root,
+    *,
+    arms=ARMS,
+    lineage_check=lineage,
+    prior_rows=normal_history,
+    prior_intervals=None,
+    compare=contrasts,
+):
+    lineage_check(root)
 
     def f(key):
         return read(root, key)
 
-    old = normal_history(root, "controlled")
+    old = prior_rows(root, "controlled")
     raw = f("controls")
     metrics = ["auc", "ap", "normal", "edited", "gap"]
     n = checked(
         old,
-        raw[raw.arm.isin(ARMS[:2])],
+        raw[raw.arm.isin(arms[:2])],
         ["kind", "seed", "arm", "lag", "noise", "bank", "level", "task", "direction"],
         metrics,
     )
@@ -136,7 +144,7 @@ def controlled(root):
         ),
     ]:
         agg = source.groupby(groups + ["seed", "arm"], as_index=False)[cols].mean()
-        d = cells(agg, groups + ["seed"], cols)
+        d = cells(agg, groups + ["seed"], cols, arms, compare)
         mix = pd.concat([agg.rename(columns={"arm": "comparison"}), d])
         write(root, name + "_seed", mix)
         g = mix.groupby(groups + ["comparison"])
@@ -154,15 +162,20 @@ def controlled(root):
     match = x.merge(
         z, on=["kind", "task", "direction", "comparison"], validate="one_to_one"
     )
-    assert len(match) == len(z) == 180
-    np.testing.assert_allclose(match.auc_x, match.auc_y, atol=1e-10)
-    prior = read(root.parent / "time_visibility", "intervals")
-    prior = prior[prior.comparison.isin(["Normal", "Candidate"])].replace(
-        {"comparison": {"Normal": "M-N", "Candidate": "O-N"}}
+    assert (
+        len(match) == len(z) == 18 * (len(arms) + len(compare(dict.fromkeys(arms, 0))))
     )
+    np.testing.assert_allclose(match.auc_x, match.auc_y, atol=1e-10)
+    if prior_intervals is None:
+        prior = read(root.parent / "time_visibility", "intervals")
+        prior = prior[prior.comparison.isin(["Normal", "Candidate"])].replace(
+            {"comparison": {"Normal": "M-N", "Candidate": "O-N"}}
+        )
+    else:
+        prior = prior_intervals
     checked(
         prior,
-        z[z.comparison.isin(ARMS[:2])],
+        z[z.comparison.isin(arms[:2])],
         ["kind", "task", "direction", "comparison"],
         ["auc", "lo", "hi"],
     )
@@ -180,36 +193,47 @@ def controlled(root):
     )
 
 
-def public(root):
+def public(
+    root,
+    *,
+    arms=ARMS,
+    pairs=PAIRS,
+    history=HISTORY,
+    prior_rows=normal_history,
+    compare=contrasts,
+    include_interaction=True,
+):
+    n_models = len(arms) * 3
+
     def f(name):
         return read(root, name)
 
-    frames = evaluate(root, PAIRS, HISTORY)
+    frames = evaluate(root, pairs, history, len(arms))
     m = f("metrics")
     n = checked(
-        normal_history(root, "metrics"),
-        m[m.arm.isin(ARMS[:2])],
+        prior_rows(root, "metrics"),
+        m[m.arm.isin(arms[:2])],
         RECORD + ["arm", "seed", "lo", "hi", "positives", "n"],
         M + READ + ["cut"],
     )
     assert n == 558
     scores = f("scores")
-    hist = normal_history(root, "scores")
-    reuse = scores[scores.arm.isin(ARMS[:2])]
+    hist = prior_rows(root, "scores")
+    reuse = scores[scores.arm.isin(arms[:2])]
     ids = ["seed", "arm", "model", "input", "task", "start", "stop", "sha256"]
     assert len(reuse) == len(hist) == 432 and set(map(tuple, hist[ids].values)) == set(
         map(tuple, reuse[ids].values)
     )
     cuts = f("normal").set_index(["arm", "seed"])
-    assert len(cuts) == 12 and cuts.n.eq(510).all()
+    assert len(cuts) == n_models and cuts.n.eq(510).all()
     np.testing.assert_allclose(
         m.cut,
         cuts.loc[pd.MultiIndex.from_frame(m[["arm", "seed"]]), "threshold"],
         atol=1e-12,
     )
-    assert len(scores) == 864 and scores.model.nunique() == 12
-    assert scores.source.eq("archived").equals(scores.arm.isin(ARMS[:2]))
-    assert scores.groupby(["task", "start", "stop", "input"]).size().eq(12).all()
+    assert len(scores) == 72 * n_models and scores.model.nunique() == n_models
+    assert scores.source.eq("archived").equals(scores.arm.isin(arms[:2]))
+    assert scores.groupby(["task", "start", "stop", "input"]).size().eq(n_models).all()
     for a in f("training").query("kind=='real'").itertuples():
         for k, sha in [(a.arm, a.checkpoint), (a.arm[:2] + "N", a.reference)]:
             assert set(scores[(scores.seed == a.seed) & (scores.arm == k)].model) == {
@@ -224,7 +248,7 @@ def public(root):
     )
     write(root, "cost", cost.assign(speed=cost.windows / cost.seconds))
     v = frames["by_file"]
-    paired = cells(v, FILE + ["seed"], M + READ)
+    paired = cells(v, FILE + ["seed"], M + READ, arms, compare)
     effects = paired.groupby(PANEL + ["seed", "comparison"], as_index=False)[
         M + READ
     ].mean()
@@ -237,7 +261,7 @@ def public(root):
         on=PANEL + ["comparison"],
         validate="one_to_one",
     )
-    assert len(a) == 36
+    assert len(a) == 6 * (len(pairs) + int(include_interaction))
     np.testing.assert_allclose(a.AP_x, a.AP_y, atol=1e-10)
     files = paired[paired.domain.isin(["SMD", "SKAB"])]
     units = summarize(files, FILE + ["comparison"], M, True)
@@ -268,13 +292,16 @@ def public(root):
             key,
             mean.groupby(PANEL + ["arm", "group"], as_index=False)[DIAG].mean(),
         )
-        delta = cells(mean, PANEL + ["seed", "group"], DIAG)
+        delta = cells(mean, PANEL + ["seed", "group"], DIAG, arms, compare)
         write(root, key + "_seed", delta)
         write(
             root,
             key + "_effects",
             delta.groupby(PANEL + ["comparison", "group"], as_index=False)[DIAG].mean(),
         )
+    if not include_interaction:
+        print(n, "archived metric rows and paired block effects verified")
+        return
     events = frames["events"]
     index = RECORD + ["start", "stop", "length"]
     h = events.set_index(index + ["comparison"]).sort_index()

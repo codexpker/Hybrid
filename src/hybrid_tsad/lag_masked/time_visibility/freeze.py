@@ -101,7 +101,7 @@ def observe(model, data, order, masks, lag, mode, normal=False):
     ).cpu().numpy() if normal else None
 
 
-def run(kind, seed, trained=False, *, entry=None):
+def run(kind, seed, trained=False, *, entry=None, modes=(0, 1)):
     g.setup(2025)
     g.timing.BANKS = (*g.timing.BANKS[:2], ("confirm", 2026135000, 2026136000))
     g.timing.CLEAN = (*g.timing.CLEAN[:2], 2026137000)
@@ -158,7 +158,7 @@ def run(kind, seed, trained=False, *, entry=None):
         def series(name, cells, order, delay, reference=None):
             result[name + "_order"] = order
             result[name + "_support"] = support(masks.cpu(), order, delay).numpy()
-            for mode in (0, 1):
+            for mode in modes:
                 begin = time.monotonic()
                 values = []
                 for t, x in enumerate(cells):
