@@ -1,0 +1,94 @@
+{
+  "base": "0c2cdbdd721e37cb8fea260449b589c416c803f1",
+  "normal_steps": 2000,
+  "arms": [
+    "Normal",
+    "Pair",
+    "Interaction"
+  ],
+  "init": "Time-Base",
+  "fresh_adamw": {
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "clip": 1.0
+  },
+  "fit_per_source": 4000,
+  "select_per_source_offset_set": 360,
+  "offsets": {
+    "fit": [
+      4,
+      8,
+      16
+    ],
+    "seen": [
+      4,
+      8,
+      16
+    ],
+    "held": [
+      6,
+      12,
+      24
+    ]
+  },
+  "lag": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "groups": 5,
+  "min_support": 16,
+  "min_ss": 1e-06,
+  "live_std": 0.001,
+  "min_difference_mse": 1e-06,
+  "min_corr": 0.3,
+  "margin": 1.0,
+  "scale_floor": 1e-06,
+  "calibration_quartets": 64,
+  "gradient_ratio_steps": 8,
+  "shuffle_base": 176140000,
+  "sample_base": 176150000,
+  "synth_records_base": 178000000,
+  "synth_role_stride": 1000000,
+  "step_seed": "seed*1000000+10*step+(d+1 if real else 0)",
+  "synthetic_normal": "87300000+12*step+i",
+  "mask_generator": 1921605,
+  "parents": [
+    {
+      "kind": "real",
+      "seed": "2025",
+      "path": "results/lag_masked_time_generic_attribution_v1/real/2025/BaseS/final.pt",
+      "sha256": "009a9c3714c3585d520f258ae5ebb3e2f582713f68a73fc1acaf96f1e5280542",
+      "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "model_type": "innovation_C"
+    },
+    {
+      "kind": "real",
+      "seed": "2026",
+      "path": "results/lag_masked_time_generic_attribution_v1/real/2026/BaseS/final.pt",
+      "sha256": "9ffde0391dc838e601f516a419ad02630356c72e6a6693eda024e0a636364578",
+      "plan": "594bffb299a5dbf37ef41bbaf93ec0636f97083c6a703935e0293e91377b3e12",
+      "model_type": "innovation_C"
+    },
+    {
+      "kind": "real",
+      "seed": "2027",
+      "path": "results/lag_masked_time_generic_attribution_v1/real/2027/BaseS/final.pt",
+      "sha256": "5e9fa2e29101ffe9a0455f77d33f0586a64c031f3f5413b9bdddd8b44f242587",
+      "plan": "6051b53e0c25bef73563e090014de1132f5dd2d155c579e6e76ea2501d8ce4e3",
+      "model_type": "innovation_C"
+    },
+    {
+      "kind": "syn",
+      "seed": "2025",
+      "path": "results/lag_masked_time_generic_attribution_v1/syn/2025/SynBase/final.pt",
+      "sha256": "a0e011beedc58f31fdf38b4b702fb156186ed8c94b2675789bd722d629d92b3d",
+      "plan": "87300000+12*step+i",
+      "model_type": "innovation_C"
+    }
+  ]
+}
