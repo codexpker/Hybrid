@@ -37,11 +37,15 @@ def start(seed):
     return m, params, opt, z
 
 
-def run(seed, arm, test=False):
+def run(seed, arm, test=False, *, reference=None):
     assert arm in ("S", "PSM", "SMD")
     src = base.source(seed)
     m, params, opt, z = start(seed)
-    pool = None if arm == "S" else Pool(arm)
+    if reference is None:
+        pool = None if arm == "S" else Pool(arm)
+    else:
+        assert not test and arm in ("PSM", "SMD")
+        pool, ref, directory = reference
     if pool:
         assert pool.identity["plan"] == plan["targets"][arm]
     frozen = base.signature(m, "DN-Read")
@@ -50,8 +54,9 @@ def run(seed, arm, test=False):
     stream = dn.inputs(dn.Cell("real", seed, "Normal"))
     checks = []
     if not test:
-        assert (root / "zero.json").exists()
-        dst = root / "train" / str(seed) / arm
+        if reference is None:
+            assert (root / "zero.json").exists()
+        dst = (root if reference is None else directory) / "train" / str(seed) / arm
         dst.mkdir(exist_ok=False, parents=True)
         log = (dst / "curve.jsonl").open("x")
     tic = time.monotonic()
@@ -155,6 +160,28 @@ def run(seed, arm, test=False):
         target_plan=plan["targets"].get(arm),
         peer_information="complete",
     )
+    if reference is not None:
+        original = json.loads(
+            (root / "train" / str(seed) / arm / "done.json").read_text()
+        )
+        for key in [
+            "source_masks",
+            "stream",
+            "target_masks",
+            "target_plan",
+            "parent",
+            "plan",
+            "weight",
+        ]:
+            assert meta[key] == original[key]
+        meta.update(
+            condition="NREF",
+            domain=arm,
+            permission=ref["permission"],
+            original_plan=ref["original"],
+            target_plan=ref["target_plan"],
+            schedule=ref["file"],
+        )
     end = dst / "final.pt"
     dn.tr.E.save(end, m, opt, 2000, **meta)
     write(
