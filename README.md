@@ -1,5 +1,7 @@
 # Hybrid TSAD 独立研究工程
 
+[DN-Read 混合目标学习](docs/experiments/lag_masked/range_restoration/innovation_read/dn_read_adapt/README.md) · [完整报告](docs/experiments/lag_masked/range_restoration/innovation_read/dn_read_adapt/report.html) · [复现与独立推理](docs/experiments/lag_masked/range_restoration/innovation_read/dn_read_adapt/REPRODUCTION.md)
+
 [保持自身预测与定向训练读取](docs/experiments/lag_masked/range_restoration/innovation_read/preserved_own_read/README.md) · [完整报告](docs/experiments/lag_masked/range_restoration/innovation_read/preserved_own_read/report.html) · [复现与独立推理](docs/experiments/lag_masked/range_restoration/innovation_read/preserved_own_read/REPRODUCTION.md)
 
 [O-DN 正常目标条件去噪](docs/experiments/lag_masked/range_restoration/innovation_read/conditional_denoising/README.md) · [完整报告](docs/experiments/lag_masked/range_restoration/innovation_read/conditional_denoising/report.html) · [权重与复现](docs/experiments/lag_masked/range_restoration/innovation_read/conditional_denoising/REPRODUCTION.md)

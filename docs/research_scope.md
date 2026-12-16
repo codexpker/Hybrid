@@ -46,6 +46,7 @@
 | 12 月 16 日 | [开放同伴与 Generic 匹配四格](experiments/lag_masked/range_restoration/innovation_read/visibility_generic/README.md) | 新增八条，复用八条正常训练。SMD 宏 AP 和动态错位收益有限共存。一般检测仍用历史 Time-Generic，动态研究保留开放正常续训。 |
 | 12 月 16 日 | [正常目标条件去噪](experiments/lag_masked/range_restoration/innovation_read/conditional_denoising/README.md) | 三个真实源种子和一条独立合成训练均已完成。SKAB 部分恢复，双向时滞判别保留，通用检测沿用历史 Time-Generic。 |
 | 12 月 16 日 | [保持自身与定向训练读取](experiments/lag_masked/range_restoration/innovation_read/preserved_own_read/README.md) | 完成三次同父训练比较。DN-Read 作为下一阶段统一研发起点，历史 Time-Generic 作为一般检测基准。保留 SKAB 和阈值代价。 |
+| 12 月 16 日 | [DN-Read 混合无标签目标学习](experiments/lag_masked/range_restoration/innovation_read/dn_read_adapt/README.md) | 九份续训完成。固定 QUERY 的 U−S AP 均值两域均负，保留适配前 DN-Read。 |
 
 12 月 2 日已完成正常参考与关系可信度修订、三种子公开 Z/N、完整 SMD28 混合更新及合格十台 F。正常预测的外推错误得到修复；SWaT 的检测增量主要来自正常水平参考。弱异常、额外延迟和有效混合迁移仍缺少支持。12 月 11 日与 12 月 12 日节点保持。[本轮证据](experiments/native_normal_reference/RESULTS.md)
 
@@ -162,7 +163,7 @@
 
 SKAB 公开 AP 相对 O-N 和 O-G 提高 0.00538 和 0.00694，三次同向，读取的负贡献仍在，源阈值在此域全报。真实源配平时滞系统 AUC 为 0.63936，主要提高 EL。PSM 未恢复，SMD 相对 O-G 的宏 AP 下降 0.00620，17/28 台提高仍不足以抵消主要损失。O-DN 只保留为局部有用的研究结果，一般检测仍用历史 Time-Generic。微弱异常、时频协同和混合目标学习的研究定位保留，冻结 QUERY 不涉及新适配。论文 V2.1 保持原状。本轮到此收束。
 
-### 当前决定与研究交接
+### 源侧 DN-Read 的决定与研究交接
 
 [研究报告](experiments/lag_masked/range_restoration/innovation_read/preserved_own_read/report.html) · [方法](experiments/lag_masked/range_restoration/innovation_read/preserved_own_read/METHOD.md) · [配对结果](experiments/lag_masked/range_restoration/innovation_read/preserved_own_read/paired.csv) · [权重与推理](experiments/lag_masked/range_restoration/innovation_read/preserved_own_read/REPRODUCTION.md) · [既有精读](experiments/lag_masked/range_restoration/innovation_read/preserved_own_read/../relation_evidence/MATRIX.md)
 
@@ -171,6 +172,16 @@ SKAB 公开 AP 相对 O-N 和 O-G 提高 0.00538 和 0.00694，三次同向，�
 DN-Read 相对 DN-All 在 PSM、SWaT、SMD 上三次 AP 都提高。相对 G-M0，三个域的均值分别增加 0.00642、0.00149、0.00353，均为两次提高。PSM 的额外训练有益，SMD 的额外训练收益很小。SKAB 比原检测器低 0.03154，负读取仍存在。配平时滞系统 AUC 从 0.55058 经同权开放到 0.60660，读取训练后达 0.62311，低于全网的 0.63884。原八点弱变化系统 AUC 0.50200。
 
 选择 DN-Read 作为下一阶段统一研发起点，G-M0 保持一般检测基准。决策基于主要域联合检测与动态响应两方面，不能推断通用部署、稳定的弱异常改善或目标适配收益。沿用 CLOSURE、CARMA 等对输入条件、监督和检测证据的区分。保持自身是工程性质，本轮没有分离每一组参数的独立作用。六条训练、冻结评价和方法选择已结束。研究总目标仍包括缺少可靠目标标签时的自身动态、跨变量响应、时频协同和混合无标签目标学习。
+
+### 当前决定与研究交接
+
+[完整报告](experiments/lag_masked/range_restoration/innovation_read/dn_read_adapt/report.html) · [协议](experiments/lag_masked/range_restoration/innovation_read/dn_read_adapt/PROTOCOL.md) · [复现](experiments/lag_masked/range_restoration/innovation_read/dn_read_adapt/REPRODUCTION.md) · [归档文献认识](experiments/lag_masked/range_restoration/innovation_read/dn_read_adapt/../relation_evidence/MATRIX.md)
+
+从 336bb1b 的源侧 DN-Read 接续。研究总目标仍包括缺少可靠目标标签时的自身演化、跨变量动态响应、时频协同、微弱异常和混合适配。CLOSURE、CARMA 提醒区分同伴信息、学习目标与独立分数，PLDA 提醒困难正常与异常可混淆。此次只改变训练数据项，采用原纯时域联合分数。既有 Time-Generic、Own-G、FrFT-G、先前适配和 V2.1 均保留各自身份。
+
+三个种子各自从同一个 Z 独立启动 S、PSM-U 和 SMD-U，源 N＋DN 完全匹配。保持自身且仅更新 8,345 个读取参数时，PSM 的 U−S AP 为 −0.00666，SMD 为 −0.00296，分别 0/3 与 1/3 正向，两域配对区间跨零。U−Z 分别 −0.00629 和 −0.00426。正常预测风险降低同时伴随异常重构误差降低，未转化为域级排名增益。SMD 13/28 台改善，配平时滞系统 AUC 从 S 的 0.62451 降至 0.60824。原八点弱变化仍接近随机，SKAB 的旧边界不变。
+
+保留源侧 DN-Read 作为研发起点，不采用普通混合 U。结果不证明目标数据普遍无用，也没有分离某个污染窗口的因果影响。本轮完成并收束，不启动新方案。
 
 ## 历史研究定位（保留原记录）
 
