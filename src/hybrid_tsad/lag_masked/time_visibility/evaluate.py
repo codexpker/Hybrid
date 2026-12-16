@@ -119,6 +119,9 @@ def collect():
                 pd.read_csv(sub / (name + ".csv"), float_precision="round_trip")
             )
     df = {k: pd.concat(v, ignore_index=True) for k, v in frames.items()}
+    # The shared reader calls both full seven-column schemas "new".
+    # Source here denotes acquisition in this study.
+    df["scores"].loc[df["scores"].arm.eq("Normal"), "source"] = "archived"
     assert (
         len(df["blocks"]) == 93
         and len(df["metrics"]) == 93 * len(CELLS)

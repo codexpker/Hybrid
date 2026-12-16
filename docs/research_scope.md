@@ -42,6 +42,7 @@
 | 12 月 16 日 | [同边均值参考与额外偏离](experiments/lag_masked/range_restoration/innovation_read/relation_evidence/reference_excess/README.md) | 冻结核验完成。新确认批配平错位 AUC 为 0.6589，高于 Time-G 的 0.5485，低于 Uniform 的 0.7976。四域公共和两域 QUERY 的 AP 三次均下降。一般检测继续使用 Time-G + Generic-S。 |
 | 12 月 16 日 | [Time 与 FrFT 的源续训目标比较](experiments/lag_masked/range_restoration/innovation_read/time_generic_attribution/README.md) | 补齐三个真实 Time-Base-S 和一个 Time-SynBase。Generic 对 Time 公共 AP 的三次均值差为 PSM +0.00518、SWaT −0.00194、SMD +0.01168、SKAB −0.00812。单种子配平时滞局部与系统均有代价。一般排序保留 Time-Generic，动态关联学习以 Time-Base 为起点。 |
 | 12 月 16 日 | [近时配平交互监督](experiments/lag_masked/range_restoration/innovation_read/balanced_interaction/README.md) | 同初态 Normal、Pair、Interaction 共 12 个端点完成。Interaction 拉大源内交互差，未改善双向动态判别。SWaT 有小幅增益，SMD 未稳定超过 Normal。保留 Time-Generic，结束本轮辅助训练。 |
+| 12 月 16 日 | [当前 Time 接收变量条件遮挡复验](experiments/lag_masked/range_restoration/innovation_read/time_visibility/README.md) | 复用审阅端源四格和旧 C 训练记录。冻结检验通过，三真一合成匹配续训及四域评价完成。动态时滞研究保留开放路径，一般检测沿用 Time-Generic。 |
 
 12 月 2 日已完成正常参考与关系可信度修订、三种子公开 Z/N、完整 SMD28 混合更新及合格十台 F。正常预测的外推错误得到修复；SWaT 的检测增量主要来自正常水平参考。弱异常、额外延迟和有效混合迁移仍缺少支持。12 月 11 日与 12 月 12 日节点保持。[本轮证据](experiments/native_normal_reference/RESULTS.md)
 
@@ -118,7 +119,7 @@
 
 **由此提出、下节已检验的问题。** 在重构出口让神经网络直接学习同背景、边际波形配平的两向响应错位间隔，能否保留真实异常排名？与完整轨迹跨背景交换、等能高斯编辑及冻结网络的末片逆序四权重读出区分。
 
-### 当前决定与唯一优先问题
+### 已完成的近时配平交互监督
 
 [0c2cdbd 研究起点](https://github.com/codexpker/Hybrid/commit/0c2cdbdd721e37cb8fea260449b589c416c803f1) · [近时四格协议](experiments/lag_masked/range_restoration/innovation_read/balanced_interaction/PROTOCOL.md) · [方法与精读对应](experiments/lag_masked/range_restoration/innovation_read/balanced_interaction/METHOD.md) · [完整报告](experiments/lag_masked/range_restoration/innovation_read/balanced_interaction/report.html) · [结果与模型索引](experiments/lag_masked/range_restoration/innovation_read/balanced_interaction/REPRODUCTION.md)。
 
@@ -129,6 +130,16 @@
 **选择。** [公共 AP](experiments/lag_masked/range_restoration/innovation_read/balanced_interaction/paired.csv) 相对 Normal 在 PSM、SWaT、SMD、SKAB 分别变化 −0.000777、+0.000905、+0.000265、−0.001107。SWaT 三次均升，改善主要见于自身项。SMD 三次都高于 Pair，只有一次高于 Normal，较冻结 Time-Generic 低 0.01139。新增三臂只保留 Normal 作同预算对照。一般检测维持 Time-Generic，动态关联研究保留 Time-Base。冻结 QUERY 不提供新的 U 证据。既有 FrFT 对照、V2.1 论文与历史结果保持原身份。
 
 **唯一后续问题。** 在正常前缀保持不变时，如何让末段响应提前和延后分别保留可辨别的异常证据，并保持真实事件排序？全窗交换改变了估计关系的前缀，一个方向还能补偿另一个方向。关于重新选边或滞后的解释仍待证实。此次收口，不增加剂量、损失、读出或目标更新。
+
+### 当前决定与研究交接
+
+[冻结起点 f1e415b](https://github.com/codexpker/Hybrid/commit/f1e415b6a9bbc66c73a4a8b933175751b381a24f) · [同伴信息协议](experiments/lag_masked/range_restoration/innovation_read/time_visibility/PROTOCOL.md) · [继续依据](experiments/lag_masked/range_restoration/innovation_read/time_visibility/GATE.md) · [结果](experiments/lag_masked/range_restoration/innovation_read/time_visibility/report.html) · [权重与复现](experiments/lag_masked/range_restoration/innovation_read/time_visibility/REPRODUCTION.md)
+
+**研究衔接。** [接收条件遮挡](experiments/lag_masked/range_restoration/receiver_visibility/RESULTS.md) 已在原 C 上正常训练 4,000 步，未稳定改善当时两批额外延迟。当前 Time 具有过去预测、前缀统计引导和可见创新读取。本次复验仍用零阶表示、正常目标与原窗末评分。保留 CLOSURE 的信息隔离视角，按 CARMA 将关系输入和监督区分，按困难正常和度量可靠性分别审视合法平台、实际告警与排名。详细文献边界见[方法](experiments/lag_masked/range_restoration/innovation_read/time_visibility/METHOD.md)。
+
+**本轮实测。** 三次真实源训练在受控配平时滞上的系统 AUC 为原 Normal 0.55436、冻结开放 0.61557、匹配训练后反向遮挡 0.55961、完整开放 0.63259。匹配训练主要修复 LE，EL 相对直接开放有代价。另一个合成端点未重复额外训练收益。原八点弱变化约 0.502。SMD 公共和隔离 QUERY 的 AP 相对 Normal 均三次提高，较一般检测器仍低。SKAB 的损失主要出现在读取后。
+
+**方法选择。** 一般检测继续用 Time-Generic。动态关联研究保留 Time-Base 起点和本轮开放同伴的正常续训路径，Normal 为同预算对照。不把同伴信息扩大当作等信息的表示优势。尚待解释的是同伴信息为何能恢复配平错位判别，却也能在真实故障中削弱事件排序。这里只保留研究问题，未开启下一项实验。混合无标签适配和时频协同沿用原证据，论文 V2.1 保持现状。
 
 ## 历史研究定位（保留原记录）
 

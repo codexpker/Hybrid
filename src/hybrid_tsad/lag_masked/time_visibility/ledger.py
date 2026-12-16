@@ -72,10 +72,6 @@ def named(a, task):
     return dict(both=(a[:1], a[1:]), positive=(a[0], a[1]), negative=(a[0], a[2]))
 
 
-def summary_values(rows, by):
-    return pd.DataFrame(rows).groupby(by, as_index=False).mean(numeric_only=True)
-
-
 def moment(v):
     n, sx, sy, xx, xy, sse = v
     return dict(

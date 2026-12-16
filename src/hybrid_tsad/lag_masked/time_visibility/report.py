@@ -244,7 +244,7 @@ def real(f, commentary):
         )
     )
     out.append(
-        '<p class="extra">区间来自同一段内的 2,000 次时间块配对重抽样，稀疏段保留原值。三次重复按年份顺序。样本标准差描述训练波动。QUERY 复用同一权重和同轴分数，未加入混合目标更新。</p>'
+        '<p class="extra">区间来自同一段内的 2,000 次时间块配对重抽样，稀疏段保留原值。三次重复按年份顺序。样本标准差描述训练波动。PSM 和 SMD 共 29 个 QUERY 范围均与相应公共范围重叠。复用同一权重与分数，两组结果不作独立重复，未加入混合目标更新。SKAB 所有可排序段均因稀疏固定，不给出块区间。</p>'
     )
     out.append(
         links(
@@ -289,7 +289,7 @@ def behavior(f, commentary):
 {commentary}
 <h3>联合预测误差与相对自身路径的误差减少</h3>
 {table(a.reset_index(), ["panel", "domain", "arm", "joint_mse_clean", "joint_mse_event", "gain_mse_clean", "gain_mse_event", "official_clean", "official_event"], "范围 域 条件 净窗MSE 事件MSE 净窗减少 事件减少 净窗分数 事件分数")}
-<p>净窗要求 192 点均无事件，事件按末点标签判定。减少量等于同权关闭读取后的 MSE 减去完整 MSE。事件侧为正意味着异常也重构得更好，需结合排名解释。系统事件没有逐变量故障真值。</p>
+<p>净窗要求 192 点均无事件，事件按末点标签判定。SKAB 两段无净窗，净窗误差覆盖 32 文件，事件误差和排名覆盖 33 文件。减少量等于同权关闭读取后的 MSE 减去完整 MSE。事件侧为正意味着异常也重构得更好，需结合排名解释。系统事件没有逐变量故障真值。</p>
 <details><summary>同权纯残差路径与部署 AP</summary>
 {table(reading, ["panel", "domain", "arm", "own_AP", "joint_AP", "read_AP", "order_gap", "cosine_gap", "AP"], "范围 域 条件 自身 联合 读取差 归约次序 余弦差 正式AP", ["read_AP", "order_gap", "cosine_gap"])}
 <p>同权 own 与 joint 对五次预测先平均再取绝对差。正式分数逐次取绝对值并加末片余弦偏离。上表按顺序逐项替换得到 AP 差，具有路径依赖。own 与独立训练的 Own-G 权重不同。</p></details>
@@ -302,7 +302,7 @@ def behavior(f, commentary):
 <p class="extra">按三次平均差值统计胜负，前三份额的分母只计正增量。SKAB 的统计单位为文件。</p>
 <details><summary>SMD 全 28 台设备的完整方案 AP 差及胜出次数</summary>
 {table(dev.reset_index(), ["file", "AP_public", "AP_wins_public", "AP_query", "AP_wins_query"], "设备 公共差 公共胜 QUERY差 QUERY胜", ["AP_public", "AP_query"], 5)}</details>
-{links("devices.csv", "device_seed.csv", "skab_files.csv", "events.csv", "event_summary.csv", "events_seed.csv", "reading_means.csv", "risk.csv", "normal.csv")}
+{links("devices.csv", "device_seed.csv", "skab_files.csv", "events.csv", "event_summary.csv", "events_seed.csv", "reading_means.csv", "risk.csv", "risk_counts.csv", "normal.csv")}
 </section>"""
 
 

@@ -87,6 +87,30 @@ def verify(root, controlled=False):
     for col in cols:
         np.testing.assert_allclose(cmp[col + "_x"], cmp[col + "_y"], atol=1e-10, rtol=0)
     d = f("scores")
+    assert d.source.eq("archived").equals(d.arm.eq("Normal"))
+    ranges = met.query("arm=='Normal' and seed==2025")
+    shared = ranges.query("panel=='public'").merge(
+        ranges.query("panel=='query'"), on="task", validate="one_to_one"
+    )
+    assert (
+        len(shared) == 29
+        and (shared.lo_x < shared.hi_y).all()
+        and (shared.lo_y < shared.hi_x).all()
+    )
+    levels = f("levels")
+    scope = (
+        levels[levels["count"] > 0]
+        .groupby(
+            ["domain", "panel", "group", "arm", "seed"],
+            as_index=False,
+        )
+        .agg(
+            files=("file", "nunique"),
+            segments=("task", "nunique"),
+            points=("count", "sum"),
+        )
+    )
+    scope.to_csv(root / "risk_counts.csv", index=False, lineterminator="\n")
     assert len(d) == 864 and d.model.nunique() == 6
     for a, b in [("Normal", "Frozen"), ("Candidate", "Reverse")]:
         u = d[d.arm.isin([a, b])].groupby(["seed", "task", "start", "stop", "input"])
@@ -133,8 +157,10 @@ def verify(root, controlled=False):
         ans["speed"] = ans.windows / ans.seconds
         return ans
 
-    group(["arm", "seed"]).to_csv(root / "cost.csv", index=False)
-    group(["arm", "task"]).to_csv(root / "cost_task.csv", index=False)
+    group(["arm", "seed"]).to_csv(root / "cost.csv", index=False, lineterminator="\n")
+    group(["arm", "task"]).to_csv(
+        root / "cost_task.csv", index=False, lineterminator="\n"
+    )
 
 
 if __name__ == "__main__":
