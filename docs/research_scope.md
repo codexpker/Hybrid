@@ -41,6 +41,7 @@
 | 12 月 16 日 | [边际动态匹配与原关系证据归因](experiments/lag_masked/range_restoration/innovation_read/relation_evidence/conditional_validity/README.md) | 三种子冻结分析完成。末点分量有条件区分力，原附加组合不用于一般检测。据此登记相对共同可见均值的额外偏离。 |
 | 12 月 16 日 | [同边均值参考与额外偏离](experiments/lag_masked/range_restoration/innovation_read/relation_evidence/reference_excess/README.md) | 冻结核验完成。新确认批配平错位 AUC 为 0.6589，高于 Time-G 的 0.5485，低于 Uniform 的 0.7976。四域公共和两域 QUERY 的 AP 三次均下降。一般检测继续使用 Time-G + Generic-S。 |
 | 12 月 16 日 | [Time 与 FrFT 的源续训目标比较](experiments/lag_masked/range_restoration/innovation_read/time_generic_attribution/README.md) | 补齐三个真实 Time-Base-S 和一个 Time-SynBase。Generic 对 Time 公共 AP 的三次均值差为 PSM +0.00518、SWaT −0.00194、SMD +0.01168、SKAB −0.00812。单种子配平时滞局部与系统均有代价。一般排序保留 Time-Generic，动态关联学习以 Time-Base 为起点。 |
+| 12 月 16 日 | [近时配平交互监督](experiments/lag_masked/range_restoration/innovation_read/balanced_interaction/README.md) | 同初态 Normal、Pair、Interaction 共 12 个端点完成。Interaction 拉大源内交互差，未改善双向动态判别。SWaT 有小幅增益，SMD 未稳定超过 Normal。保留 Time-Generic，结束本轮辅助训练。 |
 
 12 月 2 日已完成正常参考与关系可信度修订、三种子公开 Z/N、完整 SMD28 混合更新及合格十台 F。正常预测的外推错误得到修复；SWaT 的检测增量主要来自正常水平参考。弱异常、额外延迟和有效混合迁移仍缺少支持。12 月 11 日与 12 月 12 日节点保持。[本轮证据](experiments/native_normal_reference/RESULTS.md)
 
@@ -86,9 +87,9 @@
 
 **研究总纲。** 第二篇仍研究缺少可靠故障标注的多变量异常检测。联合利用自身时间演化、跨变量动态响应与时频结构，分别验证微弱变化、动态关联异常、时频与时序协同，以及混合无标签学习能否保持异常判别。正常源为 TEP、HAI。PSM、SWaT、SMD 全部 28 台为主要目标，SKAB 为补充域。企业现场 529 台设备不进入本文。论文 V2/V2.1 及其审阅材料保留原版本，不能据此覆盖研发身份。
 
-**接续版本。** [2ea0758 冻结研究](https://github.com/codexpker/Hybrid/commit/2ea0758e2d7a84ae7b93d412bf5d7d488be97934) → [3957263 事先固定协议](https://github.com/codexpker/Hybrid/commit/39572634be6067e58b2411de97b142a81969b306) → [37ce5e1 分析、索引与数值表](https://github.com/codexpker/Hybrid/commit/37ce5e1941ec3a3a720fd65e051aef65c8cef6a3) → [ead39f0 条件归因](https://github.com/codexpker/Hybrid/commit/ead39f0f419e2466fbcd9a3d45e3f4c992fe4d9b) → [dff2052 事前登记](https://github.com/codexpker/Hybrid/commit/dff20522d695ed6d58e740be9f813c43e74cc444) → [1cf0a50 冻结实现与评分](https://github.com/codexpker/Hybrid/commit/1cf0a507aeb3c8d9a4552b32ecf21777f5c20d72) → [8dcaa00 零值归因与交互报告](https://github.com/codexpker/Hybrid/commit/8dcaa00e1d5b841041ae384dc6e4dd3a76bc8556) → [99b884a 结束 Excess](https://github.com/codexpker/Hybrid/commit/99b884a1e331fce3d3748590fad46d5e03fe9531) → [fef335c 登记本轮](https://github.com/codexpker/Hybrid/commit/fef335c5d5bf94438fd69c8655cf63a6174abe76) → [8f73757 训练入口](https://github.com/codexpker/Hybrid/commit/8f73757d392da20dd9eb997401c36ecebf366ab0) → [70ec3fd 训练、评分与配对结果](https://github.com/codexpker/Hybrid/commit/70ec3fda0fb309a0cfcd449205d827358cf91cde)。
+**接续版本。** [2ea0758 冻结研究](https://github.com/codexpker/Hybrid/commit/2ea0758e2d7a84ae7b93d412bf5d7d488be97934) → [3957263 事先固定协议](https://github.com/codexpker/Hybrid/commit/39572634be6067e58b2411de97b142a81969b306) → [37ce5e1 分析、索引与数值表](https://github.com/codexpker/Hybrid/commit/37ce5e1941ec3a3a720fd65e051aef65c8cef6a3) → [ead39f0 条件归因](https://github.com/codexpker/Hybrid/commit/ead39f0f419e2466fbcd9a3d45e3f4c992fe4d9b) → [dff2052 事前登记](https://github.com/codexpker/Hybrid/commit/dff20522d695ed6d58e740be9f813c43e74cc444) → [1cf0a50 冻结实现与评分](https://github.com/codexpker/Hybrid/commit/1cf0a507aeb3c8d9a4552b32ecf21777f5c20d72) → [8dcaa00 零值归因与交互报告](https://github.com/codexpker/Hybrid/commit/8dcaa00e1d5b841041ae384dc6e4dd3a76bc8556) → [99b884a 结束 Excess](https://github.com/codexpker/Hybrid/commit/99b884a1e331fce3d3748590fad46d5e03fe9531) → [fef335c 登记目标归因](https://github.com/codexpker/Hybrid/commit/fef335c5d5bf94438fd69c8655cf63a6174abe76) → [8f73757 训练入口](https://github.com/codexpker/Hybrid/commit/8f73757d392da20dd9eb997401c36ecebf366ab0) → [70ec3fd 训练、评分与配对结果](https://github.com/codexpker/Hybrid/commit/70ec3fda0fb309a0cfcd449205d827358cf91cde)。
 
-**模型与训练。** 当前研发与一般检测基线为 [Time-G + Generic-S](experiments/lag_masked/range_restoration/innovation_read/generic_structure/METHOD.md)。Own-G 独立训练，同权 own 只作函数旁路，FrFT-G 是匹配表示对照。第一阶段正常源选权得到 Z。第二阶段 S 为源续训，U 在与 S 匹配的源曝光上另加混合目标项。Base 只用普通正常目标，Generic 在同阶段增加源侧等能量高斯编辑排序。既有 Time 适配采用 Generic。本轮只比较两种 S，均沿用原末点分。历史 C、F 及四 logit 证据头分别保留原身份。
+**模型与训练。** 当前研发与一般检测基线为 [Time-G + Generic-S](experiments/lag_masked/range_restoration/innovation_read/generic_structure/METHOD.md)。Own-G 独立训练，同权 own 只作函数旁路，FrFT-G 是匹配表示对照。第一阶段正常源选权得到 Z。第二阶段 S 为源续训，U 在与 S 匹配的源曝光上另加混合目标项。Base 只用普通正常目标，Generic 在同阶段增加源侧等能量高斯编辑排序。既有 Time 适配采用 Generic。目标归因比较过两种 S。此次从同一 Time-Base 另做三臂源续训，保持原五组末点评分。历史 C、F 及四 logit 证据头分别保留原身份。
 
 ### 文献认识与实测边界
 
@@ -107,7 +108,7 @@
 
 **为什么不采用。** SMD QUERY 原 0.50 匹配的末点分差中，发送偏移对应 +0.05308。沿原 RMS 分配，取正部舍去 +0.04857，其中 +0.04721 来自一侧为负、另一侧为零，零值主要与截断和发送端不可见有关。两侧均严格为负的净差仅 −0.00007。不能把历史差值全归因于学到了正常关系，也不能由此推断保留有符号项就能改善系统检测。各源标尺均未触底，重估后仍能放大目标正常尾部。按事前规则归为 D，保留错位诊断，结束该候选。Excess 仅做了冻结验证。以后若要主张混合学习增益，仍需独立 QUERY 上的同曝光 S/U 证据。
 
-### 当前决定与唯一优先问题
+### 已完成的 Time 与 FrFT 目标归因
 
 [同预算训练目标比较](experiments/lag_masked/range_restoration/innovation_read/time_generic_attribution/README.md) · [交互报告](experiments/lag_masked/range_restoration/innovation_read/time_generic_attribution/report.html) · [来源与复建](experiments/lag_masked/range_restoration/innovation_read/time_generic_attribution/REPRODUCTION.md) · [四格绝对值](experiments/lag_masked/range_restoration/innovation_read/time_generic_attribution/main.csv) · [差中之差](experiments/lag_masked/range_restoration/innovation_read/time_generic_attribution/interaction.csv)。
 
@@ -115,7 +116,19 @@
 
 **动态关联研究以 Time-Base 为对照起点。** 同一合成训练种子下，Time 加入 Generic 后，配平时滞局部 AUC 下降 0.00876，正式系统下降 0.00404，两个错位方向均有代价。八点 ±0.35σ 系统 AUC 仍约 0.502。FrFT 的时滞代价为 0.01785。真实 SMD 在 Base 下有较小 FrFT 增量，在 Generic 下重复方向不稳。公共与 QUERY 的 AP 交互均跨种子变号。FrFT 继续作表示对照。
 
-**唯一后续问题。** 在重构出口让神经网络直接学习同背景、边际波形配平的两向响应错位间隔，能否保留真实异常排名？与完整轨迹跨背景交换、等能高斯编辑及冻结网络的末片逆序四权重读出区分。当前只确定研究对象，不开启新的损失、评分或适配试验。
+**由此提出、下节已检验的问题。** 在重构出口让神经网络直接学习同背景、边际波形配平的两向响应错位间隔，能否保留真实异常排名？与完整轨迹跨背景交换、等能高斯编辑及冻结网络的末片逆序四权重读出区分。
+
+### 当前决定与唯一优先问题
+
+[0c2cdbd 研究起点](https://github.com/codexpker/Hybrid/commit/0c2cdbdd721e37cb8fea260449b589c416c803f1) · [近时四格协议](experiments/lag_masked/range_restoration/innovation_read/balanced_interaction/PROTOCOL.md) · [方法与精读对应](experiments/lag_masked/range_restoration/innovation_read/balanced_interaction/METHOD.md) · [完整报告](experiments/lag_masked/range_restoration/innovation_read/balanced_interaction/report.html) · [结果与模型索引](experiments/lag_masked/range_restoration/innovation_read/balanced_interaction/REPRODUCTION.md)。
+
+**检验对象。** 旧 Relation 已配平完整轨迹，跨两个四格算 16 对。DOSE 已直接更新神经网络，并出现配对进步、跨背景不足的分离。旧逆序四 logit 只改冻结网络外的统计读出。这次从各自 Time-Base 出发，Normal 仅续训正常目标，Pair 在同一近时四格内对四个分差分别取 softplus 再平均，Interaction 先取 D = (EL + LE − EE − LL) / 2，再施加一次排序监督。四格和遮挡相同，整网更新，等规则定权。逐通道可加分数的 D 与梯度都消去，即便参数共享也成立。由凸性，Interaction 同分数损失天然更小。两条性质均不预示跨背景辨别或物理关系识别。
+
+**实际结果。** [留出四格](experiments/lag_masked/range_restoration/innovation_read/balanced_interaction/source_summary.csv)中，两源、两组偏移、三次训练的平均 D 均超过 Pair，训练偏移上的跨背景 AUC 仅为 0.50922 和 0.50625。[配平时滞](experiments/lag_masked/range_restoration/innovation_read/balanced_interaction/mechanism_summary.csv)单次合成训练的系统 AUC 依次为 0.58029、0.57833、0.57795。三次真实源训练迁移至相同受控任务后，Interaction 相对 Pair 在延后方向均改善，提前方向均退步。98.71% 的四格 D 为正，同时两向为正仅 27.60%。原八点 ±0.35σ 仍接近随机。
+
+**选择。** [公共 AP](experiments/lag_masked/range_restoration/innovation_read/balanced_interaction/paired.csv) 相对 Normal 在 PSM、SWaT、SMD、SKAB 分别变化 −0.000777、+0.000905、+0.000265、−0.001107。SWaT 三次均升，改善主要见于自身项。SMD 三次都高于 Pair，只有一次高于 Normal，较冻结 Time-Generic 低 0.01139。新增三臂只保留 Normal 作同预算对照。一般检测维持 Time-Generic，动态关联研究保留 Time-Base。冻结 QUERY 不提供新的 U 证据。既有 FrFT 对照、V2.1 论文与历史结果保持原身份。
+
+**唯一后续问题。** 在正常前缀保持不变时，如何让末段响应提前和延后分别保留可辨别的异常证据，并保持真实事件排序？全窗交换改变了估计关系的前缀，一个方向还能补偿另一个方向。关于重新选边或滞后的解释仍待证实。此次收口，不增加剂量、损失、读出或目标更新。
 
 ## 历史研究定位（保留原记录）
 

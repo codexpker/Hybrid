@@ -229,7 +229,9 @@ def real(root):
     assert len(df) == 93 * 9 and len(load(root, "blocks")) == 93
     assert len(load(root, "scores")) == 72 * 9
     for r in load(root, "normal").itertuples():
-        assert r.n == 510 and abs(r.cal_FPR - 25 / 510) < 1e-10
+        # The cutoff itself is the 486th smallest (index 485). Only strict
+        # exceedances count. These nine calibration banks have no ties there.
+        assert r.n == 510 and abs(r.cal_FPR * r.n - (r.n - 486)) < 1e-10
         check(
             df.loc[df.arm.eq(r.arm) & df.seed.eq(r.seed), "cut"].to_numpy(), r.threshold
         )
@@ -273,6 +275,12 @@ def real(root):
         load(root, "paired").set_index(PANEL + ["comparison"]).sort_index().AP,
     )
     assert len(grouped) == 18 and len(load(root, "cases")) == 15
+    per_event = load(root, "events")
+    check(per_event.delta_rank, per_event.rank_delta_pairs2 / per_event.rank_pairs2)
+    signs = per_event.groupby(PANEL + ["comparison"]).rank_delta_pairs2
+    for name, direction in (("up", 1), ("down", -1), ("tie", 0)):
+        counts = signs.apply(lambda v: np.sum(np.sign(v) == direction))
+        check(grouped[name], counts.reindex(grouped.index))
     print(
         "Public and QUERY axes, working points, AP intervals, event sums and all SMD pairs OK"
     )

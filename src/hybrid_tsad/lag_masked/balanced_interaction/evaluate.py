@@ -270,7 +270,7 @@ def collect():
                 series = draws[:, j] if j < 3 else draws.mean(1)
                 lo, hi = (
                     (np.nan, np.nan)
-                    if g.sparse.all()
+                    if g["sparse"].all()
                     else np.quantile(series[1:], [0.025, 0.975])
                 )
                 rows.append(
@@ -284,7 +284,7 @@ def collect():
                         hi=hi,
                         files=len(files),
                         segments=len(g),
-                        fixed_segments=g.sparse.sum(),
+                        fixed_segments=g["sparse"].sum(),
                     )
                 )
     put(TABLES / "ap_intervals.csv", rows)

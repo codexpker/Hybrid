@@ -1,0 +1,13 @@
+stage,resource,items,process_s,scored_windows
+materialize,cpu,9,66.76614790793974,
+calibrate,gpu,4,38.79414554487448,
+train_Normal,gpu,4,1111.7987222968368,
+train_Pair,gpu,4,1647.0838409247808,
+train_Interaction,gpu,4,1819.6161823121365,
+source_calibration,gpu,9,170.40635763504542,
+select_quartets,gpu,12,775.7533216021257,
+controlled,gpu,12,1354.9677690408425,
+public_query,gpu,648,16420.095584908384,11307366.0
+real_metrics,cpu,67,324.245094881393,
+inference_checks,cpu,12,4.675917617045343,
+controlled_metrics,cpu,14,72.93558769789524,

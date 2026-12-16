@@ -165,6 +165,23 @@ def events(rows, parts):
     return pd.concat(details, ignore_index=True)
 
 
+def rank_counts(frame, metrics):
+    """Recover the integer rank numerator. A tied point pair counts as 1/2.
+
+    After averaging over three seeds, a mathematical tie may appear as a
+    nonzero change near 1e-17. Preserve the exported float and count signs
+    via exact half-pairs relative to the same record's point negatives.
+    """
+    scope = metrics[RECORD + ["n", "positives"]].drop_duplicates()
+    y = frame.merge(scope, on=RECORD, how="left", validate="many_to_one")
+    assert len(y) == len(frame) and y.n.gt(y.positives).all()
+    y["rank_pairs2"] = 2 * 3 * y.length * (y.n - y.positives)
+    x = y.delta_rank * y.rank_pairs2
+    assert (x - np.rint(x)).abs().max() < 0.01
+    y["rank_delta_pairs2"] = np.rint(x).astype("int64")
+    return y.drop(columns=["n", "positives"])
+
+
 def event_summary(frame):
     rows = []
     chosen = []
@@ -201,9 +218,9 @@ def event_summary(frame):
                 duration=size,
                 events=len(g),
                 points=g.length.sum(),
-                up=g.delta_rank.gt(0).sum(),
-                down=g.delta_rank.lt(0).sum(),
-                tie=g.delta_rank.eq(0).sum(),
+                up=g.rank_delta_pairs2.gt(0).sum(),
+                down=g.rank_delta_pairs2.lt(0).sum(),
+                tie=g.rank_delta_pairs2.eq(0).sum(),
                 AP_up=g.macro_AP_change.gt(0).sum(),
                 AP_down=g.macro_AP_change.lt(0).sum(),
                 read_harm_ref=g.ref_read_rank.lt(0).sum(),
@@ -244,9 +261,12 @@ def aggregate_risks(levels):
 
 
 def evaluate(root):
-    frames = models(load(root, "metrics"), load(root, "references"))
+    metrics = load(root, "metrics")
+    frames = models(metrics, load(root, "references"))
     frames.update(aggregate_risks(load(root, "levels")))
-    frames["events"] = events(load(root, "events_seed"), load(root, "rank_parts"))
+    frames["events"] = rank_counts(
+        events(load(root, "events_seed"), load(root, "rank_parts")), metrics
+    )
     summary, chosen = event_summary(frames["events"])
     frames.update(event_summary=summary, cases=chosen)
     pv = frames["paired"].merge(
