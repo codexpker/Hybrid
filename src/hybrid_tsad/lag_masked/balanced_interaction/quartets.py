@@ -8,8 +8,6 @@ import time
 import numpy as np
 
 from ..model import evaluation_masks
-from ..correspondence_data import generated
-from ..data import Source, write
 from ..time_generic_attribution.design import digest, info, put
 from .design import CFG, BANK, NAMES, PLAN
 
@@ -99,6 +97,9 @@ def bank(d, role, verify=False):
 
 
 def construct(d, role, src):
+    from ..correspondence_data import generated
+    from ..data import write
+
     start = time.monotonic()
     p = folder(d, role)
     if (p / "done.json").exists():
@@ -208,6 +209,8 @@ def construct(d, role, src):
 
 
 if __name__ == "__main__":
+    from ..data import Source
+
     d = int(sys.argv[1])
     src = Source() if d < 2 else None
     for role in ROLES:

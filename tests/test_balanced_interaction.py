@@ -97,3 +97,75 @@ def test_only_current_joint_visible_support(c):
         np.testing.assert_array_equal(
             data[2:, :, c1], w[:: -1 if c1 == i else 1, :, c1]
         )
+
+
+def test_full_inference_entry_and_checkpoint_integrity(tmp_path):
+    from hybrid_tsad.lag_masked.innovation_model import Joint
+    from hybrid_tsad.lag_masked.model import evaluation_masks
+    from hybrid_tsad.lag_masked.balanced_interaction.score import infer, digest
+
+    with torch.random.fork_rng(devices=[]), torch.inference_mode():
+        torch.manual_seed(17)
+        m = Joint("C").eval()
+        x = torch.randn(3, 192, 8)
+        weight = tmp_path / "test.pt"
+        torch.save(
+            dict(
+                model_type="innovation_C",
+                model=m.state_dict(),
+                step=2000,
+                objective="Normal",
+            ),
+            weight,
+        )
+        inp = tmp_path / "x.npy"
+        out = tmp_path / "out.npz"
+        np.save(inp, x.numpy())
+        with pytest.raises(ValueError, match="digest"):
+            infer(weight, "bad", inp, out)
+        infer(weight, digest(weight), inp, out, batch=2)
+        expected = torch.stack(
+            [
+                m(x, h[None].expand(3, -1, -1), loss=False)["score"]
+                for h in evaluation_masks(8)
+            ]
+        ).mean(0)
+        with np.load(out) as data:
+            np.testing.assert_allclose(
+                data["official"], expected.numpy(), atol=2e-5, rtol=2e-5
+            )
+            assert data["checkpoint"] == digest(weight)
+        with pytest.raises(FileExistsError):
+            infer(weight, digest(weight), inp, out)
+
+
+def test_both_directions_and_backgrounds():
+    from hybrid_tsad.lag_masked.balanced_interaction.proxy import statistics
+
+    # Each group's average gap is positive. The LE shift loses in every group.
+    values = np.array([[0.0, 1.0, 2.0, 0.0], [100.0, 101.0, 102.0, 100.0]])
+    overall, el, le = statistics(values)
+    assert overall["win"] == el["win"] == 1 and le["win"] == overall["both_win"] == 0
+    assert overall["opposed"] == 1 and overall["auc"] < 1
+    assert overall["mean"] == 0.5 and el["mean"] == 2 and le["mean"] == -1
+
+
+def test_differences_follow_the_seed_and_file():
+    import pandas as pd
+    from hybrid_tsad.lag_masked.balanced_interaction.tables import paired
+
+    frame = pd.DataFrame(
+        [
+            dict(file=k, seed=s, arm=a, score=10 * i + 100 * s + (0.01 + s - 0.5) * j)
+            for i, k in enumerate(["x", "y"])
+            for s in range(3)
+            for j, a in enumerate(d.ARMS)
+        ]
+    )
+    f = frame.sample(frac=1, random_state=42)
+    result = paired(f, ["file", "seed"], ["score"])
+    assert len(result) == 18
+    x = result.loc[result.comparison == "Interaction-Normal"]
+    np.testing.assert_allclose(x.score.to_numpy(), 2 * (x.seed.to_numpy() - 0.49))
+    with pytest.raises(AssertionError):
+        paired(f.iloc[1:], ["file", "seed"], ["score"])
