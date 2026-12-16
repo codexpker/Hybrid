@@ -1,6 +1,6 @@
 # 先预测自身，再读取其他变量
 
-[同边均值参考与额外偏离](relation_evidence/reference_excess/README.md) · [边际动态匹配与设计依据](relation_evidence/conditional_validity/README.md) · [关系证据的来源与检测价值](relation_evidence/README.md) · [正常性引导的选择性适配](time_selective/README.md) · [目标更新均衡与源侧保持](time_balance/README.md) · [Time-G 混合目标适配](time_adapt/README.md) · [固定 Generic 的结构与能力比较](generic_structure/README.md) · [四窗对应关系判别](correspondence/README.md) · [同权读取与异常区分](read_gain/README.md) · [研究报告](report.html) · [开工合同](PROTOCOL.md) · [第五轮参照](../evidence_fusion/report.html) · [第四轮参照](../guided_relation/report.html)
+[Time 与 FrFT 的 Base／Generic 匹配比较](time_generic_attribution/README.md) · [训练目标交互图表](time_generic_attribution/report.html) · [同边均值参考与额外偏离](relation_evidence/reference_excess/README.md) · [边际动态匹配与设计依据](relation_evidence/conditional_validity/README.md) · [关系证据的来源与检测价值](relation_evidence/README.md) · [正常性引导的选择性适配](time_selective/README.md) · [目标更新均衡与源侧保持](time_balance/README.md) · [Time-G 混合目标适配](time_adapt/README.md) · [固定 Generic 的结构与能力比较](generic_structure/README.md) · [四窗对应关系判别](correspondence/README.md) · [同权读取与异常区分](read_gain/README.md) · [研究报告](report.html) · [开工合同](PROTOCOL.md) · [第五轮参照](../evidence_fusion/report.html) · [第四轮参照](../guided_relation/report.html)
 
 ## 机制
 
