@@ -101,14 +101,19 @@ def observe(model, data, order, masks, lag, mode, normal=False):
     ).cpu().numpy() if normal else None
 
 
-def run(kind, seed, trained=False):
+def run(kind, seed, trained=False, *, entry=None):
     g.setup(2025)
     g.timing.BANKS = (*g.timing.BANKS[:2], ("confirm", 2026135000, 2026136000))
     g.timing.CLEAN = (*g.timing.CLEAN[:2], 2026137000)
     work = ROOT / ("trained" if trained else ".") / f"{kind}{seed}"
+    if entry is not None:
+        assert trained
+        work = entry.controlled
     work.mkdir(exist_ok=True, parents=True)
     start = time.monotonic()
-    if trained:
+    if entry is not None:
+        m, sha = entry.net()
+    elif trained:
         from .score import Case
 
         m, sha = Case(seed, "Candidate", kind).net()

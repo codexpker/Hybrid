@@ -27,12 +27,12 @@ HISTORY = (
 )
 
 
-def evaluate(root):
+def evaluate(root, pairs=PAIR, history=HISTORY):
     metrics = load(root, "metrics")
-    frames = models(metrics, load(root, "references"), PAIR, HISTORY, len(ARMS))
-    frames.update(aggregate_risks(load(root, "levels"), PAIR))
+    frames = models(metrics, load(root, "references"), pairs, history, len(ARMS))
+    frames.update(aggregate_risks(load(root, "levels"), pairs))
     frames["events"] = rank_counts(
-        events(load(root, "events_seed"), load(root, "rank_parts"), PAIR), metrics
+        events(load(root, "events_seed"), load(root, "rank_parts"), pairs), metrics
     )
     summary, chosen = event_summary(frames["events"])
     frames.update(event_summary=summary, cases=chosen)
@@ -41,7 +41,7 @@ def evaluate(root):
         on=PANEL + ["comparison"],
         validate="one_to_one",
     )
-    assert len(pv) == 6 * len(PAIR)
+    assert len(pv) == 6 * len(pairs)
     check(pv.AP, pv.macro_AP_change)
     rv = frames["reading"].merge(
         summary[summary.duration.eq("all")],

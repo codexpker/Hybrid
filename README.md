@@ -1,6 +1,8 @@
 # Hybrid TSAD 独立研究工程
 
-[当前 Time 同伴可见性复验](docs/experiments/lag_masked/range_restoration/innovation_read/time_visibility/README.md) · [训练与推理四格报告](docs/experiments/lag_masked/range_restoration/innovation_read/time_visibility/report.html) · [复核入口](docs/experiments/lag_masked/range_restoration/innovation_read/time_visibility/REPRODUCTION.md)
+[开放同伴与 Generic 的匹配四格](docs/experiments/lag_masked/range_restoration/innovation_read/visibility_generic/README.md) · [完整报告](docs/experiments/lag_masked/range_restoration/innovation_read/visibility_generic/report.html) · [权重、核验与复现](docs/experiments/lag_masked/range_restoration/innovation_read/visibility_generic/REPRODUCTION.md)
+
+[Time 同伴可见性复验](docs/experiments/lag_masked/range_restoration/innovation_read/time_visibility/README.md) · [训练与推理四格报告](docs/experiments/lag_masked/range_restoration/innovation_read/time_visibility/report.html) · [复核入口](docs/experiments/lag_masked/range_restoration/innovation_read/time_visibility/REPRODUCTION.md)
 
 一般异常排序沿用 [Time-G + Generic-S](docs/experiments/lag_masked/range_restoration/innovation_read/generic_structure/METHOD.md)。动态关联学习以 Time-Base 为起点。[配平交互监督与双向迁移](docs/experiments/lag_masked/range_restoration/innovation_read/balanced_interaction/README.md) · [三臂交互报告](docs/experiments/lag_masked/range_restoration/innovation_read/balanced_interaction/report.html) · [训练目标选择与配平时滞代价](docs/experiments/lag_masked/range_restoration/innovation_read/time_generic_attribution/README.md) · [独立附加分冻结验证](docs/experiments/lag_masked/range_restoration/innovation_read/relation_evidence/reference_excess/README.md) · [条件关系证据分析](docs/experiments/lag_masked/range_restoration/innovation_read/relation_evidence/conditional_validity/README.md) · [已验证的设计](docs/experiments/lag_masked/range_restoration/innovation_read/relation_evidence/conditional_validity/NEXT_MODEL_CHANGE.md) · [长期交接与日程](docs/research_scope.md)
 

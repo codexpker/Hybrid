@@ -25,13 +25,13 @@ CELLS = [
 ]
 
 
-def evaluate(task):
+def evaluate(task, cache=CACHE, cells=CELLS, pairs=PAIR):
     start = monotonic()
     _, ref, seg = next(q for q in jobs() if q[0] == task)
     file = seg.file if seg else task
     raws = {}
     out = defaultdict(list)
-    for c in CELLS:
+    for c in cells:
         for path in paths(c, task):
             assert info(path)["tag"] == c.tag
         raws[c], logs = get(c, task, ref, True)
@@ -39,18 +39,18 @@ def evaluate(task):
             r.pop("representation")
             r["arm"] = r.pop("objective")
             out["scores"].append(r)
-    assert all(list(r) == list(raws[CELLS[0]]) for r in raws.values())
+    assert all(list(r) == list(raws[cells[0]]) for r in raws.values())
     positive = (
         pd.read_csv(RAW / file, sep=";").anomaly.to_numpy() if seg else labels(task)
     ) > 0
-    tmp = CACHE / task
+    tmp = cache / task
     tmp.mkdir(parents=True, exist_ok=True)
     arrays = {}
     if seg is None or seg.ranked:
-        for panel in raws[CELLS[0]]:
+        for panel in raws[cells[0]]:
             a, b = ref["panels"][panel]
             arrays[panel] = panel_eval(
-                task, file, panel, raws, positive, a, b, out, CELLS, PAIR
+                task, file, panel, raws, positive, a, b, out, cells, pairs
             )
         np.savez_compressed(tmp / "resample.npz", **arrays)
     else:
@@ -65,8 +65,8 @@ def evaluate(task):
     return task, round(duration, 1)
 
 
-def ready(task):
-    for c in CELLS:
+def ready(task, cells=CELLS):
+    for c in cells:
         if not (c.work / "holdout" / (c.tag + ".json")).exists():
             return False
         if task == "SWAT":
@@ -77,8 +77,20 @@ def ready(task):
     return True
 
 
-def queue(workers):
-    todo = [t for t, _, _ in jobs() if not (CACHE / t / "complete.json").exists()]
+def queue(
+    workers,
+    *,
+    cache=CACHE,
+    cells=CELLS,
+    pairs=PAIR,
+    tables=TABLES,
+    arms=ARMS,
+    archived=("Normal",),
+    n_models=6,
+    interaction=False,
+):
+    tables.mkdir(exist_ok=True, parents=True)
+    todo = [t for t, _, _ in jobs() if not (cache / t / "complete.json").exists()]
     with ProcessPoolExecutor(workers) as pool:
         active = {}
         while todo or active:
@@ -89,19 +101,28 @@ def queue(workers):
             for task in todo.copy():
                 if len(active) >= workers:
                     break
-                if ready(task):
-                    active[task] = pool.submit(evaluate, task)
+                if ready(task, cells):
+                    active[task] = pool.submit(evaluate, task, cache, cells, pairs)
                     todo.remove(task)
             if active or todo:
                 sleep(6)
-    collect()
+    collect(cache, tables, cells, pairs, arms, archived, n_models, interaction)
 
 
-def collect():
+def collect(
+    cache=CACHE,
+    tables=TABLES,
+    cells=CELLS,
+    pairs=PAIR,
+    arms=ARMS,
+    archived=("Normal",),
+    n_models=6,
+    interaction=False,
+):
     frames = defaultdict(list)
     times = []
     for t, _, seg in jobs():
-        sub = CACHE / t
+        sub = cache / t
         meta = info(sub / "complete.json")
         times.append(dict(task=t, seconds=meta["seconds"], panels=len(meta["panels"])))
         for name in (
@@ -121,38 +142,40 @@ def collect():
     df = {k: pd.concat(v, ignore_index=True) for k, v in frames.items()}
     # The shared reader calls both full seven-column schemas "new".
     # Source here denotes acquisition in this study.
-    df["scores"].loc[df["scores"].arm.eq("Normal"), "source"] = "archived"
+    df["scores"].loc[df["scores"].arm.isin(archived), "source"] = "archived"
     assert (
         len(df["blocks"]) == 93
-        and len(df["metrics"]) == 93 * len(CELLS)
-        and len(df["scores"]) == 72 * len(CELLS)
+        and len(df["metrics"]) == 93 * len(cells)
+        and len(df["scores"]) == 72 * len(cells)
     )
-    assert df["scores"].model.nunique() == 6
+    assert df["scores"].model.nunique() == n_models
     cal = []
-    for c in CELLS:
+    for c in cells:
         h = hold(c)
         h["arm"] = h.pop("objective")
         h.pop("representation")
         cal.append(h)
-    put(TABLES / "normal.csv", cal)
-    put(TABLES / "cpu_seconds.csv", times)
+    put(tables / "normal.csv", cal)
+    put(tables / "cpu_seconds.csv", times)
     for k, f in df.items():
-        f.to_csv(TABLES / (k + ".csv"), index=False)
+        f.to_csv(tables / (k + ".csv"), index=False)
     from ..fusion_normal import SK
 
-    (TABLES / "segments.csv").write_bytes((SK / "segments.csv").read_bytes())
+    (tables / "segments.csv").write_bytes((SK / "segments.csv").read_bytes())
     rows = []
     for (domain, panel), g in df["blocks"].groupby(["domain", "panel"]):
         files = defaultdict(list)
         for r in g.itertuples():
-            with np.load(CACHE / r.task / "resample.npz") as stored:
+            with np.load(cache / r.task / "resample.npz") as stored:
                 x = stored[panel]
-                assert x.shape == (2001, 3, len(ARMS))
+                assert x.shape == (2001, 3, len(arms))
                 files[r.file].append(x)
         assert len(files) == {"SKAB": 33, "SMD": 28}.get(domain, 1)
         v = np.mean([np.mean(s, axis=0) for s in files.values()], axis=0)
-        stats = {a: v[:, :, j] for j, a in enumerate(ARMS)}
-        stats.update({a + "-" + b: stats[a] - stats[b] for a, b in PAIR})
+        stats = {a: v[:, :, j] for j, a in enumerate(arms)}
+        stats.update({a + "-" + b: stats[a] - stats[b] for a, b in pairs})
+        if interaction:
+            stats["I"] = stats["O-G-O-N"] - stats["M-G-M-N"]
         for name, draws in stats.items():
             for j, seed in enumerate([*SEEDS, "mean"]):
                 series = draws[:, j] if j < 3 else draws.mean(1)
@@ -175,7 +198,7 @@ def collect():
                         fixed_segments=g["sparse"].sum(),
                     )
                 )
-    put(TABLES / "ap_intervals.csv", rows)
+    put(tables / "ap_intervals.csv", rows)
     ref = ARCHIVE / "time_generic_attribution" / "metrics.csv"
     prev = pd.read_csv(ref, float_precision="round_trip")
     prev = prev.loc[prev.representation.eq("Time")].rename(columns={"objective": "arm"})
@@ -185,7 +208,7 @@ def collect():
         map(tuple, df["metrics"][keys].values)
     )
     prev[keys + ["seed", "arm", *old.METS]].assign(archive_sha=digest(ref)).to_csv(
-        TABLES / "references.csv", index=False
+        tables / "references.csv", index=False
     )
 
 

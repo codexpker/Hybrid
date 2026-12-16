@@ -337,11 +337,12 @@ def public(c):
 NEW = ("Frozen", "Candidate", "Reverse")
 
 
-def worker(lane):
+def worker(lane, order=None):
     from time import sleep
 
     torch.set_num_threads(1)
-    order = [Case(s, a) for a in NEW for s in (2025, 2026, 2027)]
+    if order is None:
+        order = [Case(s, a) for a in NEW for s in (2025, 2026, 2027)]
     order = order[lane:] + order[:lane]
     while True:
         jobs = []
@@ -376,15 +377,20 @@ def worker(lane):
 
 
 @torch.no_grad()
-def infer(checkpoint, sha, windows, destination, full=True, device="cpu"):
+def infer(
+    checkpoint, sha, windows, destination, full=True, device="cpu", *, condition=None
+):
     if digest(checkpoint) != sha:
         raise ValueError("Incorrect checkpoint")
     ck = torch.load(checkpoint, weights_only=True, map_location="cpu")
     assert (
         ck["step"] == 2000
         and ck["model_type"] == "innovation_C"
-        and ck["objective"] == "Normal"
+        and ck["objective"] == ("Normal" if condition is None else "Generic")
     )
+    if condition is not None:
+        assert condition in ("M-G", "O-G") and ck["condition"] == condition
+        assert (condition == "O-G") == full == (ck["peer_information"] == "complete")
     from ..innovation_model import Joint
 
     m = Joint("C")
