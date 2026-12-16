@@ -45,6 +45,7 @@
 | 12 月 16 日 | [当前 Time 接收变量条件遮挡复验](experiments/lag_masked/range_restoration/innovation_read/time_visibility/README.md) | 复用审阅端源四格和旧 C 训练记录。冻结检验通过，三真一合成匹配续训及四域评价完成。动态时滞研究保留开放路径，一般检测沿用 Time-Generic。 |
 | 12 月 16 日 | [开放同伴与 Generic 匹配四格](experiments/lag_masked/range_restoration/innovation_read/visibility_generic/README.md) | 新增八条，复用八条正常训练。SMD 宏 AP 和动态错位收益有限共存。一般检测仍用历史 Time-Generic，动态研究保留开放正常续训。 |
 | 12 月 16 日 | [正常目标条件去噪](experiments/lag_masked/range_restoration/innovation_read/conditional_denoising/README.md) | 三个真实源种子和一条独立合成训练均已完成。SKAB 部分恢复，双向时滞判别保留，通用检测沿用历史 Time-Generic。 |
+| 12 月 16 日 | [保持自身与定向训练读取](experiments/lag_masked/range_restoration/innovation_read/preserved_own_read/README.md) | 完成三次同父训练比较。DN-Read 作为下一阶段统一研发起点，历史 Time-Generic 作为一般检测基准。保留 SKAB 和阈值代价。 |
 
 12 月 2 日已完成正常参考与关系可信度修订、三种子公开 Z/N、完整 SMD28 混合更新及合格十台 F。正常预测的外推错误得到修复；SWaT 的检测增量主要来自正常水平参考。弱异常、额外延迟和有效混合迁移仍缺少支持。12 月 11 日与 12 月 12 日节点保持。[本轮证据](experiments/native_normal_reference/RESULTS.md)
 
@@ -153,13 +154,23 @@
 
 **方法选择。** 开放正常续训 O-N 继续用于动态错位研究。O-G 留作有限共存证据，M-N、M-G 为匹配对照。沿用目标排除、监督对象与人工代理覆盖范围的区分。噪声判别不能当作关系监督。弱变化 O-G 系统 AUC 约 0.502，时频独立增量与有效混合目标学习仍未由本轮建立。保留 FrFT 对照、原两阶段记录与论文 V2.1。本轮结束，不派生新训练。
 
-### 当前决定与研究交接
+### 已完成的正常目标条件去噪
 
 [完整报告](experiments/lag_masked/range_restoration/innovation_read/conditional_denoising/report.html) · [方法与证据](experiments/lag_masked/range_restoration/innovation_read/conditional_denoising/METHOD.md) · [配对结果](experiments/lag_masked/range_restoration/innovation_read/conditional_denoising/paired.csv) · [权重与复现入口](experiments/lag_masked/range_restoration/innovation_read/conditional_denoising/REPRODUCTION.md) · [文献矩阵](experiments/lag_masked/range_restoration/innovation_read/conditional_denoising/../relation_evidence/MATRIX.md)
 
 从 6c24503 接续。在相同 Time-Base-S 初态上，开放同伴 O-DN 改用原高斯扰动输入预测正常末片，替换 O-G 的排序项。全部接收变量参与，干净目标仅在预测之后提供监督。O-N 和 O-G 是直接对照。区分同伴可用信息、训练监督和最终检测分数，分别检验留出去噪、正常响应、双向配平时滞及真实故障排序。
 
 SKAB 公开 AP 相对 O-N 和 O-G 提高 0.00538 和 0.00694，三次同向，读取的负贡献仍在，源阈值在此域全报。真实源配平时滞系统 AUC 为 0.63936，主要提高 EL。PSM 未恢复，SMD 相对 O-G 的宏 AP 下降 0.00620，17/28 台提高仍不足以抵消主要损失。O-DN 只保留为局部有用的研究结果，一般检测仍用历史 Time-Generic。微弱异常、时频协同和混合目标学习的研究定位保留，冻结 QUERY 不涉及新适配。论文 V2.1 保持原状。本轮到此收束。
+
+### 当前决定与研究交接
+
+[研究报告](experiments/lag_masked/range_restoration/innovation_read/preserved_own_read/report.html) · [方法](experiments/lag_masked/range_restoration/innovation_read/preserved_own_read/METHOD.md) · [配对结果](experiments/lag_masked/range_restoration/innovation_read/preserved_own_read/paired.csv) · [权重与推理](experiments/lag_masked/range_restoration/innovation_read/preserved_own_read/REPRODUCTION.md) · [既有精读](experiments/lag_masked/range_restoration/innovation_read/preserved_own_read/../relation_evidence/MATRIX.md)
+
+自 4bbd220 接续。以 Time-Generic 作为同种子父状态。G-M0 为原一般检测器，G-O0 只开放已到达同伴。DN-All 与 DN-Read 共用 N＋DN、每种子初态定权和输入计划。后者固定 encoder、head、read.ar，只更新 8,345 个读取参数。历史 read_permissions 固定读取，更新方向和用途不同。原模型、旧 O-DN、Own-G、FrFT-G、混合目标研究与 V2.1 稿件保留原身份。
+
+DN-Read 相对 DN-All 在 PSM、SWaT、SMD 上三次 AP 都提高。相对 G-M0，三个域的均值分别增加 0.00642、0.00149、0.00353，均为两次提高。PSM 的额外训练有益，SMD 的额外训练收益很小。SKAB 比原检测器低 0.03154，负读取仍存在。配平时滞系统 AUC 从 0.55058 经同权开放到 0.60660，读取训练后达 0.62311，低于全网的 0.63884。原八点弱变化系统 AUC 0.50200。
+
+选择 DN-Read 作为下一阶段统一研发起点，G-M0 保持一般检测基准。决策基于主要域联合检测与动态响应两方面，不能推断通用部署、稳定的弱异常改善或目标适配收益。沿用 CLOSURE、CARMA 等对输入条件、监督和检测证据的区分。保持自身是工程性质，本轮没有分离每一组参数的独立作用。六条训练、冻结评价和方法选择已结束。研究总目标仍包括缺少可靠目标标签时的自身动态、跨变量响应、时频协同和混合无标签目标学习。
 
 ## 历史研究定位（保留原记录）
 

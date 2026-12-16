@@ -1,5 +1,7 @@
 # Hybrid TSAD 独立研究工程
 
+[保持自身预测与定向训练读取](docs/experiments/lag_masked/range_restoration/innovation_read/preserved_own_read/README.md) · [完整报告](docs/experiments/lag_masked/range_restoration/innovation_read/preserved_own_read/report.html) · [复现与独立推理](docs/experiments/lag_masked/range_restoration/innovation_read/preserved_own_read/REPRODUCTION.md)
+
 [O-DN 正常目标条件去噪](docs/experiments/lag_masked/range_restoration/innovation_read/conditional_denoising/README.md) · [完整报告](docs/experiments/lag_masked/range_restoration/innovation_read/conditional_denoising/report.html) · [权重与复现](docs/experiments/lag_masked/range_restoration/innovation_read/conditional_denoising/REPRODUCTION.md)
 
 [开放同伴与 Generic 的匹配四格](docs/experiments/lag_masked/range_restoration/innovation_read/visibility_generic/README.md) · [完整报告](docs/experiments/lag_masked/range_restoration/innovation_read/visibility_generic/report.html) · [权重、核验与复现](docs/experiments/lag_masked/range_restoration/innovation_read/visibility_generic/REPRODUCTION.md)

@@ -107,7 +107,7 @@ def models(metrics, hist, pairs=PAIRS, reference=REFERENCE, arm_count=3):
     )
 
 
-def events(rows, parts, pairs=PAIRS):
+def events(rows, parts, pairs=PAIRS, *, archived_mae=None):
     cols = [
         "rank",
         "precision",
@@ -129,7 +129,14 @@ def events(rows, parts, pairs=PAIRS):
         "read_normal_side",
     ]
     assert not rows.duplicated(EVENT + ["seed", "arm"]).any()
-    assert np.isfinite(rows[cols]).all().all()
+    if archived_mae is None:
+        assert np.isfinite(rows[cols]).all().all()
+    else:
+        optional = ["own_mse", "joint_mse", "direct", "cosine", "direct_precision"]
+        limited = rows.arm.eq(archived_mae) & rows.panel.eq("public")
+        assert rows.loc[limited, optional].isna().all().all()
+        assert np.isfinite(rows.loc[~limited, cols]).all().all()
+        assert np.isfinite(rows.loc[limited, [k for k in cols if k not in optional]]).all().all()
     per = paired(rows, EVENT + ["seed"], cols, pairs)
     joined = per.merge(
         parts,

@@ -61,7 +61,7 @@ def paths(c, task):
 
 
 def sidecar(c, task):
-    if c.rep == "Time" and c.objective == "Generic":
+    if c.rep == "Time" and (c.objective == "Generic" or getattr(c, "generic_parent", False)):
         return (
             QUERY
             / ("PSM" if task == "PSM" else "SMD")

@@ -146,7 +146,7 @@ def collect(
     assert (
         len(df["blocks"]) == 93
         and len(df["metrics"]) == 93 * len(cells)
-        and len(df["scores"]) == 72 * len(cells)
+        and len(df["scores"]) == sum(72 + (29 if getattr(c, "generic_parent", False) else 0) for c in cells)
     )
     assert df["scores"].model.nunique() == n_models
     cal = []

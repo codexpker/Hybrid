@@ -44,6 +44,7 @@ def collect(
     arms=ARMS,
     entry=Entry,
     modes=(0, 1),
+    sources=SOURCES,
     changes=contrasts,
     archived=("M-N", "O-N"),
 ):
@@ -52,10 +53,11 @@ def collect(
     samples = weights()
     draws = defaultdict(list)
     metrics, risks, quartets, records, banks, components = [], [], [], [], [], []
-    for kind, seed in SOURCES:
+    for kind, seed in sources:
         tag = f"{kind}{seed}"
         for arm in arms:
             c = entry(seed, arm, kind)
+            selected = modes if modes is not None else (int(c.full),)
             path = {"M-N": TV / tag, "O-N": TV / "trained" / tag}.get(
                 arm
             ) or c.controlled
@@ -87,9 +89,9 @@ def collect(
                                 f[name + key2], base[name + key2]
                             )
                         np.testing.assert_array_equal(
-                            f[name + str(modes[0])][..., 0], base[name + "0"][..., 0]
+                            f[name + str(selected[0])][..., 0], base[name + "0"][..., 0]
                         )
-                    for mode in modes:
+                    for mode in selected:
                         condition = (
                             arm if mode == c.full else arm + ("→O" if mode else "→M")
                         )

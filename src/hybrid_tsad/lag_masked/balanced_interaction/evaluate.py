@@ -45,7 +45,8 @@ def panel_eval(
     markers = {}
     for c in cells:
         raw = raws[c][panel]
-        assert raw.shape == (len(y), 7)
+        cols = getattr(c, 'public_columns', 7) if panel == 'public' else 7
+        assert raw.shape == (len(y), cols)
         # All new banks also contain per-view absolute and cosine terms on public.
         scores, p = old.describe(
             y,
@@ -55,7 +56,7 @@ def panel_eval(
             dict(**ids, representation=c.rep, objective=c.arm, seed=c.seed),
             None,
         )
-        if panel != "query":
+        if panel != "query" and cols == 7:
             direct = ranks(raw[:, 5], pos, neg)[0]
             p["direct_precision"] = direct
             scores.update(
@@ -71,7 +72,11 @@ def panel_eval(
             + scores["order_gap"]
             + scores["cosine_gap"]
         )
-        np.testing.assert_allclose(v, scores["AP"], rtol=0, atol=1e-10)
+        if cols == 7:
+            np.testing.assert_allclose(v, scores["AP"], rtol=0, atol=1e-10)
+        else:
+            assert cols == 3 and not c.new and panel == "public"
+            scores["metric_source"] = "archived bank"
         values.append(raw[:, 0])
         markers[c.seed, c.arm] = (raw[:, 0], p["rank"])
         meta = dict(**ids, seed=c.seed, arm=c.arm)
@@ -82,7 +87,7 @@ def panel_eval(
         ev_rows = []
         for (i, j), idx in zip(slices, spans, strict=True):
             r = {k: a[idx].mean() for k, a in p.items()}
-            vals = raw[i:j].mean(0)
+            vals = np.pad(raw[i:j].mean(0), (0, 7-cols), constant_values=np.nan)
             ev_rows.append(
                 dict(
                     **meta,

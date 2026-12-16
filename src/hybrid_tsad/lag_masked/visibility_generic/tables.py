@@ -122,16 +122,17 @@ def controlled(
     def f(key):
         return read(root, key)
 
-    old = prior_rows(root, "controlled")
+    old = prior_rows(root, "controlled") if prior_rows is not None else None
     raw = f("controls")
     metrics = ["auc", "ap", "normal", "edited", "gap"]
-    n = checked(
-        old,
-        raw[raw.arm.isin(arms[:2])],
-        ["kind", "seed", "arm", "lag", "noise", "bank", "level", "task", "direction"],
-        metrics,
-    )
-    print("historical control rows", n)
+    if old is not None:
+        n = checked(
+            old,
+            raw[raw.arm.isin(arms[:2])],
+            ["kind", "seed", "arm", "lag", "noise", "bank", "level", "task", "direction"],
+            metrics,
+        )
+        print("historical control rows", n)
     for name, source, groups, cols in [
         ("mechanism", raw, ["kind", "level", "task", "direction"], metrics),
         ("factorial", f("pulse"), ["kind", "level"], list(f("pulse").columns[7:])),
@@ -163,22 +164,25 @@ def controlled(
         z, on=["kind", "task", "direction", "comparison"], validate="one_to_one"
     )
     assert (
-        len(match) == len(z) == 18 * (len(arms) + len(compare(dict.fromkeys(arms, 0))))
+        len(match) == len(z) == 9 * raw.kind.nunique() * (len(arms) + len(compare(dict.fromkeys(arms, 0))))
     )
     np.testing.assert_allclose(match.auc_x, match.auc_y, atol=1e-10)
-    if prior_intervals is None:
+    if old is None:
+        prior = None
+    elif prior_intervals is None:
         prior = read(root.parent / "time_visibility", "intervals")
         prior = prior[prior.comparison.isin(["Normal", "Candidate"])].replace(
             {"comparison": {"Normal": "M-N", "Candidate": "O-N"}}
         )
     else:
         prior = prior_intervals
-    checked(
-        prior,
-        z[z.comparison.isin(arms[:2])],
-        ["kind", "task", "direction", "comparison"],
-        ["auc", "lo", "hi"],
-    )
+    if prior is not None:
+        checked(
+            prior,
+            z[z.comparison.isin(arms[:2])],
+            ["kind", "task", "direction", "comparison"],
+            ["auc", "lo", "hi"],
+        )
     v = f("components")
     keys = ["kind", "arm", "group", "field"]
     names = ["D", "Br", "As", "gEL", "gLE", "hEL", "hLE"]
@@ -189,7 +193,7 @@ def controlled(
     print(
         "verified",
         len(match),
-        "AUC draws, including exact replay of old paired background intervals",
+        "paired AUC estimates",
     )
 
 
