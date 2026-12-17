@@ -1,0 +1,212 @@
+\input{typeface}
+\documentclass[journal,onecolumn]{IEEEtran}
+\input{style}
+\hypersetup{pdftitle={Supplementary Material for \titletext}}
+\renewcommand{\thetable}{S\arabic{table}}
+\newcommand{\starttab}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\refstepcounter{table}\label{#1}\textsc{Table \thetable. #2}\par\smallskip\smalldata}
+\newcommand{\stoptab}{\end{minipage}\par}
+\newcommand{\block}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\wide}[1]{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule}
+\newcommand{\closewide}{\bottomrule\end{tabular*}}
+\newcommand{\fives}{Time-G&Open&DN-All&Clean-Read&DN-Read}
+\newcommand{\runs}{2025&2026&2027}
+\newcommand{\registry}[1]{%
+\setlength{\tabcolsep}{1.15pt}\fontsize{7.4}{9.1}\selectfont
+\wide{llllcrrrrrrrrrrrr}
+&&&&&\multicolumn{4}{c}{PSM}&\multicolumn{4}{c}{SWaT}&\multicolumn{4}{c}{SMD}\\
+\cmidrule(lr){6-9}\cmidrule(lr){10-13}\cmidrule(l){14-17}
+Model&Access&Init.&Time&$n$&\heads\\\midrule
+\mytable{#1}
+\closewide}
+\begin{document}
+\begin{center}
+{\large Supplementary Material}\\[4pt]
+{\LARGE \titletext\par}
+\end{center}
+
+\section{Public comparisons and information access}
+The tables distinguish a common evaluation index from a common training procedure. The first panel retains the original public endpoints. The second uses the portions covered by native CATCH blocks. Both panels give each of the 28 SMD machines the same weight. The main paper also reports the complete method on the isolated queries in a separate comparison.
+
+\starttab{tab:all}{Complete public comparison}
+\registry{all}
+\note{Each group gives AP, ROC-AUC, VUS-PR and VUS-ROC. Higher values are better. $n$ counts independent training runs, released models or deterministic fits. Source means frozen on the target after training on normal sources, including the listed source objectives. Normal and N denote fitting on known normal target records. N distinguishes matched target-only training with two initializations. Z denotes the earlier normal-source model without target weight updates. Frozen uses released weights. End denotes a score available at the evaluated point. Block denotes retrospective access through the end of a block.}
+\stoptab
+
+\starttab{tab:shared}{Common endpoints with CATCH}
+\registry{catch}
+\note{The column $n$ lists runs in PSM/SWaT/SMD order when counts differ. A single value applies to all three domains. CATCH has three runs on PSM and one on SWaT and each SMD machine. DN-Read has three throughout. We average the 28 SMD machines equally within each run. SWaT retains 447,901 endpoints after dropping the last 1,344. PSM and SMD retain 87,133 and 688,660 endpoints.}
+\stoptab
+
+\block{Initialization} Multi indicates initialization using normal TEP and HAI training. New starts with random parameters. Fit is a deterministic normal-data fit. Public uses a released checkpoint. Normal records used for input scaling are described in Section~\ref{sec:protocol}. Where one fit is available, the reported ranking belongs to that fit. We do not pool its uncertainty with the variation across trained detectors.
+
+\block{Historical controls} The raw reader extracts measurements directly, includes same-channel candidates and uses a contextual fractional basis. The synchronous reader uses time coordinates and zero lag in that earlier architecture. Neither uses the linear past term and residual-based guide of DN-Read. Time-G is the common-mask parent after Gaussian edit ranking. Open changes the parent's sender access without further learning. All three final continuations start from this parent.
+
+\clearpage
+\section{Records, supervision and reproducibility}\label{sec:protocol}
+\block{Normal sources} We train on fault-free TEP runs 1--20, pooling their channel statistics. Runs 61--65 supply validation. HAI 21.03 training uses files 1 and 3, each standardized separately. File 2 is evaluated with pooled training statistics. Training samples a record and then a window within the source. Normal model selection uses 255 fixed TEP windows and 256 HAI windows. The distinct source threshold calculation uses 510 scores.
+
+\block{Target scaling and time separation} Indices start at zero and intervals exclude the right endpoint. A score at $t$ uses $[t-191,t+1)$. PSM and SMD use separate indices for normal and test records. On PSM the known normal training interval ends at 105,984 and the validation interval extends to 132,481. The test panel is $[611,87744)$ with 24,287 positives. Mixed learning uses the prefix $[0,17568)$. The query $[23115,87744)$ contains 17,320 positive endpoints. SWaT uses a continuous index. The training and validation stops are 396,000 and 495,000, respectively. Public evaluation uses $[495611,944856)$ with 54,621 positives. For the source detectors, PSM and SWaT normal validation contributes to the normal standardization statistics but supplies no training gradients.
+
+For a machine with $n$ normal and $q$ test points in SMD, the first $\lfloor0.6n\rfloor$ points supply training and scaling. Validation ends at $\lfloor0.8n\rfloor$. The test prefix ends at $u=\lfloor q/3\rfloor$. Query endpoints lie in $[u+1155,q)$. The public interval starts at 611 and ends at the method intersection, which can precede $q$. SMD has 29,353 public positives and 22,355 query positives. We score the union of required endpoints and slice it back to each index before computing ranks. No target test labels enter source training or unlabeled updates. NREF uses labels only on the training prefix.
+
+\block{External configurations} TimeRadar uses a 100-point trailing window. DADA, TimeRCD and LEFT score retrospective blocks of 100, 5,000 and 192, respectively. CATCH uses 2,048 points on SWaT and 192 elsewhere. CATCH and PCA fit their scalers on the normal fitting interval. TimeRCD also uses fitting-only statistics. DADA uses the full normal training scaler. GDN uses 15 past samples and smooths over four residuals. TranAD uses ten samples with additional min--max scaling. Anomaly Transformer uses 100-point blocks. For GDN, TranAD and Anomaly Transformer, respectively, we sample 4,096 windows per epoch and cap training at 20, five and ten epochs, with a three-epoch cap for the last method on PSM. These results concern the stated configurations. They do not estimate the best achievable score of each architecture.
+
+The target-normal MMA and raw-reader comparisons use no source replay after initialization. Both initializations receive 2,000 updates of 16 target windows each. At step zero and every 200 updates we select by the original objective with the first fixed mask pair on up to 256 evenly spaced normal validation windows. Deployment uses all five pairs.
+
+\block{Source optimization} We use AdamW, weight decay $10^{-4}$ and a joint gradient norm limit of one. For initial MMA learning we use dropout 0.2. All subsequent stages use deterministic evaluation mode with differentiation enabled. In each of the two 4,000-step stages we sample 16 windows per source per step and set the learning rate to $10^{-3}$. Every 200 updates, including step zero, we evaluate the mean of reconstruction MSE plus 0.005 times the native patch loss, weighted equally across sources. The earliest minimum selects the checkpoint. Continued learning uses fresh optimizer states, a learning rate of $10^{-4}$ and the last of 2,000 steps. Each step uses eight ordinary and four auxiliary windows per source in microbatches of four.
+
+\block{Auxiliary windows} Given a normal source window, draw four later candidates within its record and select the closest by Euclidean distance between channel mean and standard deviation vectors. Each candidate must be disjoint from the anchor. At positions 32 to 159, compute correlations with each other channel at all seven lags separately in both windows. The support is the smaller absolute correlation if signs agree and zero otherwise. Retain channels with maximum support at least 0.3, both standard deviations above 0.001 and mean squared trajectory difference above $10^{-6}$. Draw uniformly from up to the top three eligible channels or resample if none qualify. For the selected difference $d$, draw independent standard Gaussian vectors $\eta$, set entries to zero wherever $d=0$ and add $\eta\norm d/\norm\eta$ to the chosen channel. Use both windows of each pair.
+
+\block{Coefficients} The parent ranking scale is the standard deviation of the five-pair scores on the first 128 source training originals, floored at $10^{-6}$. Each auxiliary weight uses the median of eight initial ratios of the gradient norm for the ordinary loss to that for the auxiliary loss plus $10^{-12}$ in the denominator. The final calibration uses the open parent with all active parameters, then restores the parent before optimization. In run order the coefficients are 0.202223, 0.186112 and 0.274961. We use each unchanged in the full, restricted and clean updates.
+
+\clearpage
+\section{Matched design effects}
+\starttab{tab:effects}{Differences between source detectors on the public panel}
+\wide{llrrrrrrrr}
+Contrast & Data & \runs & Mean & SD & $\Delta$ROC & $\Delta$V-PR & $\Delta$V-ROC\\\midrule
+\mytable{pairs}
+\closewide
+\note{The three run columns, mean and sample SD refer to paired AP differences. The remaining columns give mean differences in the other ranking measures. In each row subtract the second method from the first. Comparisons with either starting state include all changes since that state.}
+\stoptab
+
+\starttab{tab:events}{Paired AP differences and 95\% event and block intervals}
+\wide{llrrr}
+Contrast&Data&Mean&Lower&Upper\\\midrule
+\mytable{support}
+\closewide
+\stoptab
+
+\block{Statistical unit} Each of 2,000 draws gives shared exponential weights to labeled events and 1,536-point normal blocks, preserving the predictions for a given unit across models. Machines, files and runs stay fixed. Sparse segments remain fixed, so SKAB has no within-segment interval. Signs across three runs describe reproducibility on these observations. They do not count independent samples of future machines. VUS uses 250 ranks evenly spaced in descending score order and integer buffer widths from zero to 100.
+
+\block{Coordinate control} FrFT-G uses the same lagged inputs as Time-G in the common-mask protocol. It computes a shared order for a patch from a sigmoid applied to a network of mean visible channel features. For basis $V$ and mode indices $k$, the mapping is $V\,\mathrm{diag}(\exp(-\mathrm{i}\pi\alpha k/2))V^\top$. Time-G and DN-Read use zero order. The four groups index consecutive coefficients under both choices. Removing the reader also removes this transformation, so the three original structures do not provide a full two-factor interaction estimate.
+\clearpage
+\section{Rankings, thresholds and the own reference}
+\starttab{tab:full}{Public scores across training repetitions}
+\wide{llrrrrrrrr}
+Stream&Model&\four&TPR$_5$&FPR&TPR&AP SD\\\midrule
+\mytable{abs}
+\closewide
+\note{TPR$_5$ uses the labeled ROC curve. The next two columns use strict exceedance of the method's own source cutoff. The last column gives sample SD across runs.}
+\stoptab
+
+\starttab{tab:runs}{Run-specific public AP and mean residual diagnostics}
+\wide{llrrrrrr}
+Stream&Model&\runs&Own&Joint&Joint minus own\\\midrule
+\mytable{runs}
+\closewide
+\note{Run columns use the deployed score. The last three columns use absolute error after averaging predictions over mask pairs. Their difference measures the change when enabling the reader at fixed weights. It does not equal the difference between independently trained models.}
+\stoptab
+
+\block{Frozen reference} The past predictor has 12 coefficients, the encoder including its patch embedding has 169,040 parameters and the head has 1,040. The active read contains 1,040 query parameters, 1,440 each for keys and values, 64 group offsets, 260 mixing coefficients, 4,096 output coefficients and five guide weights. The dormant order network is excluded from both optimizers. DN-Read excludes the receiver parameters from AdamW, including weight decay. Its unchanged buffers and prediction function were checked on fixed normal, edited and real inputs. The own score computed by the deployment formula showed zero change in these checks. In particular, availability of all sender samples does not make the receiver's own unmasked samples available as candidate values.
+
+\block{Operational interpretation} Each fitted model is calibrated separately. DN-Read's three source cutoffs are 0.33995, 0.34245 and 0.34853. On PSM the empirical TPR$_5$ gain over Clean-Read is 0.00653. At the source cutoff FPR increases by 0.00280 and TPR decreases by 0.00198. The two comparisons answer different questions about performance.
+
+\clearpage
+\section{Machine and file results}
+\starttab{tab:machines}{SMD public AP, all machines}
+\wide{lrrrrrrrrr}
+Machine&\fives&Mean $\Delta$&\runs\\\midrule
+\mytable{SMD}
+\closewide
+\note{Identifiers omit the common machine prefix. The five model columns give run means. The last four columns give DN-Read minus Clean-Read, first averaged and then for individual runs.}
+\stoptab
+\block{Concentration} Eighteen machines have positive mean differences and ten have negative differences. Six improve in all three runs and eight decline in all three. The three greatest positive differences account for 54.0\% of the total positive change. Negative changes do not enter this denominator. The median gain is 0.00092 and the macro average is $-0.00286$.
+
+\block{Events} Each labeled contiguous interval supplies one event. Its normal-relative rank is the mean over its positive points of the proportion of negative points below the score, counting ties by halves. Rank and precision measure different aspects of the ordering. In the public SMD data, 207 of 322 events rise in normal-relative rank under DN-Read versus Clean-Read. The change in macro AP remains negative. A long event can contribute many more positives to the ranked list than a short event.
+
+\block{Curves in the main paper} For each record we use the public stop before calculating percentile ranks, even if the stored score series also covers later query points. We calculate own, joint and deployed score ranks separately for each run. The three panels cover $[59400,65400)$ on PSM, $[19150,20050)$ on machine 3-3 and $[405,905)$ on the eligible segment of SKAB other/14. Within each interval we display 100 equal bins. Selection emphasizes both a large gain and large losses and does not estimate the prevalence of either behavior.
+
+\block{Scope of inference} File and machine summaries include all eligible units. The model, mask pairs and scoring formula are shared across them. No choice of source training objective depends on the machine being scored. The device distribution describes heterogeneity within this fixed benchmark. It is separate from the variation induced by rerunning training.
+
+\clearpage
+\starttab{tab:files}{SKAB supplementary transfer, AP within each file}
+\wide{lrrrrrrrrr}
+File&\fives&Mean $\Delta$&\runs\\\midrule
+\mytable{SKAB}
+\closewide
+\note{The difference is DN-Read minus Clean-Read, with the same convention as Table~\ref{tab:machines}.}
+\stoptab
+
+\starttab{tab:skab}{SKAB ranking measures across eligible files}
+\wide{lrrrr}
+Model&\four\\\midrule
+\mytable{skab_summary}
+\closewide
+\stoptab
+
+\block{Eligibility} We use 8,833 earlier normal observations for scaling, remove overlap and restart at file boundaries and gaps exceeding two seconds. The 34 experiments yield 78 segments. Forty-one are shorter than the window and three contain only one class after windowing. The remaining 34 segments contain 28,231 endpoints, of which 11,949 are positive. We average segment results within each file and then average over the 33 files. Twelve files improve under denoising and 21 decline. The external comparison is limited to detectors with compatible results for this protocol.
+
+\block{Evidence for source ranking} At the common-mask parent, comparing Gaussian ranking against an equally long normal-only update of the time reader yields mean AP changes of $+0.00518$ on PSM, $-0.00194$ on SWaT, $+0.01168$ on SMD and $-0.00812$ on SKAB. Each sign repeats in all three runs. The parent objective supplies an ordering signal, without establishing a specific relation between a sender and a receiver.
+
+\clearpage
+\section{Controlled response experiments}
+\block{Generation} Draw four independent standard normal signals over 384 samples. The corresponding receivers follow $y_t=0.8x_{t-\ell}+\epsilon_t$ with independent Gaussian noise. Retain the last 192 samples and permute all eight channels within each record. Cross $\ell\in\{4,8,16\}$ with $\sigma\in\{0.04,0.4\}$. The early sender pulse is $g(t)=2\exp(-((t-(379-\ell))/4)^2)$. The late pulse is $g(t-3)$. Receiver pulses are $0.8g(t-\ell)$ and $0.8g(t-\ell-3)$. Add all four combinations to the same background. Each of three sets provides 96 backgrounds per condition. The weak edit adds either sign of $0.35\sigma$ for eight samples to a receiver in 1,024 backgrounds per condition. No generating pair or lag is supplied to the detector.
+
+\block{Comparisons} We compute metrics within a condition and timing set before averaging equally. For timing, the positive class pools EL and LE, the negative class EE and LL. For weak shifts, both signs have equal positive weight and the original records supply negatives. Each background, its four timing versions or shift directions and all masks stay together for paired reweighting. Only the local analysis uses the receiver identity. These experiments use the real-source weights.
+
+\starttab{tab:dir}{System AUC and sample SD across training repetitions}
+\wide{lllrr}
+Model&Task&Contrast&AUC&SD\\\midrule
+\mytable{directions}
+\closewide
+\note{Both denotes the pooled class comparison. For the g rows the sender is fixed (EL vs. EE and LE vs. LL). For the h rows the receiver is fixed (EL vs. LL and LE vs. EE). The weak rows compare shifts of either sign or both signs with the unedited background.}
+\stoptab
+
+\starttab{tab:noise}{System timing AUC within each noise level}
+\wide{lrrrr}
+Model&$\sigma$&Pooled&EL vs. EE&LE vs. LL\\\midrule
+\mytable{noise}
+\closewide
+\stoptab
+
+\block{Conditional interpretation} Timing differences relative to clean continuation are 0.00063, 0.00020 and 0.01070 in the three runs. The paired background interval on the mean fixes those runs. Under fixed receiver timing, LE versus EE changes by $-0.00096$ with an interval of $[-0.00247,0.00078]$. The overall timing effect does not entail a gain in every direction. For the eight-sample shifts the system difference is 0.00003 with a background interval of $[-0.00003,0.00009]$.
+
+\block{Normal holdout} In each source, the same 256 held-out pairs supply clean and perturbed inputs to both models. We compare last-patch MSE on the selected trajectory, all other receivers and all channels. Each view uses the hidden side and the original target. The mean increases on other receivers are 0.000825 for TEP and 0.000855 for HAI. The edited channel is known only for this decomposition.
+
+\clearpage
+\section{Learning on the target prefix}
+Every target state starts from the same source checkpoint within a run. The target stream contributes 16 windows per step. For SMD a cyclic schedule supplies 16 machines per update and 1,142 or 1,143 windows per machine over 2,000 steps. Source replay, masks and perturbations match the source-only continuation. The target random stream is separate. Target losses are added without dividing the sum by three.
+
+The reference with extra labels retains every fully normal exposure. It checks the complete 192-point footprint and replaces a contaminated exposure by a normal candidate from the same machine in the scheduled pool. It chooses a least-used candidate after counting the retained slots, breaking ties with a fixed random permutation. The reference never consults query labels. It changes the composition and repetition of examples, so it cannot isolate a causal effect of contamination.
+
+\starttab{tab:queries}{Query AP by run and joint endpoint MSE}
+\wide{llrrrrrr}
+Stream&State&\runs&AP SD&Normal MSE&Event MSE\\\midrule
+\mytable{queries}
+\closewide
+\note{Normal MSE uses completely normal footprints. Event MSE uses labeled endpoints. Errors are on each record's original standardized input scale. Extreme values on some SMD machines make these means sensitive to a few signals. Compare states within a domain.}
+\stoptab
+
+\starttab{tab:qdelta}{Paired AP effects on the query interval}
+\wide{llrrrr}
+Domain&Difference&Mean&SD&Lower&Upper\\\midrule
+\mytable{intervals}
+\closewide
+\note{The two endpoints give the conditional 95\% event and normal-block interval. Each difference is computed within machine and run. NREF requires training-prefix labels.}
+\stoptab
+
+\starttab{tab:retained}{Balanced timing AUC after target learning}
+\wide{lrrrr}
+Training destination&Z&S&U&NREF\\\midrule
+\mytable{credit}
+\closewide
+\note{The frozen and source-only states are shared between destinations. Each column uses the same controlled backgrounds.}
+\stoptab
+
+\block{What replacement changes} In PSM the largest event accounts for approximately 0.00230 of the 0.00241 AP recovery relative to U. On SMD the recovery is positive in all three runs, although its event interval crosses zero. Relative to S, the reference reduces normal error on 26 machines and event error on all 28. It still loses mean AP. These findings concern self-supervision by the observed signal with a fixed receiver pathway.
+
+\clearpage
+\starttab{tab:qdevice}{SMD adaptation, fixed query AP by machine}
+\wide{lrrrrrrrr}
+Machine&Start&Stop&Z&S&U&NREF&U minus S&NREF minus U\\\midrule
+\mytable{perquery}
+\closewide
+\note{Intervals are zero-based and half-open. Each model column averages three training runs. The same machine contributes the same query points to all states.}
+\stoptab
+
+\block{Isolation} The aggregate query contains 439,946 SMD endpoints. It excludes all adaptation footprints, while sharing much of the public record. The same query serves every training repetition. The frozen model and the continuation trained only on sources are compared on these exact endpoints. The last two columns distinguish the effect of introducing mixed target observations from the effect of replacing contaminated exposures.
+
+\block{Interpretation} Thirteen machines improve and 15 decline under U relative to S. The median difference is $-0.00101$. For the labeled reference relative to S, 15 machines improve and the median difference is $+0.00071$, yet machines 3-6 and 3-4 lose 0.08452 and 0.05600 AP. The macro result can differ in sign from the median because the average includes the full magnitude of every loss. No device-specific switching is used.
+
+\block{Accompanying data} The editable tables are generated from full-precision comma-separated files. The public registry records initialization, score timing, normal scaling permissions and the identities of the archived comparisons. Separate files give record-level query results, seed-level effects and aggregates for the controlled tasks. These records support the numerical comparisons without disclosing the original sensor streams.
+\end{document}

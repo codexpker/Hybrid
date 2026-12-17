@@ -1,0 +1,33 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{fontspec,xcolor}
+\IfFontExistsTF{Microsoft YaHei}{\setmainfont{Microsoft YaHei}}{\setmainfont{Noto Sans CJK SC}}
+\definecolor{ink}{HTML}{17334A}
+\definecolor{accent}{HTML}{00756E}
+\definecolor{line}{HTML}{A0B9C4}
+\pagestyle{empty}
+\parindent=0pt
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\newcommand{\parttitle}[2]{\par\vspace{18pt}{\color{accent}\fontsize{14pt}{21pt}\selectfont\bfseries #1}\hfill{\color{ink}\small #2}\par\vspace{4pt}}
+\newcommand{\entry}[2]{\par\textbf{#1}\quad #2\par\vspace{4pt}}
+\begin{document}
+\color{ink}\fontsize{11.5pt}{20pt}\selectfont
+{\color{accent}\bfseries DN-Read\quad / \quad IEEE 英文稿}\hfill 作者与导师审阅用\par
+\vspace{6pt}{\fontsize{21pt}{28pt}\selectfont\bfseries V3.1 修订清单}\hfill 基于 V3\quad 2026 年 12 月 17 日\par
+{\color{line}\rule{\linewidth}{0.7pt}}\par
+本次修订集中解释同伴信息如何改变联合重构，以及为何在继续学习读取时固定自身预测。沿用已选定的 DN-Read，保留原权重、评分规则、数据范围与全部性能数值。
+\parttitle{01\quad 记录纠正}{正文第 7 页表 III / 补充第 1 页表 S2}
+\entry{重复次数}{CATCH 按 PSM、SWaT、SMD 顺序为 3/1/1，SMD 按单机计。DN-Read 在三个域均重复三次。SMD 始终先逐机计算，再等权汇总 28 台。}
+\entry{构表规则}{原代码把首个域的次数复用到整行。现逐域读取、逐机核对种子。只有三域一致时才用单值。交集面板仅移除 SWaT 末尾 1,344 个端点。}
+\parttitle{02\quad 贡献定位}{正文第 1–2、4–6、8、10 页}
+\entry{联合读取与自身保持}{摘要和引言先交代接收端遮挡、开放同伴和滞后读取，再说明如何固定自身预测及评分表示。补引 Side-Tuning，说明本稿更新已有读取器，仍通过共享重构头改变联合预测。自身函数保持不保证异常排名保持。}
+\entry{证据范围}{对比 DN-All，DN-Read 在 PSM、SWaT、SMD 的平均 AP 分别增加 1.21、0.13、0.70 个百分点。三次训练同向，事件与正常块配对区间仍跨零。SKAB 下降 1.40 个百分点。Clean-Read 对照将去噪的作用限定到具体任务。}
+\parttitle{03\quad 组织与表达}{正文第 5–7、10–11 页 / 主张映射}
+\entry{主次关系}{表 I 分开源侧构建与三条独立续训。第 VI 节解释读取与开放信息，第 VII 节用 S、U 和额外标签参照 NREF 检验进一步学习能否支持替换源模型。}
+\entry{比较对象}{跨三域的两项范围指标优势明确以 TimeRadar 为参照。保留 DADA 在 SWaT 的 \mbox{VUS-ROC} 优势、目标数据开发暴露、混合更新的 AP 损失和八点弱变化结果。}
+\vfill
+{\color{line}\rule{\linewidth}{0.7pt}}\par
+{\small\textbf{交付核对}\quad 主稿 12 页，补充 9 页，5 幅矢量图，30 条参考文献。独立重建并复核引用与版面。\par
+\textbf{作者待填}\quad 署名、单位、通讯信息、基金、利益冲突、数据与代码授权说明和 AI 使用披露。}
+\end{document}

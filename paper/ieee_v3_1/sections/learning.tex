@@ -1,0 +1,72 @@
+\section{Learning the Read While Preserving the Receiver}
+\label{sec:learning}
+\subsection{One deployed score}
+For mask pair $h$, we use the prediction from the side that hides each patch, assembling a full reconstruction $\widehat X_h$. Let $\phi$ denote the shared patch embedding, $I_*=I_{11}$ and $t_*=191$. With $\operatorname{cos}$ denoting cosine similarity, define
+\begin{align}
+D_{hi}&=1-\operatorname{cos}\big(\phi(X_{i,I_*}),\phi(\widehat X_{h,i,I_*})\big),\\
+s_h(X)&=\frac{1}{J}\sum_i\left(|X_{i,t_*}-\widehat X_{h,i,t_*}|+D_{hi}\right),\\
+s(X)&=\frac15\sum_{h=1}^5s_h(X).
+\label{eq:score}
+\end{align}
+A single endpoint error can be small when a change earlier in the patch has already subsided. The cosine term compares the shapes represented by the patch projection. We compute both terms for each mask pair before averaging. Every measurement in the score is the observed value. The detector receives no indication of the location, sign or duration of an anomaly.
+
+\subsection{Forming the common parent}
+Table~\ref{tab:stages} describes how we obtain the source detector. We first learn a representation on normal records. We then establish a ranking signal on controlled edits before opening peer access.
+
+For a normal window and a randomly drawn complementary mask pair, let $\widehat X$ be the assembled reconstruction. The normal loss combines the joint error, the native MMA patch objective and supervision for the past term. Define $l_{ikq}=\phi(\widehat X_{i,I_k})^\top\phi(X_{i,I_q})/0.1$ using the normalized patch embeddings. For $M=12$ patches,
+\begin{align}
+L_{\rm patch}&=-\frac{1}{JM}\sum_{i,q}\log
+\frac{\exp l_{iqq}}{\sum_k \exp l_{ikq}},\\
+L_{\rm past}&=\frac{\lVert X-p^a\rVert_F^2+\lVert X-p^{1-a}\rVert_F^2}{2JW},\\
+N(X)&=\mse(\widehat X,X)+0.005 L_{\rm patch}+L_{\rm past}.
+\label{eq:normal}
+\end{align}
+Here the matrix norm in the past loss is Frobenius. The class index $k$ ranges over reconstructed patches of the same channel for each original patch $q$. For the initial MMA backbone we omit the past term. After adding the past predictor we supervise both views at all positions.
+
+\begin{table}[!t]
+\caption{Source learning and the target comparison}\label{tab:stages}
+\centering\smalldata
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llllr@{}}
+\toprule
+Output & Initial state & Loss & Update & Steps\\\midrule
+\multicolumn{5}{l}{\itshape Building the source detector}\\
+Backbone & Random & MMA & Backbone & 4,000\\
+Reader & Backbone & $N$ & All & 4,000\\
+Time-G & Reader & $N+\lambda_G R$ & All & 2,000\\
+DN-Read & Time-G & $N+\lambda D$ & Read & 2,000\\\midrule
+\multicolumn{5}{l}{\itshape Independent continuations for Section~\ref{sec:transfer}}\\
+S & DN-Read & $L_{\rm src}$ & Read & 2,000\\
+U & DN-Read & $L_{\rm src}+N_T$ & Read & 2,000\\
+NREF & DN-Read & $L_{\rm src}+N_T^{\rm ref}$ & Read & 2,000\\
+\bottomrule
+\end{tabular*}
+\note{The first two rows use held-out source data for selection. Later rows use the last update. Peer access opens after Time-G. DN-Read is the source detector (Z). Only NREF uses target labels.}
+\end{table}
+
+In the parent, each channel has its own missing observations, including when serving as a sender. We call this the common masking protocol. We retain visible positions within partially observed sender segments, zero hidden entries and exclude wholly hidden segments. The five-component relation description in~\eqref{eq:bias} uses only shared support. The parent reader thus learns to handle incomplete context.
+
+To teach the model a difference between normal variation and an edited trajectory, we choose pairs of nonoverlapping normal windows in the same source record. On one eligible channel we draw Gaussian noise with the energy of the difference between the paired trajectories. Two pairs provide four originals $\mathcal X_d$ and four edited windows $\mathcal Y_d$ in source $d$. For one fixed mask pair $h$ per update we minimize
+\begin{equation}
+R_d=\frac1{16}\sum_{x\in\mathcal X_d,y\in\mathcal Y_d}
+\log\!\left(1+\exp\!\left[1+\frac{s_h(x)-s_h(y)}{\tau_d}\right]\right).
+\label{eq:ranking}
+\end{equation}
+The four originals compete with all four edits. The scale $\tau_d$ comes from normal source scores. The parent objective adds $\lambda_G R_d$ to the within-source mean of $N$ and averages the two sources equally. Each step evaluates the loss with one of five mask pairs in rotation. This source ranking rule, called Generic, supplies the suffix G for the parent and its independently trained controls.
+
+\subsection{Learning from a perturbed context}
+When access opens, a perturbed sensor can affect the reconstruction of several receivers. A ranking loss can place an edited window above a normal one without specifying what the other receivers should predict. We use the known unperturbed response as supervision during the final source update. Denote an auxiliary normal input by $X$, its perturbation by $E'$ and the prediction under open access by $f_h^O$. Let $\delta$ indicate which auxiliary input we use. For source $d$ define
+\begin{align}
+D_d(\delta)&=\mathbb E_{X,E'}\mse\!\left(
+ f_h^O(X+\delta E')_{:,I_*},X_{:,I_*}\right),\\
+L_{\rm src}&=\tfrac12\sum_{d=1}^{2}
+   \left(\overline{N}_d+\lambda D_d(1)\right).
+\label{eq:dn}
+\end{align}
+The expectation is a minibatch mean. All receivers enter the loss. For the edited channel, the model must recover the normal response despite changes elsewhere in its visible history. For other channels, the edited trajectory is a potentially misleading peer. We evaluate these two effects separately.
+
+Every predictive quantity in $D_d(1)$, including the cached sender encodings, is computed from the perturbed input. The clean response enters only the loss. The normal stream $\overline N_d$ continues on separate unperturbed windows. At this stage the denoising loss replaces the ranking term. We use $\delta=0$ in Clean-Read with the same auxiliary windows, masks, clean targets, coefficient and budget. This comparison isolates the effect of perturbing the input, holding the additional reconstruction supervision fixed.
+
+\subsection{What is preserved by the update?}
+The parent already contains the reader. We now allow it to revise the correction to a fixed receiver prediction. Partition the parameters into the receiver and score parameters $\theta_o$ and the active read parameters $\theta_r$. We keep $\theta_o$ and all buffers fixed and exclude them from the optimizer. Only 8,345 parameters in the query, key, value, group embeddings, group mixing, output projection and relation bias can change. The past predictor belongs to $\theta_o$ even though it also enters the reader. During backpropagation the fixed head and patch projection still transmit derivatives to $r$.
+
+For a given input, mask and preprocessing, the right-hand side of~\eqref{eq:own} is a function of $\theta_o$ alone. With deterministic evaluation, the own prediction and its score using the frozen embedding are therefore unchanged after any update of $\theta_r$. This property does not extend to~\eqref{eq:joint}. Even for a fixed head, the read can shift the decoder input toward an anomalous observation. To measure the consequence of the restriction, DN-All uses the same parent, open observations and objective but updates all active parameters. We use the same gradient-based coefficient in both models and Clean-Read. The supplement specifies how the coefficient is determined before training.

@@ -1,0 +1,31 @@
+\begin{abstract}
+A sensor can produce a familiar waveform at the wrong time relative to its peers. Its own history may reveal little about this mismatch. Other sensors can expose the timing error, yet they may also help a reconstructor reproduce the fault. We introduce DN-Read, a masked reconstructor that uses lag-aligned measurements from other channels while preserving the receiver's own prediction and the representation used for scoring. The receiver sees a masked signal. The reader uses visible residuals to select peer segments from all observations available at the scoring time. During the final source update, we train only the reader, combining normal reconstruction with an auxiliary task that recovers clean responses from perturbed inputs. Across three runs, this restriction improved average precision over full-network continuation by 1.21, 0.13 and 0.70 percentage points on PSM, SWaT and SMD, respectively. The effect reversed on SKAB. Denoising improved recovery on perturbed channels but had smaller, less consistent effects on anomaly ranking. Opening peer access improved discrimination of controlled timing errors at fixed weights. The tested weak eight-sample shifts remained difficult, and further reconstruction on unlabeled target records reduced average precision relative to matched source updates.
+\end{abstract}
+\begin{IEEEkeywords}
+Multivariate time series, anomaly detection, masked reconstruction, sensor dependencies, transfer learning.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Consider a pressure pulse that follows a change in flow. Its height, width and rate of decay may all be familiar from normal operation. The same pulse would warrant a different interpretation if the change in flow occurred several samples later. Figure~\ref{fig:problem} illustrates why the second observation matters. A monitor of pressure alone receives exactly the same evidence in both cases. A monitor that can also see flow has a reference against which to judge the timing of the pressure change.
+
+This example illustrates a difficulty in detecting multivariate anomalies from normal data. An operator may know which signals were logged together without knowing which sensor should respond first, by how much, or after how long. Some of the observed association may come from persistence within a channel. In addition, a small change in one channel can contribute little to a score averaged across a large sensor array. These difficulties are especially acute when labeled faults are too scarce to establish which dependencies matter for detection.
+
+\begin{figure}[!t]
+\centering\fig{problem}
+\caption{Illustrative response timing. The receiver (green) is identical in both panels. Moving the peer pulse (blue) moves the expected response (dashed orange) at a fixed delay. Shading marks the same interval in both panels. The traces illustrate the question and do not represent a diagnosed fault.}
+\label{fig:problem}
+\end{figure}
+
+Masked reconstruction offers a way to ask what the available measurements predict about a missing observation. For instance, MMA~\cite{mma2024} hides complementary patches and measures the discrepancy between original and reconstructed patches. In a multichannel system, withholding a patch from its own channel prevents a direct copy. Withholding patches from other channels can remove precisely the measurements that would reveal a timing error. If a flow measurement has already arrived, the reason for hiding the pressure response does not in itself justify hiding that flow measurement.
+
+Making the observation available solves only part of the problem. A reader may learn to infer a normal pressure response from flow and thereby expose an unexpected displacement. It may instead find another channel that reproduces the displacement. Both behaviors can reduce reconstruction loss. An additional ambiguity arises when the entire detector is updated. Changes in how it processes pressure alone, how it reads flow and how it measures a mismatch can all affect the final score. A change in detection performance then says little about what the additional information contributed.
+
+We study how to use lagged measurements from other channels in masked reconstruction while preserving what a trained detector predicts from the receiver alone. Our approach distinguishes \emph{access} from \emph{learning}. Access determines which measurements can enter a prediction. Learning determines which functions can move when those measurements are introduced. At a window endpoint, DN-Read withholds the receiver patch and opens all other channels up to that endpoint. A shared predictor first accounts for a linear component of each channel's recent history. The reader uses relationships among the remaining visible variations to weight candidate segments aligned at discrete lags. It modifies the input to the same decoder that reconstructs the receiver.
+
+Once the reader has access to these observations, we hold the receiver and scoring functions fixed. The reader learns from normal source windows and from an auxiliary task in which it must recover normal responses despite perturbations to its inputs. We make three contributions.
+\begin{enumerate}
+\item We combine masked receiver reconstruction with a reader that aligns segments from other channels at several lags. Dependence among jointly visible residuals guides attention to these segments.
+\item We restrict the final source update to the reader. This preserves what the detector predicts from the receiver alone while allowing peer information to change the joint prediction through the same decoder.
+\item We distinguish the effects of adding the reader, opening access to peers, restricting updates and perturbing auxiliary inputs. Matched comparisons connect each choice to fault rankings and controlled timing errors.
+\end{enumerate}
+We first evaluate the source detector and use these comparisons to explain its performance. We then ask whether better prediction after further learning on a target stream justifies replacing that detector. We test this question on held-out intervals, both with mixed observations and with additional labels identifying normal windows.

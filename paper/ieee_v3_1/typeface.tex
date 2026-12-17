@@ -1,0 +1,9 @@
+% IEEEtran requests ptm while loading, before a Unicode face can be chosen.
+% Give its size probes an explicit family. The actual text is set in style.tex.
+\ifdefined\XeTeXversion
+  \DeclareFontFamily{TU}{ptm}{}
+  \DeclareFontShape{TU}{ptm}{m}{n}{<->ssub*lmr/m/n}{}
+  \DeclareFontShape{TU}{ptm}{bx}{n}{<->ssub*lmr/m/n}{}
+  \DeclareFontShape{TU}{ptm}{m}{it}{<->ssub*lmr/m/n}{}
+  \DeclareFontShape{TU}{ptm}{bx}{it}{<->ssub*lmr/m/n}{}
+\fi

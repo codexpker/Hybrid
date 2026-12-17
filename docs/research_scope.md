@@ -50,6 +50,7 @@
 | 12 月 16 日 | [DN-Read 已标注正常目标参照](experiments/lag_masked/range_restoration/innovation_read/dn_read_normal_reference/README.md) | 完成六个独立 NREF 端点。PSM、SMD 均属 B，只缓解混合 U 的损失。保留 DN-Read-Z，不追加无标签筛选。 |
 | 12 月 17 日 | [Clean-Read 源侧配方收口](experiments/lag_masked/range_restoration/innovation_read/clean_read_ablation/README.md) | 三个种子各 2,000 步。保留 DN-Read，限定去噪增量。外部比较及英文草案完成。 |
 | 12 月 17 日 | [IEEE 论文 V3](../paper/ieee_v3/README.md) | 完成 DN-Read 全文、补充、来源核对、独立编译和逐页检查。 |
+| 12 月 17 日 | [V3.1 定向修订](../paper/ieee_v3_1/README.md) | 纠正重复次数，梳理主张与目标续训。转入导师审阅。 |
 
 12 月 2 日已完成正常参考与关系可信度修订、三种子公开 Z/N、完整 SMD28 混合更新及合格十台 F。正常预测的外推错误得到修复；SWaT 的检测增量主要来自正常水平参考。弱异常、额外延迟和有效混合迁移仍缺少支持。12 月 11 日与 12 月 12 日节点保持。[本轮证据](experiments/native_normal_reference/RESULTS.md)
 
@@ -197,6 +198,8 @@ DN-Read 相对 DN-All 在 PSM、SWaT、SMD 上三次 AP 都提高。相对 G-M0�
 保留源侧 DN-Read-Z 与一般检测参照 Time-Generic，论文 V2.1 保持原状。当前普通目标重构下没有继续开发无标签窗口筛选的净收益证据。后续若重启目标学习，首先需要独立依据说明如何保持事件与正常响应的可分性。此处不预设新变体。
 
 ### 当前决定与研究交接
+
+12 月 17 日完成 [IEEE V3.1 导师审阅稿](../paper/ieee_v3_1/README.md)。基于 V3（7b35b62）修正 CATCH 的 PSM/SWaT/SMD 训练次数为 3/1/1，按设备核对。冻结指标与 DN-Read 配方不变。明确条件读取、固定自身与辅助去噪的证据层级，补充 Side-Tuning 定位，S/U/NREF 作为延伸检验。见[修订清单](../paper/ieee_v3_1/Revision-V3.1-zh.pdf)。
 
 12 月 17 日完成 [IEEE 论文 V3](../paper/ieee_v3/README.md)，数据与研究记录冻结于 cd23ca268f1bb430b8540cef08d6b6c2652ced30。V2.1 原件保留。统一版本为源侧 DN-Read，Time-G 是共同遮挡父模型。开放同伴主要改善配平响应辨别，固定自身相对全网更新的 AP 增量在 PSM、SWaT、SMD 三次重复同向，SKAB 反向。辅助扰动贡献限于部分任务。普通目标重构、无标签筛选已收口，NREF 只作额外标签参照。原强度弱变化仍接近随机，时频优势与可靠目标学习仍待解决。文献继承与来源见[主张映射](../paper/ieee_v3/CLAIM_EVIDENCE_MAP.md)。
 
