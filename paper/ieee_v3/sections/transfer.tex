@@ -1,0 +1,36 @@
+\section{Learning From the Target Stream}
+\label{sec:transfer}
+\begin{table*}[!t]
+\caption{Target learning on fixed queries, starting from the same source DN-Read}\label{tab:query}
+\centering\smalldata
+\begin{tabular*}{.93\textwidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+&&\multicolumn{4}{c}{Ranking}&ROC&\multicolumn{2}{c}{Source cutoff}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-7}\cmidrule(l){8-9}
+Domain&State&\four&TPR$_5$&FPR&TPR\\\midrule
+\mytable{target}
+\bottomrule
+\end{tabular*}
+\note{Z uses the frozen source weights. S continues on the same sources. U adds mixed target observations. NREF uses extra training labels to replace contaminated windows. All entries are three-run means. PSM has 64,629 query endpoints. SMD has 439,946 across all 28 machines, weighted equally by machine. The queries overlap the public panel and exclude all target training footprints.}
+\end{table*}
+
+\subsection{Does further reconstruction transfer?}
+We extend RQ3 to a setting in which an installation provides an unlabeled stream before evaluation. A large normal prediction gain might make the model more sensitive to subsequent faults. It might also teach the reader to reproduce responses that previously distinguished those faults. To estimate the incremental effect of target observations we start each comparison from the same DN-Read weights, denoted by Z.
+
+The source continuation S repeats the normal and denoising objectives in~\eqref{eq:dn}. The mixed update U adds the mean loss~\eqref{eq:normal} on the observed target windows with coefficient one. We use exactly the same source windows, perturbations and masks as S. Target observations never serve as clean responses for denoising. Both runs keep the same parameters fixed and use the last of 2,000 updates. One target model serves all 28 SMD machines in each repetition. We use a separate target model for PSM. We evaluate on a later query interval separated from the complete adaptation footprints. The query has been used for development comparisons, without providing training labels or checkpoint selection.
+
+Table~\ref{tab:query} shows that U loses 0.00666 AP on PSM relative to S. All three training repetitions have the same sign. On SMD the mean difference is $-0.00296$, with one positive run. SMD ROC-AUC and VUS-PR decline while TPR$_5$ rises by 0.0003. The paired AP intervals for U minus S span zero in both domains. Relative to Z, the losses in AP are 0.00629 and 0.00426, respectively. The extra target term fails to justify replacing the source model under this criterion.
+
+For PSM query windows whose complete footprints are normal, the mean joint squared error falls from 0.2257 under S to 0.2075 under U. On labeled event points it also falls, from 0.5849 to 0.5534. The longest event alone contributes $-0.00294$ to the AP difference. Thus some of the target update reduces precisely the discrepancies used for detection. The observation is consistent with~\eqref{eq:gain}, though it cannot establish which training windows induced the change.
+
+\subsection{How much does removing contamination recover?}
+We use additional labels in a diagnostic reference (NREF). For each scheduled target window containing at least one labeled anomaly, we substitute an entirely normal window from the same machine and adaptation interval. We keep normal slots unchanged and preserve the total exposure per machine. This replaces 8,458 of 32,000 windows in PSM and 3,315 in SMD. The model never receives the label as an input. This reference requires information unavailable to U.
+
+The replacement recovers 0.00241 AP relative to U on PSM and 0.00081 on SMD. Both means remain below S and Z. Replacement also changes the temporal coverage, energy and repetition of samples. These data quantify the effect of a specific substitution policy. They leave the causal contribution of contamination unresolved. Even when training uses only verified normal windows, the reconstruction objective can reward corrections shared by normal and faulty examples.
+
+\section{Discussion and Conclusion}
+A detector that learns from other channels must resolve two choices. Which observations can help complete the receiver, and which learned functions should move when those observations become available? Our results separate these choices. Training with the lagged read improves AP over a channel-only model on PSM, SMD and SKAB across three repetitions. Opening peer access improves balanced response discrimination at fixed weights. With that access, preserving the receiver while training the read improves AP over updating the entire network in all three repetitions on PSM, SWaT and SMD.
+
+The benefit depends on the transfer setting. SKAB exposes a cost of opening the peers that neither restricted update recovers. Denoising helps the edited receiver, with smaller and less consistent effects on detection. The original weak shift remains difficult even at the known receiver. A source threshold also transfers poorly, so a ranking gain alone offers little guidance on operational alarm rates.
+
+The strongest evidence supports using lagged context inside a common reconstruction while retaining a stable reference for what the receiver could predict alone. The same reference reveals a remaining problem for target learning. An update may improve conditional prediction on both sides of a fault boundary. Distinguishing those changes is essential to turning further reconstruction into a detection gain.

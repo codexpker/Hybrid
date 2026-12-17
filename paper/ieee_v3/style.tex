@@ -1,0 +1,22 @@
+\usepackage{amsmath,amssymb,graphicx,cite,booktabs,url}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\XeTeXversion
+\usepackage[no-math]{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\fi
+\urlstyle{same}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\newcommand{\note}[1]{\par\vspace{3pt}\begingroup\footnotesize\raggedright #1\par\endgroup}
+\newcommand{\fig}[2][\linewidth]{\includegraphics[width=#1]{fig/#2.pdf}}
+\newcommand{\mytable}[1]{\csname @@input\endcsname tables/#1.tex }
+\newcommand{\sm}{\operatorname{softmax}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\mse}{\operatorname{MSE}}
+\newcommand{\titletext}{Masked Reconstruction with Lagged Cross-Channel Context for Multivariate Anomaly Detection}
+\newcommand{\four}{AP & ROC & V-PR & V-ROC}
+\newcommand{\heads}{\four & \four & \four}
+\newcommand{\smalldata}{\footnotesize\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.09}}
+\interdisplaylinepenalty=2500
+\setcounter{dbltopnumber}{2}
+\renewcommand{\dbltopfraction}{0.88}
+\hyphenation{mul-ti-var-i-ate chan-nel re-con-struc-tion anom-aly data-sets}

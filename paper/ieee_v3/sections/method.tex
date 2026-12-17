@@ -1,0 +1,102 @@
+\section{Masked Reconstruction With Open Peer Access}
+\label{sec:method}
+
+\subsection{Prediction and detection ask different questions}
+At time $T$ we receive a standardized window $X\in\mathbb R^{J\times W}$ with $W=192$ samples on $J$ channels. The detector publishes a single score for $T$. Each channel serves in turn as the \emph{receiver} to be reconstructed. The other channels are potential \emph{senders}. We share the parameters across receivers and across sender candidates, allowing the number of channels to change across installations.
+
+Let $Y$ be a scalar measurement of a receiver, $H$ its visible observations and $P$ the observations of its peers available at the scoring time. Consider the population means $m_o=\mathbb E[Y\mid H]$ and $m_j=\mathbb E[Y\mid H,P]$ under normal operation. With finite second moments,
+\begin{equation}
+\mathbb E[(Y-m_o)^2]-\mathbb E[(Y-m_j)^2]
+=\mathbb E[(m_j-m_o)^2].
+\label{eq:projection}
+\end{equation}
+The cross term vanishes by conditioning on $H,P$. Thus even an accurate predictor of the receiver alone leaves room for improvement when peers shift the conditional mean. This identity concerns ideal normal predictors. It says nothing about the response to a fault.
+
+For a particular observation, let $u=Y-\widehat Y_o$ be its residual under the fitted receiver path, and let $\Delta=\widehat Y_j-\widehat Y_o$ be the correction made by a joint predictor. The reduction in squared error is
+\begin{equation}
+G=u^2-(u-\Delta)^2=2u\Delta-\Delta^2.
+\label{eq:gain}
+\end{equation}
+A correction in the direction of a fault can yield a large positive $G$. If it removes a larger deviation on a fault than on a nearby normal observation, it can reverse their ranking. This motivates two design choices. We specify exactly what can produce a correction, and we preserve a fixed receiver function against which we can measure it. We evaluate the final detector with its actual score, which also measures patch shape.
+
+\begin{figure*}[!t]
+\centering\fig[0.96\textwidth]{model}
+\caption{DN-Read at the scoring endpoint $T$. (a) Gray patches are hidden for the receiver in one view. Every other channel supplies a complete window. (b) The past term is removed before estimating support and extracting segments. Three of seven offsets are shown. Within each group, attention compares all legal sender--lag candidates. (c) A single head $H$ decodes the adjusted representation. The own prediction is available for analysis. (d) During source continuation, gradients pass through the fixed output operators into the reader. (e) At deployment the joint prediction alone enters the detector.}
+\label{fig:model}
+\end{figure*}
+
+\subsection{What each stream can see}
+We use zero-based window indices $t=0,\dots,191$. Patch $q$ comprises $I_q=[16q,16q+16)$ for $q=0,\dots,11$. For each receiver $i$, a binary indicator $a_{it}$ exposes six patches and hides six. Its complement exposes the remaining patches. Each pair supplies exactly one hidden-side prediction per position. At deployment we repeat this construction with five fixed pairs.
+
+In the common-mask parent, every sender also has to obey its channel's mask in the current view. Consider the final receiver patch and an offset of eight samples. Its sender segment covers $[168,184)$. A sender mask can withhold either half or the entire segment even though all 16 measurements have already arrived. Such missing evidence is imposed by the training procedure. It need not reflect the measurement process.
+
+We retain the receiver mask and make the entire observed window available on every channel $j\ne i$. Writing $X_{-i}$ for those channels, a view predicts from
+\begin{equation}
+\mathcal I_i^a=(a_i\odot X_i,\ a_i,\ X_{-i}).
+\label{eq:information}
+\end{equation}
+Two inputs that agree on $\mathcal I_i^a$ give identical predictions for this receiver in this view. In particular, open access never offers a second copy of the receiver. We implement this rule by encoding each full sender once, then excluding the receiver's own column for every attention query. The shared sender encoder operates within one channel, so an excluded channel cannot return through another sender's encoding. All estimates use samples available at $T$. An interior patch can use a later visible patch in the same window. Its reconstruction is never released as a forecast at an earlier time.
+
+\subsection{A reference prediction from the receiver}
+Two sensors can both have high autocorrelation. Comparing their levels directly can assign much of the association to changes that are predictable from each series alone. We first fit a shared linear past term. For a stream with visibility $a$, let $\mathcal D=\{1,2,4,8,16,32\}$ and set unavailable or out-of-window inputs to zero. Define
+\begin{align}
+p^a_{it}&=\sum_{d\in\mathcal D}a_{i,t-d}
+           (w_d X_{i,t-d}+u_d),\label{eq:past}\\
+z^a_{it}&=a_{it}(X_{it}-p^a_{it}).\label{eq:resid}
+\end{align}
+The six coefficients $u_d$ let the intercept depend on which past samples are available. Only~\eqref{eq:past} is strictly backward looking. The residual in~\eqref{eq:resid} can still contain predictable structure. For an open sender we compute $z^1_j$ with all in-window positions visible.
+
+In parallel, a channel-wise MMA encoder $E$ projects the zero-filled patches and mixes temporal and feature information through three Mixer layers. Let $e^a_{iq}\in\mathbb R^{64}$ be the resulting embedding. The estimate available without reading any other channel is
+\begin{equation}
+\widehat X^{a,o}_{i,I_q}=p^a_{i,I_q}+H(e^a_{iq}),
+\label{eq:own}
+\end{equation}
+where $H$ maps a patch embedding to 16 values. This estimate uses more context than $p^a$. Substituting it into~\eqref{eq:resid} at visible positions would let the encoder observe the very samples whose residuals we wish to compare.
+
+\subsection{Aligning candidates and measuring their support}
+For each patch $q$, the candidate set is
+\begin{equation}
+\mathcal K_{iq}=\{(j,\ell):j\ne i,\ \ell\in\{0\}\cup\mathcal D,\ \ell\le16q\}.
+\end{equation}
+For each legal offset we extract a 16-sample vector of sender residuals. Its $k$th entry is $z^1_{j,16q+k-\ell}$, where $0\le k<16$. We disallow wraparound. Including $\ell=0$ permits concurrent measurements to explain a response. Different offsets from one sensor compete directly with offsets from other sensors.
+
+To estimate how well each candidate has tracked the receiver, we use the first 160 samples. This separates the statistics from the last two patches without presuming that the prefix is fault free. Let
+\begin{equation}
+\mathcal B_{i\ell}=\{t:\ell\le t<160,\ a_{it}=1\}.
+\end{equation}
+For $t\in\mathcal B_{i\ell}$, pair $x_t=z^1_{j,t-\ell}$ with $y_t=z^a_{it}$. In the common-mask controls the sender must also be visible at $t-\ell$. With $n$ such pairs, let $S_{xy}$ denote the centered sum of products, and define $S_{xx},S_{yy}$ analogously. If $n\ge16$ and both sums of squares exceed $10^{-6}$, compute
+\begin{align}
+\rho &= \clip\!\left(\frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}},-c,c\right),
+\quad \beta=S_{xy}/S_{xx},\nonumber\\
+s&=\clip\!\left(\sqrt{n-3}\operatorname{atanh}|\rho|-4,0,12\right),\nonumber\\
+B_{ij\ell}&=\gamma^\top(s,\rho,n/80,\tanh\beta,\rho^2)^\top .
+\label{eq:bias}
+\end{align}
+Here $c=0.99999$. If the support or variance test fails, set $B_{ij\ell}=0$. A missing estimate removes the bias while leaving a valid segment accessible. The first feature rewards association supported by many shared observations. The sign and slope distinguish relationships with similar absolute correlations. We initialize $\gamma$ at $(1,0,0,0,0)^\top$ in the parent architecture and learn it with the reader. Gradients stop at the input statistics. The coefficients and the projected values remain in the learning path. The construction supplies an attention preference, without assigning a causal direction to the estimated correlation.
+
+\subsection{A grouped read into a shared decoder}
+A brief change may occupy only part of a patch. Rather than requiring one set of attention weights to explain the whole patch, we form four groups of four consecutive coefficients. We use time coordinates in DN-Read. The matched fractional variant uses a shared basis within a patch, described in the supplement.
+
+For group $g$, let $t_{jq\ell g}$ concatenate the four coefficients and four zero imaginary entries, a 16-bit visibility vector, the normalized lag $\ell/32$ and the 64-dimensional full-sender code $e^1_{jq}$. The code summarizes context at patch $q$ while the residual samples carry the explicit offset. All 16 bits are one for legal open candidates. The same 89-dimensional interface accommodates partially visible candidates in the common-mask parent. We omit the view superscript below. For shared group embeddings $b_g^*$, affine maps produce
+\begin{align}
+Q_{iqg}&=W_Q e_{iq}+b_g^*,&
+K_{jq\ell g}&=W_K t_{jq\ell g}+b_g^*,\nonumber\\
+V_{jq\ell g}&=W_V t_{jq\ell g}. &&
+\end{align}
+Each query, key and value has dimension 16. The softmax below runs jointly over $\mathcal K_{iq}$ for each group,
+\begin{align}
+\alpha_{ijq\ell g}&=\sm_{j,\ell}\left(Q_{iqg}^{\top}K_{jq\ell g}/4+B_{ij\ell}\right),\\
+d_{iqg}&=\sum_{(j,\ell)\in\mathcal K_{iq}}\alpha_{ijq\ell g}V_{jq\ell g},\\
+r_{iq}&=W_o\,[\,\pi_{iqg}d_{iqg}\,]_{g=1}^{4},
+\quad \pi_{iq}=\sm(W_b e_{iq}).
+\label{eq:read}
+\end{align}
+Brackets indicate concatenation. The read is zero for an empty candidate set. All receivers can reuse the projected sender keys and values, while the dependence bias remains specific to each receiver.
+
+The MMA encoder normalizes its representation after each Mixer. Adding an unrestricted read can change the scale presented to the head. We use the original embedding as a magnitude reference. With $v=e+r$ and $\epsilon=10^{-4}$,
+\begin{align}
+h(e,r)&=v\sqrt{\frac{\norm{e}^2+\epsilon}{\norm{v}^2+\epsilon}},\label{eq:restore}\\
+\widehat X^a_{i,I_q}&=p^a_{i,I_q}+H(h(e^a_{iq},r^a_{iq})).
+\label{eq:joint}
+\end{align}
+At zero read, the decoder input is exactly $e$. The factor limits scale but permits rotation of the representation. When the encoder output has nearly unit norm, ordinary normalization can approximate this operation. We assign no separate novelty to the rescaling.

@@ -1,0 +1,68 @@
+\section{Evaluation on Public Streams}
+\label{sec:eval}
+
+We organize the evaluation around three questions.
+\emph{RQ1.} How does the complete detector compare with existing methods when we account for training access and score availability?
+\emph{RQ2.} How much do the read path, access to peers and restriction of parameter updates contribute?
+\emph{RQ3.} Do improvements in conditional prediction translate into better event ranking, discrimination of controlled deviations and learning from target data?
+
+\begin{table*}[!t]
+\caption{Detection on common public endpoints. Higher values indicate better ranking.}\label{tab:public}
+\centering\smalldata\setlength{\tabcolsep}{1.45pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllcrrrrrrrrrrrr@{}}
+\toprule
+&&&&\multicolumn{4}{c}{PSM}&\multicolumn{4}{c}{SWaT}&\multicolumn{4}{c}{SMD}\\
+\cmidrule(lr){5-8}\cmidrule(lr){9-12}\cmidrule(l){13-16}
+Method&Init.&Time&$n$&\heads\\
+\mytable{public}
+\bottomrule
+\end{tabular*}
+\note{ROC, V-PR and V-ROC denote ROC-AUC, VUS-PR and VUS-ROC. Public, Multi, New and Fit denote a released model, initialization from normal sources, random initialization and deterministic fitting, respectively. End uses observations available through the evaluated point. Block allows later observations up to the block boundary. The column $n$ counts training runs, released checkpoints or deterministic fits. Repeated results are means. All three source models use target normal scaling. SMD averages 28 machines equally. Bold type identifies the proposed detector. Different training budgets and information permissions preclude a single best-method designation.}
+\end{table*}
+
+\subsection{Data, permissions and comparison units}
+Our normal sources are 52-channel fault-free simulations of the Tennessee Eastman Process (TEP)~\cite{tep1993,rieth2017} and 79-channel industrial control records from HAI 21.03~\cite{hai2021,shin2021}. We select initial source checkpoints on separate normal records. Every training repetition starts from its own selected MMA backbone.
+
+We evaluate server telemetry on PSM~\cite{psm2021} and SMD~\cite{smd2019}, with 25 and 38 channels, respectively. SWaT~\cite{swatdata} supplies 31 continuous water-treatment channels. The common public intervals contain 87,133 PSM, 449,245 SWaT and 688,660 SMD endpoints. We compute each metric separately on each SMD machine and average the 28 values equally before averaging runs. As a transfer check we also use the eight-channel Skoltech Anomaly Benchmark (SKAB)~\cite{skab}. We restart at file boundaries and time gaps. We average 34 eligible segment results within their 33 files and then weight the files equally.
+
+For Table~\ref{tab:public}, the source detectors use target normal measurements for standardization. We do not update their weights on the target. Other methods can use released weights or learn directly from target normal records. We use the recorded scores from the evaluated implementations, including DADA~\cite{dada2025}, TimeRCD~\cite{lan2026timercd} and TimeRadar. A blockwise method may use data acquired after the time it scores. Common sample indices make rankings comparable on the same events but do not equalize decision latency. Supplementary Tables~S1 and S2 give the extended comparison. The domains have informed method development. Our comparisons describe these streams under fixed protocols.
+
+\subsection{Metrics and uncertainty}
+We use pointwise average precision (AP) as the primary metric. It weights precision by the gain in recall at each distinct score threshold. ROC-AUC measures pairwise ordering with half credit for ties. The volumes under the precision--recall and ROC surfaces (VUS-PR and VUS-ROC) vary the tolerance around labeled ranges~\cite{vus2022,tsbad2024}. We use the original point labels without extending a single detection across an event. To examine a low false-positive region, we report the empirical true-positive rate at 5\% false positives (TPR$_5$). This comparison uses evaluation labels to locate a point on the ROC curve.
+
+A different question is how a fixed threshold transfers. Each detector scores the same 510 normal source windows and uses its own 486th ordered score. An alarm requires strict exceedance. We report the realized false-positive rate (FPR) and true-positive rate (TPR) on the target under this rule.
+
+Matched models share records, initialization of common parameters and training plans within each repetition. We report paired differences before rounding and sample standard deviations across three repetitions. For contrasts with event data, 2,000 paired draws reweight entire events and blocks of normal time. These intervals condition on the fitted models and the observed devices. The event draws and the training repetitions describe distinct sources of variation.
+
+\subsection{RQ1. Where does the complete detector rank?}
+DN-Read has its clearest advantage over the released models on SMD. It reaches 0.4911 AP, compared with 0.4450 for TimeRadar. Its VUS-PR also rises from 0.4674 for TimeRadar to 0.5423. On PSM the two detectors have nearly identical AP, while TimeRadar ranks positive points higher on average by ROC-AUC. On SWaT the released detector leads on both point measures. DN-Read has higher values of both range measures on all three streams. This comparison concerns the ranking of neighborhoods around labeled ranges. Earlier detection at a deployable threshold would require separate evidence.
+
+\begin{table}[!t]
+\caption{CATCH and DN-Read on shared block coverage}\label{tab:catch}
+\centering\smalldata
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Data&Method&\four\\\midrule
+\mytable{common}
+\bottomrule
+\end{tabular*}
+\note{Three runs each. CATCH uses target normal training and block context. This panel removes 1,344 endpoints from the end of SWaT. PSM and all 28 SMD machines retain their public coverage.}
+\end{table}
+
+Several strong alternatives use additional target information. On PSM, PCA fitted on target normal measurements reaches 0.5347 AP. LEFT reaches 0.5774 AP with normal training and retrospective blocks. It also leads DN-Read on SMD AP by 0.0082. Table~\ref{tab:catch} preserves the native block coverage of CATCH. On SMD, CATCH has higher ROC-AUC and VUS-ROC while DN-Read has higher AP and VUS-PR. These results suggest that the ranking of a small number of high-scoring points deserves attention even when the average positive--negative ordering is favorable.
+
+\begin{table}[!t]
+\caption{DN-Read at two types of operating point}\label{tab:operating}
+\centering\smalldata
+\begin{tabular*}{.96\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+&Target ROC&\multicolumn{2}{c}{Source threshold}\\
+\cmidrule(lr){2-2}\cmidrule(l){3-4}
+Stream&TPR$_5$&FPR&TPR\\\midrule
+\mytable{alarm}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Ranking and alarm transfer}
+Table~\ref{tab:operating} shows why source calibration matters. The empirical low-FPR comparison gives a TPR of about 0.66 on SWaT. With the source threshold, recall exceeds 0.84 but more than half the normal points raise alarms. On SKAB essentially every point exceeds the threshold. The detector still orders some faults above normal observations, with AP of 0.6268 against 0.6749 for source-trained MMA. Its source cutoff is unusable on this domain. Standardization by target normal moments leaves substantial differences in the distribution of reconstruction errors.

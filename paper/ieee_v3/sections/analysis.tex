@@ -1,0 +1,100 @@
+\section{What the Reader Contributes}
+\label{sec:analysis}
+
+\begin{figure*}[!t]
+\centering\fig[.98\textwidth]{effects}
+\caption{Four matched AP contrasts in percentage points. Positive values favor the first model named below each panel. Orange circles, triangles and squares show the three training repetitions. Teal dots show their means. Lines show the available 95\% paired event and normal-block intervals. The path comparison has training repetitions only. The SKAB segments are too sparse for within-segment reweighting. Horizontal scales differ. The contrasts have different controls and cannot be added.}
+\label{fig:effects}
+\end{figure*}
+\begin{table}[!t]
+\caption{Public AP and matched effects}\label{tab:design}
+\centering\smalldata
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Model&PSM&SWaT&SMD&SKAB\\\midrule
+\mytable{design}
+\midrule
+\multicolumn{5}{l}{\itshape Paired differences in Fig.~\ref{fig:effects}}\\
+\mytable{comparison}
+\bottomrule
+\end{tabular*}
+\note{Three runs per row. Open uses unchanged Time-G weights with all nonself senders visible. The lower block gives AP differences in units of AP. All calculations precede rounding.}
+\end{table}
+
+\subsection{RQ2. Which changes improve detection?}
+\subsubsection{Learning a cross-channel path}
+The largest gain on PSM appears before we change the information protocol. In Table~\ref{tab:design}, Own-G has its own trained past predictor, MMA encoder and reconstruction head. Time-G adds the entire time-domain reader. The two models share the normal-source budget and Gaussian ranking rule. The reader improves AP in all three runs on PSM, SMD and SKAB. Its mean advantage ranges from 1.59 percentage points on SMD to 5.74 on PSM. On SWaT the gain is 0.16 points and one repetition reverses sign.
+
+The contribution in this comparison includes the set of offsets, the use of visible residuals and their attention bias. A separate representation contrast changes the basis of the reader. FrFT-G falls below Time-G in all three PSM runs. Its mean AP advantage on SMD is 0.00113 and occurs in only one run. We retain time coordinates for the remaining experiments. The comparison applies to the shared parent protocol and leaves open whether other choices of basis could help a different reader.
+
+\subsubsection{Making all arrived peers available}
+We next change only access to the sender stream. Relative to Time-G, Open gains 0.00437 AP on SWaT and 0.00294 on SMD, but loses 0.01725 on PSM and 0.02766 on SKAB. The receiver inputs and learned weights remain identical. A previously hidden segment can now enter attention or change the estimated historical association. Even if the old candidates remain accessible, an additional candidate can redistribute weight away from them. More complete information therefore changes a predictor trained under missing context. Its consequences depend on the stream.
+
+\subsubsection{Restricting continued learning}
+After opening the peers, full-network denoising recovers part of the PSM loss. DN-Read recovers more, reaching 0.49498 AP against 0.48290 for DN-All. In every run it also surpasses DN-All on SWaT and SMD. The mean advantage is much smaller on SWaT. The reweighting intervals in Fig.~\ref{fig:effects} cross zero for all three domains, even though the signs agree across training repetitions. Consistent directions on the recorded events can coexist with uncertainty about how much those particular events matter.
+
+Compared with the original Time-G parent, DN-Read gains 0.00642, 0.00149 and 0.00353 AP on PSM, SWaT and SMD, respectively. All four mean ranking metrics improve on these streams, although AP improves in only two of the three runs per stream. This contrast includes the change in access and the entire continuation.
+
+SKAB shows the reverse pattern. Full-network learning recovers about one point of AP after opening access. Restricting the update loses 1.40 points relative to that continuation and leaves DN-Read 3.15 points below Time-G. Fixing an effective receiver can protect an existing reference. It can also preclude adjustments to a receiver representation that transfers poorly. This experiment measures the whole update policy, including the fixed scoring embedding.
+
+\subsubsection{Changing only the auxiliary input}
+With the same update restriction, DN-Read improves on Clean-Read in each PSM and SWaT repetition. Both mean gains are below 0.35 AP points. On SWaT, VUS-PR and VUS-ROC decrease in all three runs. On SMD, 18 of 28 machines gain AP after averaging across runs. The median difference is $+0.00092$, but the three machines with the largest losses give up 0.03373, 0.03256 and 0.02908 AP. The macro change is negative. Clean-Read also leads on SKAB in every run. We retain DN-Read for its joint performance on ranking and controlled timing. The auxiliary input has a narrower empirical contribution than the read path or the update restriction.
+
+\begin{figure*}[!t]
+\centering\fig[.97\textwidth]{events}
+\caption{Public events under clean and perturbed continuation. Each trace is the percentile rank, expressed as a fraction, against the corresponding score on normal points in the same evaluation record. Shading indicates the labeled interval. Each column uses a common time axis. For display we average ranks over runs and consecutive bins of 60, 9 and 5 points, respectively. The blue and dashed curves use only absolute residuals. The orange curve is the deployed score. Event contributions use the original unbinned scores.}
+\label{fig:events}
+\end{figure*}
+\begin{table}[!t]
+\caption{Recovery of perturbed normal trajectories}\label{tab:recovery}
+\centering\smalldata
+\begin{tabular*}{.96\columnwidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Source&Receivers&Clean-Read&DN-Read\\\midrule
+\mytable{holdout}
+\bottomrule
+\end{tabular*}
+\note{Last-patch MSE on the same held-out perturbations, averaged over five mask pairs and three repetitions. Each source provides 256 window pairs. Lower is better.}
+\end{table}
+
+\subsection{RQ3. Whose prediction improves?}
+The strongest denoising effect appears on the edited channel itself (Table~\ref{tab:recovery}). Its prediction error falls by about 74\% on TEP and 42\% on HAI. Error on the remaining receivers rises slightly on both sources. On entirely clean windows, overall MSE increases by 0.00159 on TEP and 0.00088 on HAI. Thus the average on perturbed windows conceals two different behaviors. The reader learns to recover the edited trajectory, while the test provides little evidence that it protects other receivers from an unreliable peer.
+
+
+
+\subsection{Where a correction changes event ranks}
+We compute a diagnostic residual by averaging the five endpoint predictions, taking the absolute error and then averaging across channels. We compute it with and without the read at the same weights. In contrast, the deployed score in~\eqref{eq:score} takes the absolute value inside the average and includes patch discrepancy. The difference between the diagnostic and deployed rankings therefore includes both the order of aggregation and the cosine term.
+
+On PSM, the own residual AP is 0.43862 under both continuations. The increase from own to joint is 0.04681 after clean training and 0.05016 after denoising. On SMD, the analogous increase shrinks from 0.03615 to 0.03251. On SKAB, reading peers decreases residual AP by 0.02470 for DN-Read. The reference stays fixed, yet the effect of the learned correction changes sign across domains.
+
+Figure~\ref{fig:events} examines how those differences appear within events. We show the longest PSM query event, the largest negative SMD query contribution to the denoising AP difference, and the largest negative SKAB contribution. We plot their ranks on the public intervals, using the same points for both detectors. For an exact AP decomposition, we sum precision at the score of each positive point in an event and divide by the record's total number of positives. The score thresholds and precision values come from the complete evaluation interval.
+
+The PSM event contains 4,852 positive points. Its contribution increases by 0.00278 on the public interval. On the shorter query it increases by 0.00378, nearly the full mean AP gain of 0.00379, although only 18 of 50 events rise in normal-relative rank. On machine 3-3 the public event loses 0.01236 in mean rank. On SKAB the highlighted event loses 0.02963. The reader can lower an event's residual relative to the unchanged own reference. The label identifies the event, but it does not identify a faulty channel or establish the physical cause of the change.
+
+\begin{figure*}[!t]
+\centering\fig[.94\textwidth]{timing}
+\caption{Testing relative timing. (a) Pulse templates added to the sender (blue) and receiver (green), illustrated at lag eight. E and L denote early and late pulses on each channel. The two classes contain identical marginal pulse sets. (b) Each detector is evaluated on the same backgrounds, first at the known receiver and then with the deployed system score. The dotted line marks chance ordering.}
+\label{fig:timing}
+\end{figure*}
+\begin{table*}[!t]
+\caption{Controlled detection with real-source weights. All entries are ROC-AUC.}\label{tab:dynamic}
+\centering\smalldata
+\begin{tabular*}{.94\textwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Balanced timing}&\multicolumn{2}{c}{Fixed sender, system}&\multicolumn{2}{c}{Fixed receiver, system}&\multicolumn{2}{c}{Eight-point shift}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Model&Local&System&EL vs. EE&LE vs. LL&EL vs. LL&LE vs. EE&Local&System\\\midrule
+\mytable{mechanism}
+\bottomrule
+\end{tabular*}
+\note{Local uses the edited receiver identity. System uses all eight channels. The first cell named in each comparison is the positive class. The balanced test pools the two displaced cells against the two coordinated cells within each condition. The weak shift is $\pm0.35\sigma$ for eight samples with equal weight on both signs.}
+\end{table*}
+
+\subsection{Discriminating a displaced response}
+A real event provides no ground truth for how a particular response should have moved. We therefore use a separate test in which a pair of channels follows a known relation. Four independent standard Gaussian drivers each generate a receiver $y_t=0.8x_{t-\ell}+\epsilon_t$ with independent Gaussian noise of standard deviation $\sigma$. We use lags 4, 8 and 16 and noise levels 0.04 and 0.4. We permute the channels, keep the last 192 of 384 samples and apply the same real-source detectors without fitting on these backgrounds.
+
+We add a pulse to a driver and a delayed, scaled version to its receiver. Moving either pulse three samples later produces four cells (Fig.~\ref{fig:timing}). In EE and LL the original delay is intact. In EL the receiver is late relative to the sender. In LE it is early. Each pulse version occurs equally often in each class. A detector that uses only a single channel's waveform has no marginal class cue in the balanced comparison. Individual directional contrasts hold just one waveform fixed and can contain marginal cues.
+
+Table~\ref{tab:dynamic} shows that opening peer access at fixed weights raises balanced system AUC from 0.5506 to 0.6066. With the sender fixed, the harder LE direction rises from 0.4670 to 0.5406. Further read training reaches 0.5672 in this direction and 0.6792 in EL. The largest increment in the balanced comparison comes from access. Denoising adds 0.00384 relative to clean continuation. The paired background interval is $[0.00263,0.00527]$, yet one training run contributes most of this gain. Full-network continuation achieves the highest timing AUC of the five models despite lower AP than DN-Read on the three principal public streams. Controlled discrimination and field ranking favor different updates.
+
+When we reveal the receiver identity for analysis, DN-Read reaches 0.8500 AUC. Averaging over all channels leaves 0.6231. The distinction is smaller for an eight-sample shift of $\pm0.35\sigma$ because the local score is already close to chance. Its AUC is 0.5081 and the system score reaches 0.5020. Pooling cannot fully explain this failure. The timing result concerns relative displacement under the stated generator. It does not establish that the largest attention weight recovers the generating lag.
