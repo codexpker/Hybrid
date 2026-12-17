@@ -1,5 +1,7 @@
 # Hybrid TSAD 独立研究工程
 
+[Clean-Read 源侧取舍](docs/experiments/lag_masked/range_restoration/innovation_read/clean_read_ablation/METHOD_DECISION.md) · [完整报告](docs/experiments/lag_masked/range_restoration/innovation_read/clean_read_ablation/report.html) · [外部比较](docs/experiments/lag_masked/range_restoration/innovation_read/clean_read_ablation/BENCHMARK.md) · [英文草案](docs/experiments/lag_masked/range_restoration/innovation_read/clean_read_ablation/PAPER_UPDATE.md) · [复现](docs/experiments/lag_masked/range_restoration/innovation_read/clean_read_ablation/REPRODUCTION.md)
+
 [DN-Read 已标注正常目标参照](docs/experiments/lag_masked/range_restoration/innovation_read/dn_read_normal_reference/README.md) · [完整报告](docs/experiments/lag_masked/range_restoration/innovation_read/dn_read_normal_reference/report.html) · [复现与独立推理](docs/experiments/lag_masked/range_restoration/innovation_read/dn_read_normal_reference/REPRODUCTION.md)
 
 [DN-Read 混合目标学习](docs/experiments/lag_masked/range_restoration/innovation_read/dn_read_adapt/README.md) · [完整报告](docs/experiments/lag_masked/range_restoration/innovation_read/dn_read_adapt/report.html) · [复现与独立推理](docs/experiments/lag_masked/range_restoration/innovation_read/dn_read_adapt/REPRODUCTION.md)

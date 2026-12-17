@@ -1,5 +1,7 @@
 # 先预测自身，再读取其他变量
 
+[Clean-Read 源侧取舍](clean_read_ablation/METHOD_DECISION.md) · [完整报告](clean_read_ablation/report.html) · [外部比较](clean_read_ablation/BENCHMARK.md) · [英文草案](clean_read_ablation/PAPER_UPDATE.md) · [复现](clean_read_ablation/REPRODUCTION.md)
+
 [DN-Read 已标注正常目标参照](dn_read_normal_reference/README.md) · [完整报告](dn_read_normal_reference/report.html) · [复现与独立推理](dn_read_normal_reference/REPRODUCTION.md)
 
 [DN-Read 混合目标学习](dn_read_adapt/README.md) · [完整报告](dn_read_adapt/report.html) · [复现与独立推理](dn_read_adapt/REPRODUCTION.md)

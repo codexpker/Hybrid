@@ -131,22 +131,25 @@ def lineage(root):
     )
 
 
-def public(root):
+def public(root, *, arms=ARMS, pairs=PAIRS, archived=("G-M0",)):
+    n = len(arms) * len(SEEDS)
+    comparisons = 6 * len(pairs)
+
     def f(x):
         return read(root, x)
 
     scores = f("scores")
-    assert scores.model.nunique() == 9 and len(scores) == 72 * 12 + 29 * 3
-    assert scores.source.eq("archived").equals(scores.arm.eq("G-M0"))
+    assert scores.model.nunique() == n - 3 and len(scores) == 72 * n + 29 * 3
+    assert scores.source.eq("archived").equals(scores.arm.isin(archived))
     for r in f("reload").itertuples():
         assert set(scores[(scores.seed == r.seed) & (scores.arm == r.arm)].model) == {
             r.checkpoint
         }
     cuts = f("normal").set_index(["arm", "seed"])
-    assert len(cuts) == 12 and cuts.n.eq(510).all()
+    assert len(cuts) == n and cuts.n.eq(510).all()
     m = f("metrics")
     check(m.cut, cuts.loc[pd.MultiIndex.from_frame(m[["arm", "seed"]]), "threshold"])
-    assert len(m) == 93 * 12 and not m.duplicated(RECORD + ["arm", "seed"]).any()
+    assert len(m) == 93 * n and not m.duplicated(RECORD + ["arm", "seed"]).any()
     assert m.groupby(RECORD)[["lo", "hi", "n", "positives"]].nunique().eq(1).all().all()
     ref = f("references").query("arm=='Generic'").assign(arm="G-M0")
     checked(
@@ -160,11 +163,11 @@ def public(root):
     assert np.isfinite(m[cols]).all().all()
     check(m.own_AP + m.read_AP, m.joint_AP)
     extra = m.dropna(subset=["direct_AP"])
-    assert len(extra) == 93 * 9 + 29 * 3
+    assert len(extra) == 93 * (n - 3) + 29 * 3
     check(extra.joint_AP + extra.order_gap + extra.cosine_gap, extra.AP)
     files = m.groupby(FILE + ["seed", "arm"], as_index=False)[cols].mean()
     seeds = files.groupby(PANEL + ["arm", "seed"], as_index=False)[cols].mean()
-    diff = paired(files, FILE + ["seed"], cols, PAIRS)
+    diff = paired(files, FILE + ["seed"], cols, pairs)
     effects = diff.groupby(PANEL + ["seed", "comparison"], as_index=False)[cols].mean()
     summary = summarize(effects, PANEL + ["comparison"], cols, True)
     pair_ap = summary.merge(
@@ -174,16 +177,16 @@ def public(root):
         on=PANEL + ["comparison"],
         validate="one_to_one",
     )
-    assert len(pair_ap) == 30
+    assert len(pair_ap) == comparisons
     check(pair_ap.AP_x, pair_ap.AP_y)
     per = rank_counts(
-        events(f("events_seed"), f("rank_parts"), PAIRS, archived_mae="G-M0"), m
+        events(f("events_seed"), f("rank_parts"), pairs, archived_mae="G-M0"), m
     )
     es, cases = event_summary(per)
     merged = summary.merge(
         es.query("duration=='all'"), on=PANEL + ["comparison"], validate="one_to_one"
     )
-    assert len(merged) == 30
+    assert len(merged) == comparisons
     check(merged.AP, merged.macro_AP_change)
     check(merged.read_AP, merged.macro_read_change)
     files2 = diff[diff.domain.isin(["SMD", "SKAB"])]
@@ -222,7 +225,7 @@ def public(root):
         device_summary=file_spread(units, M),
         device_spread_seed=file_spread(files2, M, True),
         cost=costs.assign(speed=costs.windows / costs.seconds),
-        **aggregate_risks(f("levels"), PAIRS),
+        **aggregate_risks(f("levels"), pairs),
     )
     for name, table in tables.items():
         write(root, name, table)
