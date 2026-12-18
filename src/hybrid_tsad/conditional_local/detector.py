@@ -123,7 +123,7 @@ class Detector(nn.Module):
         self.own.eval()
         return self
 
-    def graph(self, x, v):
+    def graph(self, x, v, *, return_pairs=False):
         B, C, _ = x.shape
         _, h = self.context(x, v, 32)
         stats, ok, err = statistics(x, v, self.arm == "time")
@@ -148,7 +148,8 @@ class Detector(nn.Module):
         weights = (
             weights.masked_fill(null[..., None, None], 0).softmax(2) * legal[..., None]
         )
-        return weights, legal.float().mean(-1), (weights.mean(-1) * err).sum(-1)
+        graph = weights, legal.float().mean(-1), (weights.mean(-1) * err).sum(-1)
+        return (*graph, stats, legal) if return_pairs else graph
 
     def spectral(self, z, v, n, f, pool):
         vis = v.float().mean(-1, True).expand_as(z[..., 0])

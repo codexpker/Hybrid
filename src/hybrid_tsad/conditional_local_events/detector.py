@@ -27,7 +27,9 @@ class Detector(Base):
         self.compare[0] = nn.Linear(self.compare[0].in_features + 135, 64)
         self.compare[-1] = nn.Linear(64, 60)
 
-    def scale(self, x, v, A, support, difficulty, n, raw, mean, scale):
+        self.response = None
+
+    def scale(self, x, v, A, support, difficulty, n, raw, mean, scale, ref=None):
         own, h = self.own(x, v, n)
         q = shifted(x, 192, n)
         valid = shifted(v, 192, n)
@@ -88,9 +90,13 @@ class Detector(Base):
             -1,
         )
         fixed = fixed_features(raw, v, mean, scale, a, b)
-        e = self.compare(
-            torch.cat([t[:, :, 0], both, spectral.flatten(-2), aux, fixed], -1)
-        )
+        inputs = torch.cat([t[:, :, 0], both, spectral.flatten(-2), aux, fixed], -1)
+        if ref is None:
+            e = self.compare(inputs)
+        else:
+            e = self.compare[0](inputs) + self.response(ref, n)
+            for i in range(1, len(self.compare)):
+                e = self.compare[i](e)
         e = torch.cat(
             [
                 e,
@@ -104,12 +110,22 @@ class Detector(Base):
         return e, mu, freq
 
     def forward(self, x, observed):
+        return self._run(x, observed)
+
+    def _run(self, x, observed, *, alternate=None, diagnostic=False):
         raw = x
         x, v, scale = normalize(raw, observed)
         raw = raw.masked_fill(~v, 0)
         mean = raw[..., :160].sum(-1, True) / v[..., :160].sum(-1, True).clamp_min(1)
-        A, s, d = self.graph(x, v)
-        rows = [self.scale(x, v, A, s, d, n, raw, mean, scale) for n in SCALES]
+        ref = None
+        if self.response is None:
+            A, s, d = self.graph(x, v)
+        else:
+            from ..conditional_response.features import reference
+
+            A, s, d, stats, legal = self.graph(x, v, return_pairs=True)
+            ref = reference(raw, v, stats, legal, alternate)
+        rows = [self.scale(x, v, A, s, d, n, raw, mean, scale, ref) for n in SCALES]
         e = torch.stack([r[0] for r in rows], 2)
         logits = (
             torch.einsum(
@@ -122,7 +138,7 @@ class Detector(Base):
         cls = logits.logsumexp(-1) - math.log(8)
         local = cls[..., 1] - cls[..., 0]
         system = local.flatten(1).logsumexp(1) - math.log(local.size(1) * 4) + self.bias
-        return dict(
+        result = dict(
             local=local,
             system=system,
             e=e,
@@ -132,3 +148,6 @@ class Detector(Base):
             v=v,
             scale=scale,
         )
+        if diagnostic:
+            return result, ref
+        return result

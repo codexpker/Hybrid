@@ -69,15 +69,16 @@ def mechanisms(net, lane):
 
 
 @torch.no_grad()
-def run(lane):
+def run(lane, *, folder=FOLDER, loader=load, include_mechanisms=True):
     assert lane in range(4)
-    dest = FOLDER / f"lane{lane}"
+    dest = folder / f"lane{lane}"
     dest.mkdir(exist_ok=True)
     assert not (dest / "done.json").exists()
     start = time.monotonic()
-    net = load()
-    mechanisms(net, lane)
-    print("mechanisms complete", time.monotonic() - start)
+    net = loader()
+    if include_mechanisms:
+        mechanisms(net, lane)
+        print("mechanisms complete", time.monotonic() - start)
     prev = None
     rows = []
     for task, get, panels, identity in entries("Z"):
@@ -101,7 +102,7 @@ def run(lane):
     write(
         dest / "done.json",
         dict(
-            model=digest(FOLDER / "Z.pt"),
+            model=digest(folder / "Z.pt"),
             records=rows,
             seconds=time.monotonic() - start,
             peak_bytes=torch.cuda.max_memory_allocated(),
@@ -109,33 +110,35 @@ def run(lane):
     )
 
 
-def merge():
-    meta = json.loads((FOLDER / "Z.json").read_text())
-    assert meta["sha"] == digest(FOLDER / "Z.pt")
+def merge(*, folder=FOLDER, include_mechanisms=True):
+    meta = json.loads((folder / "Z.json").read_text())
+    assert meta["sha"] == digest(folder / "Z.pt")
     parts = []
     for lane in range(4):
-        doc = json.loads((FOLDER / f"lane{lane}/done.json").read_text())
+        doc = json.loads((folder / f"lane{lane}/done.json").read_text())
         assert doc["model"] == meta["sha"]
         parts.append({r["task"]: r for r in doc["records"]})
-    dest = FOLDER / "Z"
+    dest = folder / "Z"
     dest.mkdir(exist_ok=True)
     for task, _, panels, identity in entries("Z"):
         chunks = []
         for lane, records in enumerate(parts):
-            p = FOLDER / f"lane{lane}" / (task + ".npy")
+            p = folder / f"lane{lane}" / (task + ".npy")
             r = records[task]
             assert (r["start"], r["end"]) == bounds(*panels["public"], lane)
             assert digest(p) == r["sha"] and r["identity"] == identity
             chunks.append(np.load(p))
         np.save(dest / (task + ".npy"), np.concatenate(chunks))
-    c = pd.concat([pd.read_csv(FOLDER / f"mech{i}.csv") for i in range(4)])
+    if not include_mechanisms:
+        return
+    c = pd.concat([pd.read_csv(folder / f"mech{i}.csv") for i in range(4)])
     assert (
         len(c) == 216
         and not c.duplicated(
             ["kind", "bank", "lag", "sigma", "level", "direction"]
         ).any()
     )
-    c.to_csv(FOLDER / "mechanisms.csv", index=False)
+    c.to_csv(folder / "mechanisms.csv", index=False)
 
 
 if __name__ == "__main__":
