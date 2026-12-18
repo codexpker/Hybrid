@@ -1,0 +1,136 @@
+{
+  "real": false,
+  "keep": false,
+  "cost": false,
+  "advance": false,
+  "conditions": [
+    {
+      "group": "real",
+      "metric": "SMD",
+      "value": 0.06598477940539199,
+      "threshold": 0.0,
+      "comparison": ">",
+      "passed": true
+    },
+    {
+      "group": "real",
+      "metric": "SMD_wins",
+      "value": 23.0,
+      "threshold": 15.0,
+      "comparison": ">=",
+      "passed": true
+    },
+    {
+      "group": "real",
+      "metric": "SKAB",
+      "value": -0.02088067922569592,
+      "threshold": 0.0,
+      "comparison": ">",
+      "passed": false
+    },
+    {
+      "group": "real",
+      "metric": "SKAB_wins",
+      "value": 15.0,
+      "threshold": 17.0,
+      "comparison": ">=",
+      "passed": false
+    },
+    {
+      "group": "real",
+      "metric": "focus",
+      "value": 0.022552050089848008,
+      "threshold": 0.005,
+      "comparison": ">=",
+      "passed": true
+    },
+    {
+      "group": "real",
+      "metric": "without37",
+      "value": 0.061924969649218696,
+      "threshold": 0.0,
+      "comparison": ">",
+      "passed": true
+    },
+    {
+      "group": "keep",
+      "metric": "PSM",
+      "value": 0.05687051727136394,
+      "threshold": -0.005,
+      "comparison": ">=",
+      "passed": true
+    },
+    {
+      "group": "keep",
+      "metric": "SWAT",
+      "value": -0.12973912869083104,
+      "threshold": -0.005,
+      "comparison": ">=",
+      "passed": false
+    },
+    {
+      "group": "keep",
+      "metric": "AP_without",
+      "value": 0.056506971086347,
+      "threshold": -0.005,
+      "comparison": ">=",
+      "passed": true
+    },
+    {
+      "group": "keep",
+      "metric": "sustained",
+      "value": -0.021826109560224904,
+      "threshold": -0.02,
+      "comparison": ">=",
+      "passed": false
+    },
+    {
+      "group": "keep",
+      "metric": "other_onsets",
+      "value": 0.14256613976685095,
+      "threshold": -0.02,
+      "comparison": ">=",
+      "passed": true
+    },
+    {
+      "group": "keep",
+      "metric": "timing",
+      "value": 0.942390347704475,
+      "threshold": 0.93,
+      "comparison": ">=",
+      "passed": true
+    },
+    {
+      "group": "keep",
+      "metric": "hEL",
+      "value": 0.877405237268518,
+      "threshold": 0.88,
+      "comparison": ">=",
+      "passed": false
+    },
+    {
+      "group": "keep",
+      "metric": "hLE",
+      "value": 0.990541811342593,
+      "threshold": 0.88,
+      "comparison": ">=",
+      "passed": true
+    },
+    {
+      "group": "cost",
+      "metric": "AR16.ResMS",
+      "value": -0.0004413428559290056,
+      "threshold": 0.0,
+      "comparison": ">",
+      "passed": false
+    },
+    {
+      "group": "cost",
+      "metric": "T0.Res4",
+      "value": 0.0006103642629509687,
+      "threshold": 0.0,
+      "comparison": ">",
+      "passed": true
+    }
+  ]
+}

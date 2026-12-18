@@ -1,0 +1,77 @@
+{
+  "seconds": 32.519338618032634,
+  "records": [
+    {
+      "model": "R16.ResMS",
+      "domain": "TEP",
+      "channels": 52,
+      "batch": 1,
+      "error": 0.0,
+      "ms_per_window": 7.611512375660823,
+      "peak_bytes": 54823424
+    },
+    {
+      "model": "R16.ResMS",
+      "domain": "TEP",
+      "channels": 52,
+      "batch": 16,
+      "error": 0.0,
+      "ms_per_window": 4.369277727505505,
+      "peak_bytes": 63942144
+    },
+    {
+      "model": "R16.ResMS",
+      "domain": "HAI",
+      "channels": 79,
+      "batch": 1,
+      "error": 0.0,
+      "ms_per_window": 10.69923149952956,
+      "peak_bytes": 71883776
+    },
+    {
+      "model": "R16.ResMS",
+      "domain": "HAI",
+      "channels": 79,
+      "batch": 16,
+      "error": 0.0,
+      "ms_per_window": 6.136846339813928,
+      "peak_bytes": 81313280
+    },
+    {
+      "model": "AR16.Res16",
+      "domain": "TEP",
+      "channels": 52,
+      "batch": 1,
+      "error": 0.0,
+      "ms_per_window": 8.476852155581582,
+      "peak_bytes": 88952320
+    },
+    {
+      "model": "AR16.Res16",
+      "domain": "TEP",
+      "channels": 52,
+      "batch": 16,
+      "error": 0.0,
+      "ms_per_window": 5.135233948294626,
+      "peak_bytes": 98071040
+    },
+    {
+      "model": "AR16.Res16",
+      "domain": "HAI",
+      "channels": 79,
+      "batch": 1,
+      "error": 0.0,
+      "ms_per_window": 11.91930007917108,
+      "peak_bytes": 106088960
+    },
+    {
+      "model": "AR16.Res16",
+      "domain": "HAI",
+      "channels": 79,
+      "batch": 16,
+      "error": 0.0,
+      "ms_per_window": 7.283417248004298,
+      "peak_bytes": 115518464
+    }
+  ]
+}

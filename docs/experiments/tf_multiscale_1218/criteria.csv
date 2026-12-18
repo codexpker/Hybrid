@@ -1,0 +1,17 @@
+group,metric,value,threshold,comparison,passed
+real,SMD,0.065984779405392,0,>,True
+real,SMD_wins,23,15,>=,True
+real,SKAB,-0.0208806792256959,0,>,False
+real,SKAB_wins,15,17,>=,False
+real,focus,0.022552050089848,0.005,>=,True
+real,without37,0.0619249696492187,0,>,True
+keep,PSM,0.0568705172713639,-0.005,>=,True
+keep,SWAT,-0.129739128690831,-0.005,>=,False
+keep,AP_without,0.056506971086347,-0.005,>=,True
+keep,sustained,-0.0218261095602249,-0.02,>=,False
+keep,other_onsets,0.142566139766851,-0.02,>=,True
+keep,timing,0.942390347704475,0.93,>=,True
+keep,hEL,0.877405237268518,0.88,>=,False
+keep,hLE,0.990541811342593,0.88,>=,True
+cost,AR16.ResMS,-0.000441342855929006,0,>,False
+cost,T0.Res4,0.000610364262950969,0,>,True

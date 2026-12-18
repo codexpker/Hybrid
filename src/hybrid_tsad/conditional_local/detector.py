@@ -123,19 +123,23 @@ class Detector(nn.Module):
         self.own.eval()
         return self
 
-    def graph(self, x, v, *, return_pairs=False):
+    def graph(self, x, v, *, return_pairs=False, reader=None, prepared=None):
         B, C, _ = x.shape
-        _, h = self.context(x, v, 32)
-        stats, ok, err = statistics(x, v, self.arm == "time")
+        if prepared is None:
+            _, h = self.context(x, v, 32)
+            stats, ok, err = statistics(x, v, self.arm == "time")
+        else:
+            h, stats, ok, err = prepared
+        read = self if reader is None else reader
         # Factor the first affine layer to avoid expanding both D64 histories.
-        layer = self.edge[0]
+        layer = read.edge[0]
         wr, ws, wl, wb, wt = layer.weight.split([64, 64, 8, 8, 6], 1)
         r = F.linear(h, wr)[:, :, None, None, :]
-        s = F.linear(h, ws)[:, :, None, :] + F.linear(self.lag.weight, wl)
+        s = F.linear(h, ws)[:, :, None, :] + F.linear(read.lag.weight, wl)
         hidden = (
-            r + s.flatten(1, 2)[:, None, :, None, :] + F.linear(self.band.weight, wb)
+            r + s.flatten(1, 2)[:, None, :, None, :] + F.linear(read.band.weight, wb)
         )
-        score = self.edge[2](F.gelu(hidden + F.linear(stats, wt, layer.bias))).squeeze(
+        score = read.edge[2](F.gelu(hidden + F.linear(stats, wt, layer.bias))).squeeze(
             -1
         )
         legal = ok & ~torch.eye(C, device=x.device, dtype=torch.bool).repeat_interleave(

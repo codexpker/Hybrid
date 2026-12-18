@@ -1,0 +1,180 @@
+{
+  "key": "AR16",
+  "config": "f8499f95ef7c48db04615c1c52fa2448f9e28513d968785ca9411bf17ff7511e",
+  "sha": "d8fdd1e226acf56014eb70b388e6b35dbdeda910e2612ac89c08a1613210ffbc",
+  "audit": {
+    "0": {
+      "frozen": "66a2e94ec1dbf3a4808ec19297767326d13ebe352982ffbd151041909ce55b1f",
+      "allowed": {
+        "readers.AR16.edge.0.weight": [
+          64,
+          150
+        ],
+        "readers.AR16.edge.0.bias": [
+          64
+        ],
+        "readers.AR16.edge.2.weight": [
+          1,
+          64
+        ],
+        "readers.AR16.edge.2.bias": [
+          1
+        ],
+        "readers.AR16.lag.weight": [
+          7,
+          8
+        ],
+        "readers.AR16.band.weight": [
+          4,
+          8
+        ],
+        "readers.AR16.value.weight": [
+          64,
+          128
+        ],
+        "readers.AR16.value.bias": [
+          64
+        ]
+      },
+      "loss": [
+        0.8836072683334351
+      ],
+      "gradient": [
+        0.1476791799068451
+      ],
+      "update": 0.0
+    },
+    "1": {
+      "frozen": "66a2e94ec1dbf3a4808ec19297767326d13ebe352982ffbd151041909ce55b1f",
+      "allowed": {
+        "readers.AR16.edge.0.weight": [
+          64,
+          150
+        ],
+        "readers.AR16.edge.0.bias": [
+          64
+        ],
+        "readers.AR16.edge.2.weight": [
+          1,
+          64
+        ],
+        "readers.AR16.edge.2.bias": [
+          1
+        ],
+        "readers.AR16.lag.weight": [
+          7,
+          8
+        ],
+        "readers.AR16.band.weight": [
+          4,
+          8
+        ],
+        "readers.AR16.value.weight": [
+          64,
+          128
+        ],
+        "readers.AR16.value.bias": [
+          64
+        ]
+      },
+      "loss": [
+        0.8828628063201904
+      ],
+      "gradient": [
+        0.13899946212768555
+      ],
+      "update": 0.012970561161637306
+    },
+    "1000": {
+      "frozen": "66a2e94ec1dbf3a4808ec19297767326d13ebe352982ffbd151041909ce55b1f",
+      "allowed": {
+        "readers.AR16.edge.0.weight": [
+          64,
+          150
+        ],
+        "readers.AR16.edge.0.bias": [
+          64
+        ],
+        "readers.AR16.edge.2.weight": [
+          1,
+          64
+        ],
+        "readers.AR16.edge.2.bias": [
+          1
+        ],
+        "readers.AR16.lag.weight": [
+          7,
+          8
+        ],
+        "readers.AR16.band.weight": [
+          4,
+          8
+        ],
+        "readers.AR16.value.weight": [
+          64,
+          128
+        ],
+        "readers.AR16.value.bias": [
+          64
+        ]
+      },
+      "loss": [
+        0.8543590903282166
+      ],
+      "gradient": [
+        0.05941549688577652
+      ],
+      "update": 4.254647731781006
+    },
+    "2000": {
+      "frozen": "66a2e94ec1dbf3a4808ec19297767326d13ebe352982ffbd151041909ce55b1f",
+      "allowed": {
+        "readers.AR16.edge.0.weight": [
+          64,
+          150
+        ],
+        "readers.AR16.edge.0.bias": [
+          64
+        ],
+        "readers.AR16.edge.2.weight": [
+          1,
+          64
+        ],
+        "readers.AR16.edge.2.bias": [
+          1
+        ],
+        "readers.AR16.lag.weight": [
+          7,
+          8
+        ],
+        "readers.AR16.band.weight": [
+          4,
+          8
+        ],
+        "readers.AR16.value.weight": [
+          64,
+          128
+        ],
+        "readers.AR16.value.bias": [
+          64
+        ]
+      },
+      "loss": [
+        0.8519169092178345
+      ],
+      "gradient": [
+        0.06357679516077042
+      ],
+      "update": 5.906616687774658
+    }
+  },
+  "init": "4200427ec580ae5f57199ba22184a5bcfbc425a973ac733f42ed4fa427ffc021",
+  "complete": 32000,
+  "windows": 32000,
+  "scales": [
+    16
+  ],
+  "seconds": 113.72695160692092,
+  "windows_per_sec": 281.37569457240795,
+  "peak_bytes": 640861696
+}

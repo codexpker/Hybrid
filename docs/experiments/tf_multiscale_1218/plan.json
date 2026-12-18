@@ -1,0 +1,191 @@
+{
+  "config": {
+    "parent": "0506b869a6884d805a0f2bf2b1c6ed113e1e27b2",
+    "version": 3,
+    "seed": 2025,
+    "steps": 2000,
+    "batch_per_source": 8,
+    "micro": 4,
+    "lr": 0.0001,
+    "wd": 0.0001,
+    "clip": 1.0,
+    "tf": "359c6e997ef6d45210af81d3406b203cc8be65e7276b2054ccaa2a1a34a45154",
+    "dn": "fa90ce88f03b9ee6a0b92c572d9954e0305103bdda0f8d68ec3f4728543a8582",
+    "warm": "ffdc5822a1571d05cc8e135d2c42149876341c2d57d8b8a37bb8c4133a4757f0",
+    "adapt": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+    "old": "fd51d82eb1c76c2b0e2e6cb0ce37fe94b859cafb0cd1cb6efc15995a6553e66d",
+    "scalar": {
+      "steps": 1200,
+      "lr": 0.01,
+      "batch": 8,
+      "clip": 1.0,
+      "wd": 0,
+      "groups": 14
+    },
+    "gate": {
+      "mean": 0.005,
+      "SMD": 15,
+      "SKAB": 17,
+      "max_loss": 0.005,
+      "max_rank_loss": 0.02,
+      "timing": 0.93,
+      "h": 0.88,
+      "without37_positive": true,
+      "beat": [
+        "AR16",
+        "Res4"
+      ]
+    },
+    "source_fpr": 0.05,
+    "public_records": 67
+  },
+  "code": {
+    "tf_multiscale/model.py": "d6388829deb7b1ef61a75c43a995eae894425ae61a676c054dc97924767668ce",
+    "tf_multiscale/train.py": "79e1ab77c4e8644b401fa89fdd20ee54727928f887a0432653ee6dd87ee505f2",
+    "tf_multiscale/checks.py": "9b3add12f6c7f8defcb9eda3df9d5cee6b300475e1a2a411667f31ef63fee445",
+    "conditional_local/detector.py": "ab9ef768dd7e87c291d37c32a3573daa5bff4ffbb84ac5c8e7494b806e0e0def",
+    "conditional_local_events/detector.py": "3dd5cb0062f460eda50be2801b1b863175a535d619d0e11f6782fdf32376e7ae"
+  },
+  "extracted": "3e9e8e038143c4c1b7a3e81e68f1f665a469f7812ea6f0ce1191d2dc6489f069",
+  "checks": {
+    "0": {
+      "views": 1.4007091522216797e-06,
+      "mean": 3.110617399215698e-07,
+      "end": 5.960464477539063e-08,
+      "4": 4.0531158447265625e-06,
+      "8": 2.9802322387695312e-06,
+      "16": 1.4007091522216797e-06,
+      "32": 1.1920928955078125e-06
+    },
+    "1": {
+      "views": 5.662441253662109e-06,
+      "mean": 1.430511474609375e-06,
+      "end": 5.960464477539063e-08,
+      "4": 3.039836883544922e-06,
+      "8": 4.351139068603516e-06,
+      "16": 5.662441253662109e-06,
+      "32": 3.2782554626464844e-06
+    },
+    "legacy": {
+      "min_e_change": 0.6050940752029419,
+      "system_change": 0.8640666007995605
+    },
+    "extension": {
+      "frozen": "a58f285668008ff3063397ff822b11cdbc5866f029767e0e551767b238eb5359",
+      "allowed": {
+        "own.ext.V.weight": [
+          64,
+          16
+        ],
+        "own.ext.head_ms.1.weight": [
+          16,
+          64
+        ],
+        "own.ext.head_ms.1.bias": [
+          16
+        ],
+        "own.ext.ar_ms.weight": [
+          1,
+          12
+        ]
+      },
+      "loss": [
+        0.21752633154392242,
+        0.26587966084480286,
+        0.19476845860481262
+      ],
+      "gradient": [
+        3.509890556335449,
+        4.612279891967773,
+        1.0968296527862549
+      ]
+    },
+    "R16": {
+      "frozen": "66a2e94ec1dbf3a4808ec19297767326d13ebe352982ffbd151041909ce55b1f",
+      "allowed": {
+        "readers.R16.edge.0.weight": [
+          64,
+          150
+        ],
+        "readers.R16.edge.0.bias": [
+          64
+        ],
+        "readers.R16.edge.2.weight": [
+          1,
+          64
+        ],
+        "readers.R16.edge.2.bias": [
+          1
+        ],
+        "readers.R16.lag.weight": [
+          7,
+          8
+        ],
+        "readers.R16.band.weight": [
+          4,
+          8
+        ],
+        "readers.R16.value.weight": [
+          64,
+          128
+        ],
+        "readers.R16.value.bias": [
+          64
+        ]
+      },
+      "loss": [
+        0.1484736204147339
+      ],
+      "gradient": [
+        0.09563107788562775
+      ]
+    },
+    "AR16": {
+      "frozen": "66a2e94ec1dbf3a4808ec19297767326d13ebe352982ffbd151041909ce55b1f",
+      "allowed": {
+        "readers.AR16.edge.0.weight": [
+          64,
+          150
+        ],
+        "readers.AR16.edge.0.bias": [
+          64
+        ],
+        "readers.AR16.edge.2.weight": [
+          1,
+          64
+        ],
+        "readers.AR16.edge.2.bias": [
+          1
+        ],
+        "readers.AR16.lag.weight": [
+          7,
+          8
+        ],
+        "readers.AR16.band.weight": [
+          4,
+          8
+        ],
+        "readers.AR16.value.weight": [
+          64,
+          128
+        ],
+        "readers.AR16.value.bias": [
+          64
+        ]
+      },
+      "loss": [
+        0.17898651957511902
+      ],
+      "gradient": [
+        0.06900502741336823
+      ]
+    }
+  },
+  "hashes": {
+    "R": "fd51d82eb1c76c2b0e2e6cb0ce37fe94b859cafb0cd1cb6efc15995a6553e66d",
+    "BC": "17f780f08de54b03bb616482ef2b62a5e19e02091076830376053999ff353dc9",
+    "common": "f968ea7f812649262a6cd77f527742ecdb7871ee07494c7a684d3c73bcbe5b0d",
+    "dropout": "dd75a28c6318a9f57fa3aa735476c78a5d2af929376f505d2aae609a46f4c06a"
+  },
+  "seconds": 11.729621766950004
+}

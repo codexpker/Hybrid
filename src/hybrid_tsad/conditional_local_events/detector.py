@@ -30,6 +30,16 @@ class Detector(Base):
         self.response = None
         self.outgoing = None
 
+    def prepare(self, x, v, n):
+        own, h = self.own(x, v, n)
+        q = shifted(x, 192, n)
+        valid = shifted(v, 192, n)
+        f, pool = bands(n, x)
+        present = pool.sum(0) > 0
+        t = self.local(q, valid)
+        z = self.spectral(self.transform(q), valid, n, f, pool)
+        return own, h, t, z, f, pool, present, valid
+
     def scale(
         self,
         x,
@@ -44,16 +54,21 @@ class Detector(Base):
         ref=None,
         outgoing_delta=None,
         capture=None,
+        *,
+        prepared=None,
+        replacement=None,
+        reader=None,
+        predict_only=False,
+        details=None,
     ):
-        own, h = self.own(x, v, n)
-        q = shifted(x, 192, n)
-        valid = shifted(v, 192, n)
-        f, pool = bands(n, x)
-        present = pool.sum(0) > 0
-        t = self.local(q, valid)
-        z = self.spectral(self.transform(q), valid, n, f, pool)
+        if prepared is None:
+            prepared = self.prepare(x, v, n)
+        own, h, t, z, f, pool, present, valid = prepared
+        if replacement is not None:
+            own = (replacement - mean) / scale
+        value = self.value if reader is None else reader.value
         val = (
-            self.value(torch.cat([t.unsqueeze(-2).expand_as(z), z], -1))
+            value(torch.cat([t.unsqueeze(-2).expand_as(z), z], -1))
             * present[:, None]
             * valid.any(-1)[..., None, None]
         )
@@ -76,6 +91,10 @@ class Detector(Base):
         if self.arm != "time":
             delta = delta * torch.stack([torch.ones_like(f), (f > 0) & (f < 0.5)], -1)
         freq = self.transform(own) + delta
+        if predict_only:
+            return own, mu, freq
+        if details is not None:
+            details.append((own, mu, freq))
         y = x[..., -n:]
         mask = v[..., -n:]
         a = (y - own) * mask

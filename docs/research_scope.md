@@ -54,6 +54,7 @@
 | 12 月 18 日 | [完整模型的局部响应比较](experiments/conditional_response_1218/README.md) | 完成 P/T/TF 的 2025 同起点评价，T 和 TF 各 2,000 步。保留父版作为默认模型，新增模块保留作机制证据。 |
 | 12 月 18 日 | [TF 协调变化与响应破坏配平](experiments/tf_balance_1218/README.md) | 从同一 2025 TF 续训 R/B/C 各 1,200 步。双向时滞保持，配对项有局部收益。PSM 回升，SMD 和 SKAB 退化。P 为默认参照，TF 为研发母版。 |
 | 12 月 18 日 | [发送端到期响应比较](experiments/tf_sender_1218/README.md) | 从原 TF 分别训练 H/F 各 1,200 步。F 在 SMD 3 胜、SKAB 10 胜，未达重点域真实检测条件。保留 TF 母版与 P 默认参照。 |
+| 12 月 18 日 | [TF 四尺度联合优化 V3](experiments/tf_multiscale_1218/README.md) | 六状态、四项训练共 8,000 步、14 组拟合与 67 条公开记录完成。主候选 SMD 23 胜，SKAB 15 胜，SWaT 长事件与 hEL 未过保留线。原 TF 和 P 分工不变。 |
 
 12 月 2 日已完成正常参考与关系可信度修订、三种子公开 Z/N、完整 SMD28 混合更新及合格十台 F。正常预测的外推错误得到修复；SWaT 的检测增量主要来自正常水平参考。弱异常、额外延迟和有效混合迁移仍缺少支持。12 月 11 日与 12 月 12 日节点保持。[本轮证据](experiments/native_normal_reference/RESULTS.md)
 
@@ -112,6 +113,14 @@
 [真实设备与事件](experiments/tf_sender_1218/PUBLIC.md) · [同权机制](experiments/tf_sender_1218/MECHANISMS.md) · [复现和成本](experiments/tf_sender_1218/RUN.md)
 
 基于 09df78d，以原 TF 2025 为唯一初始化，重放 B/C 的 FIT 流，仅训练发送端 5,888 个参数。F 相对 TF 的 SMD、SKAB AP 分别 −.01324、−.00590。PSM 和 SWaT 分别 +.00616、+.00360，但历史对照 H 已能解释，且 SWaT 最长事件开头下降。固定发送端的斜坡缺失响应 AUC 从 .50728 到 .66646，同权替换为 .49902。整窗反转 207 到 204，合法变化与故障一起降分的问题仍在。双向时滞 .95928。保留受控证据与可选模块，默认关闭，不进入多种子确认。P 继续作默认检测参照，原 TF 保持完整研发母版。源侧确认后再单独检验目标学习 U−S 与 U−Z，本轮没有目标适配和论文改动。
+
+### 12 月 18 日 TF 四尺度联合优化 V3 交接
+
+[真实设备与事件](experiments/tf_multiscale_1218/PUBLIC.md) · [同系数与回退](experiments/tf_multiscale_1218/ABLATION.md) · [机制](experiments/tf_multiscale_1218/MECHANISMS.md) · [成本、权重及复现](experiments/tf_multiscale_1218/RUN.md)
+
+从 0506b86 接续。AR-MS + ResMS 对原 TF 的 AP 差为 SMD +.06598、SKAB −.02088、PSM +.05687、SWaT −.12974。SMD 追回 DN-Read 差距 30.81%，长事件受益，短事件仍弱。SKAB 差距扩大，SWaT 去最长 AP 提高但最长持续期退化。双向 .94239，hEL .87741，弱变化 .51339。整窗系统反转从 207 增至 320。重点两域等权相对 AR16 + ResMS −.00044，相对 T0 + Res4 +.00061，三组条件均未通过。
+
+保留 P 默认检测参照、原 TF 完整研发母版和同伴响应比较。16 点精确恢复、定向读取、统一读出中两类残差均已完成独立核验。四尺度一起替换不并入默认版本。R16 + ResMS 以及 AR16 + Res16 是有效的简化对照，未事后改换主候选。单种子开发结果不支持启动多种子确认。本轮未训练目标域、未改论文、未追加搜索。
 
 ### 长期研究交接（2026-12-16）
 
