@@ -1,0 +1,38 @@
+{
+  "stats": {
+    "focus_mean": -0.009568109580095,
+    "wins": {
+      "SMD": 3,
+      "SKAB": 10
+    },
+    "without37": -0.012872831072360038,
+    "swat_without_longest": 0.003489395491999975,
+    "other_onset": 0.006433787725871942,
+    "info_mean": {
+      "F-H": 0.0007543801585189,
+      "F-F-ref": 0.00758421161509
+    },
+    "joint": [
+      "SMD"
+    ],
+    "timing": {
+      "both": 0.959276740934,
+      "gEL": 0.935040509259,
+      "gLE": 0.991421923225,
+      "hEL": 0.917492525077,
+      "hLE": 0.993152006173
+    }
+  },
+  "tests": {
+    "focus_positive": false,
+    "focus_mean": false,
+    "smd": false,
+    "skab": false,
+    "without37": false,
+    "psm_swat": true,
+    "swat_ranks": true,
+    "info": true,
+    "timing": true
+  },
+  "advance": false
+}

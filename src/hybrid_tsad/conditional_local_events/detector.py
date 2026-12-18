@@ -28,8 +28,23 @@ class Detector(Base):
         self.compare[-1] = nn.Linear(64, 60)
 
         self.response = None
+        self.outgoing = None
 
-    def scale(self, x, v, A, support, difficulty, n, raw, mean, scale, ref=None):
+    def scale(
+        self,
+        x,
+        v,
+        A,
+        support,
+        difficulty,
+        n,
+        raw,
+        mean,
+        scale,
+        ref=None,
+        outgoing_delta=None,
+        capture=None,
+    ):
         own, h = self.own(x, v, n)
         q = shifted(x, 192, n)
         valid = shifted(v, 192, n)
@@ -95,8 +110,11 @@ class Detector(Base):
             e = self.compare(inputs)
         else:
             e = self.compare[0](inputs) + self.response(ref, n)
-            for i in range(1, len(self.compare)):
-                e = self.compare[i](e)
+            if capture is not None:
+                capture.append(e)
+            if outgoing_delta is not None:
+                e = e + outgoing_delta
+            e = self.compare_tail(e)
         e = torch.cat(
             [
                 e,
@@ -109,10 +127,15 @@ class Detector(Base):
         )
         return e, mu, freq
 
+    def compare_tail(self, e):
+        for i in range(1, len(self.compare)):
+            e = self.compare[i](e)
+        return e
+
     def forward(self, x, observed):
         return self._run(x, observed)
 
-    def _run(self, x, observed, *, alternate=None, diagnostic=False):
+    def _run(self, x, observed, *, alternate=None, diagnostic=False, capture=None):
         raw = x
         x, v, scale = normalize(raw, observed)
         raw = raw.masked_fill(~v, 0)
@@ -125,8 +148,35 @@ class Detector(Base):
 
             A, s, d, stats, legal = self.graph(x, v, return_pairs=True)
             ref = reference(raw, v, stats, legal, alternate)
-        rows = [self.scale(x, v, A, s, d, n, raw, mean, scale, ref) for n in SCALES]
+        delta = [None] * len(SCALES)
+        inputs = None
+        if self.outgoing is not None:
+            # The parent swap diagnostic only intervenes on the incoming comparison.
+            current = ref if alternate is None else reference(raw, v, stats, legal)
+            inputs, delta = self.outgoing(current)
+        rows = [
+            self.scale(x, v, A, s, d, n, raw, mean, scale, ref, change, capture)
+            for n, change in zip(SCALES, delta)
+        ]
         e = torch.stack([r[0] for r in rows], 2)
+        local, system = self.classify(e)
+        result = dict(
+            local=local,
+            system=system,
+            e=e,
+            A=A.unflatten(2, (-1, 7)),
+            rows=rows,
+            x=x,
+            v=v,
+            scale=scale,
+        )
+        if inputs is not None:
+            result.update(outgoing=inputs, delta=delta)
+        if diagnostic:
+            return result, ref
+        return result
+
+    def classify(self, e):
         logits = (
             torch.einsum(
                 "bcld,kmd->bclkm",
@@ -138,16 +188,4 @@ class Detector(Base):
         cls = logits.logsumexp(-1) - math.log(8)
         local = cls[..., 1] - cls[..., 0]
         system = local.flatten(1).logsumexp(1) - math.log(local.size(1) * 4) + self.bias
-        result = dict(
-            local=local,
-            system=system,
-            e=e,
-            A=A.unflatten(2, (-1, 7)),
-            rows=rows,
-            x=x,
-            v=v,
-            scale=scale,
-        )
-        if diagnostic:
-            return result, ref
-        return result
+        return local, system

@@ -1,0 +1,128 @@
+{
+  "config": {
+    "version": 1,
+    "parent": "09df78d3c0131ed245b006bc3c6cd7fe950a49f4",
+    "tf": "359c6e997ef6d45210af81d3406b203cc8be65e7276b2054ccaa2a1a34a45154",
+    "plan": "02f5f4ae90c760ac2deeb698a0dc71ba3b208ba2402c73ea40640daa826eb276",
+    "stream": "17f780f08de54b03bb616482ef2b62a5e19e02091076830376053999ff353dc9",
+    "seed": 2025,
+    "batch": 8,
+    "steps": 1200,
+    "lr": 0.0001,
+    "wd": 0.0001,
+    "clip": 1.0,
+    "gate": {
+      "both_positive": true,
+      "mean": 0.005,
+      "smd": 15,
+      "skab": 17,
+      "without37_positive": true,
+      "max_loss": 0.005,
+      "max_rank_loss": 0.02,
+      "info_mean_positive": true,
+      "info_joint_domains": 1,
+      "timing": 0.93,
+      "h": 0.88
+    }
+  },
+  "code": {
+    "outgoing.py": "24614ba31f4996f18c944960d996fd943ba7fab2fc2ad5ab9c2bea39ae66a074",
+    "checks.py": "c6251cd6558673c3b45256bf08a3c3ba5a7650ea5783be3b2c509d27ec88f4a4",
+    "train.py": "ba4f2ebdd22dc0cf29768659b48bf04a1d252b09aba4895eb8e8947c0f7a6c22",
+    "detector.py": "677dc48a54bf5634286b7eeff543ee8cf0493328a857fe47fdd3f7c632ac35ce"
+  },
+  "tests": {
+    "due": [
+      0,
+      4,
+      12,
+      28
+    ],
+    "used": [
+      0,
+      4,
+      8,
+      16
+    ],
+    "negative_rho": -0.9981095194816589
+  },
+  "reference": {
+    "frozen": "cdf1adbd1278c0a96462bc9ebdb5ffcb0f8db92390a67e5554f0ee75bce714fe",
+    "own": "11cf831a79d328818479250773a13ac730bdf1fdc5366dc8cca201eaf1d90660",
+    "predictions": "411bb9b67a81116c359f31a14f37ffdbed7222336ba1545f937146f70f6005b1",
+    "score": "f7df566ca726a66273a71ccdce765976c3e3ec27e9486fa6c079c78329aae355"
+  },
+  "initial": {
+    "H": {
+      "loss": 1.8317357301712036,
+      "norm": 0.4975042939186096,
+      "nonzero": 0.22923743724822998,
+      "input_rms": 0.5692148208618164,
+      "delta_rms": 0.0
+    },
+    "F": {
+      "loss": 1.8317357301712036,
+      "norm": 0.19840489327907562,
+      "nonzero": 0.24167799949645996,
+      "input_rms": 0.2515638768672943,
+      "delta_rms": 0.0
+    }
+  },
+  "counts": {
+    "old 0 weak 1 normal": 200,
+    "old 1 weak 1 normal": 200,
+    "old 0 weak -1 normal": 100,
+    "old 1 weak -1 normal": 100,
+    "old 2 weak 1 normal": 100,
+    "(1, 8, 0.04, 1)": 6,
+    "new weak 1 normal 0.04": 97,
+    "new weak -1 normal 0.04": 101,
+    "old 0 weak -1 recovery": 100,
+    "old 1 weak -1 recovery": 100,
+    "old 2 weak -1 recovery": 100,
+    "(1, 16, 0.4, -1)": 6,
+    "new weak -1 normal 0.4": 99,
+    "(2, 8, 0.04, -1)": 5,
+    "new weak 1 normal 0.4": 103,
+    "(2, 16, 0.04, -1)": 6,
+    "(0, 8, 0.04, 1)": 5,
+    "(1, 16, 0.4, 1)": 6,
+    "(2, 4, 0.4, -1)": 5,
+    "(0, 16, 0.4, -1)": 5,
+    "(0, 4, 0.4, 1)": 5,
+    "(0, 8, 0.4, 1)": 6,
+    "(1, 16, 0.04, 1)": 5,
+    "(2, 8, 0.4, -1)": 6,
+    "(0, 8, 0.4, -1)": 6,
+    "(1, 4, 0.04, 1)": 5,
+    "(2, 16, 0.4, -1)": 6,
+    "(2, 16, 0.04, 1)": 6,
+    "(0, 8, 0.04, -1)": 5,
+    "(0, 16, 0.04, -1)": 6,
+    "(1, 8, 0.4, 1)": 5,
+    "(1, 4, 0.4, -1)": 6,
+    "(1, 8, 0.04, -1)": 6,
+    "(1, 16, 0.04, -1)": 5,
+    "(2, 8, 0.4, 1)": 6,
+    "(2, 4, 0.4, 1)": 5,
+    "(2, 4, 0.04, -1)": 6,
+    "(0, 4, 0.4, -1)": 5,
+    "(1, 4, 0.4, 1)": 6,
+    "(0, 4, 0.04, 1)": 6,
+    "(2, 8, 0.04, 1)": 5,
+    "(2, 16, 0.4, 1)": 6,
+    "(2, 4, 0.04, 1)": 6,
+    "(0, 4, 0.04, -1)": 6,
+    "(0, 16, 0.04, 1)": 6,
+    "(1, 8, 0.4, -1)": 5,
+    "(0, 16, 0.4, 1)": 5,
+    "(1, 4, 0.04, -1)": 5
+  },
+  "hashes": {
+    "R": "fd51d82eb1c76c2b0e2e6cb0ce37fe94b859cafb0cd1cb6efc15995a6553e66d",
+    "BC": "17f780f08de54b03bb616482ef2b62a5e19e02091076830376053999ff353dc9",
+    "common": "f968ea7f812649262a6cd77f527742ecdb7871ee07494c7a684d3c73bcbe5b0d",
+    "dropout": "dd75a28c6318a9f57fa3aa735476c78a5d2af929376f505d2aae609a46f4c06a"
+  },
+  "seconds": 9.407528543961234
+}
