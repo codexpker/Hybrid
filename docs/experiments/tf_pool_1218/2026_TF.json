@@ -1,0 +1,46 @@
+{
+  "audit": [
+    {
+      "step": 1,
+      "gradient": 5.198320388793945,
+      "loss": 1.545729398727417,
+      "dropout": 220260000
+    },
+    {
+      "step": 1000,
+      "gradient": 2.857564926147461,
+      "loss": 0.9723711609840393,
+      "dropout": 220260999
+    },
+    {
+      "step": 2000,
+      "gradient": 1.953264832496643,
+      "loss": 1.366411805152893,
+      "dropout": 220261999
+    }
+  ],
+  "registration": "5e3a7f3f67e33f002c9de7d8ed491c2960ca903296b1e6c20aa6e7cbdedcb87d",
+  "mode": "TF",
+  "config": {
+    "seed": 2026,
+    "init_seed": 22026,
+    "own_sha": "b7bd66fcc73335cd12b8539a487086d88e5788d38ed17b6b59f49dc719ee2144",
+    "own_signature": "cbefbb93a3cc2d9591533c57ad45e2173a5a35fa4fdb485d511e36c9d35860c7",
+    "training_stream": 718251301,
+    "steps": 2000,
+    "stream": "049a65750019b79b0719184ab5bcf95af759e9bd7ef738b249aef5f4e5001565",
+    "lr": 0.0003,
+    "wd": 0.0001,
+    "clip": 1
+  },
+  "initial": "719a364ed3845a8d9abffc0a21874da7010a46e68d488c581561d7be112b5e6d",
+  "signature": "cbefbb93a3cc2d9591533c57ad45e2173a5a35fa4fdb485d511e36c9d35860c7",
+  "stream": "049a65750019b79b0719184ab5bcf95af759e9bd7ef738b249aef5f4e5001565",
+  "parameters": 517001,
+  "trainable": 345897,
+  "time_norm": 1.3567630052566528,
+  "band_norm": 0.7789327502250671,
+  "sha": "6e41b99ef85b387a2f336dcf88b4a7a21cacca43ee6e45d80dcb184acd9cd3ec",
+  "seconds": 179.08784551208373,
+  "peak_bytes": 3066840064
+}

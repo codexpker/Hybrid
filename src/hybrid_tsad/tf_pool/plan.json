@@ -1,0 +1,201 @@
+{
+  "parent": "f5850aef5a7085f41bd7c46c616f449edbf424ac",
+  "own": {
+    "2025": {
+      "arm": "full",
+      "seed": "2025",
+      "stage": "own",
+      "steps": "500",
+      "sha": "3674a123937973141e6c61c6dfd881a1decd7f64870206fae9c56a1711e5e25e",
+      "signature": "fa7bb550488c701e13f2616aec8e2a36dfce46fc372b952c0ffe65aa6e3cfab8",
+      "stream": "09ab5abb7cf959c6599093f1ef4099088627254fcd16dbdb9a4e7971028401de"
+    },
+    "2026": {
+      "arm": "full",
+      "seed": "2026",
+      "stage": "own",
+      "steps": "500",
+      "sha": "b7bd66fcc73335cd12b8539a487086d88e5788d38ed17b6b59f49dc719ee2144",
+      "signature": "cbefbb93a3cc2d9591533c57ad45e2173a5a35fa4fdb485d511e36c9d35860c7",
+      "stream": "48c13c8427af3dc74dd1544ba5da54c53db453566922d2a7749912fd2f6c8892"
+    },
+    "2027": {
+      "arm": "full",
+      "seed": "2027",
+      "stage": "own",
+      "steps": "500",
+      "sha": "8a9385d34a5c678964c084ab69ce98abd8164f357ab97773efc8554293ff4614",
+      "signature": "e3486a3a9d99cfd2a34992459f49992159f50b8b5ba76c92186663ca88a32761",
+      "stream": "6b9e8859c724246d4fea8bef0706c37df858f7105566df3a6cf14d3e4c97acd5"
+    }
+  },
+  "dn": {
+    "2025": {
+      "config": "9a84223b1391d45b86b4f2f32cd0a094b13b2aa7f5b23024017c3e3747f4a9c6",
+      "weight": "0.20222342014312744",
+      "plan": "645f5ed8f54ba9d30292839b769bbfcb3f5d91057164735c5b9d083d6ce3baec",
+      "checkpoint": "fa90ce88f03b9ee6a0b92c572d9954e0305103bdda0f8d68ec3f4728543a8582",
+      "stream": "f86e9877167e20538385dd21ed68164300d3df081ae8a0dde4ace13435a6e117",
+      "path": "results/lag_masked_preserved_own_read_v1/train/2025/DN-Read/final.pt"
+    },
+    "2026": {
+      "config": "e3964bf3ff54cd2f7bf6fc8b282783ad4dd6a11490d29e76932fbd533b3043df",
+      "weight": "0.18611225485801697",
+      "plan": "594bffb299a5dbf37ef41bbaf93ec0636f97083c6a703935e0293e91377b3e12",
+      "checkpoint": "c6c7bfa6ffc6d9b6ad3e4fca0fce957cb8b10ba4d7754bf923f35c5013d660b9",
+      "stream": "f86e9877167e20538385dd21ed68164300d3df081ae8a0dde4ace13435a6e117",
+      "path": "results/lag_masked_preserved_own_read_v1/train/2026/DN-Read/final.pt"
+    },
+    "2027": {
+      "config": "3ca176cd9d07765a4ba32903e03bfe6111fa993f4befa43be962a2204939e3d8",
+      "weight": "0.274960532784462",
+      "plan": "6051b53e0c25bef73563e090014de1132f5dd2d155c579e6e76ea2501d8ce4e3",
+      "checkpoint": "9947a3ed8db7c8b7d508e100cb4f8805e7f9ea76d4eb094032bf7b1bb666feaa",
+      "stream": "f86e9877167e20538385dd21ed68164300d3df081ae8a0dde4ace13435a6e117",
+      "path": "results/lag_masked_preserved_own_read_v1/train/2027/DN-Read/final.pt"
+    }
+  },
+  "warm": {
+    "2025": "ffdc5822a1571d05cc8e135d2c42149876341c2d57d8b8a37bb8c4133a4757f0",
+    "2026": "91dd31226276fd637902c6f2b2cf23a69627332193966aa847bcea26f8408836",
+    "2027": "c02c6dfb696718b42c3d251a8e6e3910dcb0421f9b951d07f78a74765cd8eb7c"
+  },
+  "v3": {
+    "plan.json": "f8499f95ef7c48db04615c1c52fa2448f9e28513d968785ca9411bf17ff7511e",
+    "frozen.json": "0231cde5e5df1b28fcce96d1023bdd2d4495d044861d941ee98fad9d8ba04700",
+    "replay.json": "942c5165f3c0b16584a7b1ae5261d067550a61a211870b2d2beeacd08731fa7a",
+    "seal.json": "dd8055537c7a4c9ff09421799950386976a5b756c29e8443a507122901f3fd48",
+    "verify.json": "1ac3eba8a6ef4e60479a78b523e00086eb83e53968bfa52ec0fa193ee4582de7",
+    "independent.json": "cc0f09ecd19a6e0dee08a5dc108b00139ced1eee2a4eb6a1673939ea0dae0ab4",
+    "extra_cost.json": "590761dd7c66a49a514f21ed9f5018cfd6bd396bf996d51c734654e130550779",
+    "recheck.json": "c10e8f65fdb5aba6c43da5eee2b09825f389ef26d32deccd881b503b5b59aef1",
+    "controlled.json": "4d58c013f136da1c051d6029b9144f862dac09c8a84723375c41d4cfe036b3ca",
+    "mechanisms.json": "805b64cbf75ad0aec0d1eda210d5dba6557d3b32d3c3c9dede23aa681150d06b",
+    "measure.json": "85bde886ea0c4fee55de1b5514ea04c8b596ccec614c4da8e42493b768856c89",
+    "verified.json": "33b2578e0842df285c694d31a3c8ab20e17b7aa4d85df23a03b69165bee72fb8",
+    "select.csv": "ba8f09fa7d1784519063266cbafe1dc39a781f91350ea721803cfce03a66ad88",
+    "source_fpr.csv": "7ced277a2a0b598892385a6cf860c28e1e4e97f980252b3ed53027db12e65bb5",
+    "T0_readout.json": "8f77619c3ef951564e1e4f1e67ad59d1930b5db1f982ab560b3012e78f6eb6ca",
+    "A16_readout.json": "0cd8deaf09a5af0cb3e405e5e33768ebfa9d1f9bb3c64920e4b7ace5ee73835d",
+    "R16_final.json": "66ceba79adaa3a59d8406c2a757a0535ab8c4f78f93b6f5cba535643dd2ffe3c",
+    "R16_trace.csv": "51067ecb6d903b75d7e5a37d5a8de56f65c1cdc6e46cd78c7916d5dfe23addf8",
+    "R16_readout.json": "ecac51e82a30397c01985a90e1a0cefefc12954e5bb9d135eae97dcdc981f2bc",
+    "AR16_final.json": "dbb0b657c4acf2500495eb02a7825ae19c310b23d2164a30e95475b5c3a6c0e8",
+    "AR16_trace.csv": "cf275664fb90eb15fa593e56496efe1c97b47ab609c1a0c8856048e932da5285",
+    "AR16_readout.json": "99627285a908106930583afbb1c30f5bb03900af13e5d5e9b34c42e4a52de476",
+    "A-MS_final.json": "384feef4d308c89b853af405cf7076228abbf45a288f688a091244161df06a48",
+    "A-MS_trace.csv": "f38d206ac7c58ccbedab52bbebd9a3a0d58a95550a0a3eba7b4a96d31c5ac22f",
+    "A-MS_readout.json": "d4afa66ea44d1d4e59643ea8b5f0143d710f00c5bb55481a6e95248e15f860b1",
+    "AR-MS_final.json": "0f97235d17c95e9887759e2c3c96e34cbe78712f8dadb562a67d94d1cf94c037",
+    "AR-MS_trace.csv": "1a3747bc8c7f6bd879b79c7edfbebfdf4f504e2acb625f160713c0f2f0a788d8",
+    "AR-MS_readout.json": "eb83becd89dca45b6baf64303a2a768055bc9c3d76a85c11a59e4faf3ba20e92",
+    "public0.json": "b80aa1c13361bcf56bd8fc0d09432c74c232ef9131bfd49e2568d86d508c64bb",
+    "public1.json": "bbcac54241f18f9df4ca63588475be328cc27c269335f15e49afcf97da6500fb",
+    "public2.json": "8cf76129c62dab0e931054ce7f6525717f248b5fdd0f8a62f48a51cd107ad5c8",
+    "public3.json": "2b1ad3d364e079e05e7e9b102d74408cbb19a411fb3a70e58daaaecaeb40f9d7"
+  },
+  "tf_stream": 718251301,
+  "tf_hash": "049a65750019b79b0719184ab5bcf95af759e9bd7ef738b249aef5f4e5001565",
+  "tf_init": "20000+seed",
+  "neural": [
+    "TF",
+    "A-MS",
+    "AR16",
+    "AR-MS"
+  ],
+  "steps": 2000,
+  "lr": [
+    0.0003,
+    0.0001,
+    0.0001,
+    0.0001
+  ],
+  "wd": 0.0001,
+  "clip": 1,
+  "fit": [
+    "A1",
+    "B1",
+    "B2",
+    "T0.Res4",
+    "AR16.ResMS",
+    "AR16.Res16",
+    "A0"
+  ],
+  "fit_steps": 1200,
+  "fit_lr": 0.01,
+  "batch": 8,
+  "old": "fd51d82eb1c76c2b0e2e6cb0ce37fe94b859cafb0cd1cb6efc15995a6553e66d",
+  "weak": {
+    "historical": [
+      65000000,
+      1024,
+      8
+    ],
+    "pilot": [
+      94000000,
+      2048
+    ],
+    "confirm": [
+      1382000000,
+      2048,
+      8,
+      6,
+      12
+    ],
+    "stride": 100000,
+    "sigma": 0.35,
+    "lengths": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "control": [
+      1
+    ],
+    "l2": 0.0005,
+    "tolerance": 1e-07
+  },
+  "public": {
+    "n": 1253722,
+    "records": 67,
+    "events": 462,
+    "boot": 1000,
+    "block": 1024,
+    "fpr": 0.05
+  },
+  "selection": {
+    "seeds": [
+      2026,
+      2027
+    ],
+    "focus": [
+      "SMD",
+      "SKAB"
+    ],
+    "positive_both": true,
+    "min_focus": 0.005,
+    "wins": [
+      15,
+      17
+    ],
+    "drop37": true,
+    "max_loss": 0.005,
+    "rank": 0.02,
+    "timing": 0.93,
+    "h": 0.88,
+    "beat": [
+      "T0.Res4",
+      "AR16.ResMS"
+    ],
+    "both_seeds_positive": true,
+    "pool": "B2>B1 focus each seed and mean per focus domain, pass TF gates, mean F>B0",
+    "weak": "confirm8 vs B2 each pooled AUC, both signs mean and mean empirical TPR positive; compare B2-end",
+    "full": "TF gates + weak, each public mean >= B2-.005, focus >= retained base-.005",
+    "fallback": [
+      "B2",
+      "B0",
+      "T0.raw"
+    ]
+  }
+}

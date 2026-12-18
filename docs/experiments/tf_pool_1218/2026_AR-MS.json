@@ -1,0 +1,207 @@
+{
+  "key": "AR-MS",
+  "config": "5e3a7f3f67e33f002c9de7d8ed491c2960ca903296b1e6c20aa6e7cbdedcb87d",
+  "sha": "84de80d2f7fe319dbfdb1ad59bdcd8fc17f87cf7a713ca7a417154803f572d96",
+  "audit": {
+    "0": {
+      "frozen": "4f893ccd5d88057f021f161fb80528d67fa6d1d0e3f2bb3226de972af243792f",
+      "allowed": {
+        "readers.AR-MS.edge.0.weight": [
+          64,
+          150
+        ],
+        "readers.AR-MS.edge.0.bias": [
+          64
+        ],
+        "readers.AR-MS.edge.2.weight": [
+          1,
+          64
+        ],
+        "readers.AR-MS.edge.2.bias": [
+          1
+        ],
+        "readers.AR-MS.lag.weight": [
+          7,
+          8
+        ],
+        "readers.AR-MS.band.weight": [
+          4,
+          8
+        ],
+        "readers.AR-MS.value.weight": [
+          64,
+          128
+        ],
+        "readers.AR-MS.value.bias": [
+          64
+        ]
+      },
+      "loss": [
+        0.844163179397583,
+        0.8630577325820923,
+        0.8560082316398621,
+        0.8360354900360107
+      ],
+      "gradient": [
+        0.07099049538373947,
+        0.13036921620368958,
+        0.16068805754184723,
+        0.05879100784659386
+      ],
+      "update": 0.0
+    },
+    "1": {
+      "frozen": "4f893ccd5d88057f021f161fb80528d67fa6d1d0e3f2bb3226de972af243792f",
+      "allowed": {
+        "readers.AR-MS.edge.0.weight": [
+          64,
+          150
+        ],
+        "readers.AR-MS.edge.0.bias": [
+          64
+        ],
+        "readers.AR-MS.edge.2.weight": [
+          1,
+          64
+        ],
+        "readers.AR-MS.edge.2.bias": [
+          1
+        ],
+        "readers.AR-MS.lag.weight": [
+          7,
+          8
+        ],
+        "readers.AR-MS.band.weight": [
+          4,
+          8
+        ],
+        "readers.AR-MS.value.weight": [
+          64,
+          128
+        ],
+        "readers.AR-MS.value.bias": [
+          64
+        ]
+      },
+      "loss": [
+        0.8441177010536194,
+        0.863166093826294,
+        0.8554006814956665,
+        0.8359165787696838
+      ],
+      "gradient": [
+        0.0705714300274849,
+        0.13044166564941406,
+        0.15789693593978882,
+        0.05925770103931427
+      ],
+      "update": 0.013024293817579746
+    },
+    "1000": {
+      "frozen": "4f893ccd5d88057f021f161fb80528d67fa6d1d0e3f2bb3226de972af243792f",
+      "allowed": {
+        "readers.AR-MS.edge.0.weight": [
+          64,
+          150
+        ],
+        "readers.AR-MS.edge.0.bias": [
+          64
+        ],
+        "readers.AR-MS.edge.2.weight": [
+          1,
+          64
+        ],
+        "readers.AR-MS.edge.2.bias": [
+          1
+        ],
+        "readers.AR-MS.lag.weight": [
+          7,
+          8
+        ],
+        "readers.AR-MS.band.weight": [
+          4,
+          8
+        ],
+        "readers.AR-MS.value.weight": [
+          64,
+          128
+        ],
+        "readers.AR-MS.value.bias": [
+          64
+        ]
+      },
+      "loss": [
+        0.8246467113494873,
+        0.8409956693649292,
+        0.8128224611282349,
+        0.8133588433265686
+      ],
+      "gradient": [
+        0.06807535141706467,
+        0.07136953622102737,
+        0.09582363069057465,
+        0.0539456382393837
+      ],
+      "update": 4.546975135803223
+    },
+    "2000": {
+      "frozen": "4f893ccd5d88057f021f161fb80528d67fa6d1d0e3f2bb3226de972af243792f",
+      "allowed": {
+        "readers.AR-MS.edge.0.weight": [
+          64,
+          150
+        ],
+        "readers.AR-MS.edge.0.bias": [
+          64
+        ],
+        "readers.AR-MS.edge.2.weight": [
+          1,
+          64
+        ],
+        "readers.AR-MS.edge.2.bias": [
+          1
+        ],
+        "readers.AR-MS.lag.weight": [
+          7,
+          8
+        ],
+        "readers.AR-MS.band.weight": [
+          4,
+          8
+        ],
+        "readers.AR-MS.value.weight": [
+          64,
+          128
+        ],
+        "readers.AR-MS.value.bias": [
+          64
+        ]
+      },
+      "loss": [
+        0.8177111744880676,
+        0.8382989168167114,
+        0.8095448017120361,
+        0.8117308020591736
+      ],
+      "gradient": [
+        0.0737113431096077,
+        0.1010679379105568,
+        0.09109301120042801,
+        0.06407268345355988
+      ],
+      "update": 5.421328544616699
+    }
+  },
+  "init": "97b53fc898b2c63bebb5c9470e86dfbfa1802bce6484863db0c42f89b2d8ac08",
+  "complete": 32000,
+  "windows": 32000,
+  "scales": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "seconds": 646.2062587350374,
+  "windows_per_sec": 49.51979274023233,
+  "peak_bytes": 976243712
+}

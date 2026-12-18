@@ -1,0 +1,46 @@
+{
+  "audit": [
+    {
+      "step": 1,
+      "gradient": 7.532744407653809,
+      "loss": 1.5491018295288086,
+      "dropout": 220270000
+    },
+    {
+      "step": 1000,
+      "gradient": 4.1347150802612305,
+      "loss": 1.0954811573028564,
+      "dropout": 220270999
+    },
+    {
+      "step": 2000,
+      "gradient": 3.039078712463379,
+      "loss": 1.32297945022583,
+      "dropout": 220271999
+    }
+  ],
+  "registration": "1128b04792067e6b66403bd3fd1d6f2690557f822524e988383f68b211972291",
+  "mode": "TF",
+  "config": {
+    "seed": 2027,
+    "init_seed": 22027,
+    "own_sha": "8a9385d34a5c678964c084ab69ce98abd8164f357ab97773efc8554293ff4614",
+    "own_signature": "e3486a3a9d99cfd2a34992459f49992159f50b8b5ba76c92186663ca88a32761",
+    "training_stream": 718251301,
+    "steps": 2000,
+    "stream": "049a65750019b79b0719184ab5bcf95af759e9bd7ef738b249aef5f4e5001565",
+    "lr": 0.0003,
+    "wd": 0.0001,
+    "clip": 1
+  },
+  "initial": "8adc94832c608646d81da93d3c026e71fdcfc154fc418a1016b6d60f53e3e0bc",
+  "signature": "e3486a3a9d99cfd2a34992459f49992159f50b8b5ba76c92186663ca88a32761",
+  "stream": "049a65750019b79b0719184ab5bcf95af759e9bd7ef738b249aef5f4e5001565",
+  "parameters": 517001,
+  "trainable": 345897,
+  "time_norm": 1.319204330444336,
+  "band_norm": 0.7832236886024475,
+  "sha": "87e99a594f08b2e73b0167e627f1a8afe601ee63a9048695cd5930bbedd48a62",
+  "seconds": 180.20159771398176,
+  "peak_bytes": 3066840064
+}
