@@ -1,6 +1,6 @@
 # 研究范围与原方案对应
 
-## 唯一活跃逐日计划（截至 12 月 17 日）
+## 唯一活跃逐日计划（截至 12 月 18 日）
 
 | 节点 | 当前研究任务 | 实际进度 |
 |---|---|---|
@@ -51,6 +51,7 @@
 | 12 月 17 日 | [Clean-Read 源侧配方收口](experiments/lag_masked/range_restoration/innovation_read/clean_read_ablation/README.md) | 三个种子各 2,000 步。保留 DN-Read，限定去噪增量。外部比较及英文草案完成。 |
 | 12 月 17 日 | [IEEE 论文 V3](../paper/ieee_v3/README.md) | 完成 DN-Read 全文、补充、来源核对、独立编译和逐页检查。 |
 | 12 月 17 日 | [V3.1 定向修订](../paper/ieee_v3_1/README.md) | 纠正重复次数，梳理主张与目标续训。转入导师审阅。 |
+| 12 月 18 日 | [完整模型的局部响应比较](experiments/conditional_response_1218/README.md) | 完成 P/T/TF 的 2025 同起点评价，T 和 TF 各 2,000 步。保留父版作为默认模型，新增模块保留作机制证据。 |
 
 12 月 2 日已完成正常参考与关系可信度修订、三种子公开 Z/N、完整 SMD28 混合更新及合格十台 F。正常预测的外推错误得到修复；SWaT 的检测增量主要来自正常水平参考。弱异常、额外延迟和有效混合迁移仍缺少支持。12 月 11 日与 12 月 12 日节点保持。[本轮证据](experiments/native_normal_reference/RESULTS.md)
 
@@ -91,6 +92,12 @@
 本轮回执依次记录模型对应的问题、实际运行、机制证据、正式矩阵缺项及成本。已完成正式包的结果和[历史合同](experiments/timeradar_history_deviation/PROTOCOL.md)继续按原协议引用。
 
 ## 当前研究定位
+
+### 研究交接（2026-12-18）
+
+由 [conditional_local](experiments/conditional_local_1217/README.md) 接续至 [conditional_local_events](experiments/conditional_local_events/README.md) 和[同边局部响应比较](experiments/conditional_response_1218/README.md)。当前完整模型的默认版本为 8e8dd6a 的 P，固定尺度、own、时频主干、多尺度和统一出口均保留。Time-Generic、DN-Read、论文 V3.1 各自独立保留。T/TF 可显式启用，不按域切换。
+
+配平时滞系统 AUC 在 P、T、TF 上依次为 0.50236、0.94542、0.95797。固定接收和发送替换支持同伴对应信息有效，新增谱比较主要改善延后方向。TF 的 SMD AP 增加 0.00807，但优势集中，其他三域 AP 下降；弱偏移仍接近随机。保留局部机制成果，未替换默认版本。该轮计划已执行完毕，不扩展训练，研究方向继续保留。[匹配结果](experiments/conditional_response_1218/EVIDENCE.md) · [运行与资产](experiments/conditional_response_1218/RUN.md)。
 
 ### 长期研究交接（2026-12-16）
 

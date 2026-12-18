@@ -180,7 +180,7 @@ def public(folder, stage, probe=False, split="all"):
             break
 
 
-def metrics(folder):
+def metrics(folder, *, seed=None):
     from ..lag_masked.fusion_evaluate import RAW, events, labels, subset_metrics
     from sklearn.metrics import roc_curve
     from scipy.stats import rankdata
@@ -225,7 +225,7 @@ def metrics(folder):
                     task=task,
                     panel=panel,
                     stage=stage,
-                    seed=int(folder.name),
+                    seed=int(folder.name) if seed is None else seed,
                 )
                 fp, tp, _ = roc_curve(pos, s)
                 r = subset_metrics(np.arange(len(s)), s, pos.astype(int), 0, b - a)

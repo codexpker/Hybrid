@@ -70,7 +70,7 @@ def public():
     all_scores = []
     for m, path in FOLDERS.items():
         if m != "P":
-            metrics(path)
+            metrics(path, seed=CONFIG["seed"])
         f = pd.read_csv(path / "metrics.csv")
         assert (
             f.panel.eq("public").all()
