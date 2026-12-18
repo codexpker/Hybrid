@@ -56,6 +56,7 @@
 | 12 月 18 日 | [发送端到期响应比较](experiments/tf_sender_1218/README.md) | 从原 TF 分别训练 H/F 各 1,200 步。F 在 SMD 3 胜、SKAB 10 胜，未达重点域真实检测条件。保留 TF 母版与 P 默认参照。 |
 | 12 月 18 日 | [TF 四尺度联合优化 V3](experiments/tf_multiscale_1218/README.md) | 六状态、四项训练共 8,000 步、14 组拟合与 67 条公开记录完成。主候选 SMD 23 胜，SKAB 15 胜，SWaT 长事件与 hEL 未过保留线。原 TF 和 P 分工不变。 |
 | 12 月 18 日 | [TF 统一判别与微弱异常 V6](experiments/tf_pool_1218/README.md) | 两新种子共 16,000 步，17 组拟合与 6 次弱项定权。B3 通过完整条件，后续研发固定该版。SMD 24 胜，SKAB 19 胜，后者跨种子不稳定。 |
+| 12 月 18 日 | [B3 混合无标签目标学习 V7](experiments/tf_mixed_1218/README.md) | 三种子、12 次两乘数拟合。两域 U 均低于同预算源对照和 Z，SMD 仅 1 台改善。保留 B3-Z。 |
 
 12 月 2 日已完成正常参考与关系可信度修订、三种子公开 Z/N、完整 SMD28 混合更新及合格十台 F。正常预测的外推错误得到修复；SWaT 的检测增量主要来自正常水平参考。弱异常、额外延迟和有效混合迁移仍缺少支持。12 月 11 日与 12 月 12 日节点保持。[本轮证据](experiments/native_normal_reference/RESULTS.md)
 
@@ -130,6 +131,14 @@
 相同公开记录上的 2026、2027 新种子平均，B3 相对 T0 的 AP 差为 SMD +.07857、SKAB +.00631、PSM +.03210、SWaT +.02188。前两域追回 DN-Read 差距 36.86%、6.21%。SKAB 在 2027 退化且源误报仍达两种子平均 94.26%。SWaT 最长事件开头 −1.12 个百分点，恢复 192 点全报。双向 .93054，2027 单独 .90305。独立微弱确认 .52116，相对 B2 +.00843，经验检出只提高 .224 个百分点，源阈值仍零检出。保留连续统计的微弱增量，真实重点域平均 AP 低于末点对照 .00314。尚无部署或跨新数据集泛化依据。没有启动目标训练、额外搜索或论文编辑。
 
 [全轴与事件](experiments/tf_pool_1218/PUBLIC.md) · [消融](experiments/tf_pool_1218/ABLATION.md) · [弱变化与动态关联](experiments/tf_pool_1218/MECHANISMS.md) · [权重及核验](experiments/tf_pool_1218/RUN.md) · [独立入口](../src/hybrid_tsad/tf_pool/README.md)
+
+### 12 月 18 日 B3 混合无标签目标学习 V7 交接
+
+从 edfef56 接续，完整 B3 预测器与 γW 固定，仅在原 Pool 两个 β 上学习 [0,4] 乘数。三种子各完成 S、S-extra、PSM-U、SMD-U。2026/27 平均 QUERY，PSM 和 SMD 的 U−S-extra 分别 −.000305、−.011531，U−Z 分别 −.001282、−.020857。SMD 1 胜 27 负。SMD 的 2,652 个旧公开轴未覆盖的 QUERY 尾点已用冻结 B3 补齐，勿将本轮 QUERY 与 V6 全轴直接相减。
+
+共同源和目标辅助梯度都压低残差贡献，所有解未触边。原错序中，允许每对单独选角点仍只有 7.25% 和 23.65% 可能翻正，U 实际纠正 .26% 和 .84%，新增反转更多。两份 U 的双向时滞及独立弱变化 AUC 略增，弱变化源阈值仍零检出。适配未达真实检测保留条件。统一保留 B3-Z 原参数、固定尺度分工、Pool 和 W，不按域切换，不外推其他无标签任务。论文和历史资产保持原样。
+
+[QUERY 与事件](experiments/tf_mixed_1218/QUERY.md) · [冻结归因与数学空间](experiments/tf_mixed_1218/ATTRIBUTION.md) · [机制和迁移](experiments/tf_mixed_1218/MECHANISMS.md) · [身份及成本](experiments/tf_mixed_1218/RUN.md) · [单模型入口](../src/hybrid_tsad/tf_mixed/README.md)
 
 ### 长期研究交接（2026-12-16）
 

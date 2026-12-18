@@ -1,0 +1,56 @@
+{
+  "measure": {
+    "seconds": 13.315832233056426
+  },
+  "mechanisms": {
+    "seconds": 21.69686703698244,
+    "verified": true
+  },
+  "parent": "edfef562f782115a1d393edf16bc74728a23072c",
+  "v6": "ce2a163da45811fd2380b685bbbd05b7fcd5be34cc0a6190acda879e109dd43f",
+  "python": "3.12.13",
+  "torch": "2.12.0+cu130",
+  "device": "NVIDIA A40",
+  "seeds": {
+    "2025": {
+      "parent": "80bfc66e094fb83f98dd25fbcfd1dfc0ca46d278e8689efcd05c4d331f61775d",
+      "state": "8e744a4cb0c80d06dfd3a19b2a22a8e055d148aa689bc49c3efa670999e24d5d",
+      "weights": "d55825d2739d329e91afd225b3336b5fb5630da2d469288de3b372c961003bda",
+      "sealed": "461576bedb4e9df84b0e86edfb6ff51804354ecbc211d754cd9d50b956f0c324",
+      "fit_seconds": 1.5730246909661219,
+      "seal_seconds": 93.453345602029
+    },
+    "2026": {
+      "parent": "3c9f3125ae0d5288950ca6f1b38875f52cfdd5434c8c3dda9bfe8c4ed95f1b9d",
+      "state": "b0c756c1591a6f4a27821cd5441e30d793eb301d4a2afbecc8e3182efcfadfd4",
+      "weights": "79aaf0e4b9cd0285ad418555c9ade11ccccd349614d0552338fb88c0b26b3e09",
+      "sealed": "3b36110cf07715a9121b349a1b817b000b875fb75c838d0e91be7b5f9f853d47",
+      "fit_seconds": 1.4684832450002432,
+      "seal_seconds": 56.88654705393128
+    },
+    "2027": {
+      "parent": "f5e90847748d77213dd157956e8b14f8d80714b32b85c4d4f54a7ff1020b6d9d",
+      "state": "9c51327c3dcea4e8764503202e03bbad911f30494897591010ed6a490acd7167",
+      "weights": "99a2084775815a298fe03df9235d594e413ec136bfeb4e0e5494cc8bee7fcfd6",
+      "sealed": "cc89e6f04f20a7b1dcf149e158f787fdfe98ffc02c5f345cbbbe1db090ef992a",
+      "fit_seconds": 1.5724501850781962,
+      "seal_seconds": 33.89899199991487
+    }
+  },
+  "elapsed": 1424.2842993736267,
+  "cache_seconds": 4600.977322006132,
+  "source": {
+    "cache.py": "906da204e272e5d0c0967f78dc775e3dccbc77228badfc040eaa7c8824d93880",
+    "measure.py": "92b4a729ff0d10d493ed2d9d9daa11fc649f29fc4cc0e541474bdda7a6cd4cb2",
+    "release.py": "39dbc7d7c6a9e745e0dd1044b8d14217e7f9bdb62342b7e1fdcc6b6e5d7b3895",
+    "common.py": "7e4784454c5f283f11e803d183d2938e8cda04f02017a004028c547fcefe66c9",
+    "seal.py": "2da68995b19a2e6581eb9b9051bd1f13ddd95f1ea4362411b350016df99620de",
+    "audit.py": "002a0856ef3f1a49edc88a723c659127c2181c8fb96942bf6244e40b9d2ccefc",
+    "schedule.py": "70ea408752da867bf858267c77dd27fe1e0cbc9df0df2ec3cf9a2e98cc979beb",
+    "__init__.py": "0fe688612b9e35c6ff6a68e4d407c41cd05d927c3ff1d39d0f6e266e20166180",
+    "plan.json": "223fc294b74bb2cfd23408615bf39685cec69d80a27f39afd93bec8305cab755",
+    "mechanisms.py": "f426e32efbb84e43649ced405369d2a2e5738162dc85a887a0e176bb3ad17d23",
+    "fit.py": "542cedd571502fbbaf7e2f81a278aed1bc48c73a4e3bf54c087ff0a81f95e42c",
+    "inference.py": "ee736fa834b1ec1b02d9d39cc9c423531c207c41206acd4049d28512759c0a9e"
+  }
+}

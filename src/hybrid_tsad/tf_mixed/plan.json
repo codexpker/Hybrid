@@ -1,0 +1,67 @@
+{
+  "parent": "edfef562f782115a1d393edf16bc74728a23072c",
+  "identity": "ce2a163da45811fd2380b685bbbd05b7fcd5be34cc0a6190acda879e109dd43f",
+  "targets": {
+    "PSM": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+    "SMD": "331712d01c97457dbc703c48468f8d58483d97d10f61aa49fca13f3bc91aa587"
+  },
+  "years": [
+    2025,
+    2026,
+    2027
+  ],
+  "arms": [
+    "Z",
+    "S",
+    "S-extra",
+    "PSM-U",
+    "SMD-U"
+  ],
+  "slots": 32000,
+  "query": {
+    "PSM": 64629,
+    "SMD": 439946
+  },
+  "edit": 121807,
+  "source": 121808,
+  "peer": 121809,
+  "pairs": 121810,
+  "bootstrap": 121811,
+  "reps": 1000,
+  "block": 1024,
+  "types": [
+    "weak",
+    "start",
+    "prefix",
+    "full"
+  ],
+  "valid": "finite endpoint, finite adjacent prefix differences for weak. Map uniform to eligible channels in input order. Common valid slots.",
+  "other": "uniform among nonoverlapping slots on same record, with replacement. Same-window only if empty.",
+  "fit": "V6 R and six groups, equal; auxiliary eight strata and equal machines/sources, self and independent equal",
+  "scale": "V6 numeric.npy, no new statistics",
+  "reg": 0.005,
+  "bounds": [
+    0,
+    4
+  ],
+  "solver": {
+    "maxiter": 200,
+    "ftol": 1e-12,
+    "gtol": 1e-08
+  },
+  "evaluation": "FP64 affine change on archived FP32 Z/O/J. Draw up to 10000 unique anomaly-normal pairs per series. Paired 1024-point time blocks or files or devices. V6 mechanism bootstrap.",
+  "selection": {
+    "seeds": [
+      2026,
+      2027
+    ],
+    "each": "U>S and U>S-extra each seed and mean U>Z in both domains",
+    "focus": 0.005,
+    "wins": 15,
+    "without37": "positive",
+    "timing": 0.93,
+    "h": 0.88,
+    "weak": -0.002,
+    "fallback": "B3-Z"
+  }
+}

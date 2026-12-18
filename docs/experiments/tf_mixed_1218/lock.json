@@ -1,0 +1,953 @@
+{
+  "started": 1797594461.9961011,
+  "config": {
+    "parent": "edfef562f782115a1d393edf16bc74728a23072c",
+    "identity": "ce2a163da45811fd2380b685bbbd05b7fcd5be34cc0a6190acda879e109dd43f",
+    "targets": {
+      "PSM": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+      "SMD": "331712d01c97457dbc703c48468f8d58483d97d10f61aa49fca13f3bc91aa587"
+    },
+    "years": [
+      2025,
+      2026,
+      2027
+    ],
+    "arms": [
+      "Z",
+      "S",
+      "S-extra",
+      "PSM-U",
+      "SMD-U"
+    ],
+    "slots": 32000,
+    "query": {
+      "PSM": 64629,
+      "SMD": 439946
+    },
+    "edit": 121807,
+    "source": 121808,
+    "peer": 121809,
+    "pairs": 121810,
+    "bootstrap": 121811,
+    "reps": 1000,
+    "block": 1024,
+    "types": [
+      "weak",
+      "start",
+      "prefix",
+      "full"
+    ],
+    "valid": "finite endpoint, finite adjacent prefix differences for weak. Map uniform to eligible channels in input order. Common valid slots.",
+    "other": "uniform among nonoverlapping slots on same record, with replacement. Same-window only if empty.",
+    "fit": "V6 R and six groups, equal; auxiliary eight strata and equal machines/sources, self and independent equal",
+    "scale": "V6 numeric.npy, no new statistics",
+    "reg": 0.005,
+    "bounds": [
+      0,
+      4
+    ],
+    "solver": {
+      "maxiter": 200,
+      "ftol": 1e-12,
+      "gtol": 1e-08
+    },
+    "evaluation": "FP64 affine change on archived FP32 Z/O/J. Draw up to 10000 unique anomaly-normal pairs per series. Paired 1024-point time blocks or files or devices. V6 mechanism bootstrap.",
+    "selection": {
+      "seeds": [
+        2026,
+        2027
+      ],
+      "each": "U>S and U>S-extra each seed and mean U>Z in both domains",
+      "focus": 0.005,
+      "wins": 15,
+      "without37": "positive",
+      "timing": 0.93,
+      "h": 0.88,
+      "weak": -0.002,
+      "fallback": "B3-Z"
+    }
+  },
+  "plans": "1c2f059e7996d92381697536b5c2c861cc2ce07717984cee22ccf4f2177d9ec5",
+  "devices": {
+    "PSM": {
+      "origin": 0,
+      "numeric": "20fc91f8ccdca11c5dfe5b264b38ce2f80a40a979eb111ae0e53e0a3ce124e5a",
+      "plan": "0bc97045dff79a9238007af85c4c2a5fbb912525718eb79fbf2b1996cba18f97",
+      "query": [
+        23115,
+        87744
+      ],
+      "count": 32000,
+      "lo": 611,
+      "hi": 17567,
+      "public": [
+        611,
+        87744
+      ],
+      "gap": 5356,
+      "channels": 25,
+      "unique": 14385
+    },
+    "machine-1-1": {
+      "origin": 0,
+      "numeric": "6e4bdfabdfa90ce7317b1714889e924a89aba370f07f35e69b1f12aa3380cb2f",
+      "plan": "5b3fa47dfdbc5cbe0c6101639c438e699ae010d7c78e2a05a9e385c3a93b2617",
+      "query": [
+        10648,
+        28479
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 9492,
+      "public": [
+        611,
+        28400
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1063
+    },
+    "machine-1-2": {
+      "origin": 0,
+      "numeric": "6f1c237f5bb0ad0fd3f7fe0604188d4c5e63a567acb76a9bc331b1d2139cb393",
+      "plan": "0b7ba597b2b406968f0ad352dbc0b4cc7d43fd5340e52a5e9f162b61749914cc",
+      "query": [
+        9053,
+        23694
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 7897,
+      "public": [
+        611,
+        23600
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1056
+    },
+    "machine-1-3": {
+      "origin": 0,
+      "numeric": "01600853b3e1f7bf8f50a3f191e96fa4bb06628052440069bb5ef7ac9a38193f",
+      "plan": "98a52f6f599240025b81dc7c9d12dd40c6078c3c2ace5aae98105ed16c0606ad",
+      "query": [
+        9056,
+        23703
+      ],
+      "count": 1142,
+      "lo": 611,
+      "hi": 7900,
+      "public": [
+        611,
+        23616
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1046
+    },
+    "machine-1-4": {
+      "origin": 0,
+      "numeric": "bcb0f9f7e9de3a0421beb48529a248069b867c4fb1d95e6febd370442608e707",
+      "plan": "b3db2371fd3873a8d74d32a7b0ea0fba2c7c151c7f240147cc0072971915dc2a",
+      "query": [
+        9057,
+        23707
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 7901,
+      "public": [
+        611,
+        23616
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1072
+    },
+    "machine-1-5": {
+      "origin": 0,
+      "numeric": "bdaf0dbb65be6550487774cb703f2866077211712be29c44986eb6c31eb3a9d5",
+      "plan": "cefc7d486cbd1850dfaded0cdcfd79d653b998a8b41cea17ae3dee96007ecd0d",
+      "query": [
+        9057,
+        23706
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 7901,
+      "public": [
+        611,
+        23616
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1058
+    },
+    "machine-1-6": {
+      "origin": 0,
+      "numeric": "331b4bb6f2c5cb5227018a5da8c3740e8ef4226ad5f2979b118b2e78fb2fb73d",
+      "plan": "a6e62de17fdf32b3056c89b212de6a95a54d7254a13f21ff866adf88588c0f63",
+      "query": [
+        9051,
+        23689
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 7895,
+      "public": [
+        611,
+        23600
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1069
+    },
+    "machine-1-7": {
+      "origin": 0,
+      "numeric": "f234b78b5374335eb5c897d1039827b38bc19e7576cb8d01b4c2161312d8f3ef",
+      "plan": "4978484996543a31001bc477daa2ea8cf80b7d553da3ac1c4dc35b07f2f3d3dc",
+      "query": [
+        9054,
+        23697
+      ],
+      "count": 1142,
+      "lo": 611,
+      "hi": 7898,
+      "public": [
+        611,
+        23600
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1050
+    },
+    "machine-1-8": {
+      "origin": 0,
+      "numeric": "42405fb3785ad7a9ca81886bccf76cad9f37f9b0b2aefa0d10a5c646a19d025b",
+      "plan": "cf4ed849d269a9d202ebf9c15ddea047c1bd1508d25c8b1cd09e806130ebeee1",
+      "query": [
+        9054,
+        23699
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 7898,
+      "public": [
+        611,
+        23600
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1056
+    },
+    "machine-2-1": {
+      "origin": 0,
+      "numeric": "afd438781538b492b9fefb0d9f473d9d67d409a1dfc3181887e1c8c69303d68b",
+      "plan": "e367ea4e4780971c45288a04521bfe669e66c717ffa33d30f34d997a59dff743",
+      "query": [
+        9053,
+        23694
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 7897,
+      "public": [
+        611,
+        23600
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1047
+    },
+    "machine-2-2": {
+      "origin": 0,
+      "numeric": "1b02d5e6df8c6d35d4218b9028fd74a00b09e3505334ad684942cecf851485cc",
+      "plan": "9097ae6bc514ee8b3b1bd7005e4507e326e0ec91b8c9f397fa0077923d0e88cf",
+      "query": [
+        9055,
+        23700
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 7899,
+      "public": [
+        611,
+        23616
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1047
+    },
+    "machine-2-3": {
+      "origin": 0,
+      "numeric": "dc17657a82e7d3bddba5df9885104fac561db0c7ddf3a0735a44ce2b5c153f1b",
+      "plan": "39e5860c185e65a23497f82d7c580ff9157ff208591394efbf2daadf4847b143",
+      "query": [
+        9051,
+        23689
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 7895,
+      "public": [
+        611,
+        23600
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1047
+    },
+    "machine-2-4": {
+      "origin": 0,
+      "numeric": "8859f17996d39bd2838cc7c733734718df1821d1614294be80e83a2c6ef1a712",
+      "plan": "4f4d88e35c190408df0d9751ac813db035a959511df152717cc15b28d086b71e",
+      "query": [
+        9051,
+        23689
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 7895,
+      "public": [
+        611,
+        23600
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1062
+    },
+    "machine-2-5": {
+      "origin": 0,
+      "numeric": "38970503d23514277e5782ebda8787e5dee8e0b68ebac24b81e3344e6714b90d",
+      "plan": "7069e1a907dab5fd7b6986f0b8db62918fd3e9fd3d9806f304825dade9eed406",
+      "query": [
+        9051,
+        23689
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 7895,
+      "public": [
+        611,
+        23600
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1054
+    },
+    "machine-2-6": {
+      "origin": 0,
+      "numeric": "268e560735efc0ecab6bfe110b0d565b6a03c254f05db70dfd10c02e7f720c14",
+      "plan": "4aea4b50bd025e678bd1dabad303a244874e354aca1c627a7479bb02a57e99f5",
+      "query": [
+        10736,
+        28743
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 9580,
+      "public": [
+        611,
+        28608
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1054
+    },
+    "machine-2-7": {
+      "origin": 0,
+      "numeric": "1c308d999bec6f71f7442b5890a5b5e1dceb0fb2b5461f9c116d76fc8adc0a1f",
+      "plan": "4de629a5037983ace74486875425cf5b0653f35122c5ec06eb18df836eddf39d",
+      "query": [
+        9053,
+        23696
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 7897,
+      "public": [
+        611,
+        23600
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1060
+    },
+    "machine-2-8": {
+      "origin": 0,
+      "numeric": "9f9721b14e432d837820ace16562d4be2be364d679504c81875b0ace77fa1b03",
+      "plan": "d8acf45c3e1387c9e321a7e69b507976214f36e39be9c5426786fb076754332b",
+      "query": [
+        9056,
+        23703
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 7900,
+      "public": [
+        611,
+        23616
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1050
+    },
+    "machine-2-9": {
+      "origin": 0,
+      "numeric": "4a6390b4dca5172c6bae34921445a5d4bf772733c300141ece7c0376dd260f25",
+      "plan": "a30d8b4b478e4ccb02223b8908e1b764a3dfcf2b5945db8185207f277eabeb4d",
+      "query": [
+        10729,
+        28722
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 9573,
+      "public": [
+        611,
+        28608
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1069
+    },
+    "machine-3-1": {
+      "origin": 0,
+      "numeric": "feb124b3748040881cc4f15cd09f0dd1c0efc5cf69b37b5194304614f77f776c",
+      "plan": "0d63abf81158d3faadf2cc38b4f545288be5e0db8ed59403a7c7dc564140b9dd",
+      "query": [
+        10721,
+        28700
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 9565,
+      "public": [
+        611,
+        28608
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1066
+    },
+    "machine-3-10": {
+      "origin": 0,
+      "numeric": "dcee225b648ef1507f5adb741f34665ac39e4e29264b714ae978c51b5a591d5f",
+      "plan": "19d4f9043a7e07fa92ad8c45d681ab9a509dee98d9e7ffb1758f2d1d9727f31d",
+      "query": [
+        9052,
+        23693
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 7896,
+      "public": [
+        611,
+        23600
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1051
+    },
+    "machine-3-11": {
+      "origin": 0,
+      "numeric": "2c4892adc2608168dc55fb1675cabb873a572473eb6e38df5a647ac742940cf4",
+      "plan": "de450c230035ee358b3877128a88fe587dd171bce0b83b8252d0da6c9bf7d1ca",
+      "query": [
+        10720,
+        28696
+      ],
+      "count": 1142,
+      "lo": 611,
+      "hi": 9564,
+      "public": [
+        611,
+        28600
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1060
+    },
+    "machine-3-2": {
+      "origin": 0,
+      "numeric": "627816c729a574f66aa585ecb23556c0737a33ea3cdf897dfe9dd65281b3bfaa",
+      "plan": "c6e69ea520972f1cdce117fbb4d8f80cf711a028c35bd8dd734f6653c1e21ecc",
+      "query": [
+        9056,
+        23703
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 7900,
+      "public": [
+        611,
+        23616
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1061
+    },
+    "machine-3-3": {
+      "origin": 0,
+      "numeric": "7ec133c076da54bf538581f1ad2056abd5895de00d4b7454a1e3e7661f836cb6",
+      "plan": "38f0f360273aa7e7fe7db40420989545e8180ad1f8601b111867c821fcef5a26",
+      "query": [
+        9056,
+        23703
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 7900,
+      "public": [
+        611,
+        23616
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1053
+    },
+    "machine-3-4": {
+      "origin": 0,
+      "numeric": "a432c56f89ce3a11aca46b53ac63bcdc56f94a4b3fb871db508ccf661a99f9f0",
+      "plan": "0b698af442357123e951df5323bcb87a93712ddf57034194b112c5b79303c3ac",
+      "query": [
+        9050,
+        23687
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 7894,
+      "public": [
+        611,
+        23600
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1060
+    },
+    "machine-3-5": {
+      "origin": 0,
+      "numeric": "03d425a22789cf05ebd101055ba2bcfc2baea2bc249f52cb6a71c4f475c1287a",
+      "plan": "2485e4cdcfab966c9bffe2449d3fa8dbdade64145a1c5d70055c749f1a0f4f41",
+      "query": [
+        9052,
+        23691
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 7896,
+      "public": [
+        611,
+        23600
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1056
+    },
+    "machine-3-6": {
+      "origin": 0,
+      "numeric": "a0cf253473b19befe52ce368f6cae16217ef610f91ac0ba3550388c0c3937702",
+      "plan": "583921c346d0973e9865ebbead53293e962c56b89f7ca7285a6d582c7fd39523",
+      "query": [
+        10730,
+        28726
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 9574,
+      "public": [
+        611,
+        28608
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1066
+    },
+    "machine-3-7": {
+      "origin": 0,
+      "numeric": "bb7b0f1e178b9726d25d5af4748a1d1a3af827ccf4f85bbc8e13718d837afe7d",
+      "plan": "8f8e9b7a612bee56675083e6e872db50157d14dc5168a0c666bfb015d05e1531",
+      "query": [
+        10723,
+        28705
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 9567,
+      "public": [
+        611,
+        28608
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1078
+    },
+    "machine-3-8": {
+      "origin": 0,
+      "numeric": "0a52af263a744f7425887dce6804de5f8f59dbe78d541560dfab9ca3241f77cd",
+      "plan": "8583013b6f8435f7f52dbd8789c01eece0e608f0b98500ab386359396b1cf2ce",
+      "query": [
+        10723,
+        28704
+      ],
+      "count": 1143,
+      "lo": 611,
+      "hi": 9567,
+      "public": [
+        611,
+        28608
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1078
+    },
+    "machine-3-9": {
+      "origin": 0,
+      "numeric": "2a8e50b3a5a7aa65129b90b658601e197893a5c8e92edff08222d9a00eb386cf",
+      "plan": "680bc7bb51a0ffe8922060c959ab96e0feddbbd3769c63370e920b0002ddaa91",
+      "query": [
+        10726,
+        28713
+      ],
+      "count": 1142,
+      "lo": 612,
+      "hi": 9570,
+      "public": [
+        611,
+        28608
+      ],
+      "gap": 964,
+      "channels": 38,
+      "unique": 1078
+    }
+  },
+  "valid": 32000,
+  "stats": {
+    "PSM": {
+      "fallback": 0,
+      "counts": [
+        [
+          4000,
+          4000,
+          4000,
+          4000,
+          4000,
+          4000,
+          4000,
+          4000
+        ]
+      ]
+    },
+    "SMD": {
+      "fallback": 0,
+      "counts": [
+        [
+          146,
+          144,
+          141,
+          148,
+          119,
+          142,
+          153,
+          150
+        ],
+        [
+          144,
+          145,
+          142,
+          133,
+          133,
+          160,
+          135,
+          151
+        ],
+        [
+          140,
+          134,
+          153,
+          152,
+          152,
+          136,
+          159,
+          116
+        ],
+        [
+          128,
+          128,
+          151,
+          144,
+          157,
+          153,
+          147,
+          135
+        ],
+        [
+          147,
+          149,
+          145,
+          149,
+          135,
+          137,
+          152,
+          129
+        ],
+        [
+          155,
+          143,
+          150,
+          137,
+          136,
+          137,
+          132,
+          153
+        ],
+        [
+          149,
+          153,
+          127,
+          139,
+          147,
+          161,
+          135,
+          131
+        ],
+        [
+          136,
+          142,
+          163,
+          137,
+          144,
+          140,
+          144,
+          137
+        ],
+        [
+          154,
+          142,
+          143,
+          148,
+          135,
+          134,
+          134,
+          153
+        ],
+        [
+          156,
+          137,
+          148,
+          142,
+          139,
+          140,
+          148,
+          133
+        ],
+        [
+          147,
+          120,
+          128,
+          156,
+          153,
+          144,
+          140,
+          155
+        ],
+        [
+          144,
+          152,
+          160,
+          129,
+          126,
+          151,
+          127,
+          154
+        ],
+        [
+          132,
+          147,
+          157,
+          158,
+          143,
+          132,
+          136,
+          138
+        ],
+        [
+          142,
+          161,
+          154,
+          146,
+          144,
+          122,
+          149,
+          125
+        ],
+        [
+          116,
+          140,
+          140,
+          159,
+          138,
+          157,
+          157,
+          136
+        ],
+        [
+          133,
+          146,
+          140,
+          135,
+          167,
+          146,
+          124,
+          152
+        ],
+        [
+          134,
+          148,
+          149,
+          121,
+          138,
+          161,
+          132,
+          160
+        ],
+        [
+          142,
+          122,
+          144,
+          150,
+          132,
+          156,
+          161,
+          136
+        ],
+        [
+          151,
+          135,
+          144,
+          135,
+          146,
+          143,
+          132,
+          157
+        ],
+        [
+          145,
+          144,
+          140,
+          150,
+          136,
+          127,
+          158,
+          142
+        ],
+        [
+          135,
+          158,
+          141,
+          128,
+          142,
+          144,
+          158,
+          137
+        ],
+        [
+          148,
+          143,
+          131,
+          154,
+          155,
+          135,
+          137,
+          140
+        ],
+        [
+          159,
+          148,
+          116,
+          141,
+          154,
+          142,
+          143,
+          140
+        ],
+        [
+          152,
+          150,
+          140,
+          148,
+          133,
+          152,
+          125,
+          143
+        ],
+        [
+          142,
+          128,
+          150,
+          141,
+          152,
+          146,
+          147,
+          137
+        ],
+        [
+          150,
+          151,
+          132,
+          139,
+          140,
+          138,
+          144,
+          149
+        ],
+        [
+          124,
+          146,
+          139,
+          150,
+          145,
+          137,
+          144,
+          158
+        ],
+        [
+          149,
+          144,
+          132,
+          131,
+          159,
+          127,
+          147,
+          153
+        ]
+      ]
+    },
+    "extra": {
+      "fallback": 3901,
+      "counts": [
+        [
+          2017,
+          2000,
+          2008,
+          1921,
+          2025,
+          2007,
+          2021,
+          2001
+        ],
+        [
+          1983,
+          2000,
+          1992,
+          2079,
+          1975,
+          1993,
+          1979,
+          1999
+        ]
+      ]
+    }
+  },
+  "seconds": 7.344099283218384
+}
