@@ -1,0 +1,39 @@
+{
+  "arm": "B",
+  "config": {
+    "version": 1,
+    "seed": 2025,
+    "steps": 1200,
+    "batch": 8,
+    "lr": 0.0001,
+    "wd": 0.0001,
+    "clip": 1.0,
+    "coefficient": 0.5,
+    "parent": "f03fe30e57b05adc53c22859df6eb7953ae2801a",
+    "sha": "359c6e997ef6d45210af81d3406b203cc8be65e7276b2054ccaa2a1a34a45154",
+    "shared": 81218101,
+    "design": 81218102,
+    "step": 81218103,
+    "weak": 81218104,
+    "direction": 81218105,
+    "shuffle": 81218106,
+    "dropout": 81219000,
+    "ramp": 81218107
+  },
+  "plan": "02f5f4ae90c760ac2deeb698a0dc71ba3b208ba2402c73ea40640daa826eb276",
+  "stream": "17f780f08de54b03bb616482ef2b62a5e19e02091076830376053999ff353dc9",
+  "before": {
+    "frozen": "cd85d93c3b468d36277902203895fad56e2f4693a5604c0915b5dffb456ce4b0",
+    "condition": "411bb9b67a81116c359f31a14f37ffdbed7222336ba1545f937146f70f6005b1",
+    "score": "e91cc50c57fea7077676135d8ab41c545c52932402afa1c451727fb330731eeb"
+  },
+  "after": {
+    "frozen": "cd85d93c3b468d36277902203895fad56e2f4693a5604c0915b5dffb456ce4b0",
+    "condition": "411bb9b67a81116c359f31a14f37ffdbed7222336ba1545f937146f70f6005b1",
+    "score": "3b04668ff6d16bf4079ac4781027905164e4417c32a310f05cf9d60733b0f3d7"
+  },
+  "trace": "2d31a15124a2d13449515cb2b6b951511129a849067135ae5a9cd767803a43bd",
+  "sha": "4fcde57ef56731812c85636381460ff2d0441bf4545e479a0f999b8f2a19ba5c",
+  "seconds": 100.29631404299289,
+  "peak_bytes": 1138625536
+}

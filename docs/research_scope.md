@@ -52,6 +52,7 @@
 | 12 月 17 日 | [IEEE 论文 V3](../paper/ieee_v3/README.md) | 完成 DN-Read 全文、补充、来源核对、独立编译和逐页检查。 |
 | 12 月 17 日 | [V3.1 定向修订](../paper/ieee_v3_1/README.md) | 纠正重复次数，梳理主张与目标续训。转入导师审阅。 |
 | 12 月 18 日 | [完整模型的局部响应比较](experiments/conditional_response_1218/README.md) | 完成 P/T/TF 的 2025 同起点评价，T 和 TF 各 2,000 步。保留父版作为默认模型，新增模块保留作机制证据。 |
+| 12 月 18 日 | [TF 协调变化与响应破坏配平](experiments/tf_balance_1218/README.md) | 从同一 2025 TF 续训 R/B/C 各 1,200 步。双向时滞保持，配对项有局部收益。PSM 回升，SMD 和 SKAB 退化。P 为默认参照，TF 为研发母版。 |
 
 12 月 2 日已完成正常参考与关系可信度修订、三种子公开 Z/N、完整 SMD28 混合更新及合格十台 F。正常预测的外推错误得到修复；SWaT 的检测增量主要来自正常水平参考。弱异常、额外延迟和有效混合迁移仍缺少支持。12 月 11 日与 12 月 12 日节点保持。[本轮证据](experiments/native_normal_reference/RESULTS.md)
 
@@ -98,6 +99,12 @@
 由 [conditional_local](experiments/conditional_local_1217/README.md) 接续至 [conditional_local_events](experiments/conditional_local_events/README.md) 和[同边局部响应比较](experiments/conditional_response_1218/README.md)。当前完整模型的默认版本为 8e8dd6a 的 P，固定尺度、own、时频主干、多尺度和统一出口均保留。Time-Generic、DN-Read、论文 V3.1 各自独立保留。T/TF 可显式启用，不按域切换。
 
 配平时滞系统 AUC 在 P、T、TF 上依次为 0.50236、0.94542、0.95797。固定接收和发送替换支持同伴对应信息有效，新增谱比较主要改善延后方向。TF 的 SMD AP 增加 0.00807，但优势集中，其他三域 AP 下降；弱偏移仍接近随机。保留局部机制成果，未替换默认版本。该轮计划已执行完毕，不扩展训练，研究方向继续保留。[匹配结果](experiments/conditional_response_1218/EVIDENCE.md) · [运行与资产](experiments/conditional_response_1218/RUN.md)。
+
+### 12 月 18 日续训交接
+
+[三臂结论](experiments/tf_balance_1218/README.md) · [逐事件与通道归因](experiments/tf_balance_1218/EVIDENCE.md) · [运行记录](experiments/tf_balance_1218/RUN.md)
+
+从 f03fe30 的 TF 末步续训，三臂共 3,600 步，冻结时频主干、条件预测、原型和系统偏置。C 的配平时滞系统 AUC 0.99057，整窗系统 AUC 比 B 提高 0.03026，但比原采样续训 R 低 0.05938。合法协调变化仍常使发送端压过接收端。PSM 和 SWaT 最长事件起始有局部恢复，C 对 TF 在 SMD 仅 5 胜，SKAB 仅 10 胜。保留 TF 双向动态关联、固定尺度、固定 own、多尺度及统一出口。延续 P 默认检测参照和 TF 研发母版，配平采样与配对监督不纳入默认配置。未变更论文、历史权重或启动目标学习。
 
 ### 长期研究交接（2026-12-16）
 

@@ -1,0 +1,47 @@
+{
+  "config": {
+    "seed": 2025,
+    "steps": 2000,
+    "lr": 0.0003,
+    "wd": 0.0001,
+    "clip": 1.0,
+    "batch": 8,
+    "init_seed": 22025,
+    "training_stream": 718251301,
+    "holdout_stream": 718251302,
+    "own_sha": "3674a123937973141e6c61c6dfd881a1decd7f64870206fae9c56a1711e5e25e"
+  },
+  "signature": "fa7bb550488c701e13f2616aec8e2a36dfce46fc372b952c0ffe65aa6e3cfab8",
+  "stream": "049a65750019b79b0719184ab5bcf95af759e9bd7ef738b249aef5f4e5001565",
+  "counts": {
+    "0_recovery": 667,
+    "0_start": 667,
+    "0_normal": 2001,
+    "0_prefix": 667,
+    "0_full": 667,
+    "0_weak": 667,
+    "1_recovery": 667,
+    "1_start": 667,
+    "1_normal": 2001,
+    "1_prefix": 667,
+    "1_full": 667,
+    "1_weak": 667,
+    "2_normal": 2331,
+    "2_late": 666,
+    "2_early": 666,
+    "2_start": 333,
+    "2_recovery": 333,
+    "2_prefix": 333,
+    "2_full": 333,
+    "2_weak": 333
+  },
+  "check": {
+    "min_e_change": 0.6050940752029419,
+    "system_change": 0.7102303504943848
+  },
+  "parameters": 511113,
+  "trainable": 340009,
+  "sha": "7c98db18f5d209779e4c179be7b3a762f8cb59c38b3f25a97eb58970de923a71",
+  "seconds": 232.56271239405032,
+  "peak_bytes": 3066179584
+}

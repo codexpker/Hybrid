@@ -4,7 +4,10 @@ from .own import SCALES
 
 
 def source(model, batch):
-    o = model(batch.x, batch.observed)
+    return source_from_output(model, batch, model(batch.x, batch.observed))
+
+
+def source_from_output(model, batch, o):
     y = batch.local_label[..., -1]
     sys = y.amax(1)
     bce = F.binary_cross_entropy_with_logits

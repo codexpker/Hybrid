@@ -43,7 +43,7 @@ def weighted_auc(pair, w):
     return ((w @ kernel) * w).sum(1) / (len(pos) * len(neg) * w.shape[1] ** 2)
 
 
-def timing(x):
+def timing(x, *, save=save, pairs_to_compare=PAIRS, swap_modes=("TF",)):
     rng = np.random.default_rng(121800)
     mult = rng.multinomial(96, np.ones(96) / 96, size=(3, NBOOT)).astype(float)
     bycell = []
@@ -88,7 +88,7 @@ def timing(x):
                         LE_gap=gaps[1].mean(),
                     )
                 )
-            if mode != "TF" or level != "local":
+            if mode not in swap_modes or level != "local":
                 continue
             # Hold the two receiver waveforms fixed in each h comparison.
             for name, ctrl, edit in [("hEL", 1, 2), ("hLE", 0, 3)]:
@@ -109,6 +109,7 @@ def timing(x):
                 )
                 swaps.append(
                     dict(
+                        **({"mode": mode} if len(swap_modes) > 1 else {}),
                         bank=bank,
                         lag=lag,
                         sigma=sig,
@@ -136,8 +137,9 @@ def timing(x):
     save("timing_strata", records)
     save("paired_strata", wins)
     save("swap_strata", swaps)
-    edges = pd.DataFrame(swaps).groupby("direction").mean(numeric_only=True)
-    edges["n"] = pd.DataFrame(swaps).groupby("direction").n.sum()
+    keys = ["mode", "direction"] if len(swap_modes) > 1 else ["direction"]
+    edges = pd.DataFrame(swaps).groupby(keys).mean(numeric_only=True)
+    edges["n"] = pd.DataFrame(swaps).groupby(keys).n.sum()
     edges["when_changed"] = edges.changed_effect_sum / edges.changed_count
     edges["when_hit"] = edges.hit_effect_sum / edges.hit_count
     save(
@@ -169,14 +171,14 @@ def timing(x):
         .mean(),
     )
     df = pd.DataFrame(records)
-    assert len(df) == 540
+    assert len(df) == 180 * x["mode"].nunique()
     main = df.groupby(["level", "direction", "mode"])[["auc", "ap", "gap"]].mean()
     dist = {k: np.mean(v, axis=0) for k, v in boot.items()}
     main[["lo", "hi"]] = np.array([intervals(dist[k]) for k in main.index])
     save("timing", main.reset_index())
     rows = []
     for (level, name), g in main.groupby(level=[0, 1]):
-        for a, b in PAIRS:
+        for a, b in pairs_to_compare:
             i, j = (level, name, a), (level, name, b)
             lo, hi = intervals(dist[i] - dist[j])
             rows.append(
@@ -193,7 +195,7 @@ def timing(x):
     return df
 
 
-def weak(x):
+def weak(x, *, save=save):
     rows = []
     for (mode, lag, sig), g in x[x.bank == -1].groupby(["mode", "lag", "sigma"]):
         assert len(g) == 3072
@@ -221,11 +223,11 @@ def weak(x):
     return df.assign(bank=0)
 
 
-def holdout():
+def holdout(*, modes=MODES, data=data, save=save):
     results = []
     shifts = []
     cross = []
-    for mode in MODES:
+    for mode in modes:
         d = data(mode, "holdout")
         for domain, g in d.groupby("domain"):
             for level in ["local", "system"]:

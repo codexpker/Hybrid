@@ -64,12 +64,13 @@ def block_ap(y, s, w):
     return np.array([estimate(row) for row in w])
 
 
-def public():
+def public(*, folders=FOLDERS, pairs=PAIRS, save=save, reuse=("P",)):
+    modes = tuple(folders)
     from ..lag_masked.fusion_evaluate import labels, events
 
     all_scores = []
-    for m, path in FOLDERS.items():
-        if m != "P":
+    for m, path in folders.items():
+        if m not in reuse:
             metrics(path, seed=CONFIG["seed"])
         f = pd.read_csv(path / "metrics.csv")
         assert (
@@ -79,11 +80,11 @@ def public():
         )
         all_scores.append(f.assign(model=m))
     f = pd.concat(all_scores)
-    assert f.groupby(["task", "points", "positives"]).size().eq(3).all()
+    assert f.groupby(["task", "points", "positives"]).size().eq(len(modes)).all()
     units = f.groupby(["domain", "file", "model"])[COLS].mean()
     save("unit_metrics", units.reset_index())
-    tab = units.AP.unstack("model")[list(MODES)]
-    for a, b in PAIRS:
+    tab = units.AP.unstack("model")[list(modes)]
+    for a, b in pairs:
         tab[a + "-" + b] = tab[a] - tab[b]
     save("units", tab.reset_index())
     ap = tab.groupby("domain").mean()
@@ -100,14 +101,14 @@ def public():
             n = len(table)
             assert n == (28 if domain == "SMD" else 33)
             samples = rng.integers(n, size=(NBOOT, n))
-            draws = {m: table[m].values[samples].mean(1) for m in MODES}
+            draws = {m: table[m].values[samples].mean(1) for m in modes}
         else:
             a, b = next(p["public"] for task, _, p, _ in entries("Z") if task == domain)
             y = labels(domain)[a:b] > 0
             n = (b - a + 1023) // 1024
             w = rng.multinomial(n, np.ones(n) / n, size=NBOOT)
             draws = {}
-            for m, path in FOLDERS.items():
+            for m, path in folders.items():
                 s = np.load(path / "Z" / (domain + ".npy"))
                 assert len(s) == len(y)
                 np.testing.assert_allclose(
@@ -135,7 +136,7 @@ def public():
                             recovery=r[j : j + 192].mean(),
                         )
                     )
-        for a, b in PAIRS:
+        for a, b in pairs:
             key = a + "-" + b
             delta = draws[a] - draws[b]
             lo, hi = intervals(delta[np.isfinite(delta)])
