@@ -1,0 +1,1341 @@
+{
+  "base": "f0e7bfc76e66a22d37a56fa75bb91fb590216546",
+  "candidate": "D",
+  "development": 2025,
+  "main": [
+    2026,
+    2027
+  ],
+  "roots": [
+    {
+      "parent": "Z0",
+      "seed": 2025,
+      "reader": null,
+      "correction": null
+    },
+    {
+      "parent": "Z0",
+      "seed": 2026,
+      "reader": null,
+      "correction": null
+    },
+    {
+      "parent": "Z0",
+      "seed": 2027,
+      "reader": null,
+      "correction": null
+    },
+    {
+      "parent": "A",
+      "seed": 2025,
+      "reader": "R0",
+      "correction": null
+    },
+    {
+      "parent": "A",
+      "seed": 2026,
+      "reader": "R0",
+      "correction": null
+    },
+    {
+      "parent": "A",
+      "seed": 2027,
+      "reader": "R0",
+      "correction": null
+    },
+    {
+      "parent": "B",
+      "seed": 2025,
+      "reader": "R0",
+      "correction": "H1_R0"
+    },
+    {
+      "parent": "B",
+      "seed": 2026,
+      "reader": "R0",
+      "correction": "H1_R0"
+    },
+    {
+      "parent": "B",
+      "seed": 2027,
+      "reader": "R0",
+      "correction": "H1_R0"
+    },
+    {
+      "parent": "C",
+      "seed": 2025,
+      "reader": "R1",
+      "correction": null
+    },
+    {
+      "parent": "C",
+      "seed": 2026,
+      "reader": "R1",
+      "correction": null
+    },
+    {
+      "parent": "C",
+      "seed": 2027,
+      "reader": "R1",
+      "correction": null
+    },
+    {
+      "parent": "D",
+      "seed": 2025,
+      "reader": "R1",
+      "correction": "H1_R1"
+    },
+    {
+      "parent": "D",
+      "seed": 2026,
+      "reader": "R1",
+      "correction": "H1_R1"
+    },
+    {
+      "parent": "D",
+      "seed": 2027,
+      "reader": "R1",
+      "correction": "H1_R1"
+    }
+  ],
+  "v9": [
+    {
+      "run": "v9/2025/R0",
+      "seed": 2025,
+      "phase": "R0",
+      "init": "Z0/2025/Z",
+      "steps": 2000
+    },
+    {
+      "run": "v9/2026/R0",
+      "seed": 2026,
+      "phase": "R0",
+      "init": "Z0/2026/Z",
+      "steps": 2000
+    },
+    {
+      "run": "v9/2027/R0",
+      "seed": 2027,
+      "phase": "R0",
+      "init": "Z0/2027/Z",
+      "steps": 2000
+    },
+    {
+      "run": "v9/2025/R1",
+      "seed": 2025,
+      "phase": "R1",
+      "init": "Z0/2025/Z",
+      "steps": 2000
+    },
+    {
+      "run": "v9/2026/R1",
+      "seed": 2026,
+      "phase": "R1",
+      "init": "Z0/2026/Z",
+      "steps": 2000
+    },
+    {
+      "run": "v9/2027/R1",
+      "seed": 2027,
+      "phase": "R1",
+      "init": "Z0/2027/Z",
+      "steps": 2000
+    },
+    {
+      "run": "v9/2025/H1_R0",
+      "seed": 2025,
+      "phase": "H1_R0",
+      "init": "v9/2025/R0",
+      "steps": 1200
+    },
+    {
+      "run": "v9/2026/H1_R0",
+      "seed": 2026,
+      "phase": "H1_R0",
+      "init": "v9/2026/R0",
+      "steps": 1200
+    },
+    {
+      "run": "v9/2027/H1_R0",
+      "seed": 2027,
+      "phase": "H1_R0",
+      "init": "v9/2027/R0",
+      "steps": 1200
+    },
+    {
+      "run": "v9/2025/H1_R1",
+      "seed": 2025,
+      "phase": "H1_R1",
+      "init": "v9/2025/R1",
+      "steps": 1200
+    },
+    {
+      "run": "v9/2026/H1_R1",
+      "seed": 2026,
+      "phase": "H1_R1",
+      "init": "v9/2026/R1",
+      "steps": 1200
+    },
+    {
+      "run": "v9/2027/H1_R1",
+      "seed": 2027,
+      "phase": "H1_R1",
+      "init": "v9/2027/R1",
+      "steps": 1200
+    }
+  ],
+  "v10": [
+    {
+      "parent": "Z0",
+      "seed": 2025,
+      "arm": "S",
+      "steps": 2000,
+      "init": "Z0/2025/Z",
+      "run": "Z0/2025/S"
+    },
+    {
+      "parent": "A",
+      "seed": 2025,
+      "arm": "S",
+      "steps": 2000,
+      "init": "A/2025/Z",
+      "run": "A/2025/S"
+    },
+    {
+      "parent": "B",
+      "seed": 2025,
+      "arm": "S",
+      "steps": 2000,
+      "init": "B/2025/Z",
+      "run": "B/2025/S"
+    },
+    {
+      "parent": "C",
+      "seed": 2025,
+      "arm": "S",
+      "steps": 2000,
+      "init": "C/2025/Z",
+      "run": "C/2025/S"
+    },
+    {
+      "parent": "D",
+      "seed": 2025,
+      "arm": "S",
+      "steps": 2000,
+      "init": "D/2025/Z",
+      "run": "D/2025/S"
+    },
+    {
+      "parent": "Z0",
+      "seed": 2025,
+      "arm": "PSM-U",
+      "steps": 2000,
+      "init": "Z0/2025/Z",
+      "run": "Z0/2025/PSM-U"
+    },
+    {
+      "parent": "A",
+      "seed": 2025,
+      "arm": "PSM-U",
+      "steps": 2000,
+      "init": "A/2025/Z",
+      "run": "A/2025/PSM-U"
+    },
+    {
+      "parent": "B",
+      "seed": 2025,
+      "arm": "PSM-U",
+      "steps": 2000,
+      "init": "B/2025/Z",
+      "run": "B/2025/PSM-U"
+    },
+    {
+      "parent": "C",
+      "seed": 2025,
+      "arm": "PSM-U",
+      "steps": 2000,
+      "init": "C/2025/Z",
+      "run": "C/2025/PSM-U"
+    },
+    {
+      "parent": "D",
+      "seed": 2025,
+      "arm": "PSM-U",
+      "steps": 2000,
+      "init": "D/2025/Z",
+      "run": "D/2025/PSM-U"
+    },
+    {
+      "parent": "Z0",
+      "seed": 2025,
+      "arm": "SMD-U",
+      "steps": 2000,
+      "init": "Z0/2025/Z",
+      "run": "Z0/2025/SMD-U"
+    },
+    {
+      "parent": "A",
+      "seed": 2025,
+      "arm": "SMD-U",
+      "steps": 2000,
+      "init": "A/2025/Z",
+      "run": "A/2025/SMD-U"
+    },
+    {
+      "parent": "B",
+      "seed": 2025,
+      "arm": "SMD-U",
+      "steps": 2000,
+      "init": "B/2025/Z",
+      "run": "B/2025/SMD-U"
+    },
+    {
+      "parent": "C",
+      "seed": 2025,
+      "arm": "SMD-U",
+      "steps": 2000,
+      "init": "C/2025/Z",
+      "run": "C/2025/SMD-U"
+    },
+    {
+      "parent": "D",
+      "seed": 2025,
+      "arm": "SMD-U",
+      "steps": 2000,
+      "init": "D/2025/Z",
+      "run": "D/2025/SMD-U"
+    },
+    {
+      "parent": "Z0",
+      "seed": 2026,
+      "arm": "S",
+      "steps": 2000,
+      "init": "Z0/2026/Z",
+      "run": "Z0/2026/S"
+    },
+    {
+      "parent": "A",
+      "seed": 2026,
+      "arm": "S",
+      "steps": 2000,
+      "init": "A/2026/Z",
+      "run": "A/2026/S"
+    },
+    {
+      "parent": "B",
+      "seed": 2026,
+      "arm": "S",
+      "steps": 2000,
+      "init": "B/2026/Z",
+      "run": "B/2026/S"
+    },
+    {
+      "parent": "C",
+      "seed": 2026,
+      "arm": "S",
+      "steps": 2000,
+      "init": "C/2026/Z",
+      "run": "C/2026/S"
+    },
+    {
+      "parent": "D",
+      "seed": 2026,
+      "arm": "S",
+      "steps": 2000,
+      "init": "D/2026/Z",
+      "run": "D/2026/S"
+    },
+    {
+      "parent": "Z0",
+      "seed": 2026,
+      "arm": "PSM-U",
+      "steps": 2000,
+      "init": "Z0/2026/Z",
+      "run": "Z0/2026/PSM-U"
+    },
+    {
+      "parent": "A",
+      "seed": 2026,
+      "arm": "PSM-U",
+      "steps": 2000,
+      "init": "A/2026/Z",
+      "run": "A/2026/PSM-U"
+    },
+    {
+      "parent": "B",
+      "seed": 2026,
+      "arm": "PSM-U",
+      "steps": 2000,
+      "init": "B/2026/Z",
+      "run": "B/2026/PSM-U"
+    },
+    {
+      "parent": "C",
+      "seed": 2026,
+      "arm": "PSM-U",
+      "steps": 2000,
+      "init": "C/2026/Z",
+      "run": "C/2026/PSM-U"
+    },
+    {
+      "parent": "D",
+      "seed": 2026,
+      "arm": "PSM-U",
+      "steps": 2000,
+      "init": "D/2026/Z",
+      "run": "D/2026/PSM-U"
+    },
+    {
+      "parent": "Z0",
+      "seed": 2026,
+      "arm": "SMD-U",
+      "steps": 2000,
+      "init": "Z0/2026/Z",
+      "run": "Z0/2026/SMD-U"
+    },
+    {
+      "parent": "A",
+      "seed": 2026,
+      "arm": "SMD-U",
+      "steps": 2000,
+      "init": "A/2026/Z",
+      "run": "A/2026/SMD-U"
+    },
+    {
+      "parent": "B",
+      "seed": 2026,
+      "arm": "SMD-U",
+      "steps": 2000,
+      "init": "B/2026/Z",
+      "run": "B/2026/SMD-U"
+    },
+    {
+      "parent": "C",
+      "seed": 2026,
+      "arm": "SMD-U",
+      "steps": 2000,
+      "init": "C/2026/Z",
+      "run": "C/2026/SMD-U"
+    },
+    {
+      "parent": "D",
+      "seed": 2026,
+      "arm": "SMD-U",
+      "steps": 2000,
+      "init": "D/2026/Z",
+      "run": "D/2026/SMD-U"
+    },
+    {
+      "parent": "Z0",
+      "seed": 2027,
+      "arm": "S",
+      "steps": 2000,
+      "init": "Z0/2027/Z",
+      "run": "Z0/2027/S"
+    },
+    {
+      "parent": "A",
+      "seed": 2027,
+      "arm": "S",
+      "steps": 2000,
+      "init": "A/2027/Z",
+      "run": "A/2027/S"
+    },
+    {
+      "parent": "B",
+      "seed": 2027,
+      "arm": "S",
+      "steps": 2000,
+      "init": "B/2027/Z",
+      "run": "B/2027/S"
+    },
+    {
+      "parent": "C",
+      "seed": 2027,
+      "arm": "S",
+      "steps": 2000,
+      "init": "C/2027/Z",
+      "run": "C/2027/S"
+    },
+    {
+      "parent": "D",
+      "seed": 2027,
+      "arm": "S",
+      "steps": 2000,
+      "init": "D/2027/Z",
+      "run": "D/2027/S"
+    },
+    {
+      "parent": "Z0",
+      "seed": 2027,
+      "arm": "PSM-U",
+      "steps": 2000,
+      "init": "Z0/2027/Z",
+      "run": "Z0/2027/PSM-U"
+    },
+    {
+      "parent": "A",
+      "seed": 2027,
+      "arm": "PSM-U",
+      "steps": 2000,
+      "init": "A/2027/Z",
+      "run": "A/2027/PSM-U"
+    },
+    {
+      "parent": "B",
+      "seed": 2027,
+      "arm": "PSM-U",
+      "steps": 2000,
+      "init": "B/2027/Z",
+      "run": "B/2027/PSM-U"
+    },
+    {
+      "parent": "C",
+      "seed": 2027,
+      "arm": "PSM-U",
+      "steps": 2000,
+      "init": "C/2027/Z",
+      "run": "C/2027/PSM-U"
+    },
+    {
+      "parent": "D",
+      "seed": 2027,
+      "arm": "PSM-U",
+      "steps": 2000,
+      "init": "D/2027/Z",
+      "run": "D/2027/PSM-U"
+    },
+    {
+      "parent": "Z0",
+      "seed": 2027,
+      "arm": "SMD-U",
+      "steps": 2000,
+      "init": "Z0/2027/Z",
+      "run": "Z0/2027/SMD-U"
+    },
+    {
+      "parent": "A",
+      "seed": 2027,
+      "arm": "SMD-U",
+      "steps": 2000,
+      "init": "A/2027/Z",
+      "run": "A/2027/SMD-U"
+    },
+    {
+      "parent": "B",
+      "seed": 2027,
+      "arm": "SMD-U",
+      "steps": 2000,
+      "init": "B/2027/Z",
+      "run": "B/2027/SMD-U"
+    },
+    {
+      "parent": "C",
+      "seed": 2027,
+      "arm": "SMD-U",
+      "steps": 2000,
+      "init": "C/2027/Z",
+      "run": "C/2027/SMD-U"
+    },
+    {
+      "parent": "D",
+      "seed": 2027,
+      "arm": "SMD-U",
+      "steps": 2000,
+      "init": "D/2027/Z",
+      "run": "D/2027/SMD-U"
+    }
+  ],
+  "query": [
+    {
+      "parent": "Z0",
+      "seed": 2025,
+      "domain": "PSM",
+      "state": "Z",
+      "model": "Z0/2025/Z",
+      "n": 64629
+    },
+    {
+      "parent": "Z0",
+      "seed": 2025,
+      "domain": "PSM",
+      "state": "S",
+      "model": "Z0/2025/S",
+      "n": 64629
+    },
+    {
+      "parent": "Z0",
+      "seed": 2025,
+      "domain": "PSM",
+      "state": "U",
+      "model": "Z0/2025/PSM-U",
+      "n": 64629
+    },
+    {
+      "parent": "Z0",
+      "seed": 2025,
+      "domain": "SMD",
+      "state": "Z",
+      "model": "Z0/2025/Z",
+      "n": 439946
+    },
+    {
+      "parent": "Z0",
+      "seed": 2025,
+      "domain": "SMD",
+      "state": "S",
+      "model": "Z0/2025/S",
+      "n": 439946
+    },
+    {
+      "parent": "Z0",
+      "seed": 2025,
+      "domain": "SMD",
+      "state": "U",
+      "model": "Z0/2025/SMD-U",
+      "n": 439946
+    },
+    {
+      "parent": "Z0",
+      "seed": 2026,
+      "domain": "PSM",
+      "state": "Z",
+      "model": "Z0/2026/Z",
+      "n": 64629
+    },
+    {
+      "parent": "Z0",
+      "seed": 2026,
+      "domain": "PSM",
+      "state": "S",
+      "model": "Z0/2026/S",
+      "n": 64629
+    },
+    {
+      "parent": "Z0",
+      "seed": 2026,
+      "domain": "PSM",
+      "state": "U",
+      "model": "Z0/2026/PSM-U",
+      "n": 64629
+    },
+    {
+      "parent": "Z0",
+      "seed": 2026,
+      "domain": "SMD",
+      "state": "Z",
+      "model": "Z0/2026/Z",
+      "n": 439946
+    },
+    {
+      "parent": "Z0",
+      "seed": 2026,
+      "domain": "SMD",
+      "state": "S",
+      "model": "Z0/2026/S",
+      "n": 439946
+    },
+    {
+      "parent": "Z0",
+      "seed": 2026,
+      "domain": "SMD",
+      "state": "U",
+      "model": "Z0/2026/SMD-U",
+      "n": 439946
+    },
+    {
+      "parent": "Z0",
+      "seed": 2027,
+      "domain": "PSM",
+      "state": "Z",
+      "model": "Z0/2027/Z",
+      "n": 64629
+    },
+    {
+      "parent": "Z0",
+      "seed": 2027,
+      "domain": "PSM",
+      "state": "S",
+      "model": "Z0/2027/S",
+      "n": 64629
+    },
+    {
+      "parent": "Z0",
+      "seed": 2027,
+      "domain": "PSM",
+      "state": "U",
+      "model": "Z0/2027/PSM-U",
+      "n": 64629
+    },
+    {
+      "parent": "Z0",
+      "seed": 2027,
+      "domain": "SMD",
+      "state": "Z",
+      "model": "Z0/2027/Z",
+      "n": 439946
+    },
+    {
+      "parent": "Z0",
+      "seed": 2027,
+      "domain": "SMD",
+      "state": "S",
+      "model": "Z0/2027/S",
+      "n": 439946
+    },
+    {
+      "parent": "Z0",
+      "seed": 2027,
+      "domain": "SMD",
+      "state": "U",
+      "model": "Z0/2027/SMD-U",
+      "n": 439946
+    },
+    {
+      "parent": "A",
+      "seed": 2025,
+      "domain": "PSM",
+      "state": "Z",
+      "model": "A/2025/Z",
+      "n": 64629
+    },
+    {
+      "parent": "A",
+      "seed": 2025,
+      "domain": "PSM",
+      "state": "S",
+      "model": "A/2025/S",
+      "n": 64629
+    },
+    {
+      "parent": "A",
+      "seed": 2025,
+      "domain": "PSM",
+      "state": "U",
+      "model": "A/2025/PSM-U",
+      "n": 64629
+    },
+    {
+      "parent": "A",
+      "seed": 2025,
+      "domain": "SMD",
+      "state": "Z",
+      "model": "A/2025/Z",
+      "n": 439946
+    },
+    {
+      "parent": "A",
+      "seed": 2025,
+      "domain": "SMD",
+      "state": "S",
+      "model": "A/2025/S",
+      "n": 439946
+    },
+    {
+      "parent": "A",
+      "seed": 2025,
+      "domain": "SMD",
+      "state": "U",
+      "model": "A/2025/SMD-U",
+      "n": 439946
+    },
+    {
+      "parent": "A",
+      "seed": 2026,
+      "domain": "PSM",
+      "state": "Z",
+      "model": "A/2026/Z",
+      "n": 64629
+    },
+    {
+      "parent": "A",
+      "seed": 2026,
+      "domain": "PSM",
+      "state": "S",
+      "model": "A/2026/S",
+      "n": 64629
+    },
+    {
+      "parent": "A",
+      "seed": 2026,
+      "domain": "PSM",
+      "state": "U",
+      "model": "A/2026/PSM-U",
+      "n": 64629
+    },
+    {
+      "parent": "A",
+      "seed": 2026,
+      "domain": "SMD",
+      "state": "Z",
+      "model": "A/2026/Z",
+      "n": 439946
+    },
+    {
+      "parent": "A",
+      "seed": 2026,
+      "domain": "SMD",
+      "state": "S",
+      "model": "A/2026/S",
+      "n": 439946
+    },
+    {
+      "parent": "A",
+      "seed": 2026,
+      "domain": "SMD",
+      "state": "U",
+      "model": "A/2026/SMD-U",
+      "n": 439946
+    },
+    {
+      "parent": "A",
+      "seed": 2027,
+      "domain": "PSM",
+      "state": "Z",
+      "model": "A/2027/Z",
+      "n": 64629
+    },
+    {
+      "parent": "A",
+      "seed": 2027,
+      "domain": "PSM",
+      "state": "S",
+      "model": "A/2027/S",
+      "n": 64629
+    },
+    {
+      "parent": "A",
+      "seed": 2027,
+      "domain": "PSM",
+      "state": "U",
+      "model": "A/2027/PSM-U",
+      "n": 64629
+    },
+    {
+      "parent": "A",
+      "seed": 2027,
+      "domain": "SMD",
+      "state": "Z",
+      "model": "A/2027/Z",
+      "n": 439946
+    },
+    {
+      "parent": "A",
+      "seed": 2027,
+      "domain": "SMD",
+      "state": "S",
+      "model": "A/2027/S",
+      "n": 439946
+    },
+    {
+      "parent": "A",
+      "seed": 2027,
+      "domain": "SMD",
+      "state": "U",
+      "model": "A/2027/SMD-U",
+      "n": 439946
+    },
+    {
+      "parent": "B",
+      "seed": 2025,
+      "domain": "PSM",
+      "state": "Z",
+      "model": "B/2025/Z",
+      "n": 64629
+    },
+    {
+      "parent": "B",
+      "seed": 2025,
+      "domain": "PSM",
+      "state": "S",
+      "model": "B/2025/S",
+      "n": 64629
+    },
+    {
+      "parent": "B",
+      "seed": 2025,
+      "domain": "PSM",
+      "state": "U",
+      "model": "B/2025/PSM-U",
+      "n": 64629
+    },
+    {
+      "parent": "B",
+      "seed": 2025,
+      "domain": "SMD",
+      "state": "Z",
+      "model": "B/2025/Z",
+      "n": 439946
+    },
+    {
+      "parent": "B",
+      "seed": 2025,
+      "domain": "SMD",
+      "state": "S",
+      "model": "B/2025/S",
+      "n": 439946
+    },
+    {
+      "parent": "B",
+      "seed": 2025,
+      "domain": "SMD",
+      "state": "U",
+      "model": "B/2025/SMD-U",
+      "n": 439946
+    },
+    {
+      "parent": "B",
+      "seed": 2026,
+      "domain": "PSM",
+      "state": "Z",
+      "model": "B/2026/Z",
+      "n": 64629
+    },
+    {
+      "parent": "B",
+      "seed": 2026,
+      "domain": "PSM",
+      "state": "S",
+      "model": "B/2026/S",
+      "n": 64629
+    },
+    {
+      "parent": "B",
+      "seed": 2026,
+      "domain": "PSM",
+      "state": "U",
+      "model": "B/2026/PSM-U",
+      "n": 64629
+    },
+    {
+      "parent": "B",
+      "seed": 2026,
+      "domain": "SMD",
+      "state": "Z",
+      "model": "B/2026/Z",
+      "n": 439946
+    },
+    {
+      "parent": "B",
+      "seed": 2026,
+      "domain": "SMD",
+      "state": "S",
+      "model": "B/2026/S",
+      "n": 439946
+    },
+    {
+      "parent": "B",
+      "seed": 2026,
+      "domain": "SMD",
+      "state": "U",
+      "model": "B/2026/SMD-U",
+      "n": 439946
+    },
+    {
+      "parent": "B",
+      "seed": 2027,
+      "domain": "PSM",
+      "state": "Z",
+      "model": "B/2027/Z",
+      "n": 64629
+    },
+    {
+      "parent": "B",
+      "seed": 2027,
+      "domain": "PSM",
+      "state": "S",
+      "model": "B/2027/S",
+      "n": 64629
+    },
+    {
+      "parent": "B",
+      "seed": 2027,
+      "domain": "PSM",
+      "state": "U",
+      "model": "B/2027/PSM-U",
+      "n": 64629
+    },
+    {
+      "parent": "B",
+      "seed": 2027,
+      "domain": "SMD",
+      "state": "Z",
+      "model": "B/2027/Z",
+      "n": 439946
+    },
+    {
+      "parent": "B",
+      "seed": 2027,
+      "domain": "SMD",
+      "state": "S",
+      "model": "B/2027/S",
+      "n": 439946
+    },
+    {
+      "parent": "B",
+      "seed": 2027,
+      "domain": "SMD",
+      "state": "U",
+      "model": "B/2027/SMD-U",
+      "n": 439946
+    },
+    {
+      "parent": "C",
+      "seed": 2025,
+      "domain": "PSM",
+      "state": "Z",
+      "model": "C/2025/Z",
+      "n": 64629
+    },
+    {
+      "parent": "C",
+      "seed": 2025,
+      "domain": "PSM",
+      "state": "S",
+      "model": "C/2025/S",
+      "n": 64629
+    },
+    {
+      "parent": "C",
+      "seed": 2025,
+      "domain": "PSM",
+      "state": "U",
+      "model": "C/2025/PSM-U",
+      "n": 64629
+    },
+    {
+      "parent": "C",
+      "seed": 2025,
+      "domain": "SMD",
+      "state": "Z",
+      "model": "C/2025/Z",
+      "n": 439946
+    },
+    {
+      "parent": "C",
+      "seed": 2025,
+      "domain": "SMD",
+      "state": "S",
+      "model": "C/2025/S",
+      "n": 439946
+    },
+    {
+      "parent": "C",
+      "seed": 2025,
+      "domain": "SMD",
+      "state": "U",
+      "model": "C/2025/SMD-U",
+      "n": 439946
+    },
+    {
+      "parent": "C",
+      "seed": 2026,
+      "domain": "PSM",
+      "state": "Z",
+      "model": "C/2026/Z",
+      "n": 64629
+    },
+    {
+      "parent": "C",
+      "seed": 2026,
+      "domain": "PSM",
+      "state": "S",
+      "model": "C/2026/S",
+      "n": 64629
+    },
+    {
+      "parent": "C",
+      "seed": 2026,
+      "domain": "PSM",
+      "state": "U",
+      "model": "C/2026/PSM-U",
+      "n": 64629
+    },
+    {
+      "parent": "C",
+      "seed": 2026,
+      "domain": "SMD",
+      "state": "Z",
+      "model": "C/2026/Z",
+      "n": 439946
+    },
+    {
+      "parent": "C",
+      "seed": 2026,
+      "domain": "SMD",
+      "state": "S",
+      "model": "C/2026/S",
+      "n": 439946
+    },
+    {
+      "parent": "C",
+      "seed": 2026,
+      "domain": "SMD",
+      "state": "U",
+      "model": "C/2026/SMD-U",
+      "n": 439946
+    },
+    {
+      "parent": "C",
+      "seed": 2027,
+      "domain": "PSM",
+      "state": "Z",
+      "model": "C/2027/Z",
+      "n": 64629
+    },
+    {
+      "parent": "C",
+      "seed": 2027,
+      "domain": "PSM",
+      "state": "S",
+      "model": "C/2027/S",
+      "n": 64629
+    },
+    {
+      "parent": "C",
+      "seed": 2027,
+      "domain": "PSM",
+      "state": "U",
+      "model": "C/2027/PSM-U",
+      "n": 64629
+    },
+    {
+      "parent": "C",
+      "seed": 2027,
+      "domain": "SMD",
+      "state": "Z",
+      "model": "C/2027/Z",
+      "n": 439946
+    },
+    {
+      "parent": "C",
+      "seed": 2027,
+      "domain": "SMD",
+      "state": "S",
+      "model": "C/2027/S",
+      "n": 439946
+    },
+    {
+      "parent": "C",
+      "seed": 2027,
+      "domain": "SMD",
+      "state": "U",
+      "model": "C/2027/SMD-U",
+      "n": 439946
+    },
+    {
+      "parent": "D",
+      "seed": 2025,
+      "domain": "PSM",
+      "state": "Z",
+      "model": "D/2025/Z",
+      "n": 64629
+    },
+    {
+      "parent": "D",
+      "seed": 2025,
+      "domain": "PSM",
+      "state": "S",
+      "model": "D/2025/S",
+      "n": 64629
+    },
+    {
+      "parent": "D",
+      "seed": 2025,
+      "domain": "PSM",
+      "state": "U",
+      "model": "D/2025/PSM-U",
+      "n": 64629
+    },
+    {
+      "parent": "D",
+      "seed": 2025,
+      "domain": "SMD",
+      "state": "Z",
+      "model": "D/2025/Z",
+      "n": 439946
+    },
+    {
+      "parent": "D",
+      "seed": 2025,
+      "domain": "SMD",
+      "state": "S",
+      "model": "D/2025/S",
+      "n": 439946
+    },
+    {
+      "parent": "D",
+      "seed": 2025,
+      "domain": "SMD",
+      "state": "U",
+      "model": "D/2025/SMD-U",
+      "n": 439946
+    },
+    {
+      "parent": "D",
+      "seed": 2026,
+      "domain": "PSM",
+      "state": "Z",
+      "model": "D/2026/Z",
+      "n": 64629
+    },
+    {
+      "parent": "D",
+      "seed": 2026,
+      "domain": "PSM",
+      "state": "S",
+      "model": "D/2026/S",
+      "n": 64629
+    },
+    {
+      "parent": "D",
+      "seed": 2026,
+      "domain": "PSM",
+      "state": "U",
+      "model": "D/2026/PSM-U",
+      "n": 64629
+    },
+    {
+      "parent": "D",
+      "seed": 2026,
+      "domain": "SMD",
+      "state": "Z",
+      "model": "D/2026/Z",
+      "n": 439946
+    },
+    {
+      "parent": "D",
+      "seed": 2026,
+      "domain": "SMD",
+      "state": "S",
+      "model": "D/2026/S",
+      "n": 439946
+    },
+    {
+      "parent": "D",
+      "seed": 2026,
+      "domain": "SMD",
+      "state": "U",
+      "model": "D/2026/SMD-U",
+      "n": 439946
+    },
+    {
+      "parent": "D",
+      "seed": 2027,
+      "domain": "PSM",
+      "state": "Z",
+      "model": "D/2027/Z",
+      "n": 64629
+    },
+    {
+      "parent": "D",
+      "seed": 2027,
+      "domain": "PSM",
+      "state": "S",
+      "model": "D/2027/S",
+      "n": 64629
+    },
+    {
+      "parent": "D",
+      "seed": 2027,
+      "domain": "PSM",
+      "state": "U",
+      "model": "D/2027/PSM-U",
+      "n": 64629
+    },
+    {
+      "parent": "D",
+      "seed": 2027,
+      "domain": "SMD",
+      "state": "Z",
+      "model": "D/2027/Z",
+      "n": 439946
+    },
+    {
+      "parent": "D",
+      "seed": 2027,
+      "domain": "SMD",
+      "state": "S",
+      "model": "D/2027/S",
+      "n": 439946
+    },
+    {
+      "parent": "D",
+      "seed": 2027,
+      "domain": "SMD",
+      "state": "U",
+      "model": "D/2027/SMD-U",
+      "n": 439946
+    }
+  ],
+  "streams": {
+    "reader": 91219001,
+    "head": 91219002,
+    "dev": [
+      91219011,
+      91219012,
+      91219013
+    ],
+    "new": [
+      91219021,
+      91219022
+    ],
+    "replay": 91219031
+  },
+  "adamw": {
+    "reader": 0.0001,
+    "head": 0.001,
+    "graph": 3e-05,
+    "decay": 0.0001,
+    "clip": 1,
+    "precision": "FP32",
+    "probes": 20
+  },
+  "scales": [
+    4,
+    8,
+    16
+  ],
+  "J": [
+    "TEP",
+    "HAI",
+    "weak",
+    "timing",
+    "coordination"
+  ],
+  "lambda_rule": "median(P)/median(J)",
+  "eta_rule": "median(J)/median(source Lrel)",
+  "normal_per_domain": 8,
+  "micro": 4,
+  "slots": 32000,
+  "select": 511,
+  "quantile": 0.95,
+  "public": [
+    67,
+    462,
+    1253722
+  ],
+  "draws": 1000,
+  "block": 1024,
+  "contrasts": [
+    "A-Z0",
+    "B-A",
+    "C-A",
+    "D-C",
+    "D-B",
+    "D-Z0",
+    "D-C-B+A"
+  ],
+  "panels": [
+    "Z",
+    "S",
+    "U",
+    "U-S",
+    "U-Z"
+  ],
+  "off": [
+    "B:A",
+    "D:C"
+  ],
+  "load_labels": "after all trained and scored"
+}
