@@ -1,0 +1,208 @@
+{
+  "final": "B3-Z",
+  "criteria": [
+    {
+      "test": "2026 PSM U-local - Z",
+      "value": 0.03393110563373436,
+      "limit": 0,
+      "operator": ">",
+      "passed": true
+    },
+    {
+      "test": "2026 PSM U-local - S-local",
+      "value": -0.001837988811057345,
+      "limit": 0,
+      "operator": ">",
+      "passed": false
+    },
+    {
+      "test": "2026 SMD U-local - Z",
+      "value": 0.08240100941869562,
+      "limit": 0,
+      "operator": ">",
+      "passed": true
+    },
+    {
+      "test": "2026 SMD U-local - S-local",
+      "value": -0.0011328751501259366,
+      "limit": 0,
+      "operator": ">",
+      "passed": false
+    },
+    {
+      "test": "2026 equal",
+      "value": 0.05816605752621499,
+      "limit": 0.005,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "test": "2026 wins",
+      "value": 23.0,
+      "limit": 15,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "test": "2026 without37",
+      "value": 0.08498614163494358,
+      "limit": 0,
+      "operator": ">",
+      "passed": true
+    },
+    {
+      "test": "2027 PSM U-local - Z",
+      "value": 0.04169708407491679,
+      "limit": 0,
+      "operator": ">",
+      "passed": true
+    },
+    {
+      "test": "2027 PSM U-local - S-local",
+      "value": -0.008451718417650356,
+      "limit": 0,
+      "operator": ">",
+      "passed": false
+    },
+    {
+      "test": "2027 SMD U-local - Z",
+      "value": 0.08584668244488,
+      "limit": 0,
+      "operator": ">",
+      "passed": true
+    },
+    {
+      "test": "2027 SMD U-local - S-local",
+      "value": 0.0011411182059200176,
+      "limit": 0,
+      "operator": ">",
+      "passed": true
+    },
+    {
+      "test": "2027 equal",
+      "value": 0.0637718832598984,
+      "limit": 0.005,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "test": "2027 wins",
+      "value": 24.0,
+      "limit": 15,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "test": "2027 without37",
+      "value": 0.0886778744686813,
+      "limit": 0,
+      "operator": ">",
+      "passed": true
+    },
+    {
+      "test": "2026-27 PSM U-local - Z",
+      "value": 0.037814094854325575,
+      "limit": 0,
+      "operator": ">",
+      "passed": true
+    },
+    {
+      "test": "2026-27 PSM U-local - S-local",
+      "value": -0.005144853614353906,
+      "limit": 0,
+      "operator": ">",
+      "passed": false
+    },
+    {
+      "test": "2026-27 SMD U-local - Z",
+      "value": 0.0841238459317878,
+      "limit": 0,
+      "operator": ">",
+      "passed": true
+    },
+    {
+      "test": "2026-27 SMD U-local - S-local",
+      "value": 4.1215278970355205e-06,
+      "limit": 0,
+      "operator": ">",
+      "passed": true
+    },
+    {
+      "test": "2026-27 equal",
+      "value": 0.06096897039305669,
+      "limit": 0.005,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "test": "2026-27 wins",
+      "value": 25.0,
+      "limit": 15,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "test": "2026-27 without37",
+      "value": 0.08683200805181243,
+      "limit": 0,
+      "operator": ">",
+      "passed": true
+    },
+    {
+      "test": "PSM both",
+      "value": 0.8663450641396605,
+      "limit": 0.93,
+      "operator": ">=",
+      "passed": false
+    },
+    {
+      "test": "PSM hEL",
+      "value": 0.8422278886959877,
+      "limit": 0.88,
+      "operator": ">=",
+      "passed": false
+    },
+    {
+      "test": "PSM hLE",
+      "value": 0.8921290268132716,
+      "limit": 0.88,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "test": "PSM weak",
+      "value": -0.016338303685188293,
+      "limit": -0.002,
+      "operator": ">=",
+      "passed": false
+    },
+    {
+      "test": "SMD-mean both",
+      "value": 0.8632325671968006,
+      "limit": 0.93,
+      "operator": ">=",
+      "passed": false
+    },
+    {
+      "test": "SMD-mean hEL",
+      "value": 0.8399420305955136,
+      "limit": 0.88,
+      "operator": ">=",
+      "passed": false
+    },
+    {
+      "test": "SMD-mean hLE",
+      "value": 0.8887214997037588,
+      "limit": 0.88,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "test": "SMD-mean weak",
+      "value": -0.015928952112084338,
+      "limit": -0.002,
+      "operator": ">=",
+      "passed": false
+    }
+  ]
+}

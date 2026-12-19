@@ -1,0 +1,60 @@
+{
+  "parent": "00acb3c63b35f8726877775800ab6d0d034a7d9b",
+  "refs": {
+    "identity": "1352cb1da7fc29a26138c6a173b74b4c7512b756e896c6cf8644ea5b7bb2f236",
+    "lock": "726cf16715af00c2831234e13335a6e2c18153b34460da3365e130474c849458",
+    "checksums": "578423da1a3c52eaea53343756e384629136bcbfb2f1c2850ffced153e85100b"
+  },
+  "v6": "ce2a163da45811fd2380b685bbbd05b7fcd5be34cc0a6190acda879e109dd43f",
+  "years": [
+    2025,
+    2026,
+    2027
+  ],
+  "arms": [
+    "Z",
+    "S-pool",
+    "S-local",
+    "U-pool",
+    "U-local"
+  ],
+  "attribution": [
+    "R",
+    "C",
+    "resetR",
+    "resetC",
+    "V7-U",
+    "mono"
+  ],
+  "parts": "R=O+J; C=Z-R",
+  "quantile": "linear",
+  "iqr_fraction": 0.1,
+  "eps": 1e-06,
+  "score": "mean(asinh((part-median)/width))",
+  "threshold": 0.95,
+  "query": {
+    "PSM": 64629,
+    "SMD": 439946
+  },
+  "slots": 32000,
+  "calibration": "untouched values[0], keep repeated valid slots; S-local by target slot id. PSM local=pool.",
+  "monotone": "Z median and IQR from same support, floor 1e-6",
+  "replay": "V6 controls, SWAT and SKAB: Z plus each U-local; SMD mean of individual metrics",
+  "boot": 121811,
+  "reps": 1000,
+  "block": 1024,
+  "selection": {
+    "seeds": [
+      2026,
+      2027
+    ],
+    "each": "both domains both seeds U-local > Z and S-local",
+    "min_gain": 0.005,
+    "smd_wins": 15,
+    "without37": "positive",
+    "timing": 0.93,
+    "h": 0.88,
+    "weak_delta": -0.002,
+    "fallback": "B3-Z"
+  }
+}

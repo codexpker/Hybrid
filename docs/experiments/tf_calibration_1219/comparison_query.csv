@@ -1,0 +1,117 @@
+seed,domain,model,access,origin,AP,ROC_AUC,VUS_PR,VUS_ROC
+2025,PSM,TF,"source only, historical fixed units",tf_calibration_1219/original.csv,0.460384617786,0.705925515152,0.460412719112,0.694389274357
+2026,PSM,TF,"source only, historical fixed units",tf_calibration_1219/original.csv,0.425645078557,0.698921696051,0.432371529274,0.676156079631
+2027,PSM,TF,"source only, historical fixed units",tf_calibration_1219/original.csv,0.435628043759,0.697505059484,0.442610292001,0.697450019841
+2025,PSM,Time-Generic-S,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.483411926919,0.688978889442,0.527465121274,0.728871013806
+2026,PSM,Time-Generic-S,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.508529493285,0.71099499729,0.556542498654,0.750347856713
+2027,PSM,Time-Generic-S,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.503947029909,0.70667910939,0.555013211949,0.747302915238
+2025,SMD,Time-Generic-S,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.529254287717,0.871673292983,0.565283149751,0.918420620001
+2026,SMD,Time-Generic-S,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.533242750336,0.871033276663,0.56938092169,0.918584766328
+2027,SMD,Time-Generic-S,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.542098093925,0.869201029178,0.579957428204,0.917628336238
+2025,PSM,Time-Generic-U,mixed continuation,lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.492938499569,0.706333930841,0.550551612507,0.750043898031
+2026,PSM,Time-Generic-U,mixed continuation,lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.489368029351,0.704897308111,0.546859733083,0.748777627011
+2027,PSM,Time-Generic-U,mixed continuation,lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.472558982563,0.695928794169,0.532771792798,0.741182035421
+2025,SMD,Time-Generic-U,mixed continuation,lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.530570762344,0.870910292596,0.583099704328,0.921803154287
+2026,SMD,Time-Generic-U,mixed continuation,lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.530440456631,0.87456365766,0.585684019101,0.923772397503
+2027,SMD,Time-Generic-U,mixed continuation,lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.526779352423,0.87293161524,0.581828461276,0.922130649046
+2025,PSM,Time-Generic-Z,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.482835337618,0.687108436442,0.52682220289,0.727102483405
+2026,PSM,Time-Generic-Z,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.503441669018,0.702904850607,0.550837791033,0.743478829841
+2027,PSM,Time-Generic-Z,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.493777565577,0.693551194942,0.542449564239,0.734746259604
+2025,SMD,Time-Generic-Z,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.517268289622,0.864596899861,0.557724959122,0.914750173431
+2026,SMD,Time-Generic-Z,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.520189836691,0.86491052288,0.560712257137,0.915074132046
+2027,SMD,Time-Generic-Z,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.528673190689,0.865421084451,0.567599704581,0.915851111482
+2025,PSM,DN-Read-S,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.512943747688,0.714046841665,0.559971324874,0.75231486818
+2026,PSM,DN-Read-S,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.499680605609,0.714432675974,0.550912565027,0.752787888609
+2027,PSM,DN-Read-S,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.507787491717,0.719204165777,0.560042349507,0.757808523391
+2025,SMD,DN-Read-S,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.53364644214,0.874925727424,0.573089233002,0.921875642993
+2026,SMD,DN-Read-S,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.542464211526,0.87463901843,0.585844846948,0.923353715073
+2027,SMD,DN-Read-S,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.543773867728,0.877168526862,0.588024438688,0.923348073382
+2025,PSM,DN-Read-U,mixed continuation,lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.507011822967,0.70753931562,0.554959702487,0.746553710005
+2026,PSM,DN-Read-U,mixed continuation,lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.49746499561,0.715596333466,0.550601807555,0.755737047295
+2027,PSM,DN-Read-U,mixed continuation,lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.4959462837,0.711316982419,0.548513394736,0.751659086195
+2025,SMD,DN-Read-U,mixed continuation,lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.537774018011,0.87577457596,0.579887878334,0.923992192616
+2026,SMD,DN-Read-U,mixed continuation,lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.539589902014,0.871726912214,0.583760690813,0.922503107652
+2027,SMD,DN-Read-U,mixed continuation,lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.533643901835,0.871520582577,0.576716554337,0.920080580405
+2025,PSM,DN-Read-Z,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.512279868967,0.712644639583,0.559973046536,0.751284535496
+2026,PSM,DN-Read-Z,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.498204882929,0.714305661657,0.550532988981,0.753226169254
+2027,PSM,DN-Read-Z,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.508821578651,0.720110602024,0.56124753885,0.758756505228
+2025,SMD,DN-Read-Z,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.535449344231,0.874812453868,0.574026164121,0.922277517642
+2026,SMD,DN-Read-Z,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.544360443065,0.876442487174,0.590114699759,0.924917399924
+2027,SMD,DN-Read-Z,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.543969029999,0.877709233615,0.587919495606,0.923778728704
+2025,PSM,V7-S,source proxy fit,tf_mixed_1218/main.csv,0.522326945876,0.749791439232,0.550168706082,0.765979551696
+2025,SMD,V7-S,source proxy fit,tf_mixed_1218/main.csv,0.386632693255,0.835710949918,0.390294341859,0.871411899821
+2026,PSM,V7-S,source proxy fit,tf_mixed_1218/main.csv,0.498991608077,0.715735507411,0.519595332315,0.728529313181
+2026,SMD,V7-S,source proxy fit,tf_mixed_1218/main.csv,0.398427902289,0.832565489001,0.38381602805,0.867713744493
+2027,PSM,V7-S,source proxy fit,tf_mixed_1218/main.csv,0.466392403648,0.710987319035,0.49220568382,0.731134955098
+2027,SMD,V7-S,source proxy fit,tf_mixed_1218/main.csv,0.406706655552,0.834146830238,0.412550849015,0.879453763309
+2025,PSM,V7-S-extra,source proxy fit,tf_mixed_1218/main.csv,0.522426610875,0.749827420794,0.550269972626,0.766060523059
+2025,SMD,V7-S-extra,source proxy fit,tf_mixed_1218/main.csv,0.387719887808,0.836026406691,0.391523230353,0.871750329025
+2026,PSM,V7-S-extra,source proxy fit,tf_mixed_1218/main.csv,0.499267840275,0.715862245303,0.520014862249,0.728980755876
+2026,SMD,V7-S-extra,source proxy fit,tf_mixed_1218/main.csv,0.401063789477,0.833181850717,0.386981975901,0.868472738623
+2027,PSM,V7-S-extra,source proxy fit,tf_mixed_1218/main.csv,0.466524802015,0.711050301109,0.492418154094,0.731284713668
+2027,SMD,V7-S-extra,source proxy fit,tf_mixed_1218/main.csv,0.408122788677,0.834458986282,0.41323736023,0.879704595657
+2025,PSM,V7-U,mixed proxy fit,tf_mixed_1218/main.csv,0.522237611402,0.749757638555,0.549973140897,0.765818362643
+2025,SMD,V7-U,mixed proxy fit,tf_mixed_1218/main.csv,0.378668156222,0.83339141245,0.382714360289,0.869216713661
+2026,PSM,V7-U,mixed proxy fit,tf_mixed_1218/main.csv,0.4988637909,0.715676201234,0.519322796001,0.728295630902
+2026,SMD,V7-U,mixed proxy fit,tf_mixed_1218/main.csv,0.386465124571,0.829351831316,0.372636925314,0.864273639726
+2027,PSM,V7-U,mixed proxy fit,tf_mixed_1218/main.csv,0.466318519243,0.710952291839,0.492098009508,0.731040875807
+2027,SMD,V7-U,mixed proxy fit,tf_mixed_1218/main.csv,0.399658949856,0.832617562945,0.406462341181,0.878041569991
+2025,PSM,V8-S-local,source statistics,tf_calibration_1219/main.csv,0.542605840365,0.752686868217,0.587176744383,0.785324541616
+2025,SMD,V8-S-local,source statistics,tf_calibration_1219/main.csv,0.497119639135,0.861769936403,0.52918999471,0.911065231646
+2026,PSM,V8-S-local,source statistics,tf_calibration_1219/main.csv,0.536339858585,0.727516159911,0.576284329552,0.761293279087
+2026,SMD,V8-S-local,source statistics,tf_calibration_1219/main.csv,0.49699236502,0.853608613684,0.5167809324,0.904276181715
+2027,PSM,V8-S-local,source statistics,tf_calibration_1219/main.csv,0.517325173879,0.729996755643,0.561684245416,0.76516078301
+2027,SMD,V8-S-local,source statistics,tf_calibration_1219/main.csv,0.499085530274,0.861628902404,0.532745057762,0.911197285759
+2025,PSM,V8-S-pool,source statistics,tf_calibration_1219/main.csv,0.542605840365,0.752686868217,0.587176744383,0.785324541616
+2025,SMD,V8-S-pool,source statistics,tf_calibration_1219/main.csv,0.497544554542,0.86168894494,0.529549018881,0.911111451749
+2026,PSM,V8-S-pool,source statistics,tf_calibration_1219/main.csv,0.536339858585,0.727516159911,0.576284329552,0.761293279087
+2026,SMD,V8-S-pool,source statistics,tf_calibration_1219/main.csv,0.497397265816,0.853426511609,0.517385393347,0.904180097737
+2027,PSM,V8-S-pool,source statistics,tf_calibration_1219/main.csv,0.517325173879,0.729996755643,0.561684245416,0.76516078301
+2027,SMD,V8-S-pool,source statistics,tf_calibration_1219/main.csv,0.499235578385,0.861578344241,0.532954236638,0.911159108046
+2025,PSM,V8-U-local,mixed statistics,tf_calibration_1219/main.csv,0.521913925148,0.725316625056,0.569149582156,0.762272919992
+2025,SMD,V8-U-local,mixed statistics,tf_calibration_1219/main.csv,0.496629025867,0.865959386588,0.528195102097,0.912834846605
+2026,PSM,V8-U-local,mixed statistics,tf_calibration_1219/main.csv,0.534501869774,0.719869484184,0.577088011828,0.756238389468
+2026,SMD,V8-U-local,mixed statistics,tf_calibration_1219/main.csv,0.49585948987,0.85744278219,0.513633256028,0.905663409874
+2027,PSM,V8-U-local,mixed statistics,tf_calibration_1219/main.csv,0.508873455461,0.708239863202,0.555887252161,0.745787891779
+2027,SMD,V8-U-local,mixed statistics,tf_calibration_1219/main.csv,0.50022664848,0.867565101539,0.533922349191,0.914227946718
+2025,PSM,V8-U-pool,mixed statistics,tf_calibration_1219/main.csv,0.521913925148,0.725316625056,0.569149582156,0.762272919992
+2025,SMD,V8-U-pool,mixed statistics,tf_calibration_1219/main.csv,0.496106384879,0.864630906773,0.52700333507,0.912358385306
+2026,PSM,V8-U-pool,mixed statistics,tf_calibration_1219/main.csv,0.534501869774,0.719869484184,0.577088011828,0.756238389468
+2026,SMD,V8-U-pool,mixed statistics,tf_calibration_1219/main.csv,0.496471136668,0.856382394473,0.516044166559,0.905136315601
+2027,PSM,V8-U-pool,mixed statistics,tf_calibration_1219/main.csv,0.508873455461,0.708239863202,0.555887252161,0.745787891779
+2027,SMD,V8-U-pool,mixed statistics,tf_calibration_1219/main.csv,0.500340245505,0.865510133552,0.533722688978,0.913157068318
+2025,PSM,B3-Z,"source only, historical fixed units",tf_calibration_1219/main.csv,0.523134154559,0.750087928013,0.551301949632,0.766841071861
+2025,SMD,B3-Z,"source only, historical fixed units",tf_calibration_1219/main.csv,0.395944687504,0.838041897331,0.398756535296,0.873929026607
+2026,PSM,B3-Z,"source only, historical fixed units",tf_calibration_1219/main.csv,0.50057076414,0.71645119915,0.522338323271,0.731081865128
+2026,SMD,B3-Z,"source only, historical fixed units",tf_calibration_1219/main.csv,0.413458480451,0.835631931683,0.400520494261,0.871584149724
+2027,PSM,B3-Z,"source only, historical fixed units",tf_calibration_1219/main.csv,0.467176371386,0.711355011231,0.49317537688,0.731835925015
+2027,SMD,B3-Z,"source only, historical fixed units",tf_calibration_1219/main.csv,0.414379966035,0.835870767378,0.419734619081,0.880994584418
+2026-27,PSM,B3-Z,"source only, historical fixed units",tf_calibration_1219/main.csv,0.483873567763,0.713903105191,0.507756850075,0.731458895072
+2026-27,PSM,DN-Read-S,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.503734048663,0.716818420876,0.555477457267,0.755298206
+2026-27,PSM,DN-Read-U,mixed continuation,lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.496705639655,0.713456657942,0.549557601145,0.753698066745
+2026-27,PSM,DN-Read-Z,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.50351323079,0.71720813184,0.555890263916,0.755991337241
+2026-27,PSM,TF,"source only, historical fixed units",tf_calibration_1219/original.csv,0.430636561158,0.698213377767,0.437490910637,0.686803049736
+2026-27,PSM,Time-Generic-S,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.506238261597,0.70883705334,0.555777855301,0.748825385975
+2026-27,PSM,Time-Generic-U,mixed continuation,lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.480963505957,0.70041305114,0.53981576294,0.744979831216
+2026-27,PSM,Time-Generic-Z,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.498609617298,0.698228022775,0.546643677636,0.739112544722
+2026-27,PSM,V7-S,source proxy fit,tf_mixed_1218/main.csv,0.482692005863,0.713361413223,0.505900508067,0.72983213414
+2026-27,PSM,V7-S-extra,source proxy fit,tf_mixed_1218/main.csv,0.482896321145,0.713456273206,0.506216508171,0.730132734772
+2026-27,PSM,V7-U,mixed proxy fit,tf_mixed_1218/main.csv,0.482591155072,0.713314246536,0.505710402754,0.729668253355
+2026-27,PSM,V8-S-local,source statistics,tf_calibration_1219/main.csv,0.526832516232,0.728756457777,0.568984287484,0.763227031048
+2026-27,PSM,V8-S-pool,source statistics,tf_calibration_1219/main.csv,0.526832516232,0.728756457777,0.568984287484,0.763227031048
+2026-27,PSM,V8-U-local,mixed statistics,tf_calibration_1219/main.csv,0.521687662617,0.714054673693,0.566487631994,0.751013140623
+2026-27,PSM,V8-U-pool,mixed statistics,tf_calibration_1219/main.csv,0.521687662617,0.714054673693,0.566487631994,0.751013140623
+2026-27,SMD,B3-Z,"source only, historical fixed units",tf_calibration_1219/main.csv,0.413919223243,0.83575134953,0.410127556671,0.876289367071
+2026-27,SMD,DN-Read-S,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.543119039627,0.875903772646,0.586934642818,0.923350894228
+2026-27,SMD,DN-Read-U,mixed continuation,lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.536616901925,0.871623747396,0.580238622575,0.921291844028
+2026-27,SMD,DN-Read-Z,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/dn_read_adapt/by_seed.csv,0.544164736532,0.877075860395,0.589017097683,0.924348064314
+2026-27,SMD,Time-Generic-S,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.53767042213,0.87011715292,0.574669174947,0.918106551283
+2026-27,SMD,Time-Generic-U,mixed continuation,lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.528609904527,0.87374763645,0.583756240189,0.922951523274
+2026-27,SMD,Time-Generic-Z,"source only, historical fixed units",lag_masked/range_restoration/innovation_read/time_adapt/by_seed.csv,0.52443151369,0.865165803665,0.564155980859,0.915462621764
+2026-27,SMD,V7-S,source proxy fit,tf_mixed_1218/main.csv,0.402567278921,0.833356159619,0.398183438532,0.873583753901
+2026-27,SMD,V7-S-extra,source proxy fit,tf_mixed_1218/main.csv,0.404593289077,0.833820418499,0.400109668066,0.87408866714
+2026-27,SMD,V7-U,mixed proxy fit,tf_mixed_1218/main.csv,0.393062037213,0.830984697131,0.389549633247,0.871157604858
+2026-27,SMD,V8-S-local,source statistics,tf_calibration_1219/main.csv,0.498038947647,0.857618758044,0.524762995081,0.907736733737
+2026-27,SMD,V8-S-pool,source statistics,tf_calibration_1219/main.csv,0.4983164221,0.857502427925,0.525169814992,0.907669602892
+2026-27,SMD,V8-U-local,mixed statistics,tf_calibration_1219/main.csv,0.498043069175,0.862503941864,0.52377780261,0.909945678296
+2026-27,SMD,V8-U-pool,mixed statistics,tf_calibration_1219/main.csv,0.498405691086,0.860946264013,0.524883427769,0.90914669196

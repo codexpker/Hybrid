@@ -57,6 +57,7 @@
 | 12 月 18 日 | [TF 四尺度联合优化 V3](experiments/tf_multiscale_1218/README.md) | 六状态、四项训练共 8,000 步、14 组拟合与 67 条公开记录完成。主候选 SMD 23 胜，SKAB 15 胜，SWaT 长事件与 hEL 未过保留线。原 TF 和 P 分工不变。 |
 | 12 月 18 日 | [TF 统一判别与微弱异常 V6](experiments/tf_pool_1218/README.md) | 两新种子共 16,000 步，17 组拟合与 6 次弱项定权。B3 通过完整条件，后续研发固定该版。SMD 24 胜，SKAB 19 胜，后者跨种子不稳定。 |
 | 12 月 18 日 | [B3 混合无标签目标学习 V7](experiments/tf_mixed_1218/README.md) | 三种子、12 次两乘数拟合。两域 U 均低于同预算源对照和 Z，SMD 仅 1 台改善。保留 B3-Z。 |
+| 12 月 19 日 | [B3 无标签分量校准与定型 V8](experiments/tf_calibration_1219/README.md) | 同槽源统计已能复现大部分提升，目标逐机统计未证明独立价值，双向与弱变化下降。最终固定 B3-Z，当前调整结束。 |
 
 12 月 2 日已完成正常参考与关系可信度修订、三种子公开 Z/N、完整 SMD28 混合更新及合格十台 F。正常预测的外推错误得到修复；SWaT 的检测增量主要来自正常水平参考。弱异常、额外延迟和有效混合迁移仍缺少支持。12 月 11 日与 12 月 12 日节点保持。[本轮证据](experiments/native_normal_reference/RESULTS.md)
 
@@ -139,6 +140,12 @@
 共同源和目标辅助梯度都压低残差贡献，所有解未触边。原错序中，允许每对单独选角点仍只有 7.25% 和 23.65% 可能翻正，U 实际纠正 .26% 和 .84%，新增反转更多。两份 U 的双向时滞及独立弱变化 AUC 略增，弱变化源阈值仍零检出。适配未达真实检测保留条件。统一保留 B3-Z 原参数、固定尺度分工、Pool 和 W，不按域切换，不外推其他无标签任务。论文和历史资产保持原样。
 
 [QUERY 与事件](experiments/tf_mixed_1218/QUERY.md) · [冻结归因与数学空间](experiments/tf_mixed_1218/ATTRIBUTION.md) · [机制和迁移](experiments/tf_mixed_1218/MECHANISMS.md) · [身份及成本](experiments/tf_mixed_1218/RUN.md) · [单模型入口](../src/hybrid_tsad/tf_mixed/README.md)
+
+### 12 月 19 日 B3 无标签分量校准与定型 V8 交接
+
+从 00acb3c 接续，三种子复用 V7 的完整隔离 QUERY 和未编辑槽、V6 受控银行，零训练。2026/27 等权 U-local 对 Z 在 PSM +.037814、SMD +.084124（25 胜 3 负），相对 S-local 为 −.005145、+.000004。PSM 去最长后低于 Z，SMD 恢复期误报增加。两种映射时滞 AUC .86635、.86323，确认弱 8 约 .505，未通过保留线。分量变换有真实排序价值，逐机目标统计无稳定独立增量。旧 V7 去编辑异窗梯度仍推动残差权重下降。
+
+**本阶段最终版本为 V6 B3-Z。** 保留完整预测、固定尺度、跨变量响应、复谱、back32、Pool 与 γW。V7 乘数和 V8 映射仅存档，不按设备选分数，不自动续开模型或适配变体。仍存在真实检测差距、合法变化误报、微弱变化检出不足，未达部署条件。见[定型对比及外部基准](experiments/tf_calibration_1219/COMPARISON.md)、[证据边界](experiments/tf_calibration_1219/CLAIMS.md)与[复建入口](../src/hybrid_tsad/tf_calibration/README.md)。
 
 ### 长期研究交接（2026-12-16）
 

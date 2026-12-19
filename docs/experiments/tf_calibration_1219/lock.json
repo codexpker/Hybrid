@@ -1,0 +1,411 @@
+{
+  "config": {
+    "parent": "00acb3c63b35f8726877775800ab6d0d034a7d9b",
+    "refs": {
+      "identity": "1352cb1da7fc29a26138c6a173b74b4c7512b756e896c6cf8644ea5b7bb2f236",
+      "lock": "726cf16715af00c2831234e13335a6e2c18153b34460da3365e130474c849458",
+      "checksums": "578423da1a3c52eaea53343756e384629136bcbfb2f1c2850ffced153e85100b"
+    },
+    "v6": "ce2a163da45811fd2380b685bbbd05b7fcd5be34cc0a6190acda879e109dd43f",
+    "years": [
+      2025,
+      2026,
+      2027
+    ],
+    "arms": [
+      "Z",
+      "S-pool",
+      "S-local",
+      "U-pool",
+      "U-local"
+    ],
+    "attribution": [
+      "R",
+      "C",
+      "resetR",
+      "resetC",
+      "V7-U",
+      "mono"
+    ],
+    "parts": "R=O+J; C=Z-R",
+    "quantile": "linear",
+    "iqr_fraction": 0.1,
+    "eps": 1e-06,
+    "score": "mean(asinh((part-median)/width))",
+    "threshold": 0.95,
+    "query": {
+      "PSM": 64629,
+      "SMD": 439946
+    },
+    "slots": 32000,
+    "calibration": "untouched values[0], keep repeated valid slots; S-local by target slot id. PSM local=pool.",
+    "monotone": "Z median and IQR from same support, floor 1e-6",
+    "replay": "V6 controls, SWAT and SKAB: Z plus each U-local; SMD mean of individual metrics",
+    "boot": 121811,
+    "reps": 1000,
+    "block": 1024,
+    "selection": {
+      "seeds": [
+        2026,
+        2027
+      ],
+      "each": "both domains both seeds U-local > Z and S-local",
+      "min_gain": 0.005,
+      "smd_wins": 15,
+      "without37": "positive",
+      "timing": 0.93,
+      "h": 0.88,
+      "weak_delta": -0.002,
+      "fallback": "B3-Z"
+    }
+  },
+  "devices": {
+    "PSM": {
+      "domain": "PSM",
+      "id": 0,
+      "count": 32000,
+      "unique": 14385,
+      "first": 420,
+      "last": 17567,
+      "start": 23115,
+      "end": 87744,
+      "gap": 5356
+    },
+    "machine-1-1": {
+      "domain": "SMD",
+      "id": 0,
+      "count": 1143,
+      "unique": 1063,
+      "first": 425,
+      "last": 9483,
+      "start": 10648,
+      "end": 28479,
+      "gap": 973
+    },
+    "machine-1-2": {
+      "domain": "SMD",
+      "id": 1,
+      "count": 1143,
+      "unique": 1056,
+      "first": 420,
+      "last": 7897,
+      "start": 9053,
+      "end": 23694,
+      "gap": 964
+    },
+    "machine-1-3": {
+      "domain": "SMD",
+      "id": 2,
+      "count": 1142,
+      "unique": 1046,
+      "first": 424,
+      "last": 7894,
+      "start": 9056,
+      "end": 23703,
+      "gap": 970
+    },
+    "machine-1-4": {
+      "domain": "SMD",
+      "id": 3,
+      "count": 1143,
+      "unique": 1072,
+      "first": 426,
+      "last": 7896,
+      "start": 9057,
+      "end": 23707,
+      "gap": 969
+    },
+    "machine-1-5": {
+      "domain": "SMD",
+      "id": 4,
+      "count": 1143,
+      "unique": 1058,
+      "first": 421,
+      "last": 7886,
+      "start": 9057,
+      "end": 23706,
+      "gap": 979
+    },
+    "machine-1-6": {
+      "domain": "SMD",
+      "id": 5,
+      "count": 1143,
+      "unique": 1069,
+      "first": 423,
+      "last": 7894,
+      "start": 9051,
+      "end": 23689,
+      "gap": 965
+    },
+    "machine-1-7": {
+      "domain": "SMD",
+      "id": 6,
+      "count": 1142,
+      "unique": 1050,
+      "first": 430,
+      "last": 7897,
+      "start": 9054,
+      "end": 23697,
+      "gap": 965
+    },
+    "machine-1-8": {
+      "domain": "SMD",
+      "id": 7,
+      "count": 1143,
+      "unique": 1056,
+      "first": 437,
+      "last": 7885,
+      "start": 9054,
+      "end": 23699,
+      "gap": 977
+    },
+    "machine-2-1": {
+      "domain": "SMD",
+      "id": 8,
+      "count": 1143,
+      "unique": 1047,
+      "first": 431,
+      "last": 7887,
+      "start": 9053,
+      "end": 23694,
+      "gap": 974
+    },
+    "machine-2-2": {
+      "domain": "SMD",
+      "id": 9,
+      "count": 1143,
+      "unique": 1047,
+      "first": 423,
+      "last": 7895,
+      "start": 9055,
+      "end": 23700,
+      "gap": 968
+    },
+    "machine-2-3": {
+      "domain": "SMD",
+      "id": 10,
+      "count": 1143,
+      "unique": 1047,
+      "first": 420,
+      "last": 7885,
+      "start": 9051,
+      "end": 23689,
+      "gap": 974
+    },
+    "machine-2-4": {
+      "domain": "SMD",
+      "id": 11,
+      "count": 1143,
+      "unique": 1062,
+      "first": 431,
+      "last": 7890,
+      "start": 9051,
+      "end": 23689,
+      "gap": 969
+    },
+    "machine-2-5": {
+      "domain": "SMD",
+      "id": 12,
+      "count": 1143,
+      "unique": 1054,
+      "first": 421,
+      "last": 7893,
+      "start": 9051,
+      "end": 23689,
+      "gap": 966
+    },
+    "machine-2-6": {
+      "domain": "SMD",
+      "id": 13,
+      "count": 1143,
+      "unique": 1054,
+      "first": 446,
+      "last": 9566,
+      "start": 10736,
+      "end": 28743,
+      "gap": 978
+    },
+    "machine-2-7": {
+      "domain": "SMD",
+      "id": 14,
+      "count": 1143,
+      "unique": 1060,
+      "first": 423,
+      "last": 7894,
+      "start": 9053,
+      "end": 23696,
+      "gap": 967
+    },
+    "machine-2-8": {
+      "domain": "SMD",
+      "id": 15,
+      "count": 1143,
+      "unique": 1050,
+      "first": 420,
+      "last": 7883,
+      "start": 9056,
+      "end": 23703,
+      "gap": 981
+    },
+    "machine-2-9": {
+      "domain": "SMD",
+      "id": 16,
+      "count": 1143,
+      "unique": 1069,
+      "first": 424,
+      "last": 9555,
+      "start": 10729,
+      "end": 28722,
+      "gap": 982
+    },
+    "machine-3-1": {
+      "domain": "SMD",
+      "id": 17,
+      "count": 1143,
+      "unique": 1066,
+      "first": 420,
+      "last": 9549,
+      "start": 10721,
+      "end": 28700,
+      "gap": 980
+    },
+    "machine-3-10": {
+      "domain": "SMD",
+      "id": 18,
+      "count": 1143,
+      "unique": 1051,
+      "first": 421,
+      "last": 7892,
+      "start": 9052,
+      "end": 23693,
+      "gap": 968
+    },
+    "machine-3-11": {
+      "domain": "SMD",
+      "id": 19,
+      "count": 1142,
+      "unique": 1060,
+      "first": 440,
+      "last": 9564,
+      "start": 10720,
+      "end": 28696,
+      "gap": 964
+    },
+    "machine-3-2": {
+      "domain": "SMD",
+      "id": 20,
+      "count": 1143,
+      "unique": 1061,
+      "first": 423,
+      "last": 7897,
+      "start": 9056,
+      "end": 23703,
+      "gap": 967
+    },
+    "machine-3-3": {
+      "domain": "SMD",
+      "id": 21,
+      "count": 1143,
+      "unique": 1053,
+      "first": 427,
+      "last": 7894,
+      "start": 9056,
+      "end": 23703,
+      "gap": 970
+    },
+    "machine-3-4": {
+      "domain": "SMD",
+      "id": 22,
+      "count": 1143,
+      "unique": 1060,
+      "first": 420,
+      "last": 7881,
+      "start": 9050,
+      "end": 23687,
+      "gap": 977
+    },
+    "machine-3-5": {
+      "domain": "SMD",
+      "id": 23,
+      "count": 1143,
+      "unique": 1056,
+      "first": 420,
+      "last": 7890,
+      "start": 9052,
+      "end": 23691,
+      "gap": 970
+    },
+    "machine-3-6": {
+      "domain": "SMD",
+      "id": 24,
+      "count": 1143,
+      "unique": 1066,
+      "first": 421,
+      "last": 9550,
+      "start": 10730,
+      "end": 28726,
+      "gap": 988
+    },
+    "machine-3-7": {
+      "domain": "SMD",
+      "id": 25,
+      "count": 1143,
+      "unique": 1078,
+      "first": 423,
+      "last": 9564,
+      "start": 10723,
+      "end": 28705,
+      "gap": 967
+    },
+    "machine-3-8": {
+      "domain": "SMD",
+      "id": 26,
+      "count": 1143,
+      "unique": 1078,
+      "first": 422,
+      "last": 9567,
+      "start": 10723,
+      "end": 28704,
+      "gap": 964
+    },
+    "machine-3-9": {
+      "domain": "SMD",
+      "id": 27,
+      "count": 1142,
+      "unique": 1078,
+      "first": 425,
+      "last": 9568,
+      "start": 10726,
+      "end": 28713,
+      "gap": 966
+    }
+  },
+  "started": 1797645292.2054536,
+  "plans": "1c2f059e7996d92381697536b5c2c861cc2ce07717984cee22ccf4f2177d9ec5",
+  "parents": {
+    "2025": {
+      "parent": "80bfc66e094fb83f98dd25fbcfd1dfc0ca46d278e8689efcd05c4d331f61775d",
+      "state": "8e744a4cb0c80d06dfd3a19b2a22a8e055d148aa689bc49c3efa670999e24d5d",
+      "weights": "d55825d2739d329e91afd225b3336b5fb5630da2d469288de3b372c961003bda",
+      "sealed": "461576bedb4e9df84b0e86edfb6ff51804354ecbc211d754cd9d50b956f0c324",
+      "fit_seconds": 1.5730246909661219,
+      "seal_seconds": 93.453345602029
+    },
+    "2026": {
+      "parent": "3c9f3125ae0d5288950ca6f1b38875f52cfdd5434c8c3dda9bfe8c4ed95f1b9d",
+      "state": "b0c756c1591a6f4a27821cd5441e30d793eb301d4a2afbecc8e3182efcfadfd4",
+      "weights": "79aaf0e4b9cd0285ad418555c9ade11ccccd349614d0552338fb88c0b26b3e09",
+      "sealed": "3b36110cf07715a9121b349a1b817b000b875fb75c838d0e91be7b5f9f853d47",
+      "fit_seconds": 1.4684832450002432,
+      "seal_seconds": 56.88654705393128
+    },
+    "2027": {
+      "parent": "f5e90847748d77213dd157956e8b14f8d80714b32b85c4d4f54a7ff1020b6d9d",
+      "state": "9c51327c3dcea4e8764503202e03bbad911f30494897591010ed6a490acd7167",
+      "weights": "99a2084775815a298fe03df9235d594e413ec136bfeb4e0e5494cc8bee7fcfd6",
+      "sealed": "cc89e6f04f20a7b1dcf149e158f787fdfe98ffc02c5f345cbbbe1db090ef992a",
+      "fit_seconds": 1.5724501850781962,
+      "seal_seconds": 33.89899199991487
+    }
+  }
+}
