@@ -59,6 +59,7 @@
 | 12 月 18 日 | [B3 混合无标签目标学习 V7](experiments/tf_mixed_1218/README.md) | 三种子、12 次两乘数拟合。两域 U 均低于同预算源对照和 Z，SMD 仅 1 台改善。保留 B3-Z。 |
 | 12 月 19 日 | [B3 无标签分量校准与定型 V8](experiments/tf_calibration_1219/README.md) | 同槽源统计已能复现大部分提升，目标逐机统计未证明独立价值，双向与弱变化下降。最终固定 B3-Z，当前调整结束。 |
 | 12 月 19 日 | [五父模型联合执行与完整归因 V9、V10](experiments/tf_five_1219/README.md) | 57 项正式优化、109,200 步、90 行 QUERY。C 保留为源侧研究候选。D 微弱和协调响应改善，真实检测损失显著。U 无稳定独立收益。默认仍为 B3-Z。 |
+| 12 月 20 日 | [持续与局部响应 V13](experiments/tf_local_v13/README.md) | 五条件三种子，18,000 步。局部对应改善双向机制，匹配样本略有增量。主候选 M 比 F 低 .02325，后段缺口追回 29.93%。维持 B3-Z。 |
 | 12 月 20 日 | [残差与响应选择 V12](experiments/tf_choice_v12/README.md) | 12 条轻量训练，14,400 步。相对 C 的 SMD、SKAB 平均 AP 增加 .04135，低于全局 Pair 和半权。保留 B3-Z，停止本类门控尝试。 |
 | 12 月 20 日 | [自适应证据与局部判别 V11](experiments/tf_adaptive_v11/README.md) | 51 条新增训练、61,200 步、60 个状态。Adaptive.11 的 SMD 与 SKAB 平均 AP 比 C 低 .18151。动态门控不采用。保留固定融合的真实排序证据及双向机制，默认 B3-Z。 |
 
@@ -143,6 +144,14 @@
 共同源和目标辅助梯度都压低残差贡献，所有解未触边。原错序中，允许每对单独选角点仍只有 7.25% 和 23.65% 可能翻正，U 实际纠正 .26% 和 .84%，新增反转更多。两份 U 的双向时滞及独立弱变化 AUC 略增，弱变化源阈值仍零检出。适配未达真实检测保留条件。统一保留 B3-Z 原参数、固定尺度分工、Pool 和 W，不按域切换，不外推其他无标签任务。论文和历史资产保持原样。
 
 [QUERY 与事件](experiments/tf_mixed_1218/QUERY.md) · [冻结归因与数学空间](experiments/tf_mixed_1218/ATTRIBUTION.md) · [机制和迁移](experiments/tf_mixed_1218/MECHANISMS.md) · [身份及成本](experiments/tf_mixed_1218/RUN.md) · [单模型入口](../src/hybrid_tsad/tf_mixed/README.md)
+
+### 12 月 20 日 持续故障与局部响应判别 V13 交接
+
+[报告](experiments/tf_local_v13/REPORT.md) · [判定](experiments/tf_local_v13/criteria.csv) · [复算](experiments/tf_local_v13/FILES.md) · [实现](../src/hybrid_tsad/tf_local_v13/README.md)
+
+从 3d6d9d7 的 C-Z 和 Fixed.off 接续，冻结 TF 与原有证据，仅训练 897 参数局部头。Aligned.Keep 两主种子 PSM、SWaT、SMD、SKAB AP 为 .41612、.74400、.42362、.57162。M 比 F 低 .02325，比 V12 高 .00748，后者区间跨零。SMD、SKAB 各保留 F 对 C 增量的 86% 和 50%。后段 M 贡献 .18672，未达到 .19151。故障侧与正常侧分摊在若干域会随居中而反向。恢复误报较 F 低 4.40 个百分点，SKAB 仍接近全报。
+
+对应相对 Flat.Keep 的新时滞 AUC 提高 .03864，相对同权错排提高 .04853。移除接收端修正使时滞下降 .01908，弱偏移仅下降 .00004。新双向 .91230，新弱 .51047，源阈值弱检出为零。Keep 未提高真实 M，双向训练约半数 L 间隔在 2b 限幅外。匹配持续与恢复样本相对 Replay 的 M 增量 .00189，恢复误报同时升高。保留上述机制证据及现有完整模型、F、L 和全部资产。默认仍为 B3-Z，无目标学习结论。已停止，不自动扩展变体。
 
 ### 12 月 20 日 预测残差与响应证据选择 V12 交接
 

@@ -1,0 +1,794 @@
+{
+  "seal": "4b7d83f502ed5cb76aabb1bd57a397f82d707bbf332b3798f6207c27f7e85669",
+  "dense": 8,
+  "checks": {
+    "2025": [
+      {
+        "task": "PSM",
+        "name": "Flat.Direct",
+        "n": 81,
+        "error": 0.0
+      },
+      {
+        "task": "SWAT",
+        "name": "Flat.Direct",
+        "n": 66,
+        "error": 0.0
+      },
+      {
+        "task": "machine-2-1",
+        "name": "Flat.Direct",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "machine-3-4",
+        "name": "Flat.Direct",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "sk_0",
+        "name": "Flat.Direct",
+        "n": 241,
+        "error": 0.0
+      },
+      {
+        "task": "lag",
+        "name": "Flat.Direct",
+        "n": 96,
+        "error": 0.0
+      },
+      {
+        "task": "weak",
+        "name": "Flat.Direct",
+        "n": 128,
+        "error": 0.0
+      },
+      {
+        "task": "PSM",
+        "name": "Flat.Keep",
+        "n": 81,
+        "error": 0.0
+      },
+      {
+        "task": "SWAT",
+        "name": "Flat.Keep",
+        "n": 66,
+        "error": 0.0
+      },
+      {
+        "task": "machine-2-1",
+        "name": "Flat.Keep",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "machine-3-4",
+        "name": "Flat.Keep",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "sk_0",
+        "name": "Flat.Keep",
+        "n": 241,
+        "error": 0.0
+      },
+      {
+        "task": "lag",
+        "name": "Flat.Keep",
+        "n": 96,
+        "error": 0.0
+      },
+      {
+        "task": "weak",
+        "name": "Flat.Keep",
+        "n": 128,
+        "error": 0.0
+      },
+      {
+        "task": "PSM",
+        "name": "Aligned.Direct",
+        "n": 81,
+        "error": 0.0
+      },
+      {
+        "task": "SWAT",
+        "name": "Aligned.Direct",
+        "n": 66,
+        "error": 0.0
+      },
+      {
+        "task": "machine-2-1",
+        "name": "Aligned.Direct",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "machine-3-4",
+        "name": "Aligned.Direct",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "sk_0",
+        "name": "Aligned.Direct",
+        "n": 241,
+        "error": 0.0
+      },
+      {
+        "task": "lag",
+        "name": "Aligned.Direct",
+        "n": 96,
+        "error": 0.0
+      },
+      {
+        "task": "weak",
+        "name": "Aligned.Direct",
+        "n": 128,
+        "error": 0.0
+      },
+      {
+        "task": "PSM",
+        "name": "Aligned.Keep",
+        "n": 81,
+        "error": 0.0
+      },
+      {
+        "task": "SWAT",
+        "name": "Aligned.Keep",
+        "n": 66,
+        "error": 0.0
+      },
+      {
+        "task": "machine-2-1",
+        "name": "Aligned.Keep",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "machine-3-4",
+        "name": "Aligned.Keep",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "sk_0",
+        "name": "Aligned.Keep",
+        "n": 241,
+        "error": 0.0
+      },
+      {
+        "task": "lag",
+        "name": "Aligned.Keep",
+        "n": 96,
+        "error": 0.0
+      },
+      {
+        "task": "weak",
+        "name": "Aligned.Keep",
+        "n": 128,
+        "error": 0.0
+      },
+      {
+        "task": "PSM",
+        "name": "Aligned.Replay",
+        "n": 81,
+        "error": 0.0
+      },
+      {
+        "task": "SWAT",
+        "name": "Aligned.Replay",
+        "n": 66,
+        "error": 0.0
+      },
+      {
+        "task": "machine-2-1",
+        "name": "Aligned.Replay",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "machine-3-4",
+        "name": "Aligned.Replay",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "sk_0",
+        "name": "Aligned.Replay",
+        "n": 241,
+        "error": 0.0
+      },
+      {
+        "task": "lag",
+        "name": "Aligned.Replay",
+        "n": 96,
+        "error": 0.0
+      },
+      {
+        "task": "weak",
+        "name": "Aligned.Replay",
+        "n": 128,
+        "error": 0.0
+      },
+      {
+        "task": "PSM",
+        "name": "off",
+        "n": 81,
+        "error": 0.0
+      },
+      {
+        "task": "SWAT",
+        "name": "off",
+        "n": 66,
+        "error": 0.0
+      },
+      {
+        "task": "machine-2-1",
+        "name": "off",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "machine-3-4",
+        "name": "off",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "sk_0",
+        "name": "off",
+        "n": 241,
+        "error": 0.0
+      },
+      {
+        "task": "lag",
+        "name": "off",
+        "n": 96,
+        "error": 0.0
+      },
+      {
+        "task": "weak",
+        "name": "off",
+        "n": 128,
+        "error": 0.0
+      }
+    ],
+    "2026": [
+      {
+        "task": "PSM",
+        "name": "Flat.Direct",
+        "n": 81,
+        "error": 0.0
+      },
+      {
+        "task": "SWAT",
+        "name": "Flat.Direct",
+        "n": 66,
+        "error": 0.0
+      },
+      {
+        "task": "machine-2-1",
+        "name": "Flat.Direct",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "machine-3-4",
+        "name": "Flat.Direct",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "sk_0",
+        "name": "Flat.Direct",
+        "n": 241,
+        "error": 0.0
+      },
+      {
+        "task": "lag",
+        "name": "Flat.Direct",
+        "n": 96,
+        "error": 0.0
+      },
+      {
+        "task": "weak",
+        "name": "Flat.Direct",
+        "n": 128,
+        "error": 0.0
+      },
+      {
+        "task": "PSM",
+        "name": "Flat.Keep",
+        "n": 81,
+        "error": 0.0
+      },
+      {
+        "task": "SWAT",
+        "name": "Flat.Keep",
+        "n": 66,
+        "error": 0.0
+      },
+      {
+        "task": "machine-2-1",
+        "name": "Flat.Keep",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "machine-3-4",
+        "name": "Flat.Keep",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "sk_0",
+        "name": "Flat.Keep",
+        "n": 241,
+        "error": 0.0
+      },
+      {
+        "task": "lag",
+        "name": "Flat.Keep",
+        "n": 96,
+        "error": 0.0
+      },
+      {
+        "task": "weak",
+        "name": "Flat.Keep",
+        "n": 128,
+        "error": 0.0
+      },
+      {
+        "task": "PSM",
+        "name": "Aligned.Direct",
+        "n": 81,
+        "error": 0.0
+      },
+      {
+        "task": "SWAT",
+        "name": "Aligned.Direct",
+        "n": 66,
+        "error": 0.0
+      },
+      {
+        "task": "machine-2-1",
+        "name": "Aligned.Direct",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "machine-3-4",
+        "name": "Aligned.Direct",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "sk_0",
+        "name": "Aligned.Direct",
+        "n": 241,
+        "error": 0.0
+      },
+      {
+        "task": "lag",
+        "name": "Aligned.Direct",
+        "n": 96,
+        "error": 0.0
+      },
+      {
+        "task": "weak",
+        "name": "Aligned.Direct",
+        "n": 128,
+        "error": 0.0
+      },
+      {
+        "task": "PSM",
+        "name": "Aligned.Keep",
+        "n": 81,
+        "error": 0.0
+      },
+      {
+        "task": "SWAT",
+        "name": "Aligned.Keep",
+        "n": 66,
+        "error": 0.0
+      },
+      {
+        "task": "machine-2-1",
+        "name": "Aligned.Keep",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "machine-3-4",
+        "name": "Aligned.Keep",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "sk_0",
+        "name": "Aligned.Keep",
+        "n": 241,
+        "error": 0.0
+      },
+      {
+        "task": "lag",
+        "name": "Aligned.Keep",
+        "n": 96,
+        "error": 0.0
+      },
+      {
+        "task": "weak",
+        "name": "Aligned.Keep",
+        "n": 128,
+        "error": 0.0
+      },
+      {
+        "task": "PSM",
+        "name": "Aligned.Replay",
+        "n": 81,
+        "error": 0.0
+      },
+      {
+        "task": "SWAT",
+        "name": "Aligned.Replay",
+        "n": 66,
+        "error": 0.0
+      },
+      {
+        "task": "machine-2-1",
+        "name": "Aligned.Replay",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "machine-3-4",
+        "name": "Aligned.Replay",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "sk_0",
+        "name": "Aligned.Replay",
+        "n": 241,
+        "error": 0.0
+      },
+      {
+        "task": "lag",
+        "name": "Aligned.Replay",
+        "n": 96,
+        "error": 0.0
+      },
+      {
+        "task": "weak",
+        "name": "Aligned.Replay",
+        "n": 128,
+        "error": 0.0
+      },
+      {
+        "task": "PSM",
+        "name": "off",
+        "n": 81,
+        "error": 0.0
+      },
+      {
+        "task": "SWAT",
+        "name": "off",
+        "n": 66,
+        "error": 0.0
+      },
+      {
+        "task": "machine-2-1",
+        "name": "off",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "machine-3-4",
+        "name": "off",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "sk_0",
+        "name": "off",
+        "n": 241,
+        "error": 0.0
+      },
+      {
+        "task": "lag",
+        "name": "off",
+        "n": 96,
+        "error": 0.0
+      },
+      {
+        "task": "weak",
+        "name": "off",
+        "n": 128,
+        "error": 0.0
+      }
+    ],
+    "2027": [
+      {
+        "task": "PSM",
+        "name": "Flat.Direct",
+        "n": 81,
+        "error": 0.0
+      },
+      {
+        "task": "SWAT",
+        "name": "Flat.Direct",
+        "n": 66,
+        "error": 0.0
+      },
+      {
+        "task": "machine-2-1",
+        "name": "Flat.Direct",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "machine-3-4",
+        "name": "Flat.Direct",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "sk_0",
+        "name": "Flat.Direct",
+        "n": 241,
+        "error": 0.0
+      },
+      {
+        "task": "lag",
+        "name": "Flat.Direct",
+        "n": 96,
+        "error": 0.0
+      },
+      {
+        "task": "weak",
+        "name": "Flat.Direct",
+        "n": 128,
+        "error": 0.0
+      },
+      {
+        "task": "PSM",
+        "name": "Flat.Keep",
+        "n": 81,
+        "error": 0.0
+      },
+      {
+        "task": "SWAT",
+        "name": "Flat.Keep",
+        "n": 66,
+        "error": 0.0
+      },
+      {
+        "task": "machine-2-1",
+        "name": "Flat.Keep",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "machine-3-4",
+        "name": "Flat.Keep",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "sk_0",
+        "name": "Flat.Keep",
+        "n": 241,
+        "error": 0.0
+      },
+      {
+        "task": "lag",
+        "name": "Flat.Keep",
+        "n": 96,
+        "error": 0.0
+      },
+      {
+        "task": "weak",
+        "name": "Flat.Keep",
+        "n": 128,
+        "error": 0.0
+      },
+      {
+        "task": "PSM",
+        "name": "Aligned.Direct",
+        "n": 81,
+        "error": 0.0
+      },
+      {
+        "task": "SWAT",
+        "name": "Aligned.Direct",
+        "n": 66,
+        "error": 0.0
+      },
+      {
+        "task": "machine-2-1",
+        "name": "Aligned.Direct",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "machine-3-4",
+        "name": "Aligned.Direct",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "sk_0",
+        "name": "Aligned.Direct",
+        "n": 241,
+        "error": 0.0
+      },
+      {
+        "task": "lag",
+        "name": "Aligned.Direct",
+        "n": 96,
+        "error": 0.0
+      },
+      {
+        "task": "weak",
+        "name": "Aligned.Direct",
+        "n": 128,
+        "error": 0.0
+      },
+      {
+        "task": "PSM",
+        "name": "Aligned.Keep",
+        "n": 81,
+        "error": 0.0
+      },
+      {
+        "task": "SWAT",
+        "name": "Aligned.Keep",
+        "n": 66,
+        "error": 0.0
+      },
+      {
+        "task": "machine-2-1",
+        "name": "Aligned.Keep",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "machine-3-4",
+        "name": "Aligned.Keep",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "sk_0",
+        "name": "Aligned.Keep",
+        "n": 241,
+        "error": 0.0
+      },
+      {
+        "task": "lag",
+        "name": "Aligned.Keep",
+        "n": 96,
+        "error": 0.0
+      },
+      {
+        "task": "weak",
+        "name": "Aligned.Keep",
+        "n": 128,
+        "error": 0.0
+      },
+      {
+        "task": "PSM",
+        "name": "Aligned.Replay",
+        "n": 81,
+        "error": 0.0
+      },
+      {
+        "task": "SWAT",
+        "name": "Aligned.Replay",
+        "n": 66,
+        "error": 0.0
+      },
+      {
+        "task": "machine-2-1",
+        "name": "Aligned.Replay",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "machine-3-4",
+        "name": "Aligned.Replay",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "sk_0",
+        "name": "Aligned.Replay",
+        "n": 241,
+        "error": 0.0
+      },
+      {
+        "task": "lag",
+        "name": "Aligned.Replay",
+        "n": 96,
+        "error": 0.0
+      },
+      {
+        "task": "weak",
+        "name": "Aligned.Replay",
+        "n": 128,
+        "error": 0.0
+      },
+      {
+        "task": "PSM",
+        "name": "off",
+        "n": 81,
+        "error": 0.0
+      },
+      {
+        "task": "SWAT",
+        "name": "off",
+        "n": 66,
+        "error": 0.0
+      },
+      {
+        "task": "machine-2-1",
+        "name": "off",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "machine-3-4",
+        "name": "off",
+        "n": 53,
+        "error": 0.0
+      },
+      {
+        "task": "sk_0",
+        "name": "off",
+        "n": 241,
+        "error": 0.0
+      },
+      {
+        "task": "lag",
+        "name": "off",
+        "n": 96,
+        "error": 0.0
+      },
+      {
+        "task": "weak",
+        "name": "off",
+        "n": 128,
+        "error": 0.0
+      }
+    ]
+  },
+  "code": {
+    "train.py": "cfb3c23992f6ffa9af2af8fc8363ea1562de6df3145012129d7ac639d6cf9287",
+    "cache.py": "a86b316acd04a4e3f1c58c6f19e2f4ddd874e506ef5c6c57e630369d81830b5d",
+    "real.py": "05eee78a5315b9f8003a5a84c17e1475960911c65fc0e30bf8f543344edf3e56",
+    "controlled.py": "352b1d5eee42eca73386f058cb02298b82c67211b094a2b0f40458332a94fba3",
+    "reproduce.py": "4821ccf320e43314c6b77e6952f4cc7158ffa808fca02164da024e444586985d",
+    "queue.py": "8908dd80452136e56d89bad50978735f94c7c3ed33b6b0ffabdebf5886e7b7f4",
+    "release.py": "7f1b5f8ee1d71cc8451c265a35de5fb649bc006fc714d07df5d645fa2b7aba77",
+    "attribution.py": "a895f222801004d62577ab8d62dc749a717905edb1eae16e70f70b8b98b424ff",
+    "checks.py": "b567a6a30ecf0e5434e5bf6572395315e1826306ef2a6c6af728660c91ec8272",
+    "score.py": "673b249f9e8c1b755ca4502d2ca125e772489e61fe142c30e2c97e0007de8696",
+    "audit.py": "334ac3807b1790c1a4053d65954855e6294c3c92bb023020cba2ba3a4eb085f8",
+    "dispatch.py": "007510792b916971b82038dfafc845e250ce5bb90ff06d25429f0fa65d4a0b12",
+    "ledger.py": "94b192bfc0933f42e6dc4679e23e57f6d6fc86d34f4999b8df94f7c2b8123891",
+    "effects.py": "47f382eb53ac8076f7e1be36d1997c09ecaa387b562b0c0e09c6204589556e61",
+    "register.py": "9030516b91402a126f173a2b7feac532c702ccbba31157e868cf803995c3376f",
+    "receiver.py": "5ade5d52570991893b4e0a7bca9f75beb70763078db0268b0e9d87ff34ed8531",
+    "__init__.py": "d9026847497076604a130444bfbd6f1b355dace406b32c26f3be0ea36408f493",
+    "plan.py": "f367598b45ee1542b174f29344aa779380d2b0c8efb6dc02d272a92abba5aebd",
+    "panel.py": "86f69f4aa32e385ef454e51d50a86ce756896924d43d03b3210665e254caaf64",
+    "inference.py": "8a2639ae5158946ed9e4b4d5121c53d4144600172b0684cd19ce81681261b4d4",
+    "model.py": "f92345f13dc251771d0a3109c1c699db62008d741ef0a930a581f700f179c09d",
+    "banks.py": "1dfcb07f6d46c66b92d0b02ba42810f2bb35c21042b3d24ccd6ad2a573abfcf6"
+  },
+  "start": 1797752377.5843592,
+  "seconds": 111.19626808166504
+}
