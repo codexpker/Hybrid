@@ -1,0 +1,422 @@
+[
+  {
+    "seed": 2025,
+    "name": "Global.Direct",
+    "steps": 1200,
+    "run": "jobs/2025/Global.Direct",
+    "initial": "d06becf5c4670b4732d00bf6ba50422dc401ed3f484afe5e832f9805f1d9bc08",
+    "params": 1,
+    "lock": "2827b08f35704e46be567f4bbbe262a837ef32295b4b9d8fc679630c2d1b4429",
+    "cache": "a8f791badec2b4ea4b0003cca1886c097c291a13ff728b1a3c354ba5d3cf4108",
+    "frozen": [
+      "efc88f4d880f31a2db7f04d1694f00facb2574a3b52aef4ac45abec10a999e1c",
+      "ddf0cff492724a0159120ed1ae751aa82d69690f677cdfd905577e401368cd26",
+      "051c843a824237eda69f48636d83b634c3238b3b48471848314b088f395ab7e6"
+    ],
+    "code": {
+      "model.py": "3017f205f916a6b197ae40b0c44614e58f423a42dac1194f4dfc29925729aed1",
+      "train.py": "9bdaa6ba00a93e50ad22306be4fed470e4385733a1a8dd4bed9737798bb48d50"
+    },
+    "sha": "b942650caa99b5f4be35234247568a69e29fd5ffbdef8cbee4e7f9a12fc25fc7",
+    "trace": "1d05ec4c944e7d47e491ca9e016e2be3b6e1c7abeb0cf1fd873d8b1659b2d561",
+    "snap": {
+      "0": "d06becf5c4670b4732d00bf6ba50422dc401ed3f484afe5e832f9805f1d9bc08",
+      "1": "ffe2b16bde87bb1e96616bd778cd69e847e4f45bffcb085c294df5aaa03e4681",
+      "600": "7aa7c9a4314f065b061dfb3ef45aaa45965db8100b4afc823505c2f54423b8c7",
+      "1200": "b7e4183fd2b94a09c6b09f4e5ab6adc97fba44c7e1785ec1f54e47a3f50467d2"
+    },
+    "completed": 1200,
+    "mean": 0.35947421193122864,
+    "sd": 0.0,
+    "start": 1797743613.8947232,
+    "seconds": 15.334157228469849,
+    "reload": true,
+    "device": "0",
+    "peak": 9851904
+  },
+  {
+    "seed": 2025,
+    "name": "Global.Pair",
+    "steps": 1200,
+    "run": "jobs/2025/Global.Pair",
+    "initial": "d06becf5c4670b4732d00bf6ba50422dc401ed3f484afe5e832f9805f1d9bc08",
+    "params": 1,
+    "lock": "2827b08f35704e46be567f4bbbe262a837ef32295b4b9d8fc679630c2d1b4429",
+    "cache": "a8f791badec2b4ea4b0003cca1886c097c291a13ff728b1a3c354ba5d3cf4108",
+    "frozen": [
+      "efc88f4d880f31a2db7f04d1694f00facb2574a3b52aef4ac45abec10a999e1c",
+      "ddf0cff492724a0159120ed1ae751aa82d69690f677cdfd905577e401368cd26",
+      "051c843a824237eda69f48636d83b634c3238b3b48471848314b088f395ab7e6"
+    ],
+    "code": {
+      "model.py": "3017f205f916a6b197ae40b0c44614e58f423a42dac1194f4dfc29925729aed1",
+      "train.py": "9bdaa6ba00a93e50ad22306be4fed470e4385733a1a8dd4bed9737798bb48d50"
+    },
+    "sha": "830868683328a2eacffddb141ce9b07c3de1645a48fd38ac4c742ead4c7bfd37",
+    "trace": "123de41b80fae2b5b5b9048bc7d67bc8d993a1227de455e3ad107076d52cfb04",
+    "snap": {
+      "0": "d06becf5c4670b4732d00bf6ba50422dc401ed3f484afe5e832f9805f1d9bc08",
+      "1": "0854071b73c488849fa9ee8f7bfbd2820b167c625a3d6877a585936a7e002c43",
+      "600": "15f3ea6452b8e49679c3c3bad3d639ab6a6f8eaf385bf49522eea15f6278d74e",
+      "1200": "e65391254ca47c22ef472a36cc4b6f012a2b61086f03817b5cbd7d332ca08fd1"
+    },
+    "completed": 1200,
+    "mean": 0.4190356731414795,
+    "sd": 0.0,
+    "start": 1797743613.865101,
+    "seconds": 16.945796251296997,
+    "reload": true,
+    "device": "1",
+    "peak": 9849344
+  },
+  {
+    "seed": 2025,
+    "name": "Context.Direct",
+    "steps": 1200,
+    "run": "jobs/2025/Context.Direct",
+    "initial": "f72a81dd784a80fa311cdd33b3c6a134197536bd858750485544be32535bf4bc",
+    "params": 1425,
+    "lock": "2827b08f35704e46be567f4bbbe262a837ef32295b4b9d8fc679630c2d1b4429",
+    "cache": "a8f791badec2b4ea4b0003cca1886c097c291a13ff728b1a3c354ba5d3cf4108",
+    "frozen": [
+      "efc88f4d880f31a2db7f04d1694f00facb2574a3b52aef4ac45abec10a999e1c",
+      "ddf0cff492724a0159120ed1ae751aa82d69690f677cdfd905577e401368cd26",
+      "051c843a824237eda69f48636d83b634c3238b3b48471848314b088f395ab7e6"
+    ],
+    "code": {
+      "model.py": "3017f205f916a6b197ae40b0c44614e58f423a42dac1194f4dfc29925729aed1",
+      "train.py": "9bdaa6ba00a93e50ad22306be4fed470e4385733a1a8dd4bed9737798bb48d50"
+    },
+    "sha": "20f8b8989b597c37050bcddd12479924824436e6d4586fe65e914e0a5aa16822",
+    "trace": "0082f016cbfab020a56a66ca8ed86cbc6419b87f712e348f7ae2adc80e32a4b8",
+    "snap": {
+      "0": "f72a81dd784a80fa311cdd33b3c6a134197536bd858750485544be32535bf4bc",
+      "1": "5a77271440bdf299d64c00f0702ed1bbc25495e3f8925ffdba9d918b4fb1584b",
+      "600": "2eab6a7238645da89da2f98673375f4cc5890017d641c9ec52ad0c5eaa9f1dea",
+      "1200": "3c8adbbdece4c3647db221d7f93188fc7f7b15410af8ca3bf0f8e1b81266ab46"
+    },
+    "completed": 1200,
+    "mean": 0.2666477806651642,
+    "sd": 0.28100939176899487,
+    "start": 1797743613.894369,
+    "seconds": 17.84353494644165,
+    "reload": true,
+    "device": "2",
+    "peak": 26925056
+  },
+  {
+    "seed": 2025,
+    "name": "Context.Pair",
+    "steps": 1200,
+    "run": "jobs/2025/Context.Pair",
+    "initial": "f72a81dd784a80fa311cdd33b3c6a134197536bd858750485544be32535bf4bc",
+    "params": 1425,
+    "lock": "2827b08f35704e46be567f4bbbe262a837ef32295b4b9d8fc679630c2d1b4429",
+    "cache": "a8f791badec2b4ea4b0003cca1886c097c291a13ff728b1a3c354ba5d3cf4108",
+    "frozen": [
+      "efc88f4d880f31a2db7f04d1694f00facb2574a3b52aef4ac45abec10a999e1c",
+      "ddf0cff492724a0159120ed1ae751aa82d69690f677cdfd905577e401368cd26",
+      "051c843a824237eda69f48636d83b634c3238b3b48471848314b088f395ab7e6"
+    ],
+    "code": {
+      "model.py": "3017f205f916a6b197ae40b0c44614e58f423a42dac1194f4dfc29925729aed1",
+      "train.py": "9bdaa6ba00a93e50ad22306be4fed470e4385733a1a8dd4bed9737798bb48d50"
+    },
+    "sha": "69fb25b354eb7012d25e9ae82070a5f00d31aba6527faf08dc09f4bd9aae4cbc",
+    "trace": "906c8f798aa49b7a361528c5af456d432ad5406b68902f96f397b79e1dc6b332",
+    "snap": {
+      "0": "f72a81dd784a80fa311cdd33b3c6a134197536bd858750485544be32535bf4bc",
+      "1": "13832a2b7b4c82fda278124c08929eeb337f2cf6846d3f42eeaa7ab89f1475c7",
+      "600": "2d6d45eb97c8ec5ae5da097a8277d265debec95e03f2156f9442d9156a7f66b3",
+      "1200": "a645b47953fc5dc0d4767818f43ff964b631e53ee01e9a820dc570ec50950a8d"
+    },
+    "completed": 1200,
+    "mean": 0.5026709301707645,
+    "sd": 0.14923007487741805,
+    "start": 1797743613.889481,
+    "seconds": 19.65871787071228,
+    "reload": true,
+    "device": "3",
+    "peak": 26922496
+  },
+  {
+    "seed": 2026,
+    "name": "Global.Direct",
+    "steps": 1200,
+    "run": "jobs/2026/Global.Direct",
+    "initial": "d06becf5c4670b4732d00bf6ba50422dc401ed3f484afe5e832f9805f1d9bc08",
+    "params": 1,
+    "lock": "2827b08f35704e46be567f4bbbe262a837ef32295b4b9d8fc679630c2d1b4429",
+    "cache": "6ba5d5f8af9678361774737b8ad6b827af6b45e16d80a38a1e6007a998396d1c",
+    "frozen": [
+      "1beda0906bd51b4dc1c71c4b477cc5103b11ee0a0b147c9a7019034568549b54",
+      "e836dace76c7cba50b858999f368a31bbb4eb45a8109060b9661f6d0a0ea7c3a",
+      "b7de67a514b965d6a836f29fdbb20c71292cb8e501b002638cf97d718d6c50b7"
+    ],
+    "code": {
+      "model.py": "3017f205f916a6b197ae40b0c44614e58f423a42dac1194f4dfc29925729aed1",
+      "train.py": "9bdaa6ba00a93e50ad22306be4fed470e4385733a1a8dd4bed9737798bb48d50"
+    },
+    "sha": "5e1fd84debf45ebfedc8a3633adc4b72d7831e006c54fbd4bacafb4a56a9c922",
+    "trace": "ac6dd4966f5d2e3b9793c3ebcf8ccbf536ba1b194a8f4324f334343f92d66805",
+    "snap": {
+      "0": "d06becf5c4670b4732d00bf6ba50422dc401ed3f484afe5e832f9805f1d9bc08",
+      "1": "ffe2b16bde87bb1e96616bd778cd69e847e4f45bffcb085c294df5aaa03e4681",
+      "600": "90d85abb29007eeeaf15554184054330ff5f818fc8a058955ad3952c1fdaa145",
+      "1200": "e4336659dff1794cd5ba116c0c76ba55cb8ebbc34a659c7cd36b09614202510e"
+    },
+    "completed": 1200,
+    "mean": 0.35917210578918457,
+    "sd": 0.0,
+    "start": 1797743632.4053724,
+    "seconds": 13.81476378440857,
+    "reload": true,
+    "device": "0",
+    "peak": 9851904
+  },
+  {
+    "seed": 2026,
+    "name": "Global.Pair",
+    "steps": 1200,
+    "run": "jobs/2026/Global.Pair",
+    "initial": "d06becf5c4670b4732d00bf6ba50422dc401ed3f484afe5e832f9805f1d9bc08",
+    "params": 1,
+    "lock": "2827b08f35704e46be567f4bbbe262a837ef32295b4b9d8fc679630c2d1b4429",
+    "cache": "6ba5d5f8af9678361774737b8ad6b827af6b45e16d80a38a1e6007a998396d1c",
+    "frozen": [
+      "1beda0906bd51b4dc1c71c4b477cc5103b11ee0a0b147c9a7019034568549b54",
+      "e836dace76c7cba50b858999f368a31bbb4eb45a8109060b9661f6d0a0ea7c3a",
+      "b7de67a514b965d6a836f29fdbb20c71292cb8e501b002638cf97d718d6c50b7"
+    ],
+    "code": {
+      "model.py": "3017f205f916a6b197ae40b0c44614e58f423a42dac1194f4dfc29925729aed1",
+      "train.py": "9bdaa6ba00a93e50ad22306be4fed470e4385733a1a8dd4bed9737798bb48d50"
+    },
+    "sha": "fb9590b4acb713ac03e074c16f557625a5d2b50070f45eaaaf07ae221b5840f9",
+    "trace": "5acbd096b72961e9208032a256107aeaedd8c36334d848c8b016be9949518d56",
+    "snap": {
+      "0": "d06becf5c4670b4732d00bf6ba50422dc401ed3f484afe5e832f9805f1d9bc08",
+      "1": "0854071b73c488849fa9ee8f7bfbd2820b167c625a3d6877a585936a7e002c43",
+      "600": "10c247a4995b31e8966bd5aaa0149c3db9a014dc1e47f429366d857deeef30bd",
+      "1200": "4781f6e3125a0cc6634b4e427a47ebd5c5f2d2b5acedf29faf34ef545cb89352"
+    },
+    "completed": 1200,
+    "mean": 0.43260475993156433,
+    "sd": 0.0,
+    "start": 1797743633.9446607,
+    "seconds": 13.30124020576477,
+    "reload": true,
+    "device": "1",
+    "peak": 9849344
+  },
+  {
+    "seed": 2026,
+    "name": "Context.Direct",
+    "steps": 1200,
+    "run": "jobs/2026/Context.Direct",
+    "initial": "d4eac56f0c4ad6ee977d238af642600077556b7eaf9dac0202c7f296605fd2ae",
+    "params": 1425,
+    "lock": "2827b08f35704e46be567f4bbbe262a837ef32295b4b9d8fc679630c2d1b4429",
+    "cache": "6ba5d5f8af9678361774737b8ad6b827af6b45e16d80a38a1e6007a998396d1c",
+    "frozen": [
+      "1beda0906bd51b4dc1c71c4b477cc5103b11ee0a0b147c9a7019034568549b54",
+      "e836dace76c7cba50b858999f368a31bbb4eb45a8109060b9661f6d0a0ea7c3a",
+      "b7de67a514b965d6a836f29fdbb20c71292cb8e501b002638cf97d718d6c50b7"
+    ],
+    "code": {
+      "model.py": "3017f205f916a6b197ae40b0c44614e58f423a42dac1194f4dfc29925729aed1",
+      "train.py": "9bdaa6ba00a93e50ad22306be4fed470e4385733a1a8dd4bed9737798bb48d50"
+    },
+    "sha": "393d9b24148dae6151343dcf9877146e519ec84276bef8c1469fdae33c2cec50",
+    "trace": "3c08e2a1e9cd753ae99d5f5f792a88cf4e144348103a3965d9cb24c92bd355e8",
+    "snap": {
+      "0": "d4eac56f0c4ad6ee977d238af642600077556b7eaf9dac0202c7f296605fd2ae",
+      "1": "e0381289979ac1390158870c98f84346382564e0c5ea168cfd7617032a43bc24",
+      "600": "df8a8e8021978d715cee77873bfcad0b6e207caa57fea7b6f2a3b39a5c91ed14",
+      "1200": "12d4040e6029b95b3fb88f8e818f4012976ae34734c368e8d524a4a68753ae5b"
+    },
+    "completed": 1200,
+    "mean": 0.26342062975081904,
+    "sd": 0.2742246197181053,
+    "start": 1797743634.8680372,
+    "seconds": 15.326340675354004,
+    "reload": true,
+    "device": "2",
+    "peak": 26925056
+  },
+  {
+    "seed": 2026,
+    "name": "Context.Pair",
+    "steps": 1200,
+    "run": "jobs/2026/Context.Pair",
+    "initial": "d4eac56f0c4ad6ee977d238af642600077556b7eaf9dac0202c7f296605fd2ae",
+    "params": 1425,
+    "lock": "2827b08f35704e46be567f4bbbe262a837ef32295b4b9d8fc679630c2d1b4429",
+    "cache": "6ba5d5f8af9678361774737b8ad6b827af6b45e16d80a38a1e6007a998396d1c",
+    "frozen": [
+      "1beda0906bd51b4dc1c71c4b477cc5103b11ee0a0b147c9a7019034568549b54",
+      "e836dace76c7cba50b858999f368a31bbb4eb45a8109060b9661f6d0a0ea7c3a",
+      "b7de67a514b965d6a836f29fdbb20c71292cb8e501b002638cf97d718d6c50b7"
+    ],
+    "code": {
+      "model.py": "3017f205f916a6b197ae40b0c44614e58f423a42dac1194f4dfc29925729aed1",
+      "train.py": "9bdaa6ba00a93e50ad22306be4fed470e4385733a1a8dd4bed9737798bb48d50"
+    },
+    "sha": "6fe340a83b730fd1cfd8baf08c2d4074d2d51074a4414c4c1062363b8cb29285",
+    "trace": "8f89a6ab9231cccf7bbda3407cc194e867b198cd307717ae09da4bd06ca1c2ea",
+    "snap": {
+      "0": "d4eac56f0c4ad6ee977d238af642600077556b7eaf9dac0202c7f296605fd2ae",
+      "1": "3654652b1bc2121ddf2d1fb5f85fd4d0b1dbc132c7fb49c6d3ab1c9070b22c66",
+      "600": "20bc56a1743b80f68002949c958f11b461179ed82232e44ff34da39a06fb03cd",
+      "1200": "15ad3b468c09c4cf8d73068a95ca2a725c9398f891f7a5848a268514298e3f1a"
+    },
+    "completed": 1200,
+    "mean": 0.53218327286498,
+    "sd": 0.16139668524383705,
+    "start": 1797743636.613594,
+    "seconds": 14.946683645248413,
+    "reload": true,
+    "device": "3",
+    "peak": 26922496
+  },
+  {
+    "seed": 2027,
+    "name": "Global.Direct",
+    "steps": 1200,
+    "run": "jobs/2027/Global.Direct",
+    "initial": "d06becf5c4670b4732d00bf6ba50422dc401ed3f484afe5e832f9805f1d9bc08",
+    "params": 1,
+    "lock": "2827b08f35704e46be567f4bbbe262a837ef32295b4b9d8fc679630c2d1b4429",
+    "cache": "8b394482aec1dddda05bccf47985eb41a8428fea8d8d00b6f9b17aa47ea1107f",
+    "frozen": [
+      "dce71b32791e2029be3eb2e1da31fac8cf6c1135d6ae4e3ad997cc8b279435ab",
+      "b616e349b84eeae855bec6a586acc10e3a47ffaf19c7f949bff38561fa09f6a7",
+      "ee65373dc201a4a853c9acb743b4ce58f855958f1d56e4e1d4112624f63652be"
+    ],
+    "code": {
+      "model.py": "3017f205f916a6b197ae40b0c44614e58f423a42dac1194f4dfc29925729aed1",
+      "train.py": "9bdaa6ba00a93e50ad22306be4fed470e4385733a1a8dd4bed9737798bb48d50"
+    },
+    "sha": "2c815b504c1f5d4df826d5ddfaa8f3811d712d6b4b66fab6147f723988422cb7",
+    "trace": "1f44f8de4e1a373c0cd06398fceebf602fce89c09c3247438bc34e1d76ce6b13",
+    "snap": {
+      "0": "d06becf5c4670b4732d00bf6ba50422dc401ed3f484afe5e832f9805f1d9bc08",
+      "1": "ef83803196a3913fe6b17a6fdcec87d699f949b86cfcbe715113b9dfbc7c2b5b",
+      "600": "809a7a3ddaac9d3e16deaac75b478b48112b1bbf0208443244934cb9984b070c",
+      "1200": "386ce8f5f01da44cfa7d8a151a5aae0607c14ed66fe5c560f74d2dafe7a7f43e"
+    },
+    "completed": 1200,
+    "mean": 0.34983691573143005,
+    "sd": 0.0,
+    "start": 1797743649.2636216,
+    "seconds": 8.222222805023193,
+    "reload": true,
+    "device": "0",
+    "peak": 9851904
+  },
+  {
+    "seed": 2027,
+    "name": "Global.Pair",
+    "steps": 1200,
+    "run": "jobs/2027/Global.Pair",
+    "initial": "d06becf5c4670b4732d00bf6ba50422dc401ed3f484afe5e832f9805f1d9bc08",
+    "params": 1,
+    "lock": "2827b08f35704e46be567f4bbbe262a837ef32295b4b9d8fc679630c2d1b4429",
+    "cache": "8b394482aec1dddda05bccf47985eb41a8428fea8d8d00b6f9b17aa47ea1107f",
+    "frozen": [
+      "dce71b32791e2029be3eb2e1da31fac8cf6c1135d6ae4e3ad997cc8b279435ab",
+      "b616e349b84eeae855bec6a586acc10e3a47ffaf19c7f949bff38561fa09f6a7",
+      "ee65373dc201a4a853c9acb743b4ce58f855958f1d56e4e1d4112624f63652be"
+    ],
+    "code": {
+      "model.py": "3017f205f916a6b197ae40b0c44614e58f423a42dac1194f4dfc29925729aed1",
+      "train.py": "9bdaa6ba00a93e50ad22306be4fed470e4385733a1a8dd4bed9737798bb48d50"
+    },
+    "sha": "de41dcb4dcf82a72fa38c7f43d63e1b1a771ed114aefda4cc71d834e2d83ad86",
+    "trace": "3f680dd73d73dc71c9cbe2025413344d8c349620bc9bbf884c85547181145897",
+    "snap": {
+      "0": "d06becf5c4670b4732d00bf6ba50422dc401ed3f484afe5e832f9805f1d9bc08",
+      "1": "0854071b73c488849fa9ee8f7bfbd2820b167c625a3d6877a585936a7e002c43",
+      "600": "000fb57a20f5481c969625ae2456991c24ce7377b6d1f046e68daf8c87f6d796",
+      "1200": "59cadd463988c69783cf2a69fec38a41bb09e41d69bea68eaaf4ac0fc2d578af"
+    },
+    "completed": 1200,
+    "mean": 0.42164918780326843,
+    "sd": 0.0,
+    "start": 1797743650.2323687,
+    "seconds": 14.796975135803223,
+    "reload": true,
+    "device": "1",
+    "peak": 9849344
+  },
+  {
+    "seed": 2027,
+    "name": "Context.Direct",
+    "steps": 1200,
+    "run": "jobs/2027/Context.Direct",
+    "initial": "333195ad5f4f8f86f11031d8b5466abe107cf37dd46325663a70f829ab41e7d3",
+    "params": 1425,
+    "lock": "2827b08f35704e46be567f4bbbe262a837ef32295b4b9d8fc679630c2d1b4429",
+    "cache": "8b394482aec1dddda05bccf47985eb41a8428fea8d8d00b6f9b17aa47ea1107f",
+    "frozen": [
+      "dce71b32791e2029be3eb2e1da31fac8cf6c1135d6ae4e3ad997cc8b279435ab",
+      "b616e349b84eeae855bec6a586acc10e3a47ffaf19c7f949bff38561fa09f6a7",
+      "ee65373dc201a4a853c9acb743b4ce58f855958f1d56e4e1d4112624f63652be"
+    ],
+    "code": {
+      "model.py": "3017f205f916a6b197ae40b0c44614e58f423a42dac1194f4dfc29925729aed1",
+      "train.py": "9bdaa6ba00a93e50ad22306be4fed470e4385733a1a8dd4bed9737798bb48d50"
+    },
+    "sha": "875b8f815dd8aacf4659d4c05e0937652d989a2b235d6521934f9e57dd879244",
+    "trace": "133e228a321e8415766fca99ec225ee9fd1d560ec1414db7a577411032236214",
+    "snap": {
+      "0": "333195ad5f4f8f86f11031d8b5466abe107cf37dd46325663a70f829ab41e7d3",
+      "1": "3ff42a00662909a4816f50a4074f76f0e1904126e1766088782f10764c2e9bab",
+      "600": "d13c5ef6afa2d4baeb1070c36932af8908cce0c15eb0517d35587c1b88d982fd",
+      "1200": "219b08c9ea03b9fd7ed77be5b4c3bebcb171e613b621a36c5970b15f4b3c0b6e"
+    },
+    "completed": 1200,
+    "mean": 0.26437156123604194,
+    "sd": 0.2799214862355419,
+    "start": 1797743653.2406933,
+    "seconds": 13.352636337280273,
+    "reload": true,
+    "device": "2",
+    "peak": 26925056
+  },
+  {
+    "seed": 2027,
+    "name": "Context.Pair",
+    "steps": 1200,
+    "run": "jobs/2027/Context.Pair",
+    "initial": "333195ad5f4f8f86f11031d8b5466abe107cf37dd46325663a70f829ab41e7d3",
+    "params": 1425,
+    "lock": "2827b08f35704e46be567f4bbbe262a837ef32295b4b9d8fc679630c2d1b4429",
+    "cache": "8b394482aec1dddda05bccf47985eb41a8428fea8d8d00b6f9b17aa47ea1107f",
+    "frozen": [
+      "dce71b32791e2029be3eb2e1da31fac8cf6c1135d6ae4e3ad997cc8b279435ab",
+      "b616e349b84eeae855bec6a586acc10e3a47ffaf19c7f949bff38561fa09f6a7",
+      "ee65373dc201a4a853c9acb743b4ce58f855958f1d56e4e1d4112624f63652be"
+    ],
+    "code": {
+      "model.py": "3017f205f916a6b197ae40b0c44614e58f423a42dac1194f4dfc29925729aed1",
+      "train.py": "9bdaa6ba00a93e50ad22306be4fed470e4385733a1a8dd4bed9737798bb48d50"
+    },
+    "sha": "2a292f1736aaecfd40d6db82b3838faf478147d5c79d0551e03e3a36e2aeb558",
+    "trace": "65978d90157202cf3964558319dc1c78ac24237623d613acc4b903c507b13a64",
+    "snap": {
+      "0": "333195ad5f4f8f86f11031d8b5466abe107cf37dd46325663a70f829ab41e7d3",
+      "1": "b8e3440290dfbee4fc19b840ac25e779457dbd832b9170d43159312dca4927cf",
+      "600": "93204fa975de1adfb98d2f7f7a75f417a9a1b91233e35c6c63027ec684cbc361",
+      "1200": "b679d2433f36da3bc79de6776bb62b4cfbb10eae53358a93bebda4039903c249"
+    },
+    "completed": 1200,
+    "mean": 0.4492902363378865,
+    "sd": 0.1807365379464583,
+    "start": 1797743654.5433848,
+    "seconds": 20.186752319335938,
+    "reload": true,
+    "device": "3",
+    "peak": 26922496
+  }
+]

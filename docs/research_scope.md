@@ -59,6 +59,7 @@
 | 12 月 18 日 | [B3 混合无标签目标学习 V7](experiments/tf_mixed_1218/README.md) | 三种子、12 次两乘数拟合。两域 U 均低于同预算源对照和 Z，SMD 仅 1 台改善。保留 B3-Z。 |
 | 12 月 19 日 | [B3 无标签分量校准与定型 V8](experiments/tf_calibration_1219/README.md) | 同槽源统计已能复现大部分提升，目标逐机统计未证明独立价值，双向与弱变化下降。最终固定 B3-Z，当前调整结束。 |
 | 12 月 19 日 | [五父模型联合执行与完整归因 V9、V10](experiments/tf_five_1219/README.md) | 57 项正式优化、109,200 步、90 行 QUERY。C 保留为源侧研究候选。D 微弱和协调响应改善，真实检测损失显著。U 无稳定独立收益。默认仍为 B3-Z。 |
+| 12 月 20 日 | [残差与响应选择 V12](experiments/tf_choice_v12/README.md) | 12 条轻量训练，14,400 步。相对 C 的 SMD、SKAB 平均 AP 增加 .04135，低于全局 Pair 和半权。保留 B3-Z，停止本类门控尝试。 |
 | 12 月 20 日 | [自适应证据与局部判别 V11](experiments/tf_adaptive_v11/README.md) | 51 条新增训练、61,200 步、60 个状态。Adaptive.11 的 SMD 与 SKAB 平均 AP 比 C 低 .18151。动态门控不采用。保留固定融合的真实排序证据及双向机制，默认 B3-Z。 |
 
 12 月 2 日已完成正常参考与关系可信度修订、三种子公开 Z/N、完整 SMD28 混合更新及合格十台 F。正常预测的外推错误得到修复；SWaT 的检测增量主要来自正常水平参考。弱异常、额外延迟和有效混合迁移仍缺少支持。12 月 11 日与 12 月 12 日节点保持。[本轮证据](experiments/native_normal_reference/RESULTS.md)
@@ -142,6 +143,14 @@
 共同源和目标辅助梯度都压低残差贡献，所有解未触边。原错序中，允许每对单独选角点仍只有 7.25% 和 23.65% 可能翻正，U 实际纠正 .26% 和 .84%，新增反转更多。两份 U 的双向时滞及独立弱变化 AUC 略增，弱变化源阈值仍零检出。适配未达真实检测保留条件。统一保留 B3-Z 原参数、固定尺度分工、Pool 和 W，不按域切换，不外推其他无标签任务。论文和历史资产保持原样。
 
 [QUERY 与事件](experiments/tf_mixed_1218/QUERY.md) · [冻结归因与数学空间](experiments/tf_mixed_1218/ATTRIBUTION.md) · [机制和迁移](experiments/tf_mixed_1218/MECHANISMS.md) · [身份及成本](experiments/tf_mixed_1218/RUN.md) · [单模型入口](../src/hybrid_tsad/tf_mixed/README.md)
+
+### 12 月 20 日 预测残差与响应证据选择 V12 交接
+
+[报告](experiments/tf_choice_v12/REPORT.md) · [审计](experiments/tf_choice_v12/EXPERIMENT_AUDIT.md) · [归档](experiments/tf_choice_v12/FILES.md) · [入口](../src/hybrid_tsad/tf_choice/README.md)
+
+从 a7122cf 的 C-Z 复用 Fixed.off 和 Original.11 原权重，固定两路与全部主干，仅学一个中心化插值比例。三种子四格均完成，2025 开发，2026、2027 主均值。Context.Pair 在 PSM、SWaT、SMD、SKAB 的 AP 为 .45534、.75482、.43180、.54849。相对 C 改善 25/28 台 SMD 和 21/33 个 SKAB 文件，M 提高 .04135。相对 B3-Z 的 PSM 降 .01645，未通过保护条件。SKAB 的源阈值误报超过 99%。
+
+配对偏好相对 Context.Direct 提高 M .00441，动态选择相对 Global.Pair 降 .00828，相对半权降 .01054，常量化后反而提高 .00981。新弱八点 AUC .53203，约 5% 误报下较 C 每千次多检出 5.68 次，源阈值仍几乎零检出。新双向 AUC .94082，响应缺失 .75794，合法台阶误报 .80273。保留原完整 TF、两路与局部实验资产。B3-Z 仍为默认版本，停止同条件的两路标量门控搜索。本轮 QUERY 只做冻结回放，无目标学习结论。未动论文、企业数据或历史资产。
 
 ### 12 月 20 日 自适应证据与局部判别 V11 交接
 

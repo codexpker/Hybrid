@@ -1,0 +1,268 @@
+{
+  "base": "a7122cfab8bc7dafd8c2dfcde8c6f7d2ae1e49f3",
+  "parent": "C.Z",
+  "reference": "Z0",
+  "candidate": "Context.Pair",
+  "states": [
+    "Global.Direct",
+    "Global.Pair",
+    "Context.Direct",
+    "Context.Pair"
+  ],
+  "all_scores": [
+    "Global.Direct",
+    "Global.Pair",
+    "Context.Direct",
+    "Context.Pair",
+    "Original.off",
+    "Fixed.off",
+    "Original.11",
+    "Z0",
+    "Original.00",
+    "Adaptive.11",
+    "Fixed.11",
+    "eo",
+    "ej",
+    "half",
+    "constant",
+    "continuous",
+    "frequency"
+  ],
+  "permuted": [
+    "shuffle"
+  ],
+  "extra": [
+    "q.Global.Direct",
+    "q.Global.Pair",
+    "q.Context.Direct",
+    "q.Context.Pair",
+    "gap",
+    "impact",
+    "live"
+  ],
+  "jobs": [
+    {
+      "seed": 2025,
+      "name": "Global.Direct",
+      "steps": 1200,
+      "run": "jobs/2025/Global.Direct"
+    },
+    {
+      "seed": 2025,
+      "name": "Global.Pair",
+      "steps": 1200,
+      "run": "jobs/2025/Global.Pair"
+    },
+    {
+      "seed": 2025,
+      "name": "Context.Direct",
+      "steps": 1200,
+      "run": "jobs/2025/Context.Direct"
+    },
+    {
+      "seed": 2025,
+      "name": "Context.Pair",
+      "steps": 1200,
+      "run": "jobs/2025/Context.Pair"
+    },
+    {
+      "seed": 2026,
+      "name": "Global.Direct",
+      "steps": 1200,
+      "run": "jobs/2026/Global.Direct"
+    },
+    {
+      "seed": 2026,
+      "name": "Global.Pair",
+      "steps": 1200,
+      "run": "jobs/2026/Global.Pair"
+    },
+    {
+      "seed": 2026,
+      "name": "Context.Direct",
+      "steps": 1200,
+      "run": "jobs/2026/Context.Direct"
+    },
+    {
+      "seed": 2026,
+      "name": "Context.Pair",
+      "steps": 1200,
+      "run": "jobs/2026/Context.Pair"
+    },
+    {
+      "seed": 2027,
+      "name": "Global.Direct",
+      "steps": 1200,
+      "run": "jobs/2027/Global.Direct"
+    },
+    {
+      "seed": 2027,
+      "name": "Global.Pair",
+      "steps": 1200,
+      "run": "jobs/2027/Global.Pair"
+    },
+    {
+      "seed": 2027,
+      "name": "Context.Direct",
+      "steps": 1200,
+      "run": "jobs/2027/Context.Direct"
+    },
+    {
+      "seed": 2027,
+      "name": "Context.Pair",
+      "steps": 1200,
+      "run": "jobs/2027/Context.Pair"
+    }
+  ],
+  "steps": 14400,
+  "development": 2025,
+  "main": [
+    2026,
+    2027
+  ],
+  "normal": 1920,
+  "fit": 91220001,
+  "select": 511,
+  "context": [
+    [
+      6,
+      28
+    ],
+    [
+      34,
+      56
+    ]
+  ],
+  "ablate": {
+    "continuous": [
+      0,
+      3
+    ],
+    "frequency": [
+      6,
+      22
+    ]
+  },
+  "pref": [
+    [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    [
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    [
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  ],
+  "optim": [
+    "AdamW",
+    0.001,
+    0.0001,
+    1,
+    "fp32",
+    1200
+  ],
+  "centering": "float64 linear Q50, freeze as FP32; F,L,h",
+  "shuffle": 91220004,
+  "pair_sampling": {
+    "seed": 91220012,
+    "cap": 250000,
+    "policy": "enumerate all if below cap else independent uniform draws with replacement; public ordinal from V11, same across seeds"
+  },
+  "public": [
+    67,
+    1253722,
+    462,
+    48
+  ],
+  "query": [
+    64629,
+    439946,
+    2652,
+    24
+  ],
+  "interval": [
+    1000,
+    1024,
+    0.95
+  ],
+  "primary": [
+    "Global.Pair",
+    "Context.Direct",
+    "half",
+    "Original.off",
+    "Z0",
+    "Fixed.off",
+    "Original.11"
+  ],
+  "threshold": "SELECT Q95 strict >, tied empirical FPR <=.05",
+  "criteria": {
+    "M": 0.02,
+    "keep": 0.01,
+    "lag": 0.92,
+    "h": 0.88,
+    "lag_drop": 0.01,
+    "weak": "both AUC and FPR-matched TPR above C on v12",
+    "real": "both M seeds>C and both domains>C"
+  },
+  "controlled": [
+    "historical",
+    "confirm",
+    "new",
+    "fresh",
+    "v12",
+    "old_lag",
+    "new_lag",
+    "fresh_lag",
+    "v12_lag",
+    "ramp",
+    "step",
+    "shift"
+  ],
+  "swap": [
+    "swap",
+    "sync",
+    "fixed_gate"
+  ]
+}

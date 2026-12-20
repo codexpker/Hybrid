@@ -1,0 +1,9 @@
+*.csv text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.gz binary
+*.png binary
+
+# Keep the exact one-line file in the independent code manifest.
+__init__.py -text whitespace=cr-at-eol
