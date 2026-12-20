@@ -145,6 +145,12 @@
 
 [QUERY 与事件](experiments/tf_mixed_1218/QUERY.md) · [冻结归因与数学空间](experiments/tf_mixed_1218/ATTRIBUTION.md) · [机制和迁移](experiments/tf_mixed_1218/MECHANISMS.md) · [身份及成本](experiments/tf_mixed_1218/RUN.md) · [单模型入口](../src/hybrid_tsad/tf_mixed/README.md)
 
+### 12 月 20 日 V13 后冻结验证交接
+
+从 738f646 接续，保留 B3-Z 默认和既有 TF 全部资产。[一页结论](experiments/tf_frozen_1220/README.md) · [研究报告](experiments/tf_frozen_1220/REPORT.md) · [底表和复算](experiments/tf_frozen_1220/FILES.md)。0 步训练。V13 理想背景 12,288 个，W、W1、B3-Z 经验检出 8.49%、5.62%、5.87%。真实背景 6,626 窗，整窗正常 5,575 窗。四域均未建立 W 对 W1 的累积增量，SMD 28 台全低。SMD 正常原窗 804/3,201 个 W 已达 1，局部已知接收端 AUC .56019，未知通道系统 .50076。下一项待决问题定位于真实工况下历史条件误差尺度及未编辑通道残差尾部，暂不增加融合、门控或出口。
+
+冻结分数用 511 个目标历史末点定常数阈值，B3-Z 在 PSM / SMD 的 QUERY 误报从 11.16% / 32.31% 降至 1.01% / 18.93%，开头命中事件比例从 67.00% / 88.37% 降至 30.00% / 77.01%。AP 和 ROC 均无变化。仅作告警校准证据，不默认替换源阈值，不计作 U−S 增益。停止在本次冻结验证，未启动后续训练、企业数据或论文修改。
+
 ### 12 月 20 日 持续故障与局部响应判别 V13 交接
 
 [报告](experiments/tf_local_v13/REPORT.md) · [判定](experiments/tf_local_v13/criteria.csv) · [复算](experiments/tf_local_v13/FILES.md) · [实现](../src/hybrid_tsad/tf_local_v13/README.md)

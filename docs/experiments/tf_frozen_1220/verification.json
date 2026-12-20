@@ -1,0 +1,82 @@
+{
+  "seal": "e98b772522ec8cd99178366d24fa4ceb907d8788a8d7653edc45c7e218d61f9c",
+  "start": 1797760926.6741805,
+  "seconds": 35.86171841621399,
+  "diagnostic": {
+    "public": {
+      "n": 768,
+      "AP": 0.0,
+      "ROC_AUC": 0.0,
+      "fpr5": 0.0,
+      "tpr_at": 0.0,
+      "source_fpr": 0.0,
+      "source_tpr": 0.0,
+      "recovery_event": 2.220446049250313e-16
+    },
+    "query": {
+      "n": 174,
+      "AP": 0.0,
+      "ROC_AUC": 0.0,
+      "fpr5": 0.0,
+      "tpr_at": 0.0,
+      "source_fpr": 0.0,
+      "source_tpr": 0.0,
+      "recovery_event": 2.220446049250313e-16
+    }
+  },
+  "runs": [
+    {
+      "job": "register",
+      "start": 1797760675.1299994,
+      "seconds": 1.0807242393493652,
+      "code": "c6f5e49fdb28a1d152c9a0252dc6fef26ec67da8e0b2b89290467a94470b6887",
+      "detail": null
+    },
+    {
+      "job": "prepare",
+      "start": 1797760678.9213188,
+      "seconds": 9.742300987243652,
+      "code": "c6f5e49fdb28a1d152c9a0252dc6fef26ec67da8e0b2b89290467a94470b6887",
+      "detail": null
+    },
+    {
+      "job": "forward2025",
+      "start": 1797760697.7556696,
+      "seconds": 97.35605812072754,
+      "code": "35cf2dbe32aa0191a612c9d2cccf751610a781b5427cb53c79899763d833f8f0",
+      "detail": {
+        "max_abs": 9.5367431640625e-07,
+        "windows": 6626,
+        "peak": 2062974976
+      }
+    },
+    {
+      "job": "forward2026",
+      "start": 1797760697.9029937,
+      "seconds": 153.86243629455566,
+      "code": "35cf2dbe32aa0191a612c9d2cccf751610a781b5427cb53c79899763d833f8f0",
+      "detail": {
+        "max_abs": 1.1324882507324219e-06,
+        "windows": 6626,
+        "peak": 2062974976
+      }
+    },
+    {
+      "job": "forward2027",
+      "start": 1797760697.7596278,
+      "seconds": 191.12639355659485,
+      "code": "35cf2dbe32aa0191a612c9d2cccf751610a781b5427cb53c79899763d833f8f0",
+      "detail": {
+        "max_abs": 9.5367431640625e-07,
+        "windows": 6626,
+        "peak": 2062974976
+      }
+    }
+  ],
+  "history": {
+    "raw": "fc1b8b0c03759764c19d4342813c3a92eee93eca6dd7b06cda953a8dd4426d7a",
+    "max_abs": 0.0,
+    "windows": 1253722,
+    "seconds": 2.9310824871063232
+  }
+}
