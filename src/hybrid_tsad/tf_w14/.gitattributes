@@ -1,0 +1,4 @@
+*.py text eol=lf
+*.cpp -text whitespace=cr-at-eol
+__init__.py -text whitespace=cr-at-eol
+protocol.md -text whitespace=cr-at-eol

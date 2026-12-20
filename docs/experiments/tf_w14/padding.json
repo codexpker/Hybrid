@@ -1,0 +1,12 @@
+{
+  "stamp": 1797763401.236531,
+  "change": {
+    "previous": "05062578bc19026e645082b850ead986173f007fd17a8fcb67c31dc83ed772dc",
+    "current": "d77615d9f15b30d46afde4e6fd0aa465abde906b742133cc2b9b4fb4470baa5e",
+    "test": {
+      "finish.py": "ee046948985e8edb17b29e41b279fd3c9f13fdbd9654833b0e2744f9dfbbd27d",
+      "replay.py": "d20753c5a8e3f09812eb92e8c08f06a1dc3624932f44d64e9b73f3f50b826725"
+    },
+    "reason": "Match historical first shard, pad short legacy checks to 2048//channels. No score or tolerance change."
+  }
+}

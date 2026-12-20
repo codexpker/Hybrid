@@ -145,6 +145,14 @@
 
 [QUERY 与事件](experiments/tf_mixed_1218/QUERY.md) · [冻结归因与数学空间](experiments/tf_mixed_1218/ATTRIBUTION.md) · [机制和迁移](experiments/tf_mixed_1218/MECHANISMS.md) · [身份及成本](experiments/tf_mixed_1218/RUN.md) · [单模型入口](../src/hybrid_tsad/tf_mixed/README.md)
 
+### 12 月 20 日 V14 连续条件残差交接
+
+接续 aa05afd，冻结原 TF 全部权重，0 步训练或拟合。Z0 和 Fixed.off 各回放 Old、Tail、D00、D01、D10、D11、四种单点及关闭对照。全部 2025、2026、2027 评分及源阈封存后再评价。2025 仅工程。唯一主候选 Z0.D01 不升级。保持 B3-Z 默认和 Fixed.off 强残差参照。
+
+主种子等权公开 AP 增量按 PSM、SWaT、SMD、SKAB 为 −.000393、−.000692、+.003432、−.000426。SMD 22/28 台提高，去最佳设备后 +.002859，收益集中在故障开始后的首 192 点。后期四域均回落。旧、新双向 .930539、.926429。真实正常背景八点去同 ID 单项三域 AUC 增 .002076，完整 Z0 增 .000042，区间跨零，等误报每千例 −.089。限幅缓解极值支配，未知通道下其他工况仍淹没局部信号，系统新增错序抵消多数纠正。停止 W 公式搜索。若未来另有授权，先核验真实工况下局部条件响应的故障可分性。隔离 QUERY 仅回放，未启动目标训练或论文修改。
+
+[一页判断](experiments/tf_w14/README.md) · [完整分析](experiments/tf_w14/REPORT.md) · [权限与方法](experiments/tf_w14/METHOD.md) · [底表及复现](experiments/tf_w14/FILES.md) · [实现](../src/hybrid_tsad/tf_w14/)
+
 ### 12 月 20 日 V13 后冻结验证交接
 
 从 738f646 接续，保留 B3-Z 默认和既有 TF 全部资产。[一页结论](experiments/tf_frozen_1220/README.md) · [研究报告](experiments/tf_frozen_1220/REPORT.md) · [底表和复算](experiments/tf_frozen_1220/FILES.md)。0 步训练。V13 理想背景 12,288 个，W、W1、B3-Z 经验检出 8.49%、5.62%、5.87%。真实背景 6,626 窗，整窗正常 5,575 窗。四域均未建立 W 对 W1 的累积增量，SMD 28 台全低。SMD 正常原窗 804/3,201 个 W 已达 1，局部已知接收端 AUC .56019，未知通道系统 .50076。下一项待决问题定位于真实工况下历史条件误差尺度及未编辑通道残差尾部，暂不增加融合、门控或出口。
