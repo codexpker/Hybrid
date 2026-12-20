@@ -1,0 +1,1904 @@
+[
+  {
+    "seed": 2025,
+    "name": "Global",
+    "steps": 1200,
+    "kind": "H0",
+    "run": "jobs/2025/Global",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "051c843a824237eda69f48636d83b634c3238b3b48471848314b088f395ab7e6",
+      null,
+      "efc88f4d880f31a2db7f04d1694f00facb2574a3b52aef4ac45abec10a999e1c"
+    ],
+    "cache": "7bb9ad10979940aa076bdb287b1a984ed77c33a8412c15b6def5b0626446718d",
+    "source": "12156f07209e20bbe37c118bf66adac103b82ed9405c9ee873673ab1e27a817a",
+    "initial": "a38f8b6166e89d6c2d4733312f42b5c1b9e997e7e1e09d81079ab12b65a35404",
+    "parameters": 4,
+    "sha": "fe1ab4d68e7ccb9582081ac13b46fcfaea60921e8f9a7d63f4fabfb12d40f358",
+    "state": "6b1c2c2317583e84d4868680657b738bb38f1e5fa02ec35cc3efdf7e75f14cb2",
+    "trace": "809a4571d44ab95f3625c6c856c5b7f26dd5bf7a37e0a3ea8db4ac08a637f642",
+    "snap": {
+      "0": "a38f8b6166e89d6c2d4733312f42b5c1b9e997e7e1e09d81079ab12b65a35404",
+      "1": "125e519142cb8f9220ff809abd9a6d74335394c2dcb9d9317844a5bea8d123c5",
+      "600": "2bcf44e52e4e186f7fd5da7229975600adbd88123279d023b7157cd00cbead41",
+      "1200": "6b1c2c2317583e84d4868680657b738bb38f1e5fa02ec35cc3efdf7e75f14cb2"
+    },
+    "start": 1797734612.790903,
+    "seconds": 10.390392780303955,
+    "completed": 1200,
+    "mean": null,
+    "peak": 291462656,
+    "device": "0",
+    "reload": true
+  },
+  {
+    "seed": 2025,
+    "name": "Adaptive",
+    "steps": 1200,
+    "kind": "H0",
+    "run": "jobs/2025/Adaptive",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "051c843a824237eda69f48636d83b634c3238b3b48471848314b088f395ab7e6",
+      null,
+      "efc88f4d880f31a2db7f04d1694f00facb2574a3b52aef4ac45abec10a999e1c"
+    ],
+    "cache": "7bb9ad10979940aa076bdb287b1a984ed77c33a8412c15b6def5b0626446718d",
+    "source": "12156f07209e20bbe37c118bf66adac103b82ed9405c9ee873673ab1e27a817a",
+    "initial": "81ef31fe5110c91f179e932be994656b04613f49f3999474c7ac0e4b09c183a7",
+    "parameters": 3668,
+    "sha": "27f424a4c3e9103c5af5b649c16e7051ab6aa95ae6dc5791edde33e379653c32",
+    "state": "0d25f863eb3b6a4703ba1b5cc762f83d39e7a4f7805985e9d8ae73940c4060cc",
+    "trace": "198a33e79f789e17b1493f886b844c7608bb82fa4352329228c33fcc2a657e0e",
+    "snap": {
+      "0": "81ef31fe5110c91f179e932be994656b04613f49f3999474c7ac0e4b09c183a7",
+      "1": "be7c355c844041ce6612dd125d878c586e0ac7a4e981261166577586b0eb2f03",
+      "600": "392da433b1669c13dd4214767cc572866fcc365a44262e10c64d28f5d8484b4d",
+      "1200": "0d25f863eb3b6a4703ba1b5cc762f83d39e7a4f7805985e9d8ae73940c4060cc"
+    },
+    "start": 1797734612.7506132,
+    "seconds": 10.990919351577759,
+    "completed": 1200,
+    "mean": [
+      2.229649782180786,
+      0.6814904808998108,
+      0.6242762804031372,
+      0.4645835757255554
+    ],
+    "peak": 308832768,
+    "device": "1",
+    "reload": true
+  },
+  {
+    "seed": 2025,
+    "name": "Original.10",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2025/Original.10",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "051c843a824237eda69f48636d83b634c3238b3b48471848314b088f395ab7e6",
+      null,
+      "efc88f4d880f31a2db7f04d1694f00facb2574a3b52aef4ac45abec10a999e1c"
+    ],
+    "cache": "302e31b6d1526d95676736bcb328c6236a06f5b22977788d10f4fb38dbc5bb4e",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+    "parameters": 1121,
+    "sha": "0f542c06dabe2150bbabc178d75c32e924f39f16aacbec14237a6e57242a9d3a",
+    "state": "b5c49df9141bdef97d6209ba87dbb12c9f2d7d019d075269517d8842b6d8189c",
+    "trace": "ebc5c0b0a7ce3a66484a4e506ab020aa0840ff4ea428d6e6ea450d70eafce0fe",
+    "snap": {
+      "0": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+      "1": "c300cf856c4266afd8574494175bc30a3b895ad8ef4ec649c863bf28e9fc0b2a",
+      "600": "b3201cab697e9b28ecf6ac9a52f3590caf18c04e69386cfaadef177fd35d5be4",
+      "1200": "b5c49df9141bdef97d6209ba87dbb12c9f2d7d019d075269517d8842b6d8189c"
+    },
+    "start": 1797734638.9161153,
+    "seconds": 8.706467151641846,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311902720,
+    "device": "0",
+    "reload": true
+  },
+  {
+    "seed": 2025,
+    "name": "Original.01",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2025/Original.01",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "051c843a824237eda69f48636d83b634c3238b3b48471848314b088f395ab7e6",
+      null,
+      "efc88f4d880f31a2db7f04d1694f00facb2574a3b52aef4ac45abec10a999e1c"
+    ],
+    "cache": "302e31b6d1526d95676736bcb328c6236a06f5b22977788d10f4fb38dbc5bb4e",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+    "parameters": 1121,
+    "sha": "e4ae17f0e13841ed2eff57f5365e0f33182e2be1a7b4b02a97f2ed3425dd5d78",
+    "state": "04ece6fd1f6824d61597ba5674297ebc21d2e2c88ed8cef5f77639979eee13fb",
+    "trace": "1b5004661416155d67162c50a6176035f68f5b69e34352b22fa00d29744c594e",
+    "snap": {
+      "0": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+      "1": "56615d5818b5b8ac085c837e41b2a7bf82279cdd812790276da9cf871097e6db",
+      "600": "ae5ce022d01dd55bf2459dadaa6b2b250a58232005ee9f1e974dd28e14eac15b",
+      "1200": "04ece6fd1f6824d61597ba5674297ebc21d2e2c88ed8cef5f77639979eee13fb"
+    },
+    "start": 1797734639.8334002,
+    "seconds": 7.437063455581665,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311421440,
+    "device": "1",
+    "reload": true
+  },
+  {
+    "seed": 2025,
+    "name": "Original.11",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2025/Original.11",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "051c843a824237eda69f48636d83b634c3238b3b48471848314b088f395ab7e6",
+      null,
+      "efc88f4d880f31a2db7f04d1694f00facb2574a3b52aef4ac45abec10a999e1c"
+    ],
+    "cache": "302e31b6d1526d95676736bcb328c6236a06f5b22977788d10f4fb38dbc5bb4e",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+    "parameters": 1121,
+    "sha": "f5532e359c8a7f39743a0e32ddcb7e48985a5c7b66fc40c741afc01d45b1c327",
+    "state": "ddf0cff492724a0159120ed1ae751aa82d69690f677cdfd905577e401368cd26",
+    "trace": "0ffda8f0be99929ceac78a9d8f2559c4fc9e9d4b0f64bdb1305bb61d32cd220c",
+    "snap": {
+      "0": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+      "1": "ecfd9247a93a9d9ee274525f16fc0475070b8b85c36046b42308a334fd202d01",
+      "600": "9584fe95f8a855dbacefa7ad9c0f443a9f9b2efc01d29a3751db3e8f9ef528ce",
+      "1200": "ddf0cff492724a0159120ed1ae751aa82d69690f677cdfd905577e401368cd26"
+    },
+    "start": 1797734646.902175,
+    "seconds": 29.202314615249634,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311902720,
+    "device": "2",
+    "reload": true
+  },
+  {
+    "seed": 2025,
+    "name": "Fixed.00",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2025/Fixed.00",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "051c843a824237eda69f48636d83b634c3238b3b48471848314b088f395ab7e6",
+      null,
+      "efc88f4d880f31a2db7f04d1694f00facb2574a3b52aef4ac45abec10a999e1c"
+    ],
+    "cache": "302e31b6d1526d95676736bcb328c6236a06f5b22977788d10f4fb38dbc5bb4e",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+    "parameters": 1121,
+    "sha": "43872793954a18c0ea0f1683ab83f285f5b5405dc19d0a03f8f302e7d45f40ad",
+    "state": "4be3ab7d3a65afcd92ddf4d18579b6d6c251c085a66820e768b109f0a755c91f",
+    "trace": "67d5f14079608d69ee1769111110f7ba8a4e3db58392e787be3784d7d13d6974",
+    "snap": {
+      "0": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+      "1": "237209f4d11632cd3541c8a04d620491b82e0263c99888541642f0b998599ef3",
+      "600": "ba6544416e008a57e7b83bbe5568560d450299ac70fa3a6b1d7fb9d9759d5110",
+      "1200": "4be3ab7d3a65afcd92ddf4d18579b6d6c251c085a66820e768b109f0a755c91f"
+    },
+    "start": 1797734647.718122,
+    "seconds": 27.953897953033447,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311421440,
+    "device": "3",
+    "reload": true
+  },
+  {
+    "seed": 2025,
+    "name": "Fixed.10",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2025/Fixed.10",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "051c843a824237eda69f48636d83b634c3238b3b48471848314b088f395ab7e6",
+      null,
+      "efc88f4d880f31a2db7f04d1694f00facb2574a3b52aef4ac45abec10a999e1c"
+    ],
+    "cache": "302e31b6d1526d95676736bcb328c6236a06f5b22977788d10f4fb38dbc5bb4e",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+    "parameters": 1121,
+    "sha": "f593b26ba889701b2be2839b9572cbe6f556973e306dbf04982d400add894164",
+    "state": "80d0b3158cdceaa350cb9ce4d9fb36d8d072dd4735a6ef80db6efed764c9cba4",
+    "trace": "4068fed131aefd2e28ba09714d738382eb7f02b93ec27ac0994daa1a6f9a5b80",
+    "snap": {
+      "0": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+      "1": "e6d2dc6d77ace3ac599d90ad0f8b133ba07b6ac6476feaba672f0e56f755df6c",
+      "600": "ca08d16e0ea5dbcaceabbbc8b9b302463b1eed8557ba4897ee51062ac467eeb2",
+      "1200": "80d0b3158cdceaa350cb9ce4d9fb36d8d072dd4735a6ef80db6efed764c9cba4"
+    },
+    "start": 1797734650.2759995,
+    "seconds": 8.689718246459961,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311903232,
+    "device": "1",
+    "reload": true
+  },
+  {
+    "seed": 2025,
+    "name": "Fixed.01",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2025/Fixed.01",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "051c843a824237eda69f48636d83b634c3238b3b48471848314b088f395ab7e6",
+      null,
+      "efc88f4d880f31a2db7f04d1694f00facb2574a3b52aef4ac45abec10a999e1c"
+    ],
+    "cache": "302e31b6d1526d95676736bcb328c6236a06f5b22977788d10f4fb38dbc5bb4e",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+    "parameters": 1121,
+    "sha": "cd49435dcff9847f51831a4ea87568c75a4d2de2c478c9e8841218c5b03d600b",
+    "state": "d60fe6f54be92edc9b1b50697f04853ab7d516a82c5d6dff24d72e411c0641c5",
+    "trace": "49d1e72d328721ff5667ebd337f88c474c930eaacbbee278eb070aeb0cab3126",
+    "snap": {
+      "0": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+      "1": "418dae2de759fc6f060c79f6b5af2a91a50432dd39a745e4aa51e519993fdac9",
+      "600": "24249144ab2f38ee1e2e2cab1f4d06da046bc5fc625fcb378fe5729e1a0d2139",
+      "1200": "d60fe6f54be92edc9b1b50697f04853ab7d516a82c5d6dff24d72e411c0641c5"
+    },
+    "start": 1797734650.6375594,
+    "seconds": 9.592604875564575,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311421440,
+    "device": "0",
+    "reload": true
+  },
+  {
+    "seed": 2025,
+    "name": "Fixed.11",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2025/Fixed.11",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "051c843a824237eda69f48636d83b634c3238b3b48471848314b088f395ab7e6",
+      null,
+      "efc88f4d880f31a2db7f04d1694f00facb2574a3b52aef4ac45abec10a999e1c"
+    ],
+    "cache": "302e31b6d1526d95676736bcb328c6236a06f5b22977788d10f4fb38dbc5bb4e",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+    "parameters": 1121,
+    "sha": "97b590ad2617c002310f58068711efe379dce0efc79adc25ccf48ac06369b6b9",
+    "state": "2ac80a028bc0d669a32285581c61b9b1cc50693863f84e6093c3d0ba9f39fede",
+    "trace": "a23cb609f1cd03ed740c86c2c7cde8e035d860a02760e7ea9157fa5097347fd6",
+    "snap": {
+      "0": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+      "1": "a6c52217016ad87805850a3c53787c14b0d441c3bb33200a108c6771cc6ed675",
+      "600": "7ba3a0e47dd56f5b153025b793551255be1411b614ba982df8cc1d706b13715d",
+      "1200": "2ac80a028bc0d669a32285581c61b9b1cc50693863f84e6093c3d0ba9f39fede"
+    },
+    "start": 1797734661.9477777,
+    "seconds": 9.765726804733276,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311903232,
+    "device": "1",
+    "reload": true
+  },
+  {
+    "seed": 2025,
+    "name": "Global.00",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2025/Global.00",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "051c843a824237eda69f48636d83b634c3238b3b48471848314b088f395ab7e6",
+      "6b1c2c2317583e84d4868680657b738bb38f1e5fa02ec35cc3efdf7e75f14cb2",
+      "efc88f4d880f31a2db7f04d1694f00facb2574a3b52aef4ac45abec10a999e1c"
+    ],
+    "cache": "302e31b6d1526d95676736bcb328c6236a06f5b22977788d10f4fb38dbc5bb4e",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+    "parameters": 1121,
+    "sha": "2681269d089a7ec6d0ffd1bacc478385d858e8935a5c5d23dcdad9e9e514357b",
+    "state": "1f995b43745ae634e43389c34163bb98296a66e8d9106ce6e1c95ed0ba9d72fb",
+    "trace": "034446273f031fbb62af1e9a9cfa0cb50f5d567af6e87c31194de300e3089b5c",
+    "snap": {
+      "0": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+      "1": "8e59fccbf588fe14a9cda4dae3a6ebae75cf258f5da80bf8170278986cf93590",
+      "600": "13a6c9e383329a2f971470415a05c8ce0e5e97808715f74e480112752bca7d07",
+      "1200": "1f995b43745ae634e43389c34163bb98296a66e8d9106ce6e1c95ed0ba9d72fb"
+    },
+    "start": 1797734663.2097573,
+    "seconds": 6.462365627288818,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311421952,
+    "device": "0",
+    "reload": true
+  },
+  {
+    "seed": 2025,
+    "name": "Global.10",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2025/Global.10",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "051c843a824237eda69f48636d83b634c3238b3b48471848314b088f395ab7e6",
+      "6b1c2c2317583e84d4868680657b738bb38f1e5fa02ec35cc3efdf7e75f14cb2",
+      "efc88f4d880f31a2db7f04d1694f00facb2574a3b52aef4ac45abec10a999e1c"
+    ],
+    "cache": "302e31b6d1526d95676736bcb328c6236a06f5b22977788d10f4fb38dbc5bb4e",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+    "parameters": 1121,
+    "sha": "3050fa1ebab403b0f9bfb6ca6628e67dffaf7eb6fd94683d372d71af069c2de4",
+    "state": "f605d23a57cbfe16ff70af03d3fb666a15c119c4783e1ada3b9b84b883fae6dd",
+    "trace": "5f39dc479378acbf0abdae0740dbfd81450aa7518fcb05c802510fb5b1ec3fcf",
+    "snap": {
+      "0": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+      "1": "d55668e6276635975527c84646debedb6099f727f4ce52b0a42fa2c412117e48",
+      "600": "c188fca8a0b29eedabab7ab2f5eba2736e376200c4bb46170f4ed3ecc4823dd2",
+      "1200": "f605d23a57cbfe16ff70af03d3fb666a15c119c4783e1ada3b9b84b883fae6dd"
+    },
+    "start": 1797734672.696592,
+    "seconds": 8.853599786758423,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311903744,
+    "device": "0",
+    "reload": true
+  },
+  {
+    "seed": 2025,
+    "name": "Global.01",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2025/Global.01",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "051c843a824237eda69f48636d83b634c3238b3b48471848314b088f395ab7e6",
+      "6b1c2c2317583e84d4868680657b738bb38f1e5fa02ec35cc3efdf7e75f14cb2",
+      "efc88f4d880f31a2db7f04d1694f00facb2574a3b52aef4ac45abec10a999e1c"
+    ],
+    "cache": "302e31b6d1526d95676736bcb328c6236a06f5b22977788d10f4fb38dbc5bb4e",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+    "parameters": 1121,
+    "sha": "b396d5dd386cc363f43b64d182354d9225f8eb692c533ee543597f0eda3aa028",
+    "state": "b75f065e7173f0d21d9c6d49738b8f2199aafc1e0b8e61d27047e9d577f3b881",
+    "trace": "5829a19e63d00cc9a6b07619a49c8d0f35fc7143416c1048346af4d6538c5156",
+    "snap": {
+      "0": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+      "1": "67765b0ababd866a0e53f960a12ea048238bde36a2edcc63655ce24a42e4747c",
+      "600": "b298053f4d2a5ec003e47fe966ebdb749ccbe23114c056c16f954d10db22445e",
+      "1200": "b75f065e7173f0d21d9c6d49738b8f2199aafc1e0b8e61d27047e9d577f3b881"
+    },
+    "start": 1797734674.637477,
+    "seconds": 8.550660848617554,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311421952,
+    "device": "1",
+    "reload": true
+  },
+  {
+    "seed": 2025,
+    "name": "Global.11",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2025/Global.11",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "051c843a824237eda69f48636d83b634c3238b3b48471848314b088f395ab7e6",
+      "6b1c2c2317583e84d4868680657b738bb38f1e5fa02ec35cc3efdf7e75f14cb2",
+      "efc88f4d880f31a2db7f04d1694f00facb2574a3b52aef4ac45abec10a999e1c"
+    ],
+    "cache": "302e31b6d1526d95676736bcb328c6236a06f5b22977788d10f4fb38dbc5bb4e",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+    "parameters": 1121,
+    "sha": "8790bdc8e8522679a238f7c2faa341088df31c4e6b63e871cda85b792c68d2a3",
+    "state": "2bce4854e13f6986a63e6bd5322c38e7b4ea77ac23a0c6ff3d9b90e5d1111222",
+    "trace": "997114fbfcaf2ab72e918647a030e765823706ca8de1c1043e0a469d7d5d0e94",
+    "snap": {
+      "0": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+      "1": "a239289d557707476a129ba90767c9bd717b6a1f18294fa30910392128d3159f",
+      "600": "74f2d1cb8368ef089ecaa79943ae9d95c1edf04f5cf4497289477b594150d650",
+      "1200": "2bce4854e13f6986a63e6bd5322c38e7b4ea77ac23a0c6ff3d9b90e5d1111222"
+    },
+    "start": 1797734678.7945979,
+    "seconds": 16.00949788093567,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311903744,
+    "device": "3",
+    "reload": true
+  },
+  {
+    "seed": 2025,
+    "name": "Adaptive.00",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2025/Adaptive.00",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "051c843a824237eda69f48636d83b634c3238b3b48471848314b088f395ab7e6",
+      "0d25f863eb3b6a4703ba1b5cc762f83d39e7a4f7805985e9d8ae73940c4060cc",
+      "efc88f4d880f31a2db7f04d1694f00facb2574a3b52aef4ac45abec10a999e1c"
+    ],
+    "cache": "302e31b6d1526d95676736bcb328c6236a06f5b22977788d10f4fb38dbc5bb4e",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+    "parameters": 1121,
+    "sha": "08421e1b5c93a16af90ba1d416583b3a1407174777fddbafe96225efebed4e28",
+    "state": "dd87a3fcffeb76d473d7288a4a70348731927623333bd605a696cc05721f191f",
+    "trace": "e45e0a0b935fe6b436887342d23cbbc7abc171608ef00a2b2f369b11ae1c4e88",
+    "snap": {
+      "0": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+      "1": "a0d89e8540814c875ed3dd2f5362a95e33040a9b4d0cbc3d399e779dc00c769a",
+      "600": "b8100123bdad908c63a90e478900123091b2cfadfb964ea77046d5e439b7c547",
+      "1200": "dd87a3fcffeb76d473d7288a4a70348731927623333bd605a696cc05721f191f"
+    },
+    "start": 1797734679.1984327,
+    "seconds": 15.329968452453613,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311437312,
+    "device": "2",
+    "reload": true
+  },
+  {
+    "seed": 2025,
+    "name": "Adaptive.10",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2025/Adaptive.10",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "051c843a824237eda69f48636d83b634c3238b3b48471848314b088f395ab7e6",
+      "0d25f863eb3b6a4703ba1b5cc762f83d39e7a4f7805985e9d8ae73940c4060cc",
+      "efc88f4d880f31a2db7f04d1694f00facb2574a3b52aef4ac45abec10a999e1c"
+    ],
+    "cache": "302e31b6d1526d95676736bcb328c6236a06f5b22977788d10f4fb38dbc5bb4e",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+    "parameters": 1121,
+    "sha": "3507555b72d41999aecc1adac99289c0c06eba60cecf4161c8032569b8ed33df",
+    "state": "8e7a8db33129d6e096e42d3b818c7cb4a416f10d368632196aac5942dc21c188",
+    "trace": "2231ede3d566e2e8c7dcd83e2029ef1f308e491df14dab0b2b58db85152443e4",
+    "snap": {
+      "0": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+      "1": "c94163b1236361c9b6a665ae4641bda070267d81bef7b277f362abba0f8eb59a",
+      "600": "7403ef93d152e485c2f86df8ae955662a620b0b0368afc1bae6d370773fe5612",
+      "1200": "8e7a8db33129d6e096e42d3b818c7cb4a416f10d368632196aac5942dc21c188"
+    },
+    "start": 1797734684.5538206,
+    "seconds": 9.218337774276733,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311919104,
+    "device": "0",
+    "reload": true
+  },
+  {
+    "seed": 2025,
+    "name": "Adaptive.01",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2025/Adaptive.01",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "051c843a824237eda69f48636d83b634c3238b3b48471848314b088f395ab7e6",
+      "0d25f863eb3b6a4703ba1b5cc762f83d39e7a4f7805985e9d8ae73940c4060cc",
+      "efc88f4d880f31a2db7f04d1694f00facb2574a3b52aef4ac45abec10a999e1c"
+    ],
+    "cache": "302e31b6d1526d95676736bcb328c6236a06f5b22977788d10f4fb38dbc5bb4e",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+    "parameters": 1121,
+    "sha": "ece8e1134cc2551637eaccc0d8cebd867915b001713d33faa72944ba8c6ee9f0",
+    "state": "683a3e78a39448d8c7fb137c709b8de65ef557fd2f63973888b023cb56a7a0f7",
+    "trace": "6802d12f4f3faae7f7506e6ba06c8399813b275c85a2662c7398257194f26acd",
+    "snap": {
+      "0": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+      "1": "a0d89e8540814c875ed3dd2f5362a95e33040a9b4d0cbc3d399e779dc00c769a",
+      "600": "bf4cbb1ce728c0e958bdf9c5ed3c74bc5bd74904522a0336c984c375567954df",
+      "1200": "683a3e78a39448d8c7fb137c709b8de65ef557fd2f63973888b023cb56a7a0f7"
+    },
+    "start": 1797734686.1085923,
+    "seconds": 8.662863969802856,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311437312,
+    "device": "1",
+    "reload": true
+  },
+  {
+    "seed": 2025,
+    "name": "Adaptive.11",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2025/Adaptive.11",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "051c843a824237eda69f48636d83b634c3238b3b48471848314b088f395ab7e6",
+      "0d25f863eb3b6a4703ba1b5cc762f83d39e7a4f7805985e9d8ae73940c4060cc",
+      "efc88f4d880f31a2db7f04d1694f00facb2574a3b52aef4ac45abec10a999e1c"
+    ],
+    "cache": "302e31b6d1526d95676736bcb328c6236a06f5b22977788d10f4fb38dbc5bb4e",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+    "parameters": 1121,
+    "sha": "e07b8e1b23dedbc4a065a71077346aef39f124b0177536d3726f9faf259a7315",
+    "state": "bf8347c2c099d522f1b8304a0cc25b86c6b7c0691b71da3d5a7742bcfc13f53d",
+    "trace": "89e4a0450d2abd9b7790e145f6595a5f26c6cf9bb271c720fc74a0dff07e0290",
+    "snap": {
+      "0": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+      "1": "03f80fc3da3996f637e2ef1000dcf42db7997ea6411d5e0d6cb2346880c343b8",
+      "600": "219326137142ce5b3b042a9d8fcce83b71e3f38b84c8ab6f43027488428e9de6",
+      "1200": "bf8347c2c099d522f1b8304a0cc25b86c6b7c0691b71da3d5a7742bcfc13f53d"
+    },
+    "start": 1797734696.8816607,
+    "seconds": 9.778944253921509,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311919104,
+    "device": "0",
+    "reload": true
+  },
+  {
+    "seed": 2026,
+    "name": "Global",
+    "steps": 1200,
+    "kind": "H0",
+    "run": "jobs/2026/Global",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "b7de67a514b965d6a836f29fdbb20c71292cb8e501b002638cf97d718d6c50b7",
+      null,
+      "1beda0906bd51b4dc1c71c4b477cc5103b11ee0a0b147c9a7019034568549b54"
+    ],
+    "cache": "a81fd1af085dbf3cee0877e0de9a35a50a313b24268da42a8b53b3e2b5230379",
+    "source": "12156f07209e20bbe37c118bf66adac103b82ed9405c9ee873673ab1e27a817a",
+    "initial": "a38f8b6166e89d6c2d4733312f42b5c1b9e997e7e1e09d81079ab12b65a35404",
+    "parameters": 4,
+    "sha": "6904bf6e77c4ffa7a762e122b69ec287aef53f3e49186608bdedcbecbc7dec3a",
+    "state": "d6be5f9ea8774ae9919773763b6486449740f4bcd9d5ad206c577142036860f5",
+    "trace": "47bc77e3fd82415981162c057164f2bde0b4e92052ea594138f3fa2b10b145d6",
+    "snap": {
+      "0": "a38f8b6166e89d6c2d4733312f42b5c1b9e997e7e1e09d81079ab12b65a35404",
+      "1": "e00f7e7b5ed83e480f3b8f001e4a7f2dd1b013c5b88fefbef2dc3294ef374ec2",
+      "600": "738c786d09b309ab6b9075c5456a69d467dc7fd037b78a02df1b49a6f66614da",
+      "1200": "d6be5f9ea8774ae9919773763b6486449740f4bcd9d5ad206c577142036860f5"
+    },
+    "start": 1797734612.8041003,
+    "seconds": 30.80389976501465,
+    "completed": 1200,
+    "mean": null,
+    "peak": 291462656,
+    "device": "2",
+    "reload": true
+  },
+  {
+    "seed": 2026,
+    "name": "Adaptive",
+    "steps": 1200,
+    "kind": "H0",
+    "run": "jobs/2026/Adaptive",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "b7de67a514b965d6a836f29fdbb20c71292cb8e501b002638cf97d718d6c50b7",
+      null,
+      "1beda0906bd51b4dc1c71c4b477cc5103b11ee0a0b147c9a7019034568549b54"
+    ],
+    "cache": "a81fd1af085dbf3cee0877e0de9a35a50a313b24268da42a8b53b3e2b5230379",
+    "source": "12156f07209e20bbe37c118bf66adac103b82ed9405c9ee873673ab1e27a817a",
+    "initial": "eed4cf8c75a3316f94bd373a214d388bfee176d7b535cd62f3315c6914cd1756",
+    "parameters": 3668,
+    "sha": "15d4b44ff0f9bb9508a9c5de3830fef368bc5682452546ffe6fa341792b254ed",
+    "state": "056a3c46680ba5a4fa6cac2c8f92d65b7e8452cb4b38c565b7436d93f5c15920",
+    "trace": "1ac0a569b342f471f30edeb09ecc6e2cef0eddd28e2aa65953b1d4d498f5c613",
+    "snap": {
+      "0": "eed4cf8c75a3316f94bd373a214d388bfee176d7b535cd62f3315c6914cd1756",
+      "1": "80ea1a8fb8b6f88715baf4865383d615f3598d7ff173241ab4f08faef3b3388d",
+      "600": "3cce53de7fb933c91fddb1d756b85838f876ec4071e80240c51414c0f127fb5e",
+      "1200": "056a3c46680ba5a4fa6cac2c8f92d65b7e8452cb4b38c565b7436d93f5c15920"
+    },
+    "start": 1797734612.7865126,
+    "seconds": 31.800532341003418,
+    "completed": 1200,
+    "mean": [
+      2.1796813011169434,
+      0.6928483843803406,
+      0.6785802245140076,
+      0.44889014959335327
+    ],
+    "peak": 308832768,
+    "device": "3",
+    "reload": true
+  },
+  {
+    "seed": 2026,
+    "name": "Original.10",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2026/Original.10",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "b7de67a514b965d6a836f29fdbb20c71292cb8e501b002638cf97d718d6c50b7",
+      null,
+      "1beda0906bd51b4dc1c71c4b477cc5103b11ee0a0b147c9a7019034568549b54"
+    ],
+    "cache": "1d7de676eddd69499cd365176dbb0ae6dd6345e9f2c045b26d01149ec7bbef39",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+    "parameters": 1121,
+    "sha": "b9ce756537f298b6f57d29f498eb6f52315ec683084ba72dd25ac7326e4ed63a",
+    "state": "d50487496b3000f6c8871db9415bdeef43c9bee79a04fc2bbec526fb201b02f4",
+    "trace": "aacdc9255f3b504a8f4ebab0693fbe508d4008f510d97f3f92ba5c1691c7e567",
+    "snap": {
+      "0": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+      "1": "7ff8b9bc83b3ccbc9d01dc6e7e0a376823812b032de6ce5bc4cebd08b7c475cd",
+      "600": "3db73085c4c007471b4aadcc762f80a0109717fe971b61d3b5d6290ddda9598e",
+      "1200": "d50487496b3000f6c8871db9415bdeef43c9bee79a04fc2bbec526fb201b02f4"
+    },
+    "start": 1797734697.661294,
+    "seconds": 9.410914659500122,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311902720,
+    "device": "2",
+    "reload": true
+  },
+  {
+    "seed": 2026,
+    "name": "Original.01",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2026/Original.01",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "b7de67a514b965d6a836f29fdbb20c71292cb8e501b002638cf97d718d6c50b7",
+      null,
+      "1beda0906bd51b4dc1c71c4b477cc5103b11ee0a0b147c9a7019034568549b54"
+    ],
+    "cache": "1d7de676eddd69499cd365176dbb0ae6dd6345e9f2c045b26d01149ec7bbef39",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+    "parameters": 1121,
+    "sha": "d571ce56c6b073872a336fae8b03a7a729177c46521715d3f2f1387f4a075e3f",
+    "state": "7ea56a7744291848bb3e50f0b096f4d399e9dfbb5344ea791d7ffddb981c77b4",
+    "trace": "405b286930295ccd363bf0b5a94f90408c3d5fefa16163e4373c75f9d1fcc554",
+    "snap": {
+      "0": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+      "1": "cd5b2ee702e2e143a54ccf6800c6f52e0557e3fa1aebffcc5484cb24cd96dbf0",
+      "600": "8ba384c3d597e9ed21fafd4a4f78f6e1641ef1c4a54dfc48065834289acc57d2",
+      "1200": "7ea56a7744291848bb3e50f0b096f4d399e9dfbb5344ea791d7ffddb981c77b4"
+    },
+    "start": 1797734697.7559812,
+    "seconds": 9.477231740951538,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311421440,
+    "device": "1",
+    "reload": true
+  },
+  {
+    "seed": 2026,
+    "name": "Original.11",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2026/Original.11",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "b7de67a514b965d6a836f29fdbb20c71292cb8e501b002638cf97d718d6c50b7",
+      null,
+      "1beda0906bd51b4dc1c71c4b477cc5103b11ee0a0b147c9a7019034568549b54"
+    ],
+    "cache": "1d7de676eddd69499cd365176dbb0ae6dd6345e9f2c045b26d01149ec7bbef39",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+    "parameters": 1121,
+    "sha": "b3bbae73b09911601bdb351c9938f248a963b75859a70fcb12e662bd9d0c6ee9",
+    "state": "e836dace76c7cba50b858999f368a31bbb4eb45a8109060b9661f6d0a0ea7c3a",
+    "trace": "e8a11abddcc7ce990a3fb45949f2c5fee86a60a06e400870087e729d0b56e4cb",
+    "snap": {
+      "0": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+      "1": "7ff8b9bc83b3ccbc9d01dc6e7e0a376823812b032de6ce5bc4cebd08b7c475cd",
+      "600": "01cc5d26e38d4a1220d45c96e9b6824240cb6bd81fab3c4360227bbdc837a921",
+      "1200": "e836dace76c7cba50b858999f368a31bbb4eb45a8109060b9661f6d0a0ea7c3a"
+    },
+    "start": 1797734697.8532102,
+    "seconds": 9.667649984359741,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311902720,
+    "device": "3",
+    "reload": true
+  },
+  {
+    "seed": 2026,
+    "name": "Fixed.00",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2026/Fixed.00",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "b7de67a514b965d6a836f29fdbb20c71292cb8e501b002638cf97d718d6c50b7",
+      null,
+      "1beda0906bd51b4dc1c71c4b477cc5103b11ee0a0b147c9a7019034568549b54"
+    ],
+    "cache": "1d7de676eddd69499cd365176dbb0ae6dd6345e9f2c045b26d01149ec7bbef39",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+    "parameters": 1121,
+    "sha": "63211a1600010a7bc2b747955433aac9d8c148f1195d41d3986b74e87dedeb78",
+    "state": "e9bfb35b400b8cb5822a0bef0d78796a50f5e7b3ef1a4fe9b8ef9f93e6d3eb65",
+    "trace": "2fcfdbe3f44847413f466e96d692d7893e7aa3fd0b33d2fa5cb05f64e504bdab",
+    "snap": {
+      "0": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+      "1": "acbcc243cd5df705b07a359ec5a4d4876a2bb4fae8e647a9c9ff6191b24d50d9",
+      "600": "9393ec9dc8adf88498811638d415485182a8872a314ef857459fe94e9b369e3e",
+      "1200": "e9bfb35b400b8cb5822a0bef0d78796a50f5e7b3ef1a4fe9b8ef9f93e6d3eb65"
+    },
+    "start": 1797734709.757471,
+    "seconds": 6.841417551040649,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311421440,
+    "device": "0",
+    "reload": true
+  },
+  {
+    "seed": 2026,
+    "name": "Fixed.10",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2026/Fixed.10",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "b7de67a514b965d6a836f29fdbb20c71292cb8e501b002638cf97d718d6c50b7",
+      null,
+      "1beda0906bd51b4dc1c71c4b477cc5103b11ee0a0b147c9a7019034568549b54"
+    ],
+    "cache": "1d7de676eddd69499cd365176dbb0ae6dd6345e9f2c045b26d01149ec7bbef39",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+    "parameters": 1121,
+    "sha": "306d536ec6ac2d717da7b0827aafe7aa75904deb588eccf163bbbf3987e37dbe",
+    "state": "af20e6e4f5dda5d34b2773ec8c816cee432d816af9e290d3eb47e972e28ee9e8",
+    "trace": "d7770075e05a59c09f46482e39f72ede2eb82e9fda5f051f04fd78cde26339b0",
+    "snap": {
+      "0": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+      "1": "1e1fa96c8a46a95c3c027a7e5846c7b6f8b69adbde12fe2ed4d4aa40b9e33bb7",
+      "600": "8d82f8b1a6b935a6918498a6bedb44c164127231188ba324e3ea260677b64f7e",
+      "1200": "af20e6e4f5dda5d34b2773ec8c816cee432d816af9e290d3eb47e972e28ee9e8"
+    },
+    "start": 1797734710.1521723,
+    "seconds": 9.35916543006897,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311903232,
+    "device": "2",
+    "reload": true
+  },
+  {
+    "seed": 2026,
+    "name": "Fixed.01",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2026/Fixed.01",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "b7de67a514b965d6a836f29fdbb20c71292cb8e501b002638cf97d718d6c50b7",
+      null,
+      "1beda0906bd51b4dc1c71c4b477cc5103b11ee0a0b147c9a7019034568549b54"
+    ],
+    "cache": "1d7de676eddd69499cd365176dbb0ae6dd6345e9f2c045b26d01149ec7bbef39",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+    "parameters": 1121,
+    "sha": "d04a1cd299258d385839048f0abf4a8c7a3d0808bc83c15dbdcb44abcfffa141",
+    "state": "21f54ee0ebe5f52da402fbd73160861cb5d67e8b39fcc6f56aa27c54025ce6d7",
+    "trace": "45c1d8dd1fee489f4342e624f16536d78928421dd409844620e80e63eaf83336",
+    "snap": {
+      "0": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+      "1": "f7ada2cfef63f5371e9c687e599cdc631fd1b8222e27285175e39db1870753fd",
+      "600": "c6cb6c4b9284b25f06cc6723feb9cfbf39c393fcd7d6b7dd59fb76d0ded808eb",
+      "1200": "21f54ee0ebe5f52da402fbd73160861cb5d67e8b39fcc6f56aa27c54025ce6d7"
+    },
+    "start": 1797734710.2833562,
+    "seconds": 7.169778347015381,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311421440,
+    "device": "1",
+    "reload": true
+  },
+  {
+    "seed": 2026,
+    "name": "Fixed.11",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2026/Fixed.11",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "b7de67a514b965d6a836f29fdbb20c71292cb8e501b002638cf97d718d6c50b7",
+      null,
+      "1beda0906bd51b4dc1c71c4b477cc5103b11ee0a0b147c9a7019034568549b54"
+    ],
+    "cache": "1d7de676eddd69499cd365176dbb0ae6dd6345e9f2c045b26d01149ec7bbef39",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+    "parameters": 1121,
+    "sha": "03804715b7351ea3e3e9ddc8f65ab7719fde6ee19e301106e9ed17f7925e3703",
+    "state": "10180579458e37ee678d502d96c40514b172d0afbe78f8f877eea5c4f0090e40",
+    "trace": "3620a02ffbce239db68ad39ed1e5b922b4d933f5ce0f9139913a09087d283fcb",
+    "snap": {
+      "0": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+      "1": "44b5a73fd82b55d117ceeaa1313e8c43c63a5c4da70c266425290d9b91cf3664",
+      "600": "a8f66ef6fe2474b32a00eaf5d44f85d96f639bb3cc044e6ead2d44678ea071aa",
+      "1200": "10180579458e37ee678d502d96c40514b172d0afbe78f8f877eea5c4f0090e40"
+    },
+    "start": 1797734710.545465,
+    "seconds": 10.002251625061035,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311903232,
+    "device": "3",
+    "reload": true
+  },
+  {
+    "seed": 2026,
+    "name": "Global.00",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2026/Global.00",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "b7de67a514b965d6a836f29fdbb20c71292cb8e501b002638cf97d718d6c50b7",
+      "d6be5f9ea8774ae9919773763b6486449740f4bcd9d5ad206c577142036860f5",
+      "1beda0906bd51b4dc1c71c4b477cc5103b11ee0a0b147c9a7019034568549b54"
+    ],
+    "cache": "1d7de676eddd69499cd365176dbb0ae6dd6345e9f2c045b26d01149ec7bbef39",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+    "parameters": 1121,
+    "sha": "36216ea730de61a59e1bea0ce2502879ca23010457d165d76d60e5f3bc3eb389",
+    "state": "2fdf7cf2f6f059d9aad3519a7ddf567165d2beef76cf42c12f2866e61cd9bcd9",
+    "trace": "81ea981b9a06469a57a2fa213e2bf891d915cb14e9ebbe64e67a254fd96ccf1b",
+    "snap": {
+      "0": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+      "1": "61391c6e347f0a2314f3b1e6765db39751e1f07ccbb3ddd7fab7fc2a4dcd56a2",
+      "600": "d19047d5db4d29f96f32fbb405df2e264d7ceb3b89e5231772b27b9bd7ac501e",
+      "1200": "2fdf7cf2f6f059d9aad3519a7ddf567165d2beef76cf42c12f2866e61cd9bcd9"
+    },
+    "start": 1797734719.6763268,
+    "seconds": 7.937839984893799,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311421952,
+    "device": "0",
+    "reload": true
+  },
+  {
+    "seed": 2026,
+    "name": "Global.10",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2026/Global.10",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "b7de67a514b965d6a836f29fdbb20c71292cb8e501b002638cf97d718d6c50b7",
+      "d6be5f9ea8774ae9919773763b6486449740f4bcd9d5ad206c577142036860f5",
+      "1beda0906bd51b4dc1c71c4b477cc5103b11ee0a0b147c9a7019034568549b54"
+    ],
+    "cache": "1d7de676eddd69499cd365176dbb0ae6dd6345e9f2c045b26d01149ec7bbef39",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+    "parameters": 1121,
+    "sha": "b8439bd5b640068fad898cb9dffcbed452e9883d3ac62a99a63688d6d92e87cd",
+    "state": "f81fc9964c5fdc12871f71359bb5b9d09eef527d26d0ed85bad83624fc8cef35",
+    "trace": "dd65d7f17d2f9cb57ac4c9f8b9ae8b10c364098e3ca760327561057cdbc76698",
+    "snap": {
+      "0": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+      "1": "c6a529b8c64d4170aade9746e11721dd98f3d6f5c042c728a006b287d591a95f",
+      "600": "37c8f61d8316ccc9380b033ec944cb09d79d1caedf98e168f9ea0f9c3d8e5e2d",
+      "1200": "f81fc9964c5fdc12871f71359bb5b9d09eef527d26d0ed85bad83624fc8cef35"
+    },
+    "start": 1797734720.4466736,
+    "seconds": 7.907739162445068,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311903744,
+    "device": "1",
+    "reload": true
+  },
+  {
+    "seed": 2026,
+    "name": "Global.01",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2026/Global.01",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "b7de67a514b965d6a836f29fdbb20c71292cb8e501b002638cf97d718d6c50b7",
+      "d6be5f9ea8774ae9919773763b6486449740f4bcd9d5ad206c577142036860f5",
+      "1beda0906bd51b4dc1c71c4b477cc5103b11ee0a0b147c9a7019034568549b54"
+    ],
+    "cache": "1d7de676eddd69499cd365176dbb0ae6dd6345e9f2c045b26d01149ec7bbef39",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+    "parameters": 1121,
+    "sha": "b6b257ac4eb46117debc324b444034bb6e953d335cdb0cce707e544918d3c52d",
+    "state": "411d48cc11f7093ef0fb2d222d1f11e136314f649e5cce81f0a1ccc680748be8",
+    "trace": "54361390acceaa0950bb78ac1f8d3a773d677d0485571d998e43a525689d8d6a",
+    "snap": {
+      "0": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+      "1": "61391c6e347f0a2314f3b1e6765db39751e1f07ccbb3ddd7fab7fc2a4dcd56a2",
+      "600": "37989be62408a054f09b2889ee20763ad0d96edc4f182da441026899ded176ee",
+      "1200": "411d48cc11f7093ef0fb2d222d1f11e136314f649e5cce81f0a1ccc680748be8"
+    },
+    "start": 1797734722.5595372,
+    "seconds": 8.225902080535889,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311421952,
+    "device": "2",
+    "reload": true
+  },
+  {
+    "seed": 2026,
+    "name": "Global.11",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2026/Global.11",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "b7de67a514b965d6a836f29fdbb20c71292cb8e501b002638cf97d718d6c50b7",
+      "d6be5f9ea8774ae9919773763b6486449740f4bcd9d5ad206c577142036860f5",
+      "1beda0906bd51b4dc1c71c4b477cc5103b11ee0a0b147c9a7019034568549b54"
+    ],
+    "cache": "1d7de676eddd69499cd365176dbb0ae6dd6345e9f2c045b26d01149ec7bbef39",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+    "parameters": 1121,
+    "sha": "8fa35e0a3c2d011c689c4920f982d1ab1341121ecc6d31ac5b412f3dc889fa39",
+    "state": "ef631ff2f75f02386f44087e031841900a03210306a07f4d56b41565cb451467",
+    "trace": "3262773088f39102da118b87043aa4fe45366674fc4a869bba5ef6642b8caeac",
+    "snap": {
+      "0": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+      "1": "c6a529b8c64d4170aade9746e11721dd98f3d6f5c042c728a006b287d591a95f",
+      "600": "c6729cc32cc756f317646153fa420de6d0599187b98100d1074ad50c6fc1219e",
+      "1200": "ef631ff2f75f02386f44087e031841900a03210306a07f4d56b41565cb451467"
+    },
+    "start": 1797734723.611232,
+    "seconds": 7.997524738311768,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311903744,
+    "device": "3",
+    "reload": true
+  },
+  {
+    "seed": 2026,
+    "name": "Adaptive.00",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2026/Adaptive.00",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "b7de67a514b965d6a836f29fdbb20c71292cb8e501b002638cf97d718d6c50b7",
+      "056a3c46680ba5a4fa6cac2c8f92d65b7e8452cb4b38c565b7436d93f5c15920",
+      "1beda0906bd51b4dc1c71c4b477cc5103b11ee0a0b147c9a7019034568549b54"
+    ],
+    "cache": "1d7de676eddd69499cd365176dbb0ae6dd6345e9f2c045b26d01149ec7bbef39",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+    "parameters": 1121,
+    "sha": "e05714807af3ca2d944ceb96f49eaa8902e76d358932a228ffb031f4f4985518",
+    "state": "e2062dfa753805df7dd5260453827ce9756fb9e704f55f954128dc5fa91fe755",
+    "trace": "703b248a97d6bb49d4d9c9a64bbed7ec771a8608a33308297f5f45ac71638353",
+    "snap": {
+      "0": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+      "1": "61fa67f1656181d014d1d5f4e7e168c24b0f20bc0f8290a5aab79d702197c495",
+      "600": "16b27be994fc4761809cd314024797a40cd8ddfa54eefe35e70697fea6ee222a",
+      "1200": "e2062dfa753805df7dd5260453827ce9756fb9e704f55f954128dc5fa91fe755"
+    },
+    "start": 1797734730.7091625,
+    "seconds": 7.912293434143066,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311437312,
+    "device": "0",
+    "reload": true
+  },
+  {
+    "seed": 2026,
+    "name": "Adaptive.10",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2026/Adaptive.10",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "b7de67a514b965d6a836f29fdbb20c71292cb8e501b002638cf97d718d6c50b7",
+      "056a3c46680ba5a4fa6cac2c8f92d65b7e8452cb4b38c565b7436d93f5c15920",
+      "1beda0906bd51b4dc1c71c4b477cc5103b11ee0a0b147c9a7019034568549b54"
+    ],
+    "cache": "1d7de676eddd69499cd365176dbb0ae6dd6345e9f2c045b26d01149ec7bbef39",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+    "parameters": 1121,
+    "sha": "2eeb941bbec8cc9d878d73dc26bd288a4d377d3abbb5b352b6fd3bdc7e47b864",
+    "state": "1145fcab71b9060937115c7f50cb2e601156f017e1c07a4aedc14948ad0680a4",
+    "trace": "34d04c5b14f3cfd277906879680d2a8fe031b7724d3ab4c9976e7db43473d278",
+    "snap": {
+      "0": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+      "1": "5d4553bbc83b2784f2e5b89493ac4001976b090c195d25bb265428f4a39c0798",
+      "600": "f136706b9a9adb02a1c0ee10a59612bf234e104b31395ae431bf384662fcb83a",
+      "1200": "1145fcab71b9060937115c7f50cb2e601156f017e1c07a4aedc14948ad0680a4"
+    },
+    "start": 1797734731.3603554,
+    "seconds": 8.608119010925293,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311919104,
+    "device": "1",
+    "reload": true
+  },
+  {
+    "seed": 2026,
+    "name": "Adaptive.01",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2026/Adaptive.01",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "b7de67a514b965d6a836f29fdbb20c71292cb8e501b002638cf97d718d6c50b7",
+      "056a3c46680ba5a4fa6cac2c8f92d65b7e8452cb4b38c565b7436d93f5c15920",
+      "1beda0906bd51b4dc1c71c4b477cc5103b11ee0a0b147c9a7019034568549b54"
+    ],
+    "cache": "1d7de676eddd69499cd365176dbb0ae6dd6345e9f2c045b26d01149ec7bbef39",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+    "parameters": 1121,
+    "sha": "f5d4b941935367900c6e13b4a0278790b1016b89f4fde93d9fc1b5d5d0df9d90",
+    "state": "7974d71030264bd3b0c38880d712eb0a1c0e657f6682bfb3e3860b8503b78733",
+    "trace": "32e29fc3b63c67233b70da08ab6a5a813ba8c56ed2e2afa30fb539721c6d532b",
+    "snap": {
+      "0": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+      "1": "b5d91b722d012f60edf1ac8ceb82b9523e8d4fc7519fa8f1bf21dbd62f81b1f3",
+      "600": "3cf5454af23da4eab968ece31ad8553e1eded690e6227ccffb01f4f09f6e59c0",
+      "1200": "7974d71030264bd3b0c38880d712eb0a1c0e657f6682bfb3e3860b8503b78733"
+    },
+    "start": 1797734733.9495063,
+    "seconds": 8.128475904464722,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311437312,
+    "device": "2",
+    "reload": true
+  },
+  {
+    "seed": 2026,
+    "name": "Adaptive.11",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2026/Adaptive.11",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "b7de67a514b965d6a836f29fdbb20c71292cb8e501b002638cf97d718d6c50b7",
+      "056a3c46680ba5a4fa6cac2c8f92d65b7e8452cb4b38c565b7436d93f5c15920",
+      "1beda0906bd51b4dc1c71c4b477cc5103b11ee0a0b147c9a7019034568549b54"
+    ],
+    "cache": "1d7de676eddd69499cd365176dbb0ae6dd6345e9f2c045b26d01149ec7bbef39",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+    "parameters": 1121,
+    "sha": "3e6d9d680256542cb5d81483498255ac1fcf03426f22d4c5fc1648fd6704a66b",
+    "state": "03ceab30d94878844ce4f54922dd82eb0c2e9a0df44c715db8f325432ca45259",
+    "trace": "0b145bf559c07a2ed1cc4617ec21d0b9045c1000633b150b4296ad1bef732bac",
+    "snap": {
+      "0": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+      "1": "194b8633417b875ae33700d5c2f2d012cf701b34b4d39d560b9887b2bf7f620a",
+      "600": "7ae5d9073fe321e9904a8d9a77ce1dbe9f3e9a1c1764405b8d593ee66f0b7828",
+      "1200": "03ceab30d94878844ce4f54922dd82eb0c2e9a0df44c715db8f325432ca45259"
+    },
+    "start": 1797734734.6107016,
+    "seconds": 8.156131029129028,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311919104,
+    "device": "3",
+    "reload": true
+  },
+  {
+    "seed": 2027,
+    "name": "Global",
+    "steps": 1200,
+    "kind": "H0",
+    "run": "jobs/2027/Global",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "ee65373dc201a4a853c9acb743b4ce58f855958f1d56e4e1d4112624f63652be",
+      null,
+      "dce71b32791e2029be3eb2e1da31fac8cf6c1135d6ae4e3ad997cc8b279435ab"
+    ],
+    "cache": "6a27260ff172af62a5331032291950c521d5181ae59a11a810d3fa48ae353e16",
+    "source": "12156f07209e20bbe37c118bf66adac103b82ed9405c9ee873673ab1e27a817a",
+    "initial": "a38f8b6166e89d6c2d4733312f42b5c1b9e997e7e1e09d81079ab12b65a35404",
+    "parameters": 4,
+    "sha": "f0797c385176e7ed2f4bd6cbc411d2023f942713e3dde7316ce43d27a783c20e",
+    "state": "0f79e50d0f39f01a112c17cb3873bdf1e9b95d6f425916026a1292d665cbc259",
+    "trace": "67c9133ddfb634d49e5e2a17e666038ee18d1068856d4203bfb5dd688fd29c8a",
+    "snap": {
+      "0": "a38f8b6166e89d6c2d4733312f42b5c1b9e997e7e1e09d81079ab12b65a35404",
+      "1": "1d9d89e8d24c88eeb1dfb77717694eb32eb8c3d7e81ef5b50be2087880317532",
+      "600": "42f84ae7411113084c43d32d14f349088a9c566420369e9e16ab2f8f1c2c2b39",
+      "1200": "0f79e50d0f39f01a112c17cb3873bdf1e9b95d6f425916026a1292d665cbc259"
+    },
+    "start": 1797734626.2988057,
+    "seconds": 9.485572338104248,
+    "completed": 1200,
+    "mean": null,
+    "peak": 291462656,
+    "device": "0",
+    "reload": true
+  },
+  {
+    "seed": 2027,
+    "name": "Adaptive",
+    "steps": 1200,
+    "kind": "H0",
+    "run": "jobs/2027/Adaptive",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "ee65373dc201a4a853c9acb743b4ce58f855958f1d56e4e1d4112624f63652be",
+      null,
+      "dce71b32791e2029be3eb2e1da31fac8cf6c1135d6ae4e3ad997cc8b279435ab"
+    ],
+    "cache": "6a27260ff172af62a5331032291950c521d5181ae59a11a810d3fa48ae353e16",
+    "source": "12156f07209e20bbe37c118bf66adac103b82ed9405c9ee873673ab1e27a817a",
+    "initial": "37aa002fdf54d3ea4046241cf7b7ca4a1a260764f2863dfeed552b52177d96fb",
+    "parameters": 3668,
+    "sha": "261060737946527ca048a98e7857e7ad33d6726acfb67f2d1811360dc764ba4d",
+    "state": "6de7176e20e569b21a50f865cc34b1eb49cc08fbf59a8be16912743bfe40fbc9",
+    "trace": "d81ea1335453135e9e9ea6dc9980e9833a71c0ce1dd8a963b3f27c5a2dd8f55d",
+    "snap": {
+      "0": "37aa002fdf54d3ea4046241cf7b7ca4a1a260764f2863dfeed552b52177d96fb",
+      "1": "7ebb3391f5bd2ef58f98275daa45b218ac82c68545a3994241c64eb5ba51cdbc",
+      "600": "2c7e1ec1e5043949dcc9f2475bfed15ed9fb89c00ac5e099bf614a4c441905b3",
+      "1200": "6de7176e20e569b21a50f865cc34b1eb49cc08fbf59a8be16912743bfe40fbc9"
+    },
+    "start": 1797734626.840899,
+    "seconds": 10.007254123687744,
+    "completed": 1200,
+    "mean": [
+      2.147589921951294,
+      0.7178811430931091,
+      0.627633273601532,
+      0.5068955421447754
+    ],
+    "peak": 308832768,
+    "device": "1",
+    "reload": true
+  },
+  {
+    "seed": 2027,
+    "name": "Original.10",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2027/Original.10",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "ee65373dc201a4a853c9acb743b4ce58f855958f1d56e4e1d4112624f63652be",
+      null,
+      "dce71b32791e2029be3eb2e1da31fac8cf6c1135d6ae4e3ad997cc8b279435ab"
+    ],
+    "cache": "a74c83566aae0343d3c28448122ffa1cdce2c9a3a99708f94bf1ab05af080ada",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+    "parameters": 1121,
+    "sha": "a45178f00db67b293c7760c7a314d2b67c9929584a23bd2d9dbf8ededb044caf",
+    "state": "6a15ce89b9cffec353a0e2c32ffcb92c0cdd1302888031da3f7a26235aad09a7",
+    "trace": "eba01203363f1a564c89fceb67feb1eb56ab3aed3c71a1212cf6dce5bd1b57f8",
+    "snap": {
+      "0": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+      "1": "5c7bd8e12699ae2d313f3ce85f5912a0d301c344233d3d3071aa79ee26c23b29",
+      "600": "2c5a6e2710e657171f746b0489f0975adbcb0e3ce838baf6d022fd729d79aa7c",
+      "1200": "6a15ce89b9cffec353a0e2c32ffcb92c0cdd1302888031da3f7a26235aad09a7"
+    },
+    "start": 1797734741.8627453,
+    "seconds": 8.772250175476074,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311902720,
+    "device": "0",
+    "reload": true
+  },
+  {
+    "seed": 2027,
+    "name": "Original.01",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2027/Original.01",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "ee65373dc201a4a853c9acb743b4ce58f855958f1d56e4e1d4112624f63652be",
+      null,
+      "dce71b32791e2029be3eb2e1da31fac8cf6c1135d6ae4e3ad997cc8b279435ab"
+    ],
+    "cache": "a74c83566aae0343d3c28448122ffa1cdce2c9a3a99708f94bf1ab05af080ada",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+    "parameters": 1121,
+    "sha": "87c38885623c276022bfbf3348542299b9e9482c13ddd51bd0eaba78c3c32bcf",
+    "state": "641d70423e89d05d9e5a09cbf7abdd3918ee8745e6292862d3af44b5f5a2acfa",
+    "trace": "6298473dabeafde68c503bc3fb333eaa44d27ac1b6b2b3482b91662ff7562fe4",
+    "snap": {
+      "0": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+      "1": "0e72eb42926a67c4c4cd96fcf61cacab4b5d0911a64ba7cd6d916e8b5a9bdede",
+      "600": "68df748db721ec324119bec801f26a2906769620f267e4f846b0ea590484b71c",
+      "1200": "641d70423e89d05d9e5a09cbf7abdd3918ee8745e6292862d3af44b5f5a2acfa"
+    },
+    "start": 1797734742.9583423,
+    "seconds": 6.508758544921875,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311421440,
+    "device": "1",
+    "reload": true
+  },
+  {
+    "seed": 2027,
+    "name": "Original.11",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2027/Original.11",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "ee65373dc201a4a853c9acb743b4ce58f855958f1d56e4e1d4112624f63652be",
+      null,
+      "dce71b32791e2029be3eb2e1da31fac8cf6c1135d6ae4e3ad997cc8b279435ab"
+    ],
+    "cache": "a74c83566aae0343d3c28448122ffa1cdce2c9a3a99708f94bf1ab05af080ada",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+    "parameters": 1121,
+    "sha": "b058ab905268f8f7e19851b814c31280971b33b6417884c11bf3a46042d87503",
+    "state": "b616e349b84eeae855bec6a586acc10e3a47ffaf19c7f949bff38561fa09f6a7",
+    "trace": "657f9644883250b0281138772bf7e2ad864b26efbb06abfcb209d125aa6c4ca1",
+    "snap": {
+      "0": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+      "1": "5c7bd8e12699ae2d313f3ce85f5912a0d301c344233d3d3071aa79ee26c23b29",
+      "600": "1c13b88c34c3082c75a4fd2fa0ac33d577f11e1a665897dccaf7ebc54e59a629",
+      "1200": "b616e349b84eeae855bec6a586acc10e3a47ffaf19c7f949bff38561fa09f6a7"
+    },
+    "start": 1797734745.1066155,
+    "seconds": 8.573038816452026,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311902720,
+    "device": "2",
+    "reload": true
+  },
+  {
+    "seed": 2027,
+    "name": "Fixed.00",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2027/Fixed.00",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "ee65373dc201a4a853c9acb743b4ce58f855958f1d56e4e1d4112624f63652be",
+      null,
+      "dce71b32791e2029be3eb2e1da31fac8cf6c1135d6ae4e3ad997cc8b279435ab"
+    ],
+    "cache": "a74c83566aae0343d3c28448122ffa1cdce2c9a3a99708f94bf1ab05af080ada",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+    "parameters": 1121,
+    "sha": "7fe1e085d1a822c30226b2f9d3f01c23ecb71048bf14ac58b2bf4662ecf7288f",
+    "state": "3eced6c8ca6aefb14ac820b5312e7f3efcae9a5b6762615e60c7d8e9f8ecc621",
+    "trace": "52d43961f6af18344ea92c0176ef334bfdd2474efcb4e1e07ce31206303ded97",
+    "snap": {
+      "0": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+      "1": "db187c9fcc34eebefbf1a01c12d65d379810d724838f0e21205996e5df01c792",
+      "600": "e23daa579a621fa192256137d2c9cc9055f0cdca62762c53798e9b54f883f058",
+      "1200": "3eced6c8ca6aefb14ac820b5312e7f3efcae9a5b6762615e60c7d8e9f8ecc621"
+    },
+    "start": 1797734745.8345344,
+    "seconds": 6.626184463500977,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311421440,
+    "device": "3",
+    "reload": true
+  },
+  {
+    "seed": 2027,
+    "name": "Fixed.10",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2027/Fixed.10",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "ee65373dc201a4a853c9acb743b4ce58f855958f1d56e4e1d4112624f63652be",
+      null,
+      "dce71b32791e2029be3eb2e1da31fac8cf6c1135d6ae4e3ad997cc8b279435ab"
+    ],
+    "cache": "a74c83566aae0343d3c28448122ffa1cdce2c9a3a99708f94bf1ab05af080ada",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+    "parameters": 1121,
+    "sha": "885844ccdd567a2cd42fe423d9cb6a997e67e08aa00b982982b7c0ec7d743597",
+    "state": "b58e0eea38cd24dfa78a90bcb9f2cdf49a969a3c6a553a8ba75a7cd7d6b493b1",
+    "trace": "1279960b4873a2b0d505194198f54a4661c9bb9095920455d0ad4f176782fd8b",
+    "snap": {
+      "0": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+      "1": "85229b7194f81f61be93050f2dfe98b5fb491a1c3eb56e426fa3e34b8e14b6c5",
+      "600": "e20353d17f396036a2cfe15457e153a0a65a85a5fb7fa36fb1f69916dd01f87f",
+      "1200": "b58e0eea38cd24dfa78a90bcb9f2cdf49a969a3c6a553a8ba75a7cd7d6b493b1"
+    },
+    "start": 1797734752.6401823,
+    "seconds": 9.648195743560791,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311903232,
+    "device": "1",
+    "reload": true
+  },
+  {
+    "seed": 2027,
+    "name": "Fixed.01",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2027/Fixed.01",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "ee65373dc201a4a853c9acb743b4ce58f855958f1d56e4e1d4112624f63652be",
+      null,
+      "dce71b32791e2029be3eb2e1da31fac8cf6c1135d6ae4e3ad997cc8b279435ab"
+    ],
+    "cache": "a74c83566aae0343d3c28448122ffa1cdce2c9a3a99708f94bf1ab05af080ada",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+    "parameters": 1121,
+    "sha": "99cbc99f8f3fa02479bee7cbd9250504f08fafcccf612318aa49ddf4094a30ca",
+    "state": "6346e4e468d75d835dfa315f145aacb97a5df6e95896ce808798a88de1bccd18",
+    "trace": "21911244e5cc7d559697431b207e128cfb124a9bd42c2704adb6d382bf5be630",
+    "snap": {
+      "0": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+      "1": "5b097f5ce6c5e7b87de632ead6597c6d6c016ca30105e2f8fe312b1c63e6ff98",
+      "600": "74bdb7b459544bc220b1a296b306a56b3f63ee979fd66dc3a5280b69376cde64",
+      "1200": "6346e4e468d75d835dfa315f145aacb97a5df6e95896ce808798a88de1bccd18"
+    },
+    "start": 1797734753.7337503,
+    "seconds": 8.766392230987549,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311421440,
+    "device": "0",
+    "reload": true
+  },
+  {
+    "seed": 2027,
+    "name": "Fixed.11",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2027/Fixed.11",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "ee65373dc201a4a853c9acb743b4ce58f855958f1d56e4e1d4112624f63652be",
+      null,
+      "dce71b32791e2029be3eb2e1da31fac8cf6c1135d6ae4e3ad997cc8b279435ab"
+    ],
+    "cache": "a74c83566aae0343d3c28448122ffa1cdce2c9a3a99708f94bf1ab05af080ada",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+    "parameters": 1121,
+    "sha": "ab296bb54c23c22f4602b5057919ace0af0140eb35965ccdaa279c8940495011",
+    "state": "87cca83fe29c3f2c660a59c5260eedd43635a0e478c5599c0ab4f3447eb7db47",
+    "trace": "3353da4f90c46460f60f00034b2c36d75f9924d98447d94aeec98c99643a800b",
+    "snap": {
+      "0": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+      "1": "c6c6c0787fdf44368379abdec3f70244a1b3f94f2c7566bb70d84d66a50a165b",
+      "600": "995540eea86689f942eb3828858966b88d9597d04174244f692600a4c8cacc96",
+      "1200": "87cca83fe29c3f2c660a59c5260eedd43635a0e478c5599c0ab4f3447eb7db47"
+    },
+    "start": 1797734755.5051243,
+    "seconds": 9.09066367149353,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311903232,
+    "device": "3",
+    "reload": true
+  },
+  {
+    "seed": 2027,
+    "name": "Global.00",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2027/Global.00",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "ee65373dc201a4a853c9acb743b4ce58f855958f1d56e4e1d4112624f63652be",
+      "0f79e50d0f39f01a112c17cb3873bdf1e9b95d6f425916026a1292d665cbc259",
+      "dce71b32791e2029be3eb2e1da31fac8cf6c1135d6ae4e3ad997cc8b279435ab"
+    ],
+    "cache": "a74c83566aae0343d3c28448122ffa1cdce2c9a3a99708f94bf1ab05af080ada",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+    "parameters": 1121,
+    "sha": "c68a0ddd17d700bb98822dafe430a2182a435b1d9b95206f9a2bd8bfe5023476",
+    "state": "b3c8f1a6706a09d371dc7ba2f6b3672d6d2c3e8c17da459199d4b803dce8f4f6",
+    "trace": "9f8fad025c381237a5fae6121520617d8305f7bb184a833012ab63f40a653dde",
+    "snap": {
+      "0": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+      "1": "ab2d30dc62fdabdd4bbb4d25549067c0f3bdd211fc76b90b2e2375e024dd0ae4",
+      "600": "98c9fe06fc95a11307b601c994d52567a38ef128f603eb22f7d5f86a189d6558",
+      "1200": "b3c8f1a6706a09d371dc7ba2f6b3672d6d2c3e8c17da459199d4b803dce8f4f6"
+    },
+    "start": 1797734756.7214205,
+    "seconds": 8.817919731140137,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311421952,
+    "device": "2",
+    "reload": true
+  },
+  {
+    "seed": 2027,
+    "name": "Global.10",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2027/Global.10",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "ee65373dc201a4a853c9acb743b4ce58f855958f1d56e4e1d4112624f63652be",
+      "0f79e50d0f39f01a112c17cb3873bdf1e9b95d6f425916026a1292d665cbc259",
+      "dce71b32791e2029be3eb2e1da31fac8cf6c1135d6ae4e3ad997cc8b279435ab"
+    ],
+    "cache": "a74c83566aae0343d3c28448122ffa1cdce2c9a3a99708f94bf1ab05af080ada",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+    "parameters": 1121,
+    "sha": "30c4c7942ee4a424c80b2a10604dc4e7fbe7170fadd09097e902fbf49b0c13da",
+    "state": "5cb216fb515e12a261bd43b1decdc6c42e7ff9230c7c82baa720eaa9773ad04a",
+    "trace": "dad67d2e820efd488587e3742c9067039d77fc5673b34873cf2f7522d5945df0",
+    "snap": {
+      "0": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+      "1": "dd8c631499db642b9805cb1ae849c043f2476bd5103eb8f2b2e15cd800f5d370",
+      "600": "d00b3f21e5fbe92654e010520f69adeadc2cc0168567787b03734d71fd67a033",
+      "1200": "5cb216fb515e12a261bd43b1decdc6c42e7ff9230c7c82baa720eaa9773ad04a"
+    },
+    "start": 1797734765.4060023,
+    "seconds": 9.418874979019165,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311903744,
+    "device": "1",
+    "reload": true
+  },
+  {
+    "seed": 2027,
+    "name": "Global.01",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2027/Global.01",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "ee65373dc201a4a853c9acb743b4ce58f855958f1d56e4e1d4112624f63652be",
+      "0f79e50d0f39f01a112c17cb3873bdf1e9b95d6f425916026a1292d665cbc259",
+      "dce71b32791e2029be3eb2e1da31fac8cf6c1135d6ae4e3ad997cc8b279435ab"
+    ],
+    "cache": "a74c83566aae0343d3c28448122ffa1cdce2c9a3a99708f94bf1ab05af080ada",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+    "parameters": 1121,
+    "sha": "c2e03e3ebd1f4942e7562776eb30dd42b0a3af42695c464e7f36ded0e7c62a16",
+    "state": "57511e80d6886a08db9055615356597d17d978536f48c81644fc849e0bd52efc",
+    "trace": "21bad6c4c43c6c8efbc2facf3891f2d95f40bb24d72b158970b950257e9e98be",
+    "snap": {
+      "0": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+      "1": "ab2d30dc62fdabdd4bbb4d25549067c0f3bdd211fc76b90b2e2375e024dd0ae4",
+      "600": "cdc18ef08453a719db84383c9e4317967d8380759058e0327d6d6db07a533095",
+      "1200": "57511e80d6886a08db9055615356597d17d978536f48c81644fc849e0bd52efc"
+    },
+    "start": 1797734765.5288403,
+    "seconds": 8.498964309692383,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311421952,
+    "device": "0",
+    "reload": true
+  },
+  {
+    "seed": 2027,
+    "name": "Global.11",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2027/Global.11",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "ee65373dc201a4a853c9acb743b4ce58f855958f1d56e4e1d4112624f63652be",
+      "0f79e50d0f39f01a112c17cb3873bdf1e9b95d6f425916026a1292d665cbc259",
+      "dce71b32791e2029be3eb2e1da31fac8cf6c1135d6ae4e3ad997cc8b279435ab"
+    ],
+    "cache": "a74c83566aae0343d3c28448122ffa1cdce2c9a3a99708f94bf1ab05af080ada",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+    "parameters": 1121,
+    "sha": "fe7406c9c4ab118206e9bf73b01e88b81c6a6be52ae4e2076c9c02928e4046c3",
+    "state": "a1f4d81e1e96703dc6482daf213ecb8a80f756b326071616d63a6394ce538f7f",
+    "trace": "d3bcfe8b22441dc4c7751e3864ada2b3e3e5b0bfe11792606d5cf332a1bffff5",
+    "snap": {
+      "0": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+      "1": "dd8c631499db642b9805cb1ae849c043f2476bd5103eb8f2b2e15cd800f5d370",
+      "600": "aa40573bd7eb1b95c3fe458718437353d28fa4d0523c9b054bcd3beb8e7d1b9a",
+      "1200": "a1f4d81e1e96703dc6482daf213ecb8a80f756b326071616d63a6394ce538f7f"
+    },
+    "start": 1797734767.613731,
+    "seconds": 9.250948429107666,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311903744,
+    "device": "3",
+    "reload": true
+  },
+  {
+    "seed": 2027,
+    "name": "Adaptive.00",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2027/Adaptive.00",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "ee65373dc201a4a853c9acb743b4ce58f855958f1d56e4e1d4112624f63652be",
+      "6de7176e20e569b21a50f865cc34b1eb49cc08fbf59a8be16912743bfe40fbc9",
+      "dce71b32791e2029be3eb2e1da31fac8cf6c1135d6ae4e3ad997cc8b279435ab"
+    ],
+    "cache": "a74c83566aae0343d3c28448122ffa1cdce2c9a3a99708f94bf1ab05af080ada",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+    "parameters": 1121,
+    "sha": "e8d1c68cf0fac44df8d0afd3226fa4fa0bfbb6ce67cb11e4b44f06647fa1367b",
+    "state": "dc575da97ae7655ab4efe96d64514052795bc1741b2a9f17b780b6a3f991a8bf",
+    "trace": "08931ac1a7da828593d8ec225fde0581d34398761d05df2349a4ae038f46e6bc",
+    "snap": {
+      "0": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+      "1": "8748f1b2bcdaa2893696430f04f325dff2fc68d8e2f9100c948ad54c46d5f10a",
+      "600": "2c7cf9d8a81ad6332cc559c78886fa3c5f99cd17b812e6e0c32dabbe81b52e70",
+      "1200": "dc575da97ae7655ab4efe96d64514052795bc1741b2a9f17b780b6a3f991a8bf"
+    },
+    "start": 1797734768.5787818,
+    "seconds": 8.071924686431885,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311437312,
+    "device": "2",
+    "reload": true
+  },
+  {
+    "seed": 2027,
+    "name": "Adaptive.10",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2027/Adaptive.10",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "ee65373dc201a4a853c9acb743b4ce58f855958f1d56e4e1d4112624f63652be",
+      "6de7176e20e569b21a50f865cc34b1eb49cc08fbf59a8be16912743bfe40fbc9",
+      "dce71b32791e2029be3eb2e1da31fac8cf6c1135d6ae4e3ad997cc8b279435ab"
+    ],
+    "cache": "a74c83566aae0343d3c28448122ffa1cdce2c9a3a99708f94bf1ab05af080ada",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+    "parameters": 1121,
+    "sha": "3132e91b19e8ed4471c121f4fecc5096775e31441a9273c4445eb21b8e91c147",
+    "state": "03707e18721b303266ccf8ddfcb7e4f12ca43390d69ec2c480bdba5b8a6d7a5a",
+    "trace": "4a1546a29fdfcceb747d90b7594822de742f215ebcf66499d5c1b7bffff21365",
+    "snap": {
+      "0": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+      "1": "8624544ee3eb54fac6937f774d5f85c65e9e0b6045b10f1d64274f028115a59d",
+      "600": "10ec5408fcba77953497ee53f264d5c1268036f41f8a4a40c697956c8366bd2c",
+      "1200": "03707e18721b303266ccf8ddfcb7e4f12ca43390d69ec2c480bdba5b8a6d7a5a"
+    },
+    "start": 1797734777.0677273,
+    "seconds": 9.066597938537598,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311919104,
+    "device": "0",
+    "reload": true
+  },
+  {
+    "seed": 2027,
+    "name": "Adaptive.01",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2027/Adaptive.01",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "ee65373dc201a4a853c9acb743b4ce58f855958f1d56e4e1d4112624f63652be",
+      "6de7176e20e569b21a50f865cc34b1eb49cc08fbf59a8be16912743bfe40fbc9",
+      "dce71b32791e2029be3eb2e1da31fac8cf6c1135d6ae4e3ad997cc8b279435ab"
+    ],
+    "cache": "a74c83566aae0343d3c28448122ffa1cdce2c9a3a99708f94bf1ab05af080ada",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+    "parameters": 1121,
+    "sha": "7fccbe6079a7e8d430bbf624a21b45b26f55cc7cce21ec3d3eacc8f8d3bbb5c5",
+    "state": "b8462f76aa0b29cb934cdb1afc7878d1d824725c07b5c8cc614702cfdc1e3a31",
+    "trace": "2439477f47affa35879ed651aafc9d006d150e538e8f69dd05db54a428423be7",
+    "snap": {
+      "0": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+      "1": "c6ae7183195d5900cbddc848cb0e086cb2b4126830440e6ad6f025dee7291502",
+      "600": "d7e24093717d01bc55ddd7b698ab9e43e9e8a4c0d4f48b0d9d53a099208e0b54",
+      "1200": "b8462f76aa0b29cb934cdb1afc7878d1d824725c07b5c8cc614702cfdc1e3a31"
+    },
+    "start": 1797734777.8412447,
+    "seconds": 9.683028936386108,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311437312,
+    "device": "1",
+    "reload": true
+  },
+  {
+    "seed": 2027,
+    "name": "Adaptive.11",
+    "steps": 1200,
+    "kind": "H1",
+    "run": "jobs/2027/Adaptive.11",
+    "code": {
+      "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+      "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e"
+    },
+    "registration": "7f7539d646eeacab293d307644b3e3237ce9335afb525f94372e12fe15f9408d",
+    "frozen": [
+      "ee65373dc201a4a853c9acb743b4ce58f855958f1d56e4e1d4112624f63652be",
+      "6de7176e20e569b21a50f865cc34b1eb49cc08fbf59a8be16912743bfe40fbc9",
+      "dce71b32791e2029be3eb2e1da31fac8cf6c1135d6ae4e3ad997cc8b279435ab"
+    ],
+    "cache": "a74c83566aae0343d3c28448122ffa1cdce2c9a3a99708f94bf1ab05af080ada",
+    "source": "15b6eed343bd1824d52441d5434a1f153b1420d66256f0c198210920029cf4b9",
+    "initial": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+    "parameters": 1121,
+    "sha": "4ffdb56c44c1a33b9e99685adfaa7977a346ec27c008dd83f5f900ca6028f9b5",
+    "state": "f6d4d1d0852ac0a3121884c5c4a3f60d2a6a54315bba70aa4518df4f4c579390",
+    "trace": "0602d0696f7ed4ab3417139ea2e4b1fb7eea618518ec09155da5ed351d61c76f",
+    "snap": {
+      "0": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+      "1": "ef2b5a9f154125f0c4f3bf4e30b3e6bfc1e58bf418773099bb364d3a94eb4f99",
+      "600": "80bc00470deabcab6e8ae3d49af81bba7015e360a1e73197485bce695b746311",
+      "1200": "f6d4d1d0852ac0a3121884c5c4a3f60d2a6a54315bba70aa4518df4f4c579390"
+    },
+    "start": 1797734779.682563,
+    "seconds": 9.3134183883667,
+    "completed": 1200,
+    "mean": null,
+    "peak": 311919104,
+    "device": "2",
+    "reload": true
+  }
+]

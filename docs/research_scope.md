@@ -59,6 +59,7 @@
 | 12 月 18 日 | [B3 混合无标签目标学习 V7](experiments/tf_mixed_1218/README.md) | 三种子、12 次两乘数拟合。两域 U 均低于同预算源对照和 Z，SMD 仅 1 台改善。保留 B3-Z。 |
 | 12 月 19 日 | [B3 无标签分量校准与定型 V8](experiments/tf_calibration_1219/README.md) | 同槽源统计已能复现大部分提升，目标逐机统计未证明独立价值，双向与弱变化下降。最终固定 B3-Z，当前调整结束。 |
 | 12 月 19 日 | [五父模型联合执行与完整归因 V9、V10](experiments/tf_five_1219/README.md) | 57 项正式优化、109,200 步、90 行 QUERY。C 保留为源侧研究候选。D 微弱和协调响应改善，真实检测损失显著。U 无稳定独立收益。默认仍为 B3-Z。 |
+| 12 月 20 日 | [自适应证据与局部判别 V11](experiments/tf_adaptive_v11/README.md) | 51 条新增训练、61,200 步、60 个状态。Adaptive.11 的 SMD 与 SKAB 平均 AP 比 C 低 .18151。动态门控不采用。保留固定融合的真实排序证据及双向机制，默认 B3-Z。 |
 
 12 月 2 日已完成正常参考与关系可信度修订、三种子公开 Z/N、完整 SMD28 混合更新及合格十台 F。正常预测的外推错误得到修复；SWaT 的检测增量主要来自正常水平参考。弱异常、额外延迟和有效混合迁移仍缺少支持。12 月 11 日与 12 月 12 日节点保持。[本轮证据](experiments/native_normal_reference/RESULTS.md)
 
@@ -141,6 +142,10 @@
 共同源和目标辅助梯度都压低残差贡献，所有解未触边。原错序中，允许每对单独选角点仍只有 7.25% 和 23.65% 可能翻正，U 实际纠正 .26% 和 .84%，新增反转更多。两份 U 的双向时滞及独立弱变化 AUC 略增，弱变化源阈值仍零检出。适配未达真实检测保留条件。统一保留 B3-Z 原参数、固定尺度分工、Pool 和 W，不按域切换，不外推其他无标签任务。论文和历史资产保持原样。
 
 [QUERY 与事件](experiments/tf_mixed_1218/QUERY.md) · [冻结归因与数学空间](experiments/tf_mixed_1218/ATTRIBUTION.md) · [机制和迁移](experiments/tf_mixed_1218/MECHANISMS.md) · [身份及成本](experiments/tf_mixed_1218/RUN.md) · [单模型入口](../src/hybrid_tsad/tf_mixed/README.md)
+
+### 12 月 20 日 自适应证据与局部判别 V11 交接
+
+从 5bf24b11 的 C-Z 冻结主干和 R1，完成四行五列及三种子。主候选 Adaptive.11 在 SMD、SKAB 仅 .07303、.46155。关闭 H1 后动态相对全局的两域平均 AP 低 .17179，常量化与错排反而改善。Fixed.off 比 C 高 .07208，但新双向 AUC 仅 .85198。主候选的新双向 AUC .93605，合法台阶误报 .03320，微弱八点每千少检出 1.28 个，源阈值仍为零。保留默认 B3-Z、C、固定融合对照和机制资产，不按单项指标升级。无目标适配、论文修改或后续自动任务。见[完整报告](experiments/tf_adaptive_v11/REPORT.md)、[复现](experiments/tf_adaptive_v11/FILES.md)、[复核限制](experiments/tf_adaptive_v11/EXPERIMENT_AUDIT.md)。
 
 ### 12 月 19 日 五父模型 V9 与 V10 交接
 

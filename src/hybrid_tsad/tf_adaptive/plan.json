@@ -1,0 +1,545 @@
+{
+  "base": "5bf24b11a10b8f8dbf1e52e4971a3b8f3bd3bc97",
+  "parent": "C.Z",
+  "candidate": "Adaptive.11",
+  "default": "Z0",
+  "development": 2025,
+  "main": [
+    2026,
+    2027
+  ],
+  "states": [
+    "Original.off",
+    "Original.00",
+    "Original.10",
+    "Original.01",
+    "Original.11",
+    "Fixed.off",
+    "Fixed.00",
+    "Fixed.10",
+    "Fixed.01",
+    "Fixed.11",
+    "Global.off",
+    "Global.00",
+    "Global.10",
+    "Global.01",
+    "Global.11",
+    "Adaptive.off",
+    "Adaptive.00",
+    "Adaptive.10",
+    "Adaptive.01",
+    "Adaptive.11"
+  ],
+  "all_scores": [
+    "Original.off",
+    "Original.00",
+    "Original.10",
+    "Original.01",
+    "Original.11",
+    "Fixed.off",
+    "Fixed.00",
+    "Fixed.10",
+    "Fixed.01",
+    "Fixed.11",
+    "Global.off",
+    "Global.00",
+    "Global.10",
+    "Global.01",
+    "Global.11",
+    "Adaptive.off",
+    "Adaptive.00",
+    "Adaptive.10",
+    "Adaptive.01",
+    "Adaptive.11",
+    "Z0",
+    "eo",
+    "ej",
+    "p",
+    "O",
+    "J",
+    "R",
+    "X",
+    "V",
+    "RV",
+    "W",
+    "W1",
+    "V8",
+    "linear",
+    "screenD",
+    "constant.off",
+    "constant.11",
+    "noW.off",
+    "noW.11",
+    "frequency.off",
+    "frequency.11",
+    "continuous.off",
+    "continuous.11",
+    "errors.off",
+    "errors.11",
+    "s4.off",
+    "s4.11",
+    "s8.off",
+    "s8.11",
+    "s16.off",
+    "s16.11",
+    "s32.off",
+    "s32.11",
+    "h1frequency",
+    "h1continuous",
+    "Adaptive+Global",
+    "Global+Adaptive",
+    "Adaptive+Original",
+    "Original+Adaptive"
+  ],
+  "permuted": [
+    "shuffle.off",
+    "shuffle.11"
+  ],
+  "timing": [
+    "swap",
+    "sync",
+    "fixed_gate"
+  ],
+  "fit": [
+    91220001,
+    91219002
+  ],
+  "order": [
+    "p",
+    "O",
+    "J",
+    "V"
+  ],
+  "features": [
+    "hC",
+    "p",
+    "O",
+    "J",
+    "V",
+    "eo",
+    "ej",
+    "X",
+    "W",
+    "W1"
+  ],
+  "shrink": 0.01,
+  "scale_order": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "slices": {
+    "frequency": [
+      12,
+      28
+    ],
+    "continuous": [
+      6,
+      9
+    ],
+    "errors": [
+      1,
+      6
+    ]
+  },
+  "shuffle": 91220004,
+  "select": 511,
+  "normal": 1920,
+  "estimate": "numpy float64 linear, population std >= 1e-6, z clipped +/-5",
+  "optim": [
+    "AdamW",
+    0.001,
+    0.0001,
+    1,
+    "fp32",
+    1200
+  ],
+  "jobs": [
+    {
+      "seed": 2025,
+      "name": "Global",
+      "steps": 1200,
+      "kind": "H0",
+      "run": "jobs/2025/Global"
+    },
+    {
+      "seed": 2025,
+      "name": "Adaptive",
+      "steps": 1200,
+      "kind": "H0",
+      "run": "jobs/2025/Adaptive"
+    },
+    {
+      "seed": 2025,
+      "name": "Original.10",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2025/Original.10"
+    },
+    {
+      "seed": 2025,
+      "name": "Original.01",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2025/Original.01"
+    },
+    {
+      "seed": 2025,
+      "name": "Original.11",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2025/Original.11"
+    },
+    {
+      "seed": 2025,
+      "name": "Fixed.00",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2025/Fixed.00"
+    },
+    {
+      "seed": 2025,
+      "name": "Fixed.10",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2025/Fixed.10"
+    },
+    {
+      "seed": 2025,
+      "name": "Fixed.01",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2025/Fixed.01"
+    },
+    {
+      "seed": 2025,
+      "name": "Fixed.11",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2025/Fixed.11"
+    },
+    {
+      "seed": 2025,
+      "name": "Global.00",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2025/Global.00"
+    },
+    {
+      "seed": 2025,
+      "name": "Global.10",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2025/Global.10"
+    },
+    {
+      "seed": 2025,
+      "name": "Global.01",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2025/Global.01"
+    },
+    {
+      "seed": 2025,
+      "name": "Global.11",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2025/Global.11"
+    },
+    {
+      "seed": 2025,
+      "name": "Adaptive.00",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2025/Adaptive.00"
+    },
+    {
+      "seed": 2025,
+      "name": "Adaptive.10",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2025/Adaptive.10"
+    },
+    {
+      "seed": 2025,
+      "name": "Adaptive.01",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2025/Adaptive.01"
+    },
+    {
+      "seed": 2025,
+      "name": "Adaptive.11",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2025/Adaptive.11"
+    },
+    {
+      "seed": 2026,
+      "name": "Global",
+      "steps": 1200,
+      "kind": "H0",
+      "run": "jobs/2026/Global"
+    },
+    {
+      "seed": 2026,
+      "name": "Adaptive",
+      "steps": 1200,
+      "kind": "H0",
+      "run": "jobs/2026/Adaptive"
+    },
+    {
+      "seed": 2026,
+      "name": "Original.10",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2026/Original.10"
+    },
+    {
+      "seed": 2026,
+      "name": "Original.01",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2026/Original.01"
+    },
+    {
+      "seed": 2026,
+      "name": "Original.11",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2026/Original.11"
+    },
+    {
+      "seed": 2026,
+      "name": "Fixed.00",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2026/Fixed.00"
+    },
+    {
+      "seed": 2026,
+      "name": "Fixed.10",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2026/Fixed.10"
+    },
+    {
+      "seed": 2026,
+      "name": "Fixed.01",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2026/Fixed.01"
+    },
+    {
+      "seed": 2026,
+      "name": "Fixed.11",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2026/Fixed.11"
+    },
+    {
+      "seed": 2026,
+      "name": "Global.00",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2026/Global.00"
+    },
+    {
+      "seed": 2026,
+      "name": "Global.10",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2026/Global.10"
+    },
+    {
+      "seed": 2026,
+      "name": "Global.01",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2026/Global.01"
+    },
+    {
+      "seed": 2026,
+      "name": "Global.11",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2026/Global.11"
+    },
+    {
+      "seed": 2026,
+      "name": "Adaptive.00",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2026/Adaptive.00"
+    },
+    {
+      "seed": 2026,
+      "name": "Adaptive.10",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2026/Adaptive.10"
+    },
+    {
+      "seed": 2026,
+      "name": "Adaptive.01",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2026/Adaptive.01"
+    },
+    {
+      "seed": 2026,
+      "name": "Adaptive.11",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2026/Adaptive.11"
+    },
+    {
+      "seed": 2027,
+      "name": "Global",
+      "steps": 1200,
+      "kind": "H0",
+      "run": "jobs/2027/Global"
+    },
+    {
+      "seed": 2027,
+      "name": "Adaptive",
+      "steps": 1200,
+      "kind": "H0",
+      "run": "jobs/2027/Adaptive"
+    },
+    {
+      "seed": 2027,
+      "name": "Original.10",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2027/Original.10"
+    },
+    {
+      "seed": 2027,
+      "name": "Original.01",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2027/Original.01"
+    },
+    {
+      "seed": 2027,
+      "name": "Original.11",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2027/Original.11"
+    },
+    {
+      "seed": 2027,
+      "name": "Fixed.00",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2027/Fixed.00"
+    },
+    {
+      "seed": 2027,
+      "name": "Fixed.10",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2027/Fixed.10"
+    },
+    {
+      "seed": 2027,
+      "name": "Fixed.01",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2027/Fixed.01"
+    },
+    {
+      "seed": 2027,
+      "name": "Fixed.11",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2027/Fixed.11"
+    },
+    {
+      "seed": 2027,
+      "name": "Global.00",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2027/Global.00"
+    },
+    {
+      "seed": 2027,
+      "name": "Global.10",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2027/Global.10"
+    },
+    {
+      "seed": 2027,
+      "name": "Global.01",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2027/Global.01"
+    },
+    {
+      "seed": 2027,
+      "name": "Global.11",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2027/Global.11"
+    },
+    {
+      "seed": 2027,
+      "name": "Adaptive.00",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2027/Adaptive.00"
+    },
+    {
+      "seed": 2027,
+      "name": "Adaptive.10",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2027/Adaptive.10"
+    },
+    {
+      "seed": 2027,
+      "name": "Adaptive.01",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2027/Adaptive.01"
+    },
+    {
+      "seed": 2027,
+      "name": "Adaptive.11",
+      "steps": 1200,
+      "kind": "H1",
+      "run": "jobs/2027/Adaptive.11"
+    }
+  ],
+  "train_steps": 61200,
+  "public": [
+    67,
+    1253722,
+    462,
+    240
+  ],
+  "query": [
+    64629,
+    439946,
+    2652,
+    120
+  ],
+  "interval": [
+    1000,
+    1024,
+    0.95
+  ],
+  "criteria": {
+    "M": 0.02,
+    "keep": 0.01,
+    "lag": 0.92,
+    "h": 0.88,
+    "drop": 0.01,
+    "weak": "AUC and empirical TPR above C",
+    "required": "both main M>C, both domains>C, lower CI>0"
+  },
+  "weight_check": "Adaptive.off-Global.off plus constant and shuffle"
+}

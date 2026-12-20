@@ -1,0 +1,2632 @@
+{
+  "seal": "49c7b1a724f0f07344fca37660f421abb904e0c750afb0733a30d70a8c6bb61f",
+  "code": {
+    "train.py": "2b8d86ec26931968c3923e2e3962a314549aa19cbc9a95acf73120501a2cc90e",
+    "cache.py": "7c6e359270177aa7d209367d7ecb933ab6dd735267abe8036202acb8a7fead46",
+    "real.py": "1586e9a3d36b1c338d0d10d40d87d10a69d3dc23e2ae91d76e47734b879b8a61",
+    "controlled.py": "c74a6d637d3b37c936309d9a040f0b0fd75e5c82e455b6d534382f6a7c757faf",
+    "reproduce.py": "ac7b6ced7d633737d149925e4e8f8f26b10fe287658b26e04fc6abdaae9597ed",
+    "queue.py": "589d4d4163ceb086c026576cd951f6e39d394e802869d711e8d0b1aff99d4e1e",
+    "check.py": "f29704eff5754b1db6ab9d225e6cf937c3305c4e4fc4b56285737231446c11c0",
+    "attribution.py": "448b491d068df1ab26a74bc410ce64cd379403c0128902b71b6717cdd13e5b4b",
+    "score.py": "e2367b4836fd2147d0d43512d3f7ab91e94795847258289d5f3b42677d2be6eb",
+    "dispatch.py": "51c93e6c18ce4d9f2ee3580c5136754a52758903f1e2874c570f728086f313ae",
+    "ledger.py": "a9a8c351acf444b8e2ed29816e6351d38c2129387e937decabb79a6684aa5670",
+    "effects.py": "4ad849b0f3c333c609c61f6014957f1c2eaa7d8151f3dcbec782d1571e52b16e",
+    "register.py": "7e36c69de596a5ec955cd405be0601d7217b1808dbc4e2d7e9a921f78d96d603",
+    "__init__.py": "f3bcd9d64120b253e3052df38bc2878fe32fcdf2b34d050e43973d4a3043c553",
+    "plan.py": "46df65f2f928a0a808fe95a80251308fd67a2b5a2883235b95b60bdb19373347",
+    "panel.py": "92425c38be54d092d8b55a5e39629a2cb02d167a1cae1769265691a047adf5ac",
+    "inference.py": "787e400a72e4b8c4580d51177fb95ca94de11d676c80cca73b9be937a4d6fb05",
+    "model.py": "b39806d8bc8eeb0fa0be885d41d9fb9105d42d3d682f253797bc513e19cdfb5c",
+    "banks.py": "e61291ed225091339a44714193bff745cf37989fa8849b641e3b6125243d676b"
+  },
+  "states": {
+    "2025": {
+      "meta": {
+        "pool": [
+          0.8969610333442688,
+          0.025369931012392044,
+          0.15820616483688354,
+          0.12434288114309311
+        ],
+        "gamma": 0.11144372820854187,
+        "bias": 0.11427269130945206,
+        "global_weights": [
+          1.1860005855560303,
+          0.8951766490936279,
+          0.91750568151474,
+          1.0013172626495361
+        ],
+        "adaptive_normal": [
+          2.229649782180786,
+          0.6814904808998108,
+          0.6242762804031372,
+          0.4645835757255554
+        ],
+        "initial": "22cf880181bc7c87d6f7918a696f9d699f340e08ea41e23a730e3986a4833668",
+        "stats": "f8c93258d5fc66c9afc3ff1d1bc5e075d57ebab4eaf1209379a513550bac1d3a"
+      },
+      "checks": [
+        {
+          "task": "PSM",
+          "model": "Original.off",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Original.off",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Original.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Original.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Original.off",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Original.off",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Original.off",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Original.00",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Original.00",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Original.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Original.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Original.00",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Original.00",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Original.00",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Original.10",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Original.10",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Original.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Original.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Original.10",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Original.10",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Original.10",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Original.01",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Original.01",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Original.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Original.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Original.01",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Original.01",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Original.01",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Original.11",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Original.11",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Original.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Original.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Original.11",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Original.11",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Original.11",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Fixed.off",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Fixed.off",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Fixed.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Fixed.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Fixed.off",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Fixed.off",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Fixed.off",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Fixed.00",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Fixed.00",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Fixed.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Fixed.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Fixed.00",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Fixed.00",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Fixed.00",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Fixed.10",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Fixed.10",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Fixed.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Fixed.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Fixed.10",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Fixed.10",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Fixed.10",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Fixed.01",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Fixed.01",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Fixed.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Fixed.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Fixed.01",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Fixed.01",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Fixed.01",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Fixed.11",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Fixed.11",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Fixed.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Fixed.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Fixed.11",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Fixed.11",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Fixed.11",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Global.off",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Global.off",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Global.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Global.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Global.off",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Global.off",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Global.off",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Global.00",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Global.00",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Global.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Global.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Global.00",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Global.00",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Global.00",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Global.10",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Global.10",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Global.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Global.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Global.10",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Global.10",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Global.10",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Global.01",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Global.01",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Global.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Global.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Global.01",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Global.01",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Global.01",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Global.11",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Global.11",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Global.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Global.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Global.11",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Global.11",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Global.11",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Adaptive.off",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Adaptive.off",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Adaptive.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Adaptive.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Adaptive.off",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Adaptive.off",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Adaptive.off",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Adaptive.00",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Adaptive.00",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Adaptive.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Adaptive.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Adaptive.00",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Adaptive.00",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Adaptive.00",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Adaptive.10",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Adaptive.10",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Adaptive.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Adaptive.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Adaptive.10",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Adaptive.10",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Adaptive.10",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Adaptive.01",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Adaptive.01",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Adaptive.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Adaptive.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Adaptive.01",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Adaptive.01",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Adaptive.01",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Adaptive.11",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Adaptive.11",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Adaptive.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Adaptive.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Adaptive.11",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Adaptive.11",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Adaptive.11",
+          "n": 128,
+          "error": 0.0
+        }
+      ]
+    },
+    "2026": {
+      "meta": {
+        "pool": [
+          0.9391418099403381,
+          0.18006135523319244,
+          0.19853194057941437,
+          0.18124838173389435
+        ],
+        "gamma": 0.14647021889686584,
+        "bias": 0.09979364275932312,
+        "global_weights": [
+          1.1936368942260742,
+          0.8828374743461609,
+          0.9009190201759338,
+          1.022606372833252
+        ],
+        "adaptive_normal": [
+          2.1796813011169434,
+          0.6928483843803406,
+          0.6785802245140076,
+          0.44889014959335327
+        ],
+        "initial": "136276da4a6e65808ea8383c3692b8aa3338a310ffb0f12a6370d36fa6da9a01",
+        "stats": "6859ca0a4f889199ff0c98194c735719d125048a50b0346e637f6eac5847ec7a"
+      },
+      "checks": [
+        {
+          "task": "PSM",
+          "model": "Original.off",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Original.off",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Original.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Original.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Original.off",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Original.off",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Original.off",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Original.00",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Original.00",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Original.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Original.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Original.00",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Original.00",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Original.00",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Original.10",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Original.10",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Original.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Original.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Original.10",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Original.10",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Original.10",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Original.01",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Original.01",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Original.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Original.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Original.01",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Original.01",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Original.01",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Original.11",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Original.11",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Original.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Original.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Original.11",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Original.11",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Original.11",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Fixed.off",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Fixed.off",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Fixed.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Fixed.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Fixed.off",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Fixed.off",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Fixed.off",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Fixed.00",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Fixed.00",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Fixed.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Fixed.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Fixed.00",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Fixed.00",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Fixed.00",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Fixed.10",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Fixed.10",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Fixed.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Fixed.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Fixed.10",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Fixed.10",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Fixed.10",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Fixed.01",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Fixed.01",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Fixed.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Fixed.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Fixed.01",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Fixed.01",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Fixed.01",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Fixed.11",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Fixed.11",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Fixed.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Fixed.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Fixed.11",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Fixed.11",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Fixed.11",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Global.off",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Global.off",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Global.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Global.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Global.off",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Global.off",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Global.off",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Global.00",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Global.00",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Global.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Global.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Global.00",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Global.00",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Global.00",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Global.10",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Global.10",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Global.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Global.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Global.10",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Global.10",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Global.10",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Global.01",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Global.01",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Global.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Global.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Global.01",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Global.01",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Global.01",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Global.11",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Global.11",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Global.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Global.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Global.11",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Global.11",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Global.11",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Adaptive.off",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Adaptive.off",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Adaptive.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Adaptive.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Adaptive.off",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Adaptive.off",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Adaptive.off",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Adaptive.00",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Adaptive.00",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Adaptive.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Adaptive.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Adaptive.00",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Adaptive.00",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Adaptive.00",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Adaptive.10",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Adaptive.10",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Adaptive.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Adaptive.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Adaptive.10",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Adaptive.10",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Adaptive.10",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Adaptive.01",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Adaptive.01",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Adaptive.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Adaptive.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Adaptive.01",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Adaptive.01",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Adaptive.01",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Adaptive.11",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Adaptive.11",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Adaptive.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Adaptive.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Adaptive.11",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Adaptive.11",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Adaptive.11",
+          "n": 128,
+          "error": 0.0
+        }
+      ]
+    },
+    "2027": {
+      "meta": {
+        "pool": [
+          0.9018677473068237,
+          0.19192178547382355,
+          0.14478649199008942,
+          0.07650994509458542
+        ],
+        "gamma": 0.13145241141319275,
+        "bias": 0.10163771361112595,
+        "global_weights": [
+          1.2949336767196655,
+          0.848857045173645,
+          0.881239652633667,
+          0.9749695062637329
+        ],
+        "adaptive_normal": [
+          2.147589921951294,
+          0.7178811430931091,
+          0.627633273601532,
+          0.5068955421447754
+        ],
+        "initial": "21c450a8bdf42f11c33d10d2bcc3b1de541f0857a3948e4ce9154a2a521bb67e",
+        "stats": "66f8b778a0d5585026934bd19358229f62327ae371f5ff63186b6cea684e9071"
+      },
+      "checks": [
+        {
+          "task": "PSM",
+          "model": "Original.off",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Original.off",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Original.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Original.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Original.off",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Original.off",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Original.off",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Original.00",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Original.00",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Original.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Original.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Original.00",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Original.00",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Original.00",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Original.10",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Original.10",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Original.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Original.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Original.10",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Original.10",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Original.10",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Original.01",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Original.01",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Original.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Original.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Original.01",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Original.01",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Original.01",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Original.11",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Original.11",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Original.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Original.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Original.11",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Original.11",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Original.11",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Fixed.off",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Fixed.off",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Fixed.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Fixed.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Fixed.off",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Fixed.off",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Fixed.off",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Fixed.00",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Fixed.00",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Fixed.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Fixed.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Fixed.00",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Fixed.00",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Fixed.00",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Fixed.10",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Fixed.10",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Fixed.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Fixed.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Fixed.10",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Fixed.10",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Fixed.10",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Fixed.01",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Fixed.01",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Fixed.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Fixed.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Fixed.01",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Fixed.01",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Fixed.01",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Fixed.11",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Fixed.11",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Fixed.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Fixed.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Fixed.11",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Fixed.11",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Fixed.11",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Global.off",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Global.off",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Global.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Global.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Global.off",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Global.off",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Global.off",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Global.00",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Global.00",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Global.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Global.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Global.00",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Global.00",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Global.00",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Global.10",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Global.10",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Global.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Global.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Global.10",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Global.10",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Global.10",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Global.01",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Global.01",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Global.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Global.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Global.01",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Global.01",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Global.01",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Global.11",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Global.11",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Global.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Global.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Global.11",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Global.11",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Global.11",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Adaptive.off",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Adaptive.off",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Adaptive.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Adaptive.off",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Adaptive.off",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Adaptive.off",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Adaptive.off",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Adaptive.00",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Adaptive.00",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Adaptive.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Adaptive.00",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Adaptive.00",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Adaptive.00",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Adaptive.00",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Adaptive.10",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Adaptive.10",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Adaptive.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Adaptive.10",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Adaptive.10",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Adaptive.10",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Adaptive.10",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Adaptive.01",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Adaptive.01",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Adaptive.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Adaptive.01",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Adaptive.01",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Adaptive.01",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Adaptive.01",
+          "n": 128,
+          "error": 0.0
+        },
+        {
+          "task": "PSM",
+          "model": "Adaptive.11",
+          "n": 81,
+          "error": 0.0
+        },
+        {
+          "task": "SWAT",
+          "model": "Adaptive.11",
+          "n": 66,
+          "error": 0.0
+        },
+        {
+          "task": "machine-2-1",
+          "model": "Adaptive.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "machine-3-4",
+          "model": "Adaptive.11",
+          "n": 53,
+          "error": 0.0
+        },
+        {
+          "task": "sk_0",
+          "model": "Adaptive.11",
+          "n": 241,
+          "error": 0.0
+        },
+        {
+          "task": "lag",
+          "model": "Adaptive.11",
+          "n": 96,
+          "error": 0.0
+        },
+        {
+          "task": "weak",
+          "model": "Adaptive.11",
+          "n": 128,
+          "error": 0.0
+        }
+      ]
+    }
+  },
+  "start": 1797739104.9538615,
+  "seconds": 126.9042854309082
+}
